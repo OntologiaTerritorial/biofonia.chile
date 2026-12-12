@@ -541,7 +541,8 @@ tr:hover td { background: #f8fafc; }
       <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4')" type="button">4. Formulación matemática</button>
       <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5')" type="button">5. Piloto Región Metropolitana</button>
       <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6')" type="button">6. Protocolo y SIG</button>
-      <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Bibliografía (APA 7)</button>
+      <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Iniciativas en Chile</button>
+      <button class="toc-btn" data-cap="sec8" onclick="irACapitulo('sec8')" type="button">8. Bibliografía (APA 7)</button>
 
       <div class="toc-meta">
         <div class="mode-switch full-width" role="group" aria-label="Modo de lectura">
@@ -554,7 +555,7 @@ tr:hover td { background: #f8fafc; }
 
     <main id="bookMain">
       <details class="mobile-toc" id="mobileToc">
-        <summary style="font-weight:700; cursor:pointer;">Contenido (7 secciones)</summary>
+        <summary style="font-weight:700; cursor:pointer;">Contenido (8 secciones)</summary>
         <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.35rem;">
           <div class="mode-switch full-width" role="group" aria-label="Modo de lectura móvil">
             <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
@@ -566,7 +567,8 @@ tr:hover td { background: #f8fafc; }
           <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4'); document.getElementById('mobileToc').open=false;" type="button">4. Formulación matemática</button>
           <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5'); document.getElementById('mobileToc').open=false;" type="button">5. Piloto Región Metropolitana</button>
           <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6'); document.getElementById('mobileToc').open=false;" type="button">6. Protocolo y SIG</button>
-          <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7'); document.getElementById('mobileToc').open=false;" type="button">7. Bibliografía (APA 7)</button>
+          <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7'); document.getElementById('mobileToc').open=false;" type="button">7. Iniciativas en Chile</button>
+          <button class="toc-btn" data-cap="sec8" onclick="irACapitulo('sec8'); document.getElementById('mobileToc').open=false;" type="button">8. Bibliografía (APA 7)</button>
         </div>
       </details>
 
@@ -1003,6 +1005,25 @@ tr:hover td { background: #f8fafc; }
             $$\text{logit}(\psi_i) = \beta_0 + \mathbf{X}_i^\top \boldsymbol{\beta}_{\text{SBAP}}, \qquad \text{logit}(p_{ij}) = \alpha_0 + \alpha_1 \ln(E_{ij} + 1) + \alpha_2\,\text{antropofonía}_i$$
             <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Basado en <a class="cite-link" href="#ref-mackenzie2002" onclick="irARef('ref-mackenzie2002')">MacKenzie et al. (2002)</a>: $\mathbf{X}_i$ incorpora covariables del SBAP, pisos vegetacionales (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>) y campos geotensoriales de heterogeneidad territorial (<a class="cite-link" href="#ref-treimun2025" onclick="irARef('ref-treimun2025')">Treimun Ríos, 2025</a>), en tanto $E_{ij}$ controla la densidad de observadores.</p>
           </div>
+
+          <h3>4.1. Evaluación técnica sobre modulación, filtrado y limpieza acústica del espécimen</h3>
+          <p>
+            Una pregunta operativa recurrente en bioacústica aplicada es si la cadena algorítmica debe modular o filtrar el audio para suprimir el ruido ambiental y aislar la vocalización del individuo antes de reproducirlo. En la arquitectura actual de este observatorio <strong>no se aplica ninguna ecualización, sustracción espectral ni modulación digital previa</strong>: tanto los metadatos indexados como los flujos reproducidos en la Sección 2 conservan íntegramente la grabación original provista por iNaturalist y Xeno-canto.
+          </p>
+          <p>
+            Preservar la onda acústica cruda responde a un criterio metodológico estricto: cualquier transformación no lineal aplicada de forma destructiva sobre el archivo fuente introduce distorsiones de fase o artefactos espectrales que invalidan la comparación intersitio de $\text{NDSI}$, $\text{ACI}$ y $\text{ADI}$. No obstante, cuando el objetivo es la <strong>escucha focalizada de un espécimen</strong> en ambientes ruidosos o señales ultrasónicas, el análisis de procesamiento digital distingue tres operaciones y su respectiva condición de validez:
+          </p>
+
+          <div class="eq-box">
+            <div class="eq-title">A. Filtrado pasa-banda lineal no destructivo y sustracción espectral (Wiener)</div>
+            <p class="eq-plain">Para atenuar antropofonía grave ($&lt; 1{,}2\text{ kHz}$) y aislar vocalizaciones biológicas ($[f_1, f_2]$) sin deformar la fase, se emplea un filtro pasa-banda lineal $H_{\text{BP}}(f)$. Cuando existe ruido estacionario dentro de la propia banda del canto, la ganancia espectral de Wiener $G(m,k)$ pondera cada celda tiempo–frecuencia según el perfil estimado de ruido $\hat{S}_{nn}(k)$:</p>
+            $$Y_{\text{BP}}(m, k) = H_{\text{BP}}(k)\,X(m, k), \qquad G_{\text{Wiener}}(m, k) = \max\!\left(1 - \alpha\,\frac{\hat{S}_{nn}(k)}{\lvert X(m, k)\rvert^2},\;\beta\right)$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Mientras el filtro lineal $H_{\text{BP}}$ conserva intacta la estructura temporal en banda útil, la sustracción espectral con piso $\beta \in [0{,}05, 0{,}15]$ mejora la inteligibilidad auditiva humana pero atenúa fluctuaciones débiles del canto e introduce ruido residual artificial (<em>musical noise</em>), alterando directamente el cálculo de $\text{ACI}$ y $\text{BIO}$.</p>
+          </div>
+
+          <div class="callout">
+            <strong>Regla de bifurcación señal–audición y señales ultrasónicas:</strong> Todo análisis cuantitativo o entrenamiento acústico (como BirdNET) debe ejecutarse sobre el archivo WAV original sin filtrar. Para audición humana focalizada, la modulación —ya sea un filtro pasa-banda en tiempo real o la expansión temporal $M\times$ ($f'_s = f_s / M$) necesaria para bajar señales ultrasónicas de quirópteros ($&gt; 20\text{ kHz}$) al rango audible— debe ejecutarse únicamente sobre una copia efímera o capa de escucha reversible, nunca sobrescribiendo la fuente ni forzando intercepciones Web Audio bloqueadas por políticas de origen cruzado (CORS) en reproductores web sin servidor proxy.
+          </div>
         </article>
         <div class="chap-footer">
           <button class="btn" onclick="irACapitulo('sec3')" type="button">Anterior: 3. Calidad y SBAP</button>
@@ -1148,17 +1169,150 @@ tr:hover td { background: #f8fafc; }
         </article>
         <div class="chap-footer">
           <button class="btn" onclick="irACapitulo('sec5')" type="button">Anterior: 5. Piloto RMS</button>
-          <button class="btn" onclick="irACapitulo('sec7')" type="button">Siguiente: 7. Referencias bibliográficas</button>
+          <button class="btn" onclick="irACapitulo('sec7')" type="button">Siguiente: 7. Iniciativas en Chile</button>
         </div>
       </section>
 
-      <!-- CAPITULO 7: BIBLIOGRAFIA APA 7 -->
+      <!-- CAPITULO 7: ECOSISTEMA NACIONAL -->
       <section class="chapter" id="sec7">
-        <article class="card">
+        <article class="card prose">
           <div class="sec-kicker">Sección 7</div>
+          <h2>Ecosistema nacional de plataformas, mapas sonoros e iniciativas bioacústicas</h2>
+          <p>
+            El desarrollo de la bioacústica y de la cartografía sonora en Chile reúne iniciativas artísticas, laboratorios universitarios, redes de ciencia ciudadana, plataformas de evaluación ambiental y pilotos en áreas protegidas. Sin embargo, este ecosistema opera de manera fragmentada: las iniciativas patrimoniales carecen habitualmente de codificación taxonómica estandarizada y los repositorios académicos permanecen acotados a sitios experimentales específicos. La Tabla 7.1 sistematiza los 14 referentes nacionales activos verificados y provee acceso directo a cada sitio.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Iniciativa o plataforma</th>
+                  <th>Institución o nodo</th>
+                  <th>Enfoque predominante</th>
+                  <th>Cobertura territorial y temática</th>
+                  <th>Vínculo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Audiomapa</strong> (<a class="cite-link" href="#ref-audiomapa2024" onclick="irARef('ref-audiomapa2024')">2024</a>)</td>
+                  <td>Tsonami Arte Sonoro (Valparaíso)</td>
+                  <td>Cartografía sonora colaborativa</td>
+                  <td>Chile y Latinoamérica; paisajes naturales, urbanos y culturales.</td>
+                  <td><a href="https://audiomapa.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Museo Bioacústico</strong> (<a class="cite-link" href="#ref-museo2024" onclick="irARef('ref-museo2024')">2024</a>)</td>
+                  <td>Concepción (Región del Biobío)</td>
+                  <td>Mapa biofónico y espectrogramas</td>
+                  <td>Registros geolocalizados de aves, anfibios, insectos y mamíferos.</td>
+                  <td><a href="https://museobioacustico.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Proyecto SÓNEC</strong> (<a class="cite-link" href="#ref-sonec2024" onclick="irARef('ref-sonec2024')">2024</a>)</td>
+                  <td>Sonoteca Arte Sonoro (Valparaíso)</td>
+                  <td>Mapa sonoro local y archivo libre</td>
+                  <td>Gran Valparaíso; grabaciones ambientales de una sola toma.</td>
+                  <td><a href="https://proyectosonec.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>AOIR / Mapa Sonoro del Biobío</strong></td>
+                  <td>Redes de Arte y Medios (Biobío)</td>
+                  <td>Memoria acústica y territorio</td>
+                  <td>Región del Biobío; ecosistemas amenazados y entorno industrial.</td>
+                  <td><a href="https://arteymedios.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Soundlapse</strong> (<a class="cite-link" href="#ref-otondo2021" onclick="irARef('ref-otondo2021')">2021</a>)</td>
+                  <td>Instituto de Acústica UACh</td>
+                  <td>Monitoreo pasivo y time-lapse</td>
+                  <td>Humedales urbanos de Valdivia y bosques templados del sur.</td>
+                  <td><a href="https://soundlapse.net/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>LABACAM</strong> (<a class="cite-link" href="#ref-labacam2024" onclick="irARef('ref-labacam2024')">2024</a>)</td>
+                  <td>Universidad Austral de Chile</td>
+                  <td>Acústica ambiental e IA urbana</td>
+                  <td>Valdivia y ciudades chilenas; mapas acústicos y redes neuronales.</td>
+                  <td><a href="https://acusticauach.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>ChucaoLab</strong> (<a class="cite-link" href="#ref-chucaolab2024" onclick="irARef('ref-chucaolab2024')">2024</a>)</td>
+                  <td>Universidad de Chile</td>
+                  <td>Paisajes sonoros y antropofonía</td>
+                  <td>Investigación en biodiversidad, bosque y acústica urbana.</td>
+                  <td><a href="https://www.chucaolab.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Reserva Bosque Pehuén</strong> (<a class="cite-link" href="#ref-fma2024" onclick="irARef('ref-fma2024')">2024</a>)</td>
+                  <td>Fundación Mar Adentro</td>
+                  <td>Sensores autónomos de bosque</td>
+                  <td>Bosques templados andinos de La Araucanía.</td>
+                  <td><a href="https://fundacionmaradentro.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Parque Oncol</strong> (<a class="cite-link" href="#ref-parqueoncol2024" onclick="irARef('ref-parqueoncol2024')">2024</a>)</td>
+                  <td>Área de conservación privada (Los Ríos)</td>
+                  <td>Monitoreo multitaxonómico</td>
+                  <td>Bosque templado lluvioso costero; clima y fauna nativa.</td>
+                  <td><a href="https://www.parqueoncol.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Pilotos MAP en Parques</strong> (<a class="cite-link" href="#ref-conaf2024" onclick="irARef('ref-conaf2024')">2024</a>)</td>
+                  <td>CONAF y U. Católica del Maule</td>
+                  <td>AudioMoth en áreas protegidas</td>
+                  <td>Parque Nacional Radal Siete Tazas; aves y anfibios en riesgo.</td>
+                  <td><a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Club de Bioacústica ROC</strong> (<a class="cite-link" href="#ref-roc2026" onclick="irARef('ref-roc2026')">2026</a>)</td>
+                  <td>Red de Observadores de Aves</td>
+                  <td>Ciencia ciudadana y formación</td>
+                  <td>Alcance nacional; grabación y análisis de vocalizaciones de aves.</td>
+                  <td><a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>eBird Chile / Macaulay</strong> (<a class="cite-link" href="#ref-ebird2026" onclick="irARef('ref-ebird2026')">2026</a>)</td>
+                  <td>Cornell Lab / ROC Chile</td>
+                  <td>Repositorio ornitológico abierto</td>
+                  <td>Cobertura nacional de listas y grabaciones de aves chilenas.</td>
+                  <td><a href="https://ebird.org/region/CL" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Tetrapoda SpA</strong> (<a class="cite-link" href="#ref-tetrapoda2024" onclick="irARef('ref-tetrapoda2024')">2024</a>)</td>
+                  <td>Ingeniería y monitoreo ambiental</td>
+                  <td>Detección automatizada SEIA</td>
+                  <td>Quirópteros, avifauna y anfibios para evaluación ambiental.</td>
+                  <td><a href="https://tetrapoda.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Mapas de Ruido Ambiental</strong> (<a class="cite-link" href="#ref-mma2026" onclick="irARef('ref-mma2026')">2026</a>)</td>
+                  <td>Ministerio del Medio Ambiente</td>
+                  <td>Cartografía oficial de ruido</td>
+                  <td>Áreas metropolitanas y ciudades principales; foco en antropofonía.</td>
+                  <td><a href="https://ruido.mma.gob.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Síntesis comparativa y aporte específico:</strong> A diferencia de los mapas sonoros temáticos o archivos de sitio único, este observatorio articula por primera vez a escala nacional un corpus deduplicado de 9.478 audios con trazabilidad taxonómica triple (IDEspecie SBAP × Catalogue of Life × GBIF) y evaluación explícita de vacíos dentro de las 246 unidades del Sistema Nacional de Áreas Protegidas (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>; <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600, 2023</a>).
+          </div>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec6')" type="button">Anterior: 6. Protocolo y SIG</button>
+          <button class="btn" onclick="irACapitulo('sec8')" type="button">Siguiente: 8. Bibliografía</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 8: BIBLIOGRAFIA APA 7 -->
+      <section class="chapter" id="sec8">
+        <article class="card">
+          <div class="sec-kicker">Sección 8</div>
           <h2>Referencias bibliográficas, normativa y fuentes institucionales (APA 7)</h2>
           <p class="prose">
-            Este capítulo reúne las <strong>26 referencias</strong> verificadas y citadas bidireccionalmente a lo largo del manuscrito (14 publicaciones y obras científicas o teóricas con identificador directo, y 12 fuentes normativas, estándares técnicos, proyectos nacionales e infraestructuras de datos abiertos).
+            Este capítulo reúne las <strong>33 referencias</strong> verificadas y citadas bidireccionalmente a lo largo del manuscrito (14 publicaciones y obras científicas o teóricas con identificador directo, y 19 fuentes normativas, estándares técnicos, plataformas nacionales e infraestructuras de datos abiertos).
           </p>
 
           <h3>7.1. Literatura científica en ecoacústica, ecología del paisaje y teoría territorial</h3>
@@ -1185,18 +1339,25 @@ tr:hover td { background: #f8fafc; }
             <li class="bib-item" id="ref-col2026">Catalogue of Life. (2026). <em>Catalogue of Life Extended Release (ChecklistBank)</em> [Base taxonómica y servicio de correspondencia]. <a href="https://www.catalogueoflife.org/" target="_blank" rel="noopener noreferrer">https://www.catalogueoflife.org/</a></li>
             <li class="bib-item" id="ref-chucaolab2024">ChucaoLab. (2024). Laboratorio de investigación en paisajes sonoros, biodiversidad y antropofonía en Chile. Universidad de Chile. <a href="https://chucaolab.cl/" target="_blank" rel="noopener noreferrer">https://chucaolab.cl/</a></li>
             <li class="bib-item" id="ref-conaf2024">Corporación Nacional Forestal &amp; Universidad Católica del Maule. (2024). Piloto de monitoreo acústico pasivo en el Parque Nacional Radal Siete Tazas. CONAF. <a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">https://www.conaf.cl/</a></li>
+            <li class="bib-item" id="ref-ebird2026">eBird Chile &amp; Macaulay Library. (2026). <em>Archivo ciudadano de observaciones y grabaciones aviares de Chile</em>. Cornell Lab of Ornithology &amp; Red de Observadores de Aves. <a href="https://ebird.org/region/CL" target="_blank" rel="noopener noreferrer">https://ebird.org/region/CL</a></li>
             <li class="bib-item" id="ref-fma2024">Fundación Mar Adentro. (2024). Monitoreo bioacústico en bosques templados andinos de Reserva Bosque Pehuén. <a href="https://fundacionmaradentro.cl/" target="_blank" rel="noopener noreferrer">https://fundacionmaradentro.cl/</a></li>
             <li class="bib-item" id="ref-gbif2026">Global Biodiversity Information Facility. (2026). <em>GBIF Occurrence Search: Registros sonoros georreferenciados en Chile</em> [Conjunto de datos]. <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">https://www.gbif.org/</a></li>
             <li class="bib-item" id="ref-inat2026">iNaturalist. (2026). <em>Observaciones georreferenciadas con registro de audio en Chile</em> [Conjunto de datos]. <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">https://www.inaturalist.org/</a></li>
+            <li class="bib-item" id="ref-labacam2024">Laboratorio de Acústica Ambiental. (2024). <em>Investigación en mapas de ruido urbano y análisis acústico automatizado</em>. Instituto de Acústica, Universidad Austral de Chile. <a href="https://acusticauach.cl/" target="_blank" rel="noopener noreferrer">https://acusticauach.cl/</a></li>
             <li class="bib-item" id="ref-ley21600">Ley N° 21.600. (2023). Crea el Servicio de Biodiversidad y Áreas Protegidas y el Sistema Nacional de Áreas Protegidas. Biblioteca del Congreso Nacional de Chile. <a href="https://sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://sbap.gob.cl/</a></li>
+            <li class="bib-item" id="ref-mma2026">Ministerio del Medio Ambiente. (2026). <em>Mapas de ruido ambiental en centros urbanos de Chile</em>. Gobierno de Chile. <a href="https://ruido.mma.gob.cl/" target="_blank" rel="noopener noreferrer">https://ruido.mma.gob.cl/</a></li>
             <li class="bib-item" id="ref-museo2024">Museo Bioacústico. (2024). Mapa biofónico y archivo del patrimonio acústico natural de Chile. Concepción, Región del Biobío. <a href="https://museobioacustico.org/" target="_blank" rel="noopener noreferrer">https://museobioacustico.org/</a></li>
+            <li class="bib-item" id="ref-parqueoncol2024">Parque Oncol. (2024). <em>Iniciativa de conservación privada y monitoreo acústico en bosque templado lluvioso</em>. Región de Los Ríos. <a href="https://www.parqueoncol.cl/" target="_blank" rel="noopener noreferrer">https://www.parqueoncol.cl/</a></li>
+            <li class="bib-item" id="ref-sonec2024">Proyecto SÓNEC. (2024). <em>Sonoteca de música experimental y mapa sonoro de Valparaíso</em>. <a href="https://proyectosonec.org/" target="_blank" rel="noopener noreferrer">https://proyectosonec.org/</a></li>
+            <li class="bib-item" id="ref-roc2026">Red de Observadores de Aves y Vida Silvestre de Chile. (2026). <em>Club de bioacústica y programas de monitoreo ciudadano</em>. <a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">https://www.redobservadores.cl/</a></li>
             <li class="bib-item" id="ref-guano2017">Riggs, D. A. (2017). <em>GUANO: Grand Unified Acoustic Notation Ontology — Metadata specification for bioacoustics WAV files</em>. <a href="https://github.com/riggsd/guano-spec" target="_blank" rel="noopener noreferrer">https://github.com/riggsd/guano-spec</a></li>
             <li class="bib-item" id="ref-sbap2026">Servicio de Biodiversidad y Áreas Protegidas. (2026). <em>Sistema de Información de la Biodiversidad (Geoportal SIB-SBAP): Capas SINAP, Especímenes (IDEspecie) y Ecosistemas Terrestres</em> [Servicios cartográficos REST]. <a href="https://geoportal.sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://geoportal.sbap.gob.cl/</a></li>
+            <li class="bib-item" id="ref-tetrapoda2024">Tetrapoda SpA. (2024). <em>Tecnologías de monitoreo acústico pasivo y detección bioacústica en Chile</em>. <a href="https://tetrapoda.cl/" target="_blank" rel="noopener noreferrer">https://tetrapoda.cl/</a></li>
             <li class="bib-item" id="ref-xenocanto2026">Xeno-canto Foundation. (2026). <em>Sharing wildlife sounds from around the world (Chile recordings and soundscapes)</em>. <a href="https://xeno-canto.org/" target="_blank" rel="noopener noreferrer">https://xeno-canto.org/</a></li>
           </ul>
         </article>
         <div class="chap-footer">
-          <button class="btn" onclick="irACapitulo('sec6')" type="button">Anterior: 6. Protocolo e integración SIG</button>
+          <button class="btn" onclick="irACapitulo('sec7')" type="button">Anterior: 7. Iniciativas en Chile</button>
           <button class="btn" onclick="irACapitulo('sec1')" type="button">Volver al inicio (Sección 1)</button>
         </div>
       </section>
@@ -1226,7 +1387,7 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
   </script>
   <script>
     const D = window.BIOFONIA_BOOK_DATA;
-    const CHAPTER_ORDER = ['sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7'];
+    const CHAPTER_ORDER = ['sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7', 'sec8'];
     let viewMode = 'chapters'; // 'chapters' | 'full'
     let map = null;
     let miniMap = null;
@@ -1341,7 +1502,7 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
     }
 
     function irARef(refId) {
-      irACapitulo('sec7');
+      irACapitulo('sec8');
       setTimeout(() => {
         const el = document.getElementById(refId);
         if (el) {
