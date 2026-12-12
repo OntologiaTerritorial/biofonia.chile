@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="John Treimun Ríos" />
   <meta name="description" content="Monografía metodológica y observatorio bioacústico territorial georreferenciado de Chile (1987–2026), por John Treimun Ríos." />
-  <title>Observatorio Bioacústico Territorial de Chile | John Treimun Ríos</title>
+  <title>Observatorio Bioacústico Territorial de Chile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -130,8 +130,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: var(--cit-secondary);
   line-height: 1.5;
 }
-.author-line a { color: var(--cit-navy); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
-.author-line a:hover { color: var(--cit-ink); }
+.author-line a { color: var(--cit-navy); text-decoration: none; border-bottom: 1px solid var(--cit-border-strong); font-weight: 500; }
+.author-line a:hover { color: var(--cit-ink); border-bottom-color: var(--cit-navy); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 
 .btn {
@@ -347,8 +347,8 @@ main.full-book-mode .chap-footer { display: none; }
 .filter-bar select { padding: 0.4rem 0.55rem; border: 1px solid var(--cit-border-strong); border-radius: 0.4rem; font-size: 0.8rem; background: #ffffff; color: var(--cit-ink); }
 
 .map-legend {
-  display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center;
-  font-size: 0.77rem; color: var(--cit-muted); margin-bottom: 0.75rem;
+  display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;
+  font-size: 0.75rem; color: var(--cit-muted); margin-top: 0.55rem;
 }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; }
 
@@ -485,13 +485,13 @@ tr:hover td { background: #f8fafc; }
 <body>
   <a class="sr-only" href="#main-content">Ir al contenido principal</a>
 
-  <!-- Encabezado institucional -->
+  <!-- Encabezado editorial -->
   <header class="ide-header" role="banner">
     <div class="ide-header-inner">
       <div class="ide-brand">
         <span class="ide-wordmark">OBSERVATORIO BIOACÚSTICO · CHILE</span>
         <span class="ide-brand-divider" aria-hidden="true"></span>
-        <span class="ide-brand-title">Investigación Territorial Aplicada · John Treimun Ríos</span>
+        <span class="ide-brand-title">Investigación Territorial Aplicada</span>
       </div>
     </div>
   </header>
@@ -502,16 +502,14 @@ tr:hover td { background: #f8fafc; }
       <div>
         <nav class="breadcrumb" aria-label="Ruta de navegación">
           <span>Investigación Territorial Aplicada</span><span>/</span>
-          <a href="https://github.com/OntologiaTerritorial/ontologia-territorial-mbht" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">Ontología Territorial y Geotensores</a><span>/</span>
           <strong>Observatorio Bioacústico de Chile (1987–2026)</strong>
         </nav>
         <h1>Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo</h1>
         <p>
-          Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados taxonómicamente con <strong>Catalogue of Life</strong> y el catálogo oficial <strong>SIB-SBAP (<code>IDEspecie</code>)</strong>, con énfasis piloto en la Región Metropolitana de Santiago (2.641 eventos).
+          Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago (2.641 eventos).
         </p>
         <div class="author-line">
-          <strong>Autor principal:</strong> <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">John Treimun Ríos</a> · Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) ·
-          <strong>Obra complementaria:</strong> <a href="https://github.com/OntologiaTerritorial/ontologia-territorial-mbht" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores</a>
+          <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a> · Obra complementaria: <a href="https://github.com/OntologiaTerritorial/ontologia-territorial-mbht" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores</a>
         </div>
       </div>
       <div class="hero-actions no-print">
@@ -526,40 +524,38 @@ tr:hover td { background: #f8fafc; }
   <div class="book-shell" id="main-content" tabindex="-1">
     <aside class="toc-aside" aria-label="Índice de capítulos">
       <h2>Contenido</h2>
-      <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1')" type="button">1. Marco conceptual y diagnóstico nacional</button>
-      <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2')" type="button">2. Mapa interactivo y estación de escucha</button>
-      <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3')" type="button">3. Calidad de datos, licencias y catálogo SBAP</button>
-      <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4')" type="button">4. Formulación matemática ecoacústica</button>
-      <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5')" type="button">5. Diagnóstico territorial Piloto RMS</button>
-      <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6')" type="button">6. Protocolo de terreno e integración SIG</button>
-      <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Referencias bibliográficas (APA 7)</button>
+      <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1')" type="button">1. Diagnóstico nacional</button>
+      <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2')" type="button">2. Mapa sonoro y escucha</button>
+      <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3')" type="button">3. Calidad y catálogo</button>
+      <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4')" type="button">4. Formulación matemática</button>
+      <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5')" type="button">5. Piloto Región Metropolitana</button>
+      <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6')" type="button">6. Protocolo y SIG</button>
+      <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Bibliografía (APA 7)</button>
 
       <div class="toc-meta">
         <div class="mode-switch full-width" role="group" aria-label="Modo de lectura">
           <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
           <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
         </div>
-        <div><strong>Autor:</strong> John Treimun Ríos</div>
-        <div><strong>Obra vinculada:</strong> <a href="https://github.com/OntologiaTerritorial/ontologia-territorial-mbht" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores</a></div>
-        <div><strong>Corte empírico:</strong> 12 de diciembre de 2026</div>
+        <div>Corte empírico: 12 de diciembre de 2026</div>
       </div>
     </aside>
 
     <main id="bookMain">
       <details class="mobile-toc" id="mobileToc">
-        <summary style="font-weight:700; cursor:pointer;">Contenido (7 capítulos)</summary>
+        <summary style="font-weight:700; cursor:pointer;">Contenido (7 secciones)</summary>
         <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.35rem;">
           <div class="mode-switch full-width" role="group" aria-label="Modo de lectura móvil">
             <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
             <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
           </div>
-          <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1'); document.getElementById('mobileToc').open=false;" type="button">1. Marco conceptual y diagnóstico nacional</button>
-          <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2'); document.getElementById('mobileToc').open=false;" type="button">2. Mapa interactivo y estación de escucha</button>
-          <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3'); document.getElementById('mobileToc').open=false;" type="button">3. Calidad de datos, licencias y catálogo SBAP</button>
-          <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4'); document.getElementById('mobileToc').open=false;" type="button">4. Formulación matemática ecoacústica</button>
-          <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5'); document.getElementById('mobileToc').open=false;" type="button">5. Diagnóstico territorial Piloto RMS</button>
-          <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6'); document.getElementById('mobileToc').open=false;" type="button">6. Protocolo de terreno e integración SIG</button>
-          <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7'); document.getElementById('mobileToc').open=false;" type="button">7. Referencias bibliográficas (APA 7)</button>
+          <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1'); document.getElementById('mobileToc').open=false;" type="button">1. Diagnóstico nacional</button>
+          <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2'); document.getElementById('mobileToc').open=false;" type="button">2. Mapa sonoro y escucha</button>
+          <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3'); document.getElementById('mobileToc').open=false;" type="button">3. Calidad y catálogo</button>
+          <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4'); document.getElementById('mobileToc').open=false;" type="button">4. Formulación matemática</button>
+          <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5'); document.getElementById('mobileToc').open=false;" type="button">5. Piloto Región Metropolitana</button>
+          <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6'); document.getElementById('mobileToc').open=false;" type="button">6. Protocolo y SIG</button>
+          <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7'); document.getElementById('mobileToc').open=false;" type="button">7. Bibliografía (APA 7)</button>
         </div>
       </details>
 
@@ -569,7 +565,7 @@ tr:hover td { background: #f8fafc; }
           <div class="sec-kicker">Sección 1</div>
           <h2>Marco conceptual y diagnóstico nacional de biofonía (1987–2026)</h2>
           <p>
-            El registro acústico ambiental constituye una dimensión empírica directa de la dinámica biológica y funcional de los ecosistemas terrestres. A diferencia de los sensores remotos ópticos o los catastros visuales convencionales, el paisaje sonoro documenta en tiempo real la actividad de comunidades faunísticas bajo el dosel forestal, en sistemas palustres y en gradientes periurbanos. Esta monografía establece la primera línea base nacional de <strong>biofonía georreferenciada</strong> para Chile (9.478 grabaciones de cobertura nacional y 2.641 eventos en la Región Metropolitana), vinculada mediante el identificador <code>IDEspecie</code> del <strong>Servicio de Biodiversidad y Áreas Protegidas (SBAP)</strong>, Catalogue of Life y GBIF, en articulación analítica con la obra complementaria <em>Ontología Territorial y Geotensores</em> (<a class="cite-link" href="#ref-treimun2026" onclick="irARef('ref-treimun2026')">Treimun Ríos, 2026</a>).
+            El registro acústico ambiental constituye una dimensión empírica directa de la dinámica biológica y funcional de los ecosistemas terrestres. A diferencia de los sensores remotos ópticos o los catastros visuales convencionales, el paisaje sonoro documenta en tiempo real la actividad de comunidades faunísticas bajo el dosel forestal, en sistemas palustres y en gradientes periurbanos. Esta monografía establece la primera línea base nacional de <strong>biofonía georreferenciada</strong> para Chile (9.478 grabaciones de cobertura nacional y 2.641 eventos en la Región Metropolitana), vinculada mediante el identificador IDEspecie del Servicio de Biodiversidad y Áreas Protegidas (SBAP), Catalogue of Life y GBIF, en articulación analítica con <em>Ontología Territorial y Geotensores</em> (<a class="cite-link" href="#ref-treimun2026" onclick="irARef('ref-treimun2026')">Treimun Ríos, 2026</a>).
           </p>
 
           <h3>1.1. Qué es la biofonía y por qué importa medirla territorialmente</h3>
@@ -588,18 +584,18 @@ tr:hover td { background: #f8fafc; }
 
           <h3>1.2. Cifras maestras del inventario nacional</h3>
           <p>
-            Los seis indicadores siguientes resumen la magnitud efectiva del inventario depurado tras la eliminación de registros duplicados. La distinción entre formatos resulta determinante para el análisis espectral: los archivos en formato <code>WAV</code> preservan la onda acústica sin pérdida, en tanto que los formatos <code>MP3</code> y <code>M4A</code> aplican compresión perceptiva que atenúa bandas de frecuencia utilizadas en el cálculo de índices ecoacústicos.
+            Los seis indicadores siguientes resumen la magnitud efectiva del inventario depurado tras la eliminación de registros duplicados. La distinción entre formatos resulta determinante para el análisis espectral: los archivos WAV preservan la onda acústica sin pérdida, en tanto que los formatos MP3 y M4A aplican compresión perceptiva que atenúa bandas de frecuencia utilizadas en el cálculo de índices ecoacústicos.
           </p>
 
           <div class="kpi-grid" id="kpiGridSec1"></div>
 
           <div class="callout">
-            <strong>Diagnóstico nacional sintético:</strong> El crecimiento exponencial de registros desde 2018 responde a la masificación de grabaciones móviles en plataformas ciudadanas y a la exportación hacia GBIF (<a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto, 2026</a>; <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist, 2026</a>). Del total nacional, <strong>2.345 registros (24,7%)</strong> conservan formato <code>WAV</code> sin pérdida apto para análisis espectral, y la Región Metropolitana concentra el <strong>27,9%</strong> del país (2.641 audios). No obstante, el cruce territorial evidencia que solo <strong>91 (37,0%)</strong> de las <strong>246 unidades</strong> del Sistema Nacional de Áreas Protegidas (<code>SINAP</code>) poseen al menos un registro bioacústico, mientras <strong>155 áreas protegidas</strong> permanecen en silencio de datos y la cobertura está fuertemente sesgada hacia la clase <code>Aves</code> (62,7% del total).
+            <strong>Diagnóstico nacional sintético:</strong> El crecimiento exponencial de registros desde 2018 responde a la masificación de grabaciones móviles en plataformas ciudadanas y a la exportación hacia GBIF (<a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto, 2026</a>; <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist, 2026</a>). Del total nacional, <strong>2.345 registros (24,7%)</strong> conservan formato WAV sin pérdida apto para análisis espectral, y la Región Metropolitana concentra el <strong>27,9%</strong> del país (2.641 audios). No obstante, el cruce territorial evidencia que solo <strong>91 (37,0%)</strong> de las <strong>246 unidades</strong> del Sistema Nacional de Áreas Protegidas (SINAP) poseen al menos un registro bioacústico, mientras <strong>155 áreas protegidas</strong> permanecen en silencio de datos y la cobertura está fuertemente sesgada hacia la clase Aves (62,7% del total).
           </div>
 
           <h3>1.3. Evolución temporal y distribución regional</h3>
           <p>
-            Los dos gráficos muestran cuándo y dónde se han generado las grabaciones en Chile. En la serie temporal (izquierda) se aprecia que las grabaciones históricas anteriores a 2015 correspondían casi exclusivamente a archivos <code>MP3</code> aportados por ornitólogos en Xeno-canto, mientras que desde 2020 irrumpe con fuerza el registro móvil en <code>WAV</code> y <code>M4A</code>. En el gráfico regional (derecha) queda en evidencia la concentración territorial en la zona central y sur lacustre.
+            Las figuras muestran la evolución temporal y distribución regional de los registros en Chile. En la serie temporal se aprecia que las grabaciones anteriores a 2015 correspondían casi exclusivamente a archivos MP3 aportados en Xeno-canto, mientras desde 2020 aumenta el registro móvil en WAV y M4A. La distribución regional evidencia la concentración en la zona central y sur lacustre.
           </p>
 
           <div class="chart-grid">
@@ -720,20 +716,12 @@ tr:hover td { background: #f8fafc; }
             </div>
           </div>
 
-          <div class="map-legend" aria-label="Leyenda del mapa">
-            <span><span class="dot" style="background:#0f766e;"></span><strong>WAV</strong> (sin pérdida · 830)</span>
-            <span><span class="dot" style="background:#003865;"></span><strong>M4A</strong> (528)</span>
-            <span><span class="dot" style="background:#d97706;"></span><strong>MP3</strong> (1.283)</span>
-            <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>Áreas SINAP (SBAP)</span>
-            <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla RMS</span>
-          </div>
-
           <div class="map-workspace">
             <div id="bioMap" aria-label="Mapa interactivo de eventos sonoros en la Región Metropolitana"></div>
 
             <aside class="audio-panel" aria-label="Estación de escucha bioacústica">
               <div class="audio-card" id="audioDetailCard">
-                <div id="selTitle" style="font-size:1.03rem; font-weight:700; color:#0f172a;">Selecciona un punto del mapa</div>
+                <div id="selTitle" style="font-size:1.03rem; font-weight:700; color:#0f172a;">Seleccione un punto del mapa</div>
                 <div id="selCodes" class="meta-codes"></div>
                 <div id="selMeta" style="font-size:0.77rem; color:#475569; line-height:1.42;"></div>
 
@@ -741,7 +729,7 @@ tr:hover td { background: #f8fafc; }
                   <audio id="audioPlayer" controls preload="metadata" style="width:100%; height:38px;"></audio>
                 </div>
                 <div id="audioStatus" style="font-size:0.72rem; color:#475569; margin-top:0.25rem; font-weight:500;">
-                  Listo para reproducir audio remoto.
+                  Listo para reproducción.
                 </div>
                 <div style="margin-top:0.55rem; display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
                   <button class="btn" type="button" onclick="playNextFiltered()">Siguiente registro</button>
@@ -752,18 +740,26 @@ tr:hover td { background: #f8fafc; }
 
               <div class="audio-list-wrap">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem; font-size:0.75rem; color:#334155;">
-                  <strong>Resultados filtrados (<span id="filteredCount">0</span>)</strong>
-                  <span>Primeros 80 en lista</span>
+                  <strong>Registros filtrados (<span id="filteredCount">0</span>)</strong>
+                  <span id="filteredSubsetNote"></span>
                 </div>
                 <div class="audio-list" id="audioList"></div>
               </div>
             </aside>
           </div>
 
+          <div class="map-legend" aria-label="Leyenda del mapa">
+            <span><span class="dot" style="background:#0f766e;"></span>WAV (830)</span>
+            <span><span class="dot" style="background:#003865;"></span>M4A (528)</span>
+            <span><span class="dot" style="background:#d97706;"></span>MP3 (1.283)</span>
+            <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>Áreas SINAP</span>
+            <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla</span>
+          </div>
+
           <div class="place-visual-section">
-            <h3 style="margin-top:0;">Contexto visual y geográfico del lugar donde se generó el sonido</h3>
+            <h3 style="margin-top:0;">Contexto de terreno y emplazamiento</h3>
             <p style="font-size:0.86rem; color:#475569; max-width:78ch;">
-              La interpretación ecológica de un registro sonoro requiere caracterizar la estructura vegetal, los cuerpos hídricos y la matriz territorial circundante al punto de muestreo. Estas tres vistas presentan la fotografía asociada en origen, la ficha territorial del área protegida o cerro isla cercano y la imagen satelital de alta resolución en las coordenadas exactas.
+              Evidencia visual del registro seleccionado, referencia territorial del sitio y vista satelital exacta.
             </p>
             <div class="place-visual-grid">
               <div class="visual-card">
@@ -844,7 +840,7 @@ tr:hover td { background: #f8fafc; }
             <strong>Estándar de homologación taxonómica y auditoría técnica de audio:</strong> Cada taxón fue enlazado por doble vía al código identificador de <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> (97,42% de cobertura) y a la columna oficial <code>IDEspecie</code> del registro oficial de especies del <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a> (85,16% de cobertura). La verificación técnica sobre la RMS confirmó <strong>0 URLs nulas</strong> (1.574 alojadas en iNaturalist y 1.067 en Xeno-canto), comprobando encabezados LPCM <code>RIFF/WAVE</code> (44,1 kHz / 16-bit en iNaturalist; 48–96 kHz / 24-bit en Xeno-canto), <code>MP3</code> y <code>M4A</code>, además de <strong>392 eventos sonoros con fotografía de campo</strong> asociada (correspondientes a 375 observaciones únicas).
           </div>
 
-          <h3>3.3. Catálogo maestro homologado SBAP (<code>IDEspecie</code>) × Catalogue of Life × GBIF (Tabla 3.3)</h3>
+          <h3>3.3. Catálogo maestro homologado SBAP (IDEspecie) × Catalogue of Life × GBIF (Tabla 3.3)</h3>
           <p>
             El buscador siguiente permite consultar las especies registradas en Chile y verificar sus tres llaves de interoperabilidad (por ejemplo, el zorzal común <em>Turdus falcklandii</em> corresponde a <code>IDEspecie 5006</code> en el SBAP, código <code>7CZ7W</code> en Catalogue of Life y <code>2490775</code> en GBIF).
           </p>
@@ -1125,12 +1121,10 @@ tr:hover td { background: #f8fafc; }
   <footer class="ide-footer">
     <div class="ide-footer-inner">
       <div>
-        <strong>Observatorio Bioacústico Territorial de Chile (1987–2026)</strong><br/>
-        Autor principal: <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <strong>Observatorio Bioacústico Territorial de Chile (1987–2026)</strong>
       </div>
       <div>
-        Obra complementaria: <a href="https://github.com/OntologiaTerritorial/ontologia-territorial-mbht" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores</a> · <a href="https://github.com/OntologiaTerritorial/puerto_umbral" target="_blank" rel="noopener noreferrer">Simulador de Geotensores</a><br/>
-        Fuentes integradas: GBIF · iNaturalist · Catalogue of Life · Geoportal Oficial SIB-SBAP.
+        Fuentes: GBIF · iNaturalist · Catalogue of Life · SIB-SBAP · Obra vinculada: <a href="https://github.com/OntologiaTerritorial/ontologia-territorial-mbht" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores</a>
       </div>
     </div>
   </footer>
@@ -1246,7 +1240,7 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
         mainEl.classList.remove('full-book-mode');
         const currentBtn = document.querySelector('.toc-aside .toc-btn.active');
         const capId = currentBtn ? currentBtn.dataset.cap : 'sec1';
-        cambiarCapitulo(capId);
+        cambiarCapitulo(capId, true);
       }
     }
 
@@ -1257,7 +1251,7 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         ensureSectionAssets(capId);
       } else {
-        cambiarCapitulo(capId);
+        cambiarCapitulo(capId, true);
       }
     }
 
@@ -1272,12 +1266,15 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
       }, 150);
     }
 
-    function cambiarCapitulo(capId) {
+    function cambiarCapitulo(capId, shouldScroll = true) {
       document.querySelectorAll('.chapter').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(capId);
       if (target) target.classList.add('active');
       setActiveNavHighlight(capId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) {
+        const shell = document.getElementById('main-content');
+        if (shell) shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       ensureSectionAssets(capId);
     }
 
@@ -1629,6 +1626,10 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
       });
 
       document.getElementById('filteredCount').textContent = filteredEvents.length.toLocaleString('es-CL');
+      const subsetNote = document.getElementById('filteredSubsetNote');
+      if (subsetNote) {
+        subsetNote.textContent = filteredEvents.length > 80 ? 'Mostrando 80 primeros' : '';
+      }
 
       if (clusterGroup) {
         clusterGroup.clearLayers();
@@ -1735,8 +1736,8 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
         `;
       } else {
         obsWrap.innerHTML = `
-          <div style="padding:0.75rem; background:#ffffff; border:1px dashed #cbd5e1; border-radius:0.5rem;">
-            Registro solo-audio (${ev.src}${ev.rec ? ' · ' + ev.rec : ''}) sin fotografía adjunta en origen. Puede activar el filtro «Solo con fotografía» para revisar observaciones con imagen de campo.
+          <div style="padding:0.75rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:0.45rem;">
+            Registro solo-audio (${ev.src}${ev.rec ? ' · ' + ev.rec : ''}) sin fotografía adjunta en origen. Active «Solo con fotografía» en los filtros para explorar observaciones con imagen.
           </div>
         `;
       }
@@ -1754,10 +1755,10 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
         `;
       } else {
         placeWrap.innerHTML = `
-          <div style="padding:0.75rem; background:#ffffff; border:1px dashed #cbd5e1; border-radius:0.5rem;">
-            <strong>Localidad reportada:</strong> ${ev.loc || ev.com || 'Región Metropolitana'}<br/>
+          <div style="padding:0.75rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:0.45rem;">
+            <strong>Localidad:</strong> ${ev.loc || ev.com || 'Región Metropolitana'}<br/>
             <strong>Piso vegetacional:</strong> ${ev.eco || 'Matriz urbana / periurbana'}<br/>
-            <span style="font-size:0.76rem; color:#64748b;">Coordenadas exactas: ${ev.lat}, ${ev.lon}. Revisa la cobertura vegetal o urbana en la vista satelital adjunta.</span>
+            <span style="font-size:0.76rem; color:#64748b;">Coordenadas: ${ev.lat}, ${ev.lon}.</span>
           </div>
         `;
       }
@@ -1824,8 +1825,21 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
           }
         });
       }
-      // Inicia ordenadamente en el Capitulo 1
-      cambiarCapitulo('sec1');
+      // Inicia ordenadamente en la Seccion 1 sin forzar desplazamiento
+      cambiarCapitulo('sec1', false);
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          if (viewMode !== 'full') return;
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActiveNavHighlight(entry.target.id);
+              break;
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        document.querySelectorAll('section.chapter').forEach(s => obs.observe(s));
+      }
 
       let resizeTimer = null;
       window.addEventListener('resize', () => {
