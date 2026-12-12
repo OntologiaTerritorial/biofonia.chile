@@ -2,7 +2,7 @@
 
 **Autor principal:** [John Treimun Ríos](https://github.com/OntologiaTerritorial)  
 **Filiación técnica:** Geógrafo e Investigador Territorial Aplicado (`john.treimun.r@uai.cl`)  
-**Obra complementaria:** [Ontología Territorial y Geotensores](https://github.com/OntologiaTerritorial/ontologia-territorial-mbht) · [Simulador de Geotensores](https://github.com/OntologiaTerritorial/puerto_umbral)
+**Obra complementaria:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) · [Repositorio OntologiaTerritorial](https://github.com/OntologiaTerritorial)
 
 ---
 
