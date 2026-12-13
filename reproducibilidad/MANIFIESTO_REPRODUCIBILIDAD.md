@@ -29,7 +29,7 @@ Los `236` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
 | `CITATION.cff` | `1.0 KB` | `868aec20adf9c0e5a67707e22093d18bf7f39895bc08345494d212aa8ca270ff` |
-| `index.html` | `5,000.8 KB` | `a2cf39e6edd23e2f07d2c0d9f72ee819a97da631bd1b863bb22cde55e79abbb5` |
+| `index.html` | `5,000.8 KB` | `bccec7413190dff2ab32c8014faf61bd1f147830cbc62993d7ef21fb0db15e6c` |
 | `README.md` | `22.2 KB` | `fcaa223024ba331cdb2e63ed4c1e0e5698cdc0ea62a6859896522ef7828d93c8` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
@@ -47,7 +47,7 @@ Los `236` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/scripts/05_audit_book_bidirectional.py` | `5.4 KB` | `803cc172d47e15760e5e365e34b17e848a8cab4855c840907c027beb6493c09c` |
 | `reproducibilidad/scripts/06_enrich_rms_media_and_places.py` | `7.4 KB` | `270fd282730e4b6f28fe0eb31d9e7a0678183e5de673b925ff9bb0325955a424` |
 | `reproducibilidad/scripts/07_audit_orthogonal_data.py` | `9.3 KB` | `1b82f7c373b2bbdb8196b18db53d2c51b1bac6303f9b5eb84f301810e2ff94b7` |
-| `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `14.9 KB` | `b727616766ad6fadf484c91daa70ff4f963727f14df722e3950ada45324f3fd9` |
+| `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `15.8 KB` | `b06964698a7f1ccad9b61d148521bad625f42ae67450202a11dd83aa9bd6ec9b` |
 | `reproducibilidad/scripts/09_enrich_taxa_geophony.py` | `20.3 KB` | `b790e22190c77843bcc23da13f0e5fa2b4b0f14c29e2ecb473bb4c3f23e8f324` |
 | `reproducibilidad/scripts/10_compute_spectral_profiles.py` | `26.8 KB` | `3c026f409c0fdd89855d923d0fb8595a8e060b2562440aa68a1076c5e7090d5c` |
-| `reproducibilidad/scripts/book_templates.py` | `229.4 KB` | `826cd7973cbc1e015b6ae17e9b0267212e9221b0765209ec2894b71d1b8a3ef9` |
+| `reproducibilidad/scripts/book_templates.py` | `229.4 KB` | `fd8424c90dea74ea5f06b75ac10c3ab639775bae8d24fd988352f2032a767737` |

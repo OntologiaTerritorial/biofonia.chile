@@ -185,14 +185,27 @@ def main() -> None:
             if not vis:
                 failures.append(f"Capitulo {cap_id} no quedo visible al hacer clic")
 
-        # Verificar KaTeX en sec4
+        # Verificar KaTeX en sec4 y ausencia TOTAL de LaTeX sin renderizar ($ o \text) en sec1..sec8
         page.locator(".toc-aside button[data-cap='sec4']").click()
         page.wait_for_timeout(400)
         katex_cnt = page.locator("#sec4 .katex").count()
         raw_dollars = page.evaluate("() => document.getElementById('sec4').innerText.includes('$$')")
-        print(f"[SEC4 KATEX] .katex count={katex_cnt} | raw $$ left={raw_dollars}")
-        if katex_cnt < 5 or raw_dollars:
-            failures.append(f"KaTeX incompleto en sec4: count={katex_cnt}, raw_dollars={raw_dollars}")
+        unrendered_all = page.evaluate("""() => {
+            const hits = [];
+            for (let i = 1; i <= 8; i++) {
+                const sec = document.getElementById('sec' + i);
+                if (!sec) continue;
+                const clone = sec.cloneNode(true);
+                clone.querySelectorAll('.katex, .katex-mathml, script, style').forEach(n => n.remove());
+                const txt = clone.textContent || '';
+                const m = txt.match(/(\\$[^$\\n]{1,60}\\$|\\\\text\\{|\\\\le\\b|\\\\ge\\b|\\\\psi_|\\\\beta_)/g);
+                if (m) hits.push({ sec: 'sec' + i, tokens: m.slice(0, 5) });
+            }
+            return hits;
+        }""")
+        print(f"[SEC4 KATEX] .katex count={katex_cnt} | raw $$ left={raw_dollars} | unrendered sec1..8={unrendered_all}")
+        if katex_cnt < 5 or raw_dollars or unrendered_all:
+            failures.append(f"KaTeX incompleto o LaTeX crudo visible: count={katex_cnt}, raw_dollars={raw_dollars}, unrendered={unrendered_all}")
 
         # Verificar Plotly en sec1 y sec5
         page.locator(".toc-aside button[data-cap='sec1']").click()
