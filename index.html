@@ -1249,7 +1249,7 @@ tr:hover td { background: #f8fafc; }
 
           <h3>1.4. Caracterización taxonómica y separación de paisajes sonoros (Tabla 1.1)</h3>
           <p>
-            Al revisar los grupos biológicos presentes, se comprueba un sesgo marcado hacia las aves: <strong>5.943 grabaciones</strong> pertenecen explícitamente a la clase <code>Aves</code> (y buena parte de las 3.081 observaciones aún sin clase asignada en iNaturalist corresponden también a aves pendientes de validación). En cambio, grupos sensibles a cambios hídricos y microclimáticos como <strong>anfibios</strong> (339 registros), <strong>mamíferos</strong> (60) e <strong>insectos</strong> (52) están fuertemente subrepresentados. Adicionalmente, la auditoría ornitológica identificó <strong>157 registros ambientales</strong> ingresados bajo la categoría genérica <code>Animalia</code> o <em>Xeno-canto Soundscapes</em> (<strong>45 en la RMS</strong> —27 de <em>Xeno-canto Soundscapes</em> y 18 registros sin taxón inferior— frente a 63 de <em>Xeno-canto Soundscapes</em> a nivel nacional), los cuales se separan analíticamente junto a 23 grabaciones con evidencia explícita de lluvia, viento, esteros u oleaje en iNaturalist Chile para conformar un módulo específico de <strong>180 eventos de geofonía y paisajes sonoros</strong> (48 en la RMS).
+            Al revisar los grupos biológicos presentes, se comprueba un sesgo marcado hacia las aves: <strong>5.943 grabaciones</strong> pertenecen explícitamente a la clase <code>Aves</code> (y buena parte de las 3.081 observaciones aún sin clase asignada en iNaturalist corresponden también a aves pendientes de validación). En cambio, grupos sensibles a cambios hídricos y microclimáticos como <strong>anfibios</strong> (339 registros), <strong>mamíferos</strong> (60) e <strong>insectos</strong> (52) están fuertemente subrepresentados. Adicionalmente, la auditoría ornitológica identificó <strong>157 registros ambientales</strong> ya contenidos en el catálogo nacional bajo la categoría genérica <code>Animalia</code> o <em>Xeno-canto Soundscapes</em> (<strong>45 en la RMS</strong> —27 de <em>Xeno-canto Soundscapes</em> y 18 registros sin taxón inferior— frente a 63 de <em>Xeno-canto Soundscapes</em> a nivel nacional), los cuales se integran analíticamente con 23 grabaciones externas curadas de lluvia, viento, esteros y oleaje desde iNaturalist Chile (3 en RMS) para conformar el módulo específico de <strong>180 eventos de geofonía y paisajes sonoros</strong> (48 en la RMS).
           </p>
           <div class="table-wrap">
             <table>
@@ -1314,7 +1314,7 @@ tr:hover td { background: #f8fafc; }
             <div class="carousel-head">
               <div>
                 <div style="font-size:0.86rem; font-weight:700; color:#003865;">Recorrido geográfico · Biofonía y geofonía por ecosistemas</div>
-                <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT real (0–12 kHz) y audio directo.</div>
+                <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT precalculado (0–12 kHz) y audio directo.</div>
               </div>
               <div class="carousel-nav no-print">
                 <button type="button" onclick="scrollCarousel(-1)" aria-label="Tarjeta anterior">‹</button>
@@ -1327,9 +1327,10 @@ tr:hover td { background: #f8fafc; }
           <div class="spec-station" id="specStationWrap" aria-label="Estación de espectro acústico real">
             <div class="spec-header">
               <div>
-                <strong style="color:#f8fafc;">Estación de espectro acústico real (0–12 kHz)</strong>
+                <strong style="color:#f8fafc;">Estación de espectro acústico STFT (0–12 kHz · precalculado)</strong>
                 <span id="specActiveRecordLbl" style="margin-left:0.45rem; font-size:0.72rem; color:#e2e8f0; font-weight:600;">—</span>
                 <span id="specProvenanceBadge" style="margin-left:0.45rem; font-size:0.68rem; color:#93c5fd;">—</span>
+                <div style="font-size:0.69rem; color:#cbd5e1; margin-top:0.15rem;">Matrices STFT reales calculadas fuera de línea ($24\text{ kHz}$, Hann $1024$, solapamiento $50\%$, $\le 20\text{ s}$) para evitar bloqueos CORS sobre flujos externos; para análisis FFT en vivo de audio propio utilice la Sección 6.2.</div>
               </div>
               <div class="spec-mode-group no-print">
                 <button class="spec-mode-btn" id="specQuickPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
@@ -1556,7 +1557,7 @@ tr:hover td { background: #f8fafc; }
           <div class="sec-kicker">Sección 3</div>
           <h2>Auditoría de calidad de datos, licencias y catálogo SBAP</h2>
           <p>
-            Al integrar repositorios heterogéneos de biodiversidad, un mismo registro puede figurar duplicado entre plataformas cuando una observación ciudadana se exporta hacia agregadores globales. De no depurarse esa redundancia, los indicadores de riqueza y densidad territorial quedan sobreestimados. El procedimiento de consolidación aplicado sobre las colecciones de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF (2026)</a> e <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist (2026)</a> removió exactamente <strong>2.122 registros duplicados</strong> mediante emparejamiento unívoco de identificadores de observación.
+            Al integrar repositorios heterogéneos de biodiversidad, un mismo registro puede figurar duplicado entre plataformas cuando una observación ciudadana se exporta hacia agregadores globales. De no depurarse esa redundancia, los indicadores de riqueza y densidad territorial quedan sobreestimados. El procedimiento determinista de consolidación parsea el identificador numérico de <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist (2026)</a> desde los campos <code>occurrenceID</code> y <code>references</code> en las ocurrencias de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF (2026)</a> antes de consultar la API directa de iNaturalist Chile, removiendo exactamente <strong>2.122 registros duplicados</strong> y conservando <strong>6.486</strong> registros vía GBIF más <strong>2.992</strong> exclusivos de iNaturalist (<strong>9.478 registros nacionales</strong>). El protocolo completo, sus reglas de cruce y los resúmenes de auditoría se publican en el repositorio para verificación independiente.
           </p>
 
           <h3>3.1. Composición por conjunto de datos origen (Tabla 3.1)</h3>
@@ -1603,7 +1604,7 @@ tr:hover td { background: #f8fafc; }
           </div>
 
           <div class="callout">
-            <strong>Estándar de homologación taxonómica y auditoría técnica de audio:</strong> Cada taxón fue enlazado por doble vía al código identificador de <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> (97,42% de cobertura) y a la columna oficial <code>IDEspecie</code> del registro oficial de especies del <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a> (85,16% de cobertura). La verificación técnica sobre la RMS confirmó <strong>0 URLs nulas</strong> (1.574 alojadas en iNaturalist y 1.067 en Xeno-canto), comprobando encabezados LPCM <code>RIFF/WAVE</code> (44,1 kHz / 16-bit en iNaturalist; 48–96 kHz / 24-bit en Xeno-canto), <code>MP3</code> y <code>M4A</code>, además de <strong>392 eventos sonoros con fotografía de campo</strong> asociada (correspondientes a 375 observaciones únicas). Para los registros sin fotografía in situ (especialmente los 1.067 de Xeno-canto), el enriquecimiento vía iNaturalist Taxa aporta fotografía referencial de la especie en el <strong>98,3%</strong> de la RMS, nombre común en español en el <strong>95,4%</strong> y estatus biogeográfico (181 endémicos, 1.684 nativos y 208 introducidos). Asimismo, se documenta la sinonimia de transición taxonómica entre <em>Troglodytes aedon</em> (49 registros), <em>Troglodytes musculus</em> (47) y la subespecie <em>Troglodytes aedon musculus</em> (48) —144 registros en conjunto para el chercán común en la RMS—, evitando conteos artificialmente inflados al interpretar riqueza de especies.
+            <strong>Estándar de homologación taxonómica y alcance técnico de formatos WAV:</strong> Cada taxón fue enlazado por doble vía al código identificador de <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> (97,42% de cobertura) y a la columna oficial <code>IDEspecie</code> del registro oficial de especies del <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a> (85,16% de cobertura). La verificación técnica sobre la RMS confirmó <strong>0 URLs nulas</strong> (1.574 alojadas en iNaturalist y 1.067 en Xeno-canto), comprobando encabezados LPCM <code>RIFF/WAVE</code> (44,1 kHz / 16-bit en iNaturalist; 48–96 kHz / 24-bit en Xeno-canto), <code>MP3</code> y <code>M4A</code>, además de <strong>392 eventos sonoros con fotografía de campo</strong> asociada (correspondientes a 375 observaciones únicas). No obstante, conservar formato <code>WAV</code> sin compresión garantiza fidelidad frente al recorte psicoacústico de <code>MP3/M4A</code>, <strong>pero no implica calibración acústica de micrófono</strong> ni nivel absoluto de presión sonora ($\text{dB SPL}$), dado que los dispositivos ciudadanos pueden aplicar ganancia automática (AGC) sin curva de respuesta conocida; las mediciones intersitio calibradas corresponden al protocolo autónomo de la Sección 6. Para los registros sin fotografía in situ (especialmente los 1.067 de Xeno-canto), el enriquecimiento vía iNaturalist Taxa aporta fotografía referencial de la especie en el <strong>98,3%</strong> de la RMS, nombre común en español en el <strong>95,4%</strong> y estatus biogeográfico (181 endémicos, 1.684 nativos y 208 introducidos). Asimismo, se documenta la sinonimia de transición taxonómica entre <em>Troglodytes aedon</em> (49 registros), <em>Troglodytes musculus</em> (47) y la subespecie <em>Troglodytes aedon musculus</em> (48) —144 registros en conjunto para el chercán común en la RMS—, evitando conteos artificialmente inflados al interpretar riqueza de especies.
           </div>
 
           <h3>3.3. Catálogo maestro homologado SBAP (IDEspecie) × Catalogue of Life × GBIF (Tabla 3.3)</h3>
@@ -1655,45 +1656,106 @@ tr:hover td { background: #f8fafc; }
           <div class="sec-kicker">Sección 4</div>
           <h2>Algoritmo de captura, formulación matemática e invariantes ecoacústicos</h2>
           <p>
-            Para transformar horas de audio de campo en indicadores comparables entre sitios y años, la ecoacústica utiliza medidas matemáticas calculadas sobre el espectrograma (el mapa de energía del sonido en función del tiempo y la frecuencia). Es fundamental separar el cálculo de índices físicos —que exige archivos <code>WAV</code> sin compresión— de los modelos estadísticos de presencia de especies, que pueden aprovechar también archivos <code>MP3</code> y <code>M4A</code>.
+            Para transformar grabaciones de campo en métricas comparables entre sitios y temporadas, la ecoacústica calcula descriptores matemáticos sobre el espectrograma. Es indispensable separar tres planos metodológicos: (i) la visualización exploratoria STFT en archivos ciudadanos ya grabados, (ii) el cálculo cuantitativo de índices físicos —que requiere <code>WAV</code> sin compresión, micrófonos con respuesta conocida, control de ganancia fija y calibración de nivel ($\text{dB SPL}$)—, y (iii) los modelos estadísticos de presencia taxonómica, que pueden incorporar registros comprimidos verificados. Asimismo, los índices clásicos presentados abajo constituyen la <strong>especificación operacional para análisis cuantitativo y monitoreo pasivo</strong>, no valores atribuidos de manera indiscriminada a grabaciones ciudadanas heterogéneas.
           </p>
 
           <div class="eq-box">
-            <div class="eq-title">1. Criterio de Nyquist, transformada de Fourier de tiempo corto (STFT) y resolución</div>
-            <p class="eq-plain">Para reconstruir fielmente una señal acústica de frecuencia máxima $f_{\max}$ sin solapamiento espectral (<em>aliasing</em>), la frecuencia de muestreo debe satisfacer $f_s \ge 2 f_{\max}$. La STFT descompone la serie temporal en ventanas sucesivas para cuantificar la densidad energética por banda.</p>
+            <div class="eq-title">1. Criterio de Nyquist, transformada de Fourier de tiempo corto (STFT) y parámetros del visor</div>
+            <p class="eq-plain">Para reconstruir fielmente una señal acústica de frecuencia máxima $f_{\max}$ sin solapamiento espectral (<em>aliasing</em>), la frecuencia de muestreo debe satisfacer $f_s \ge 2 f_{\max}$. En la estación precalculada de este observatorio se remuestrea cada audio a $f_s = 24\text{ kHz}$ ($f_{\max} = 12\text{ kHz}$), aplicando ventana de Hann de longitud $N_{\text{FFT}} = 1024$ muestras con salto $H = 512$ ($50\%$ de solapamiento, $\le 20\text{ s}$), lo que entrega resolución espectral $\Delta f = 23{,}44\text{ Hz}$ y temporal $\Delta t = 21{,}33\text{ ms}$:</p>
             $$f_s \ge 2\,f_{\max}, \qquad X(m, k) = \sum_{n=0}^{N_{\text{FFT}}-1} x[n + mH]\,w[n]\,e^{-j\frac{2\pi k n}{N_{\text{FFT}}}}, \qquad \Delta f = \frac{f_s}{N_{\text{FFT}}}, \quad \Delta t = \frac{H}{f_s}$$
-            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Para aves, anfibios e insectos audibles en Chile se emplea $f_s \in [24, 48]\text{ kHz}$; el monitoreo de quirópteros ultrasónicos exige $f_s \ge 192\text{ kHz}$ (<a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al., 2011</a>; <a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).</p>
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Para aves, anfibios e insectos audibles en Chile bastan $f_s \in [24, 48]\text{ kHz}$; el monitoreo de ecolocalización ultrasónica de quirópteros exige $f_s \ge 192\text{ kHz}$ (<a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al., 2011</a>; <a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).</p>
           </div>
 
           <div class="eq-box">
             <div class="eq-title">2. Índice de Diferencia Sonora Normalizada (NDSI)</div>
-            <p class="eq-plain">Cuantifica el balance relativo entre energía biofónica (banda $2\text{–}11\text{ kHz}$, donde vocalizan aves e insectos) y energía antropofónica de baja frecuencia (banda $1\text{–}2\text{ kHz}$, asociada a tránsito y maquinaria).</p>
-            $$\text{NDSI} = \frac{B - A}{B + A} \in [-1, +1], \qquad A = \int_{1\text{ kHz}}^{2\text{ kHz}} S(f)\,df, \quad B = \int_{2\text{ kHz}}^{11\text{ kHz}} S(f)\,df$$
-            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Formulado por <a class="cite-link" href="#ref-kasten2012" onclick="irARef('ref-kasten2012')">Kasten et al. (2012)</a>: valores próximos a $+1$ denotan predominio biológico (quebradas cordilleranas conservadas), mientras valores negativos reflejan dominancia de ruido antrópico.</p>
+            <p class="eq-plain">Cuantifica el balance relativo de densidad espectral de potencia lineal $S(f)$ (W/Hz o potencia $\lvert X \rvert^2$ promediada por Welch, nunca en $\text{dB}$ logarítmicos negativos) entre la banda biofónica canónica $[2, 11]\text{ kHz}$ y la banda antropofónica $[1, 2]\text{ kHz}$:</p>
+            $$\text{NDSI} = \frac{B - A}{B + A} \in [-1, +1], \qquad A = \sum_{f_k \in [1, 2]\text{ kHz}} S(f_k)\,\Delta f, \quad B = \sum_{f_k \in [2, 11]\text{ kHz}} S(f_k)\,\Delta f$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Formulación canónica de <a class="cite-link" href="#ref-kasten2012" onclick="irARef('ref-kasten2012')">Kasten et al. (2012)</a>. En ecosistemas chilenos con viento fuerte o caudales torrenciales, parte de la geofonía ($&lt; 1{,}2\text{ kHz}$) invadirá $A$, y en vías urbanas chilenas el tráfico denso alcanza $2{,}5\text{ kHz}$; por ello la interpretación territorial del NDSI debe contrastarse siempre con la banda visual geofónica ($&lt; 1{,}2\text{ kHz}$) y la Tabla 4.1.</p>
           </div>
 
           <div class="eq-box">
             <div class="eq-title">3. Índice de Complejidad Acústica (ACI)</div>
-            <p class="eq-plain">Mide la variabilidad temporal de las intensidades espectrales por banda de frecuencia, discriminando vocalizaciones biológicas moduladas frente a fuentes estacionarias continuas de ruido de fondo.</p>
-            $$\text{ACI}_k = \frac{\sum_{t=1}^{n-1} \lvert I_{k,t+1} - I_{k,t} \rvert}{\sum_{t=1}^{n} I_{k,t}}, \qquad \text{ACI}_{\text{total}} = \sum_{k=1}^{K} \text{ACI}_k$$
-            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Introducido por <a class="cite-link" href="#ref-pieretti2011" onclick="irARef('ref-pieretti2011')">Pieretti et al. (2011)</a>, resulta idóneo en interfaces urbano-rurales con ruido de base constante como la cuenca de Santiago.</p>
+            <p class="eq-plain">Evalúa la variabilidad temporal relativa de las intensidades espectrales lineales $I_{k,t} = \lvert X(t, k)\rvert^2 \ge 0$ (escala lineal, nunca $\text{dBFS}$) en ventanas temporales de agrupación $J$ (típicamente bloques de $5\text{ s}$ sobre intervalos $\Delta f \approx 23{,}4\text{ Hz}$ o $46{,}9\text{ Hz}$) para distinguir vocalizaciones biológicas moduladas frente a ruido estacionario:</p>
+            $$\text{ACI}_{k,j} = \frac{\sum_{t=1}^{n_j-1} \lvert I_{k,t+1} - I_{k,t} \rvert}{\sum_{t=1}^{n_j} I_{k,t}}, \qquad \text{ACI}_{\text{total}} = \sum_{j=1}^{M} \sum_{k=1}^{K} \text{ACI}_{k,j}$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Introducido por <a class="cite-link" href="#ref-pieretti2011" onclick="irARef('ref-pieretti2011')">Pieretti et al. (2011)</a>. Para comparar campañas intersitio deben mantenerse idénticos duración de grabación, $N_{\text{FFT}}$, $n_j$ y paso temporal $J$.</p>
           </div>
 
           <div class="eq-box">
             <div class="eq-title">4. Índice Bioacústico (BIO) y Diversidad Acústica (ADI)</div>
-            <p class="eq-plain">BIO integra la energía acústica neta sobre el umbral mínimo en la banda aviar ($2\text{–}8\text{ kHz}$), mientras ADI evalúa la equitatividad espectral mediante la entropía de Shannon aplicada a bandas frecuenciales discretas.</p>
-            $$\text{BIO} = \int_{2\text{ kHz}}^{8\text{ kHz}} \big(\bar{S}_{\text{dB}}(f) - S_{\min}\big)\,df, \qquad \text{ADI} = -\sum_{b=1}^{B} p_b \ln(p_b)$$
-            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Propuestos por <a class="cite-link" href="#ref-boelman2007" onclick="irARef('ref-boelman2007')">Boelman et al. (2007)</a> y <a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al. (2011)</a>, respectivamente.</p>
+            <p class="eq-plain">BIO calcula el área bajo la curva del espectro medio en decibelios ($\bar{S}_{\text{dB}}(f)$) por sobre su nivel base mínimo $S_{\min} = \min_{f \in [2,8]\text{ kHz}} \bar{S}_{\text{dB}}(f)$ en $\text{dB}\cdot\text{kHz}$ (banda aviar $2\text{–}8\text{ kHz}$), mientras ADI calcula la entropía de Shannon sobre $B = 10$ bandas discretas de $1\text{ kHz}$ ($0\text{–}10\text{ kHz}$), donde $p_b$ es la proporción de celdas STFT en la banda $b$ que supera un umbral de amplitud definido (usualmente $\theta = -50\text{ dBFS}$):</p>
+            $$\text{BIO} = \sum_{f_k \in [2, 8]\text{ kHz}} \big(\bar{S}_{\text{dB}}(f_k) - S_{\min}\big)\,\Delta f_{\text{kHz}}, \qquad \text{ADI} = -\sum_{b=1}^{10} p_b \ln(p_b)$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Propuestos por <a class="cite-link" href="#ref-boelman2007" onclick="irARef('ref-boelman2007')">Boelman et al. (2007)</a> y <a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al. (2011)</a>, respectivamente. En sensores heterogéneos sin calibración absoluta, $S_{\min}$ actúa como normalización relativa de piso de ruido dentro de cada audio.</p>
           </div>
 
           <div class="eq-box">
-            <div class="eq-title">5. Modelo jerárquico de ocupación con corrección por esfuerzo ciudadano</div>
-            <p class="eq-plain">La ausencia de registros en áreas protegidas remotas refleja frecuentemente submuestreo espacial más que ausencia biológica real. Este modelo desacopla la probabilidad latente de ocupación ($\psi_i$) de la probabilidad condicional de detección acústica ($p_{ij}$).</p>
+            <div class="eq-title">5. Formulación metodológica propuesta: modelo jerárquico de ocupación (fase de monitoreo pasivo)</div>
+            <p class="eq-plain">Esta ecuación representa la <strong>arquitectura estadística propuesta para la etapa de monitoreo autónomo sistemático (Sección 6)</strong> —y no un modelo aún estimado sobre los registros ciudadanos oportunistas, que carecen de visitas repetidas estandarizadas y supuesto de cierre poblacional— para desacoplar la ocupación latente ($\psi_i$) de la probabilidad de detección acústica ($p_{ij}$):</p>
             $$\text{logit}(\psi_i) = \beta_0 + \mathbf{X}_i^\top \boldsymbol{\beta}_{\text{SBAP}}, \qquad \text{logit}(p_{ij}) = \alpha_0 + \alpha_1 \ln(E_{ij} + 1) + \alpha_2\,\text{antropofonía}_i$$
-            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Basado en <a class="cite-link" href="#ref-mackenzie2002" onclick="irARef('ref-mackenzie2002')">MacKenzie et al. (2002)</a>: $\mathbf{X}_i$ incorpora covariables del SBAP, pisos vegetacionales (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>) y campos geotensoriales de heterogeneidad territorial (<a class="cite-link" href="#ref-treimun2025" onclick="irARef('ref-treimun2025')">Treimun Ríos, 2025</a>), en tanto $E_{ij}$ controla la densidad de observadores.</p>
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Basado en <a class="cite-link" href="#ref-mackenzie2002" onclick="irARef('ref-mackenzie2002')">MacKenzie et al. (2002)</a>: $\mathbf{X}_i$ incorpora covariables del SBAP, pisos vegetacionales (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>) y campos geotensoriales de heterogeneidad territorial (<a class="cite-link" href="#ref-treimun2025" onclick="irARef('ref-treimun2025')">Treimun Ríos, 2025</a>), en tanto $E_{ij}$ controla el esfuerzo efectivo por visita y estación.</p>
           </div>
 
-          <h3>4.1. Evaluación técnica sobre modulación, filtrado y limpieza acústica del espécimen</h3>
+          <h3>4.1. Matriz maestra de bandas espectrales, convenciones e índices (Tabla 4.1)</h3>
+          <p>
+            Para eliminar toda ambigüedad entre la lectura visual de los espectrogramas de la Sección 2, la Lámina 1.1 y las fórmulas ecoacústicas anteriores, la Tabla 4.1 fija qué intervalos frecuenciales operan únicamente como partición descriptiva y cuáles intervienen en los índices matemáticos. <strong>Advertencia de no exclusividad ecológica:</strong> estas bandas constituyen referencias heurísticas; en terreno existen armónicos, variaciones por edad o distancia y superposiciones entre gremios, de modo que un pico espectral en una banda nunca acredita por sí solo la presencia de un taxón sin validación de la señal o del contexto biogeográfico.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Convención / Módulo</th>
+                  <th>Intervalo frecuencial</th>
+                  <th>Rol en el observatorio</th>
+                  <th>Referente principal o criterio operacional</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Visual STFT · Banda 1</strong></td>
+                  <td><code>0,05 – 1,2 kHz</code></td>
+                  <td>Partición descriptiva (Geofonía basal)</td>
+                  <td>Viento en follaje, caudales fluviales, oleaje, rapaces graves y ruido basal urbano</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual STFT · Banda 2</strong></td>
+                  <td><code>1,2 – 2,5 kHz</code></td>
+                  <td>Partición descriptiva (Anfibios y aves graves)</td>
+                  <td>Sapos nativos, rinocríptidos de canto grave y zona superior de enmascaramiento vial</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual STFT · Banda 3</strong></td>
+                  <td><code>2,5 – 7,5 kHz</code></td>
+                  <td>Partición descriptiva (Paseriformes y cantos medios)</td>
+                  <td>Coro de paseriformes chilenos, palustres y llamados sociales audibles de quirópteros</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual STFT · Banda 4</strong></td>
+                  <td><code>7,5 – 12,0 kHz</code></td>
+                  <td>Partición descriptiva (Insectos y lluvia fina)</td>
+                  <td>Estridulación de cigarras y ortópteros, granizo e impacto fino de precipitación</td>
+                </tr>
+                <tr>
+                  <td><strong>Índice NDSI</strong></td>
+                  <td><code>1–2 kHz</code> vs <code>2–11 kHz</code></td>
+                  <td>Cálculo cuantitativo ($S(f)$ lineal)</td>
+                  <td>Escala canónica de Kasten et al. (2012); requiere control previo de geofonía $&lt;1{,}2\text{ kHz}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Índice BIO</strong></td>
+                  <td><code>2 – 8 kHz</code></td>
+                  <td>Cálculo cuantitativo ($\text{dB}\cdot\text{kHz}$)</td>
+                  <td>Banda aviar de Boelman et al. (2007) sobre piso relativo $S_{\min}$ del archivo WAV</td>
+                </tr>
+                <tr>
+                  <td><strong>Índice ADI</strong></td>
+                  <td><code>0 – 10 kHz</code> ($10\times 1\text{ kHz}$)</td>
+                  <td>Cálculo cuantitativo (entropía $H'$)</td>
+                  <td>Equitatividad frecuencial de Villanueva-Rivera et al. (2011) bajo umbral $-50\text{ dBFS}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4.2. Evaluación técnica sobre modulación, filtrado y limpieza acústica del espécimen</h3>
           <p>
             Una pregunta operativa recurrente en bioacústica aplicada es si la cadena algorítmica debe modular o filtrar el audio para suprimir el ruido ambiental y aislar la vocalización del individuo antes de reproducirlo. En la arquitectura actual de este observatorio <strong>no se aplica ninguna ecualización, sustracción espectral ni modulación digital previa</strong>: tanto los metadatos indexados como los flujos reproducidos en la Sección 2 conservan íntegramente la grabación original provista por iNaturalist y Xeno-canto.
           </p>
@@ -3473,7 +3535,7 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
         `\`\`\`geojson\n${JSON.stringify(feat, null, 2)}\n\`\`\`\n` +
         `*(Adjuntar enlace o archivo de audio al crear este reporte)*`
       );
-      window.open(`https://github.com/OntologiaTerritorial/observatorio-bioacustico-chile/issues/new?title=${title}&body=${body}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://github.com/OntologiaTerritorial/biofonia.chile/issues/new?title=${title}&body=${body}`, '_blank', 'noopener,noreferrer');
     }
 
     function playNextFiltered() {

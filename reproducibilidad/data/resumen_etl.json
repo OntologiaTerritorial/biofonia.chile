@@ -1,0 +1,153 @@
+{
+  "total_chile": 9478,
+  "by_source_chile": {
+    "GBIF": 6486,
+    "iNaturalist": 2992
+  },
+  "by_format_chile": {
+    "mp3": 4177,
+    "m4a": 2956,
+    "wav": 2345
+  },
+  "year_min_chile": 1987,
+  "year_max_chile": 2026,
+  "col_id_coverage_pct": 97.42,
+  "unique_col_ids_chile": 544,
+  "en_area_snaspe_chile": 783,
+  "top_regiones_chile": {
+    "Metropolitana de Santiago": 2641,
+    "Los Lagos": 1176,
+    "Valparaíso": 990,
+    "La Araucanía": 707,
+    "Coquimbo": 650,
+    "Maule": 597,
+    "Biobío": 590,
+    "Magallanes y de la Antártica Chilena": 453,
+    "Los Ríos": 436,
+    "Arica y Parinacota": 247,
+    "Libertador General Bernardo O'Higgins": 185,
+    "Ñuble": 145,
+    "Aysén del General Carlos Ibáñez del Campo": 139,
+    "Antofagasta": 138,
+    "Atacama": 79,
+    "Tarapacá": 41
+  },
+  "total_rms": 2641,
+  "by_source_rms": {
+    "GBIF": 1801,
+    "iNaturalist": 840
+  },
+  "by_format_rms": {
+    "mp3": 1283,
+    "wav": 830,
+    "m4a": 528
+  },
+  "year_min_rms": 1999,
+  "year_max_rms": 2026,
+  "unique_col_ids_rms": 210,
+  "en_area_snaspe_rms": 17,
+  "snaspe_rms_breakdown": {
+    "Parque Nacional Rio Clarillo": 17
+  },
+  "top_comunas_rms": {
+    "Lampa": 361,
+    "Maipú": 334,
+    "Lo Barnechea": 231,
+    "Padre Hurtado": 207,
+    "San José de Maipo": 183,
+    "Las Condes": 177,
+    "Pudahuel": 113,
+    "Santiago": 113,
+    "La Reina": 92,
+    "Peñalolén": 84,
+    "Providencia": 72,
+    "Vitacura": 66
+  },
+  "rms_ruido_ams_breakdown": {},
+  "top_species_rms": [
+    {
+      "col_id": "7CZ7W",
+      "col_canonical_name": "Turdus falcklandii",
+      "gbif_species_key": 2490775.0,
+      "total_rms": 164,
+      "wav_rms": 48
+    },
+    {
+      "col_id": "V2",
+      "col_canonical_name": "Aves",
+      "gbif_species_key": 212.0,
+      "total_rms": 151,
+      "wav_rms": 28
+    },
+    {
+      "col_id": NaN,
+      "col_canonical_name": NaN,
+      "gbif_species_key": 2660342.0,
+      "total_rms": 49,
+      "wav_rms": 6
+    },
+    {
+      "col_id": "5D763",
+      "col_canonical_name": "Zonotrichia capensis",
+      "gbif_species_key": 5231103.0,
+      "total_rms": 85,
+      "wav_rms": 34
+    },
+    {
+      "col_id": "5VN2B",
+      "col_canonical_name": "Aphrastura spinicauda",
+      "gbif_species_key": 2485042.0,
+      "total_rms": 6,
+      "wav_rms": 5
+    },
+    {
+      "col_id": "32G3G",
+      "col_canonical_name": "Curaeus curaeus",
+      "gbif_species_key": 2484424.0,
+      "total_rms": 70,
+      "wav_rms": 15
+    },
+    {
+      "col_id": "38XGD",
+      "col_canonical_name": "Elaenia albiceps",
+      "gbif_species_key": 5229651.0,
+      "total_rms": 45,
+      "wav_rms": 27
+    },
+    {
+      "col_id": "43HTC",
+      "col_canonical_name": "Mimus thenca",
+      "gbif_species_key": 5231685.0,
+      "total_rms": 69,
+      "wav_rms": 11
+    },
+    {
+      "col_id": "N",
+      "col_canonical_name": "Animalia",
+      "gbif_species_key": 1.0,
+      "total_rms": 45,
+      "wav_rms": 14
+    },
+    {
+      "col_id": "3G644",
+      "col_canonical_name": "Glaucidium nana",
+      "gbif_species_key": 5232138.0,
+      "total_rms": 34,
+      "wav_rms": 9
+    },
+    {
+      "col_id": "7FFJ9",
+      "col_canonical_name": "Vanellus chilensis",
+      "gbif_species_key": 5229146.0,
+      "total_rms": 71,
+      "wav_rms": 39
+    },
+    {
+      "col_id": "8J6ZP",
+      "col_canonical_name": "Sephanoides sephaniodes",
+      "gbif_species_key": 2476817.0,
+      "total_rms": 45,
+      "wav_rms": 27
+    }
+  ]
+}

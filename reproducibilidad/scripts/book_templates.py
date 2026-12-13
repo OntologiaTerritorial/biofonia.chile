@@ -1,0 +1,4055 @@
+# -*- coding: utf-8 -*-
+"""Plantillas editoriales e interfaz del Observatorio Bioacústico Territorial."""
+
+STYLES_CSS = """/* Sistema editorial sobrio para publicacion cientifica y cartografica */
+:root {
+  --cit-navy: #003865;
+  --cit-navy-dark: #002855;
+  --cit-slate-accent: #6493B5;
+  --cit-ink: #0f172a;
+  --cit-body: #1e293b;
+  --cit-secondary: #334155;
+  --cit-muted: #475569;
+  --cit-subtle: #64748b;
+  --cit-bg: #f1f5f9;
+  --cit-surface: #ffffff;
+  --cit-surface-alt: #f8fafc;
+  --cit-border: #e2e8f0;
+  --cit-border-strong: #cbd5e1;
+  --cit-wav: #0f766e;
+  --cit-m4a: #003865;
+  --cit-mp3: #b45309;
+  --cit-font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cit-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; overflow-y: scroll; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+@media (min-width: 1440px) {
+  html { font-size: 17px; }
+}
+body {
+  margin: 0;
+  font-family: var(--cit-font-sans);
+  color: var(--cit-body);
+  background: var(--cit-bg);
+  line-height: 1.7;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.btn, .toc-btn, .carousel-card, .spec-mode-btn, summary { touch-action: manipulation; }
+code, pre, .mono { font-family: var(--cit-font-mono); overflow-wrap: anywhere; word-break: break-word; }
+p { margin: 0.7rem 0; text-align: left; width: 100%; }
+.prose p, .prose ul, .prose ol { max-width: 100%; }
+ul, ol { margin: 0.55rem 0 0.9rem 0; padding-left: 1.35rem; width: 100%; }
+li { margin: 0.35rem 0; }
+a.cite-link { color: var(--cit-navy); text-decoration: none; border-bottom: 1px dotted var(--cit-slate-accent); font-weight: 500; }
+a.cite-link:hover { text-decoration: underline; }
+.katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 0.25rem 0; position: relative; }
+/* Contiene el MathML oculto de KaTeX (position:absolute) para que no ensanche la pagina en movil */
+.katex { position: relative; max-width: 100%; }
+.eq-box, .table-wrap, .callout, td, th { position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--cit-slate-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Encabezado institucional sobrio */
+.ide-header {
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 2px solid var(--cit-slate-accent);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.ide-header-inner {
+  max-width: 1620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ide-brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; max-width: 100%; flex: 1 1 auto; }
+.ide-wordmark {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ide-brand-divider { width: 1px; height: 24px; background: #334155; flex-shrink: 0; }
+.ide-brand-title { font-size: 0.9rem; font-weight: 500; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+/* Cabecera editorial */
+.editorial-hero {
+  background: #ffffff;
+  border-bottom: 1px solid var(--cit-border);
+  padding: 1.5rem 1.5rem;
+}
+.editorial-hero-inner {
+  max-width: 1620px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: var(--cit-subtle); margin-bottom: 0.45rem; }
+.breadcrumb strong { color: var(--cit-ink); }
+.editorial-hero h1 { margin: 0; font-size: clamp(1.35rem, 2.25vw, 1.9rem); font-weight: 700; color: var(--cit-ink); line-height: 1.22; max-width: 1120px; }
+.editorial-hero p { margin: 0.45rem 0 0 0; font-size: 0.94rem; color: var(--cit-muted); max-width: 1080px; }
+.author-line {
+  margin-top: 0.65rem;
+  font-size: 0.81rem;
+  color: var(--cit-secondary);
+  line-height: 1.5;
+}
+.author-line a { color: var(--cit-navy); text-decoration: none; border-bottom: 1px solid var(--cit-border-strong); font-weight: 500; }
+.author-line a:hover { color: var(--cit-ink); border-bottom-color: var(--cit-navy); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.52rem 0.88rem;
+  border-radius: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--cit-border-strong);
+  background: #ffffff;
+  color: var(--cit-secondary);
+  transition: background 0.15s;
+}
+.btn:hover { background: var(--cit-surface-alt); }
+.btn-dark { background: var(--cit-ink); border-color: var(--cit-ink); color: #ffffff; }
+.btn-dark:hover { background: #000000; }
+.btn-navy { background: var(--cit-navy); border-color: var(--cit-navy); color: #ffffff; }
+.btn-navy:hover { background: var(--cit-navy-dark); }
+
+/* Selector segmentado: Por capitulos vs Libro completo */
+.mode-switch {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.55rem;
+  padding: 0.18rem;
+  gap: 0.18rem;
+}
+.mode-switch.full-width { width: 100%; margin-bottom: 0.85rem; }
+.mode-switch.full-width .mode-btn { flex: 1; text-align: center; justify-content: center; }
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: var(--cit-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.38rem 0.72rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mode-btn.active {
+  background: var(--cit-navy);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+/* Estructura 2 columnas */
+.book-shell {
+  max-width: 1620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+main#bookMain { min-width: 0; width: 100%; max-width: 100%; }
+.toc-aside {
+  position: sticky;
+  top: 94px;
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+.toc-aside h2 { margin: 0 0 0.55rem 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cit-subtle); }
+.toc-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.18rem;
+  border-radius: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--cit-muted);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.toc-btn:hover { background: var(--cit-surface-alt); color: var(--cit-ink); }
+.toc-btn.active { background: #eff6ff; border-left-color: var(--cit-navy); color: var(--cit-navy); font-weight: 700; }
+.toc-meta { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--cit-border); font-size: 0.74rem; color: var(--cit-subtle); line-height: 1.5; }
+.toc-meta a { color: var(--cit-navy); text-decoration: underline; text-underline-offset: 2px; }
+
+.mobile-toc { display: none; margin-bottom: 1rem; }
+
+/* Capitulos: modo tabs vs modo libro completo */
+.chapter { display: none; }
+.chapter.active { display: block; }
+main.full-book-mode .chapter { display: block; margin-bottom: 2rem; scroll-margin-top: 94px; }
+main.full-book-mode .chap-footer { display: none; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-radius: 0.85rem;
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+.sec-kicker {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--cit-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.25rem;
+}
+.card h2 {
+  margin: 0 0 0.85rem 0;
+  font-size: 1.38rem;
+  color: var(--cit-ink);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--cit-border);
+  line-height: 1.25;
+}
+.card h3 {
+  margin: 1.65rem 0 0.55rem 0;
+  font-size: 1.04rem;
+  color: var(--cit-navy);
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.3rem;
+}
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.8rem; margin: 1.1rem 0; }
+.kpi {
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-top: 2px solid var(--cit-navy);
+  border-radius: 0.55rem;
+  padding: 0.85rem 1rem;
+}
+.kpi-label { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cit-subtle); font-weight: 600; }
+.kpi-val { font-size: 1.44rem; font-weight: 700; color: var(--cit-ink); margin: 0.15rem 0; font-family: var(--cit-font-mono); }
+.kpi-sub { font-size: 0.75rem; color: var(--cit-muted); }
+
+.callout {
+  background: var(--cit-surface-alt);
+  border-left: 3px solid var(--cit-navy);
+  border-radius: 0.35rem;
+  padding: 0.85rem 1.05rem;
+  margin: 1rem 0;
+  font-size: 0.89rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.eq-box {
+  background: #f8fafc;
+  border: 1px solid var(--cit-border);
+  border-radius: 0.65rem;
+  padding: 1rem 1.2rem;
+  margin: 0.95rem 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.eq-title { font-size: 0.86rem; font-weight: 700; color: var(--cit-navy); margin-bottom: 0.35rem; }
+.eq-plain { font-size: 0.85rem; color: var(--cit-secondary); margin-bottom: 0.45rem; width: 100%; }
+
+/* Controles sobrios del Mapa (Cap 2) */
+.map-toolbar {
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.map-toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+.quick-search {
+  padding: 0.44rem 0.7rem; border: 1px solid var(--cit-border-strong);
+  border-radius: 0.45rem; font-size: 0.82rem; width: 100%; max-width: 360px; min-width: 0; background: #ffffff;
+}
+.link-quiet {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cit-navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.link-quiet:hover { color: var(--cit-ink); }
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+.filter-bar label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.73rem; font-weight: 600; color: var(--cit-secondary); }
+.filter-bar select { padding: 0.4rem 0.55rem; border: 1px solid var(--cit-border-strong); border-radius: 0.4rem; font-size: 0.8rem; background: #ffffff; color: var(--cit-ink); }
+
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;
+  font-size: 0.75rem; color: var(--cit-muted); margin-top: 0.55rem;
+}
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; }
+
+.map-workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr); gap: 1rem; align-items: stretch; width: 100%; max-width: 100%; }
+.map-workspace > *, .chart-grid > *, .place-visual-grid > *, .guide-grid > *, .kpi-grid > * { min-width: 0; max-width: 100%; }
+#bioMap { width: 100%; max-width: 100%; min-height: 530px; height: 100%; border-radius: 0.75rem; border: 1px solid var(--cit-border-strong); background: #e2e8f0; }
+
+.audio-panel {
+  border: 1px solid var(--cit-border);
+  border-radius: 0.75rem;
+  background: var(--cit-surface-alt);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 560px;
+  max-height: 670px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.audio-card { background: #ffffff; border: 1px solid var(--cit-border); border-radius: 0.55rem; padding: 0.85rem 0.95rem; flex-shrink: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#audioPlayer { width: 100%; min-width: 0; max-width: 100%; display: block; }
+.meta-codes { font-family: var(--cit-font-mono); font-size: 0.73rem; color: var(--cit-secondary); margin: 0.35rem 0; }
+.fmt-tag { font-family: var(--cit-font-mono); font-size: 0.71rem; font-weight: 700; color: var(--cit-muted); flex-shrink: 0; }
+
+.audio-list-wrap { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1; }
+.audio-list { overflow-y: auto; flex: 1; min-height: 120px; min-width: 0; border: 1px solid var(--cit-border); border-radius: 0.5rem; background: #ffffff; }
+.audio-list-item {
+  width: 100%; min-width: 0; max-width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--cit-border);
+  background: #ffffff; padding: 0.48rem 0.65rem; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.77rem;
+}
+.audio-list-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.audio-list-item:hover { background: #f1f5f9; }
+.audio-list-item.selected { background: #eff6ff; border-left: 3px solid var(--cit-navy); }
+
+.place-visual-section { margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--cit-border); width: 100%; }
+.place-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+  width: 100%;
+}
+.visual-card {
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+}
+.visual-card h4 { margin: 0 0 0.5rem 0; font-size: 0.82rem; color: var(--cit-navy); text-transform: uppercase; letter-spacing: 0.03em; }
+.place-thumb { width: 100%; height: 205px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--cit-border); display: block; }
+#miniSatMap { width: 100%; height: 205px; border-radius: 0.5rem; border: 1px solid var(--cit-border-strong); background: #cbd5e1; }
+
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  max-height: 400px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--cit-border);
+  border-radius: 0.65rem;
+  margin: 0.65rem 0 1.1rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cit-slate-accent) var(--cit-surface-alt);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+th { background: var(--cit-surface-alt); color: var(--cit-secondary); text-align: left; padding: 0.58rem 0.75rem; border-bottom: 1px solid var(--cit-border-strong); font-weight: 700; white-space: nowrap; }
+.table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cit-surface-alt);
+  box-shadow: inset 0 -1px 0 var(--cit-border-strong);
+}
+td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--cit-border); vertical-align: top; }
+tr:hover td { background: #f8fafc; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; margin: 0.85rem 0; width: 100%; }
+.chart-box { min-height: 350px; width: 100%; max-width: 100%; overflow: hidden; }
+.fig-caption { font-size: 0.77rem; color: var(--cit-subtle); margin-top: 0.25rem; }
+.plate-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.2rem 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-radius: 0.55rem;
+}
+.plate-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.plate-title { font-size: 0.84rem; font-weight: 700; color: var(--cit-navy); }
+.plate-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-radius: 0.45rem;
+  cursor: zoom-in;
+}
+.plate-scroll svg { width: 100%; min-width: 620px; height: auto; display: block; }
+.plate-wrap figcaption { font-size: 0.8rem; color: var(--cit-muted); margin-top: 0.6rem; line-height: 1.5; }
+
+.plate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(15, 23, 42, 0.86);
+  display: none;
+  flex-direction: column;
+  padding: 1rem;
+}
+.plate-modal.open { display: flex; }
+.plate-modal-bar {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto 0.65rem auto;
+  background: #ffffff;
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.plate-modal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.plate-zoom-label { font-family: var(--cit-font-mono); font-size: 0.78rem; font-weight: 700; color: var(--cit-ink); min-width: 3.3rem; text-align: center; }
+.plate-modal-stage {
+  max-width: 1360px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 0.6rem;
+  overflow: auto;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+#plateModalCanvas svg { display: block; height: auto; }
+
+.bib-list { list-style: none; padding-left: 0; margin: 0.65rem 0; max-width: none; width: 100%; }
+.bib-item {
+  padding: 0.6rem 0.75rem 0.6rem 2rem;
+  text-indent: -1.4rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.bib-item:target { background: #eff6ff; border-radius: 0.4rem; }
+
+.chap-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+.toast { position: fixed; bottom: 4.1rem; right: 1rem; background: var(--cit-ink); color: #ffffff; padding: 0.6rem 1rem; border-radius: 0.5rem; font-size: 0.8rem; z-index: 2100; display: none; }
+.scroll-top-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1600;
+  background: var(--cit-navy);
+  color: #ffffff;
+  border: 1px solid #1e3a5f;
+  border-radius: 999px;
+  padding: 0.52rem 0.92rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+  touch-action: manipulation;
+}
+.scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.scroll-top-btn:hover { background: var(--cit-navy-dark); }
+.ide-footer { background: #0f172a; color: #cbd5e1; padding: 1.5rem; margin-top: 2rem; font-size: 0.78rem; }
+.ide-footer a { color: #f8fafc; text-decoration: underline; text-underline-offset: 2px; }
+.ide-footer-inner { max-width: 1620px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 1024px) {
+  .ide-header-inner { padding: 0.65rem 1rem; gap: 0.65rem; }
+  .book-shell { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1rem; }
+  .toc-aside { display: none; }
+  .mobile-toc { display: block; background: #ffffff; border: 1px solid var(--cit-border); border-radius: 0.75rem; padding: 0.8rem 1rem; }
+  .card { padding: 1.2rem 1.25rem; }
+  .map-workspace { grid-template-columns: minmax(0, 1fr); }
+  #bioMap { height: 410px; }
+  .audio-panel { height: auto; max-height: none; }
+  .audio-list { max-height: 210px; }
+}
+@media (max-width: 640px) {
+  .ide-brand { flex-wrap: wrap; gap: 0.25rem 0.6rem; }
+  .ide-brand-divider { display: none; }
+  .ide-brand-title { white-space: normal; font-size: 0.86rem; line-height: 1.25; flex: 1 1 100%; }
+  .editorial-hero { padding: 1rem 0.85rem; }
+  .book-shell { padding: 0.7rem; }
+  .card { padding: 0.95rem 0.85rem; border-radius: 0.65rem; }
+  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+  .place-visual-grid { grid-template-columns: minmax(0, 1fr); }
+  #bioMap { height: 340px; }
+  .chart-box { min-height: 295px; }
+  .table-wrap { max-height: 340px; }
+  .hero-actions { width: 100%; }
+}
+@media print {
+  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer { display: none !important; }
+  .chapter { display: block !important; page-break-after: always; }
+  .table-wrap { max-height: none !important; overflow: visible !important; }
+  body { background: #ffffff; }
+}
+
+/* Carrusel geografico, insignias taxonómicas, estacion espectral y piloto ciudadano */
+.origin-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+.origin-endemic { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.origin-native { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.origin-introduced { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+.origin-geofonia { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.origin-iucn { background: #fefce8; color: #854d0e; border-color: #fde68a; font-family: var(--cit-font-mono); }
+
+.carousel-section {
+  margin: 1rem 0 1.25rem 0;
+  padding: 0.85rem 0.95rem;
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: 100%;
+}
+.carousel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+.carousel-nav { display: flex; gap: 0.35rem; align-items: center; }
+.carousel-nav button {
+  border: 1px solid var(--cit-border-strong);
+  background: #ffffff;
+  color: var(--cit-ink);
+  border-radius: 0.45rem;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.carousel-nav button:hover { background: #eff6ff; border-color: var(--cit-navy); }
+.carousel-track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cit-slate-accent) #e2e8f0;
+}
+.carousel-card {
+  flex: 0 0 258px;
+  max-width: 82vw;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-top: 3px solid var(--eco-color, #003865);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.carousel-card.active-card { box-shadow: 0 0 0 2px rgba(0, 56, 101, 0.22); border-color: var(--cit-navy); }
+.carousel-card[data-eco="cordillera"] { --eco-color: #1e3a5f; }
+.carousel-card[data-eco="esclerofilo"] { --eco-color: #15803d; }
+.carousel-card[data-eco="humedal"], .carousel-card[data-eco="hidrologia"] { --eco-color: #0f766e; }
+.carousel-card[data-eco="lluvia"] { --eco-color: #1d4ed8; }
+.carousel-card[data-eco="viento"] { --eco-color: #475569; }
+.carousel-card[data-eco="litoral"] { --eco-color: #0369a1; }
+.carousel-card[data-eco="urbano"] { --eco-color: #b45309; }
+.carousel-thumb {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  background: #e2e8f0;
+  display: block;
+}
+.carousel-thumb-empty {
+  width: 100%;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #475569;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  padding: 0.6rem;
+  text-align: center;
+}
+.carousel-body { padding: 0.65rem 0.72rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.carousel-eyebrow { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--eco-color, #003865); }
+.carousel-title { font-size: 0.84rem; font-weight: 700; color: var(--cit-ink); line-height: 1.28; }
+.carousel-sub { font-size: 0.73rem; color: var(--cit-muted); line-height: 1.32; }
+.carousel-metrics { font-family: var(--cit-font-mono); font-size: 0.69rem; color: var(--cit-secondary); margin-top: auto; padding-top: 0.25rem; }
+.carousel-actions { display: flex; gap: 0.45rem; padding: 0 0.72rem 0.65rem 0.72rem; align-items: center; flex-wrap: wrap; }
+
+.spec-station {
+  margin-top: 0.72rem;
+  padding: 0.68rem 0.72rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 0.55rem;
+  border: 1px solid #334155;
+}
+.spec-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+}
+.spec-mode-group { display: inline-flex; gap: 0.25rem; }
+.spec-mode-btn {
+  border: 1px solid #475569;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.67rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+.spec-mode-btn.active { background: #1e293b; color: #ffffff; border-color: #93c5fd; font-weight: 700; }
+.spec-grid-outer {
+  display: flex;
+  align-items: stretch;
+  gap: 0.38rem;
+  width: 100%;
+}
+.spec-y-axis {
+  position: relative;
+  width: 44px;
+  flex-shrink: 0;
+  font-family: var(--cit-font-mono);
+  font-size: 0.65rem;
+  color: #94a3b8;
+  user-select: none;
+}
+.spec-y-tick {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  line-height: 1;
+}
+.spec-canvas-col { flex: 1; min-width: 0; }
+.spec-canvas-wrap {
+  position: relative;
+  width: 100%;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 0.35rem;
+  overflow: hidden;
+}
+#specCanvas { width: 100%; height: 168px; display: block; cursor: crosshair; touch-action: pan-y; }
+.spec-time-axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--cit-font-mono);
+  font-size: 0.64rem;
+  color: #94a3b8;
+  margin-top: 0.22rem;
+}
+.spec-hover-readout {
+  font-family: var(--cit-font-mono);
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  margin-top: 0.32rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.spec-bands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.48rem;
+  font-size: 0.69rem;
+}
+.band-row-top { display: flex; justify-content: space-between; color: #cbd5e1; margin-bottom: 0.14rem; }
+.band-bar-bg { width: 100%; height: 5px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+.band-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+
+.pilot-submit-box {
+  margin-top: 1.25rem;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.65rem;
+  background: var(--cit-surface-alt);
+  padding: 0.85rem 1rem;
+}
+.pilot-submit-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--cit-navy);
+  font-size: 0.94rem;
+}
+.pilot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+#citizenMap { width: 100%; height: 245px; border-radius: 0.5rem; border: 1px solid var(--cit-border-strong); }
+#liveSpecCanvas { width: 100%; height: 120px; border-radius: 0.4rem; background: #020617; border: 1px solid #334155; display: block; margin-top: 0.45rem; }
+.pilot-form-fields label { display: block; font-size: 0.77rem; font-weight: 600; color: var(--cit-secondary); margin-top: 0.5rem; }
+.pilot-form-fields input, .pilot-form-fields select, .pilot-form-fields textarea {
+  width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.4rem;
+  font-size: 0.82rem;
+  background: #ffffff;
+  font-family: inherit;
+}
+@media (max-width: 640px) {
+  .spec-bands { grid-template-columns: minmax(0, 1fr); gap: 0.42rem; }
+  #specCanvas { height: 190px; }
+  .spec-y-axis { width: 38px; font-size: 0.62rem; }
+  .spec-mode-btn { padding: 0.34rem 0.55rem; font-size: 0.72rem; }
+}
+.map-section-block {
+  margin-top: 1.45rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cit-border);
+}
+.map-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.map-section-head h3 { margin: 0; font-size: 1rem; color: var(--cit-navy); }
+
+.table-export-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.55rem 0 0.28rem 0;
+}
+.table-export-meta { font-size: 0.75rem; color: var(--cit-subtle); }
+.btn-xls {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #065f46;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  touch-action: manipulation;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-xls:hover { background: #ecfdf5; border-color: #059669; }
+
+.map-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  background: var(--cit-surface-alt);
+  border: 1px solid var(--cit-border);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.map-quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; }
+.map-quick-group label.base-sel-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cit-navy);
+}
+.map-quick-group select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.38rem;
+  font-size: 0.77rem;
+  background: #ffffff;
+  color: var(--cit-ink);
+}
+.layer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cit-secondary);
+  background: #ffffff;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 999px;
+  padding: 0.22rem 0.55rem;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+.layer-chip input { margin: 0; accent-color: var(--cit-navy); }
+.map-stage-shell.map-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  background: #f8fafc;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow: hidden;
+}
+.map-stage-shell.map-fullscreen .map-workspace {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+}
+.map-stage-shell.map-fullscreen #bioMap { height: 100%; min-height: 0; }
+.map-stage-shell.map-fullscreen .audio-panel { height: 100%; max-height: none; }
+.fs-mini-bar { display: none; }
+.map-stage-shell.map-fullscreen .fs-mini-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+}
+@media (max-width: 900px) {
+  .map-stage-shell.map-fullscreen .map-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto; }
+  .map-stage-shell.map-fullscreen .audio-panel { max-height: 36vh; }
+}
+.colocated-bar {
+  display: none;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.45rem;
+  font-size: 0.75rem;
+  color: #1e3a8a;
+}
+.colocated-bar.active { display: block; }
+.colocated-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.32rem; }
+.colocated-controls select {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 0.28rem 0.42rem;
+  border: 1px solid #93c5fd;
+  border-radius: 0.35rem;
+  background: #ffffff;
+  font-size: 0.75rem;
+  color: var(--cit-ink);
+}
+.map-popup-multi { min-width: 225px; max-width: 280px; font-family: var(--cit-font-sans); }
+.map-popup-head { font-size: 0.77rem; font-weight: 700; color: #003865; margin-bottom: 0.35rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+.map-popup-list { max-height: 195px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.32rem; -webkit-overflow-scrolling: touch; }
+.map-popup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.34rem 0.42rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.38rem;
+  background: #f8fafc;
+}
+.map-popup-row.is-active { background: #eff6ff; border-color: #003865; }
+.map-popup-btn {
+  border: 1px solid #003865;
+  background: #003865;
+  color: #ffffff;
+  border-radius: 0.35rem;
+  padding: 0.34rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+.map-legend.collapsed { display: none; }
+"""
+
+
+INDEX_HTML = r"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="John Treimun Ríos" />
+  <meta name="description" content="Monografía metodológica y observatorio bioacústico territorial georreferenciado de Chile (1987–2026), por John Treimun Ríos." />
+  <title>Observatorio Bioacústico Territorial de Chile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <style>
+/* __BIOFONIA_INLINE_CSS__ */
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main-content">Ir al contenido principal</a>
+
+  <!-- Encabezado editorial -->
+  <header class="ide-header" role="banner">
+    <div class="ide-header-inner">
+      <div class="ide-brand">
+        <span class="ide-wordmark">OBSERVATORIO BIOACÚSTICO · CHILE</span>
+        <span class="ide-brand-divider" aria-hidden="true"></span>
+        <span class="ide-brand-title">Investigación Territorial Aplicada</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cabecera editorial -->
+  <section class="editorial-hero">
+    <div class="editorial-hero-inner">
+      <div>
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <span>Investigación Territorial Aplicada</span><span>/</span>
+          <strong>Observatorio Bioacústico de Chile (1987–2026)</strong>
+        </nav>
+        <h1>Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo</h1>
+        <p>
+          Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago (2.641 eventos).
+        </p>
+        <div class="author-line">
+          <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+        </div>
+      </div>
+      <div class="hero-actions no-print">
+        <button class="btn btn-dark" id="btnOpenMapQuick" type="button" onclick="abrirMapaDesdeInicio()">Abrir Mapa Sonoro y Espectro</button>
+        <button class="btn" id="btnCopyApa" type="button" onclick="copiarApa()">Copiar cita (APA 7)</button>
+        <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+        <button class="btn" id="btnDownloadJson" type="button" onclick="descargarJson()">Descargar JSON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cuerpo editorial en 2 columnas -->
+  <div class="book-shell" id="main-content" tabindex="-1">
+    <aside class="toc-aside" aria-label="Índice de capítulos">
+      <h2>Contenido</h2>
+      <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1')" type="button">1. Diagnóstico nacional</button>
+      <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2')" type="button">2. Mapa sonoro y escucha</button>
+      <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3')" type="button">3. Calidad y catálogo</button>
+      <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4')" type="button">4. Formulación matemática</button>
+      <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5')" type="button">5. Piloto Región Metropolitana</button>
+      <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6')" type="button">6. Protocolo y SIG</button>
+      <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Iniciativas en Chile</button>
+      <button class="toc-btn" data-cap="sec8" onclick="irACapitulo('sec8')" type="button">8. Bibliografía (APA 7)</button>
+
+      <div class="toc-meta">
+        <div class="mode-switch full-width" role="group" aria-label="Modo de lectura">
+          <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
+          <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
+        </div>
+        <div>Corte empírico: 12 de diciembre de 2026</div>
+      </div>
+    </aside>
+
+    <main id="bookMain">
+      <details class="mobile-toc" id="mobileToc">
+        <summary style="font-weight:700; cursor:pointer;">Contenido (8 secciones)</summary>
+        <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.35rem;">
+          <div class="mode-switch full-width" role="group" aria-label="Modo de lectura móvil">
+            <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
+            <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
+          </div>
+          <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1'); document.getElementById('mobileToc').open=false;" type="button">1. Diagnóstico nacional</button>
+          <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2'); document.getElementById('mobileToc').open=false;" type="button">2. Mapa sonoro y escucha</button>
+          <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3'); document.getElementById('mobileToc').open=false;" type="button">3. Calidad y catálogo</button>
+          <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4'); document.getElementById('mobileToc').open=false;" type="button">4. Formulación matemática</button>
+          <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5'); document.getElementById('mobileToc').open=false;" type="button">5. Piloto Región Metropolitana</button>
+          <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6'); document.getElementById('mobileToc').open=false;" type="button">6. Protocolo y SIG</button>
+          <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7'); document.getElementById('mobileToc').open=false;" type="button">7. Iniciativas en Chile</button>
+          <button class="toc-btn" data-cap="sec8" onclick="irACapitulo('sec8'); document.getElementById('mobileToc').open=false;" type="button">8. Bibliografía (APA 7)</button>
+        </div>
+      </details>
+
+      <!-- CAPITULO 1 -->
+      <section class="chapter active" id="sec1">
+        <article class="card prose">
+          <div class="sec-kicker">Sección 1</div>
+          <h2>Marco conceptual y diagnóstico nacional de biofonía (1987–2026)</h2>
+          <p>
+            Cuando observamos una fotografía aérea, una imagen satelital o un mapa tradicional de vegetación, identificamos la forma física del paisaje, pero gran parte de la vida que lo habita permanece invisible bajo la copa de los árboles, entre juncos o en actividad crepuscular y nocturna. Sin embargo, casi todo ecosistema activo emite una huella continua de sonido: aves que delimitan su territorio al amanecer, anfibios que vocalizan tras la lluvia, insectos que vibran en las tardes de verano, viento desplazándose entre el follaje y también el rumor persistente de carreteras o faenas urbanas. Escuchar y registrar sistemáticamente ese entorno permite transformar el sonido ambiental en evidencia geográfica medible sobre la integridad o perturbación de un territorio.
+          </p>
+          <p>
+            Para quienes se aproximan por primera vez a esta disciplina, la presente monografía reúne de manera accesible la primera línea base nacional de <strong>biofonía georreferenciada</strong> de Chile. El inventario consolida <strong>9.478 grabaciones de campo</strong> capturadas entre 1987 y 2026 en repositorios científicos y de ciencia ciudadana (GBIF e iNaturalist), depuradas para eliminar duplicados y enlazadas especie por especie con el estándar taxonómico internacional Catalogue of Life y el identificador oficial IDEspecie del Servicio de Biodiversidad y Áreas Protegidas (SBAP). De ese total, <strong>2.641 grabaciones</strong> se ubican en la Región Metropolitana de Santiago, territorio escogido como laboratorio piloto por su marcado contraste en pocos kilómetros entre matriz urbana, humedales, cordillera y áreas protegidas.
+          </p>
+          <p>
+            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos esenciales y las cifras del país; en la <a href="#sec2" onclick="event.preventDefault(); abrirMapaDesdeInicio()">Sección 2 (acceso directo al mapa)</a> es posible explorar la Región Metropolitana y los paisajes geofónicos de Chile, escuchar directamente la grabación y examinar su espectrograma real junto a la fotografía y vista satelital; la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
+          </p>
+          <p class="no-print" style="margin-top:0.5rem;">
+            <button class="btn btn-dark" type="button" onclick="abrirMapaDesdeInicio()">Explorar Mapa Sonoro, Carrusel y Espectro (Sección 2) →</button>
+          </p>
+
+          <div class="callout">
+            <strong>Contexto con <em>Ontología Territorial y Geotensores (Tomo I)</em>:</strong> En continuidad con <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer"><em>El Territorio como devenir, tensión y posibilidad</em></a> (<a class="cite-link" href="#ref-treimun2025" onclick="irARef('ref-treimun2025')">Treimun Ríos, 2025</a>), este libro traduce esa tríada conceptual al plano bioacústico: la <strong>biofonía</strong> capta el devenir biológico en curso, la <strong>antropofonía</strong> expresa la tensión físico-urbana sobre los hábitats y el cruce entre métricas espectrales y cobertura ecológica delimita el campo de posibilidad territorial para la conservación.
+          </div>
+
+          <h3>1.1. Qué es la biofonía y por qué importa medirla territorialmente</h3>
+          <p>
+            La ecología del paisaje sonoro (<em>soundscape ecology</em>) clasifica todo el sonido ambiental de un ecosistema en tres grandes componentes (<a class="cite-link" href="#ref-pijanowski2011" onclick="irARef('ref-pijanowski2011')">Pijanowski et al., 2011</a>): la <strong>biofonía</strong> (cantos de aves, vocalizaciones de anfibios, estridulación de insectos y llamados de mamíferos), la <strong>geofonía</strong> (sonidos físicos no biológicos como el viento, la lluvia o los cursos de agua) y la <strong>antropofonía</strong> (ruido generado por carreteras, industrias, aeronaves o urbes).
+          </p>
+          <p>
+            Según la <strong>hipótesis del nicho acústico</strong>, en ecosistemas maduros las especies evitan competir por el mismo espacio sonoro repartiéndose en distintas alturas de frecuencia y horarios (<a class="cite-link" href="#ref-krause1993" onclick="irARef('ref-krause1993')">Krause, 1993</a>): la geofonía basal (viento, agua) domina por debajo de 1,2 kHz; anfibios y aves de canto grave ocupan entre 0,4 y 2,5 kHz; las aves paseriformes concentran su coro entre 2 y 8 kHz; y los insectos (ortópteros y cigarras, además del impacto fino de lluvia o granizo) alcanzan las bandas altas de 4 a 12 kHz o más. Cuando un hábitat se fragmenta o es invadido por ruido humano de baja frecuencia, las bandas se superponen y el espectro acústico se empobrece (Lámina 1.1).
+          </p>
+
+          <figure class="plate-wrap">
+            <div class="plate-header">
+              <span class="plate-title">Lámina 1.1 · Hipótesis del nicho acústico y estratificación espectral (0–12 kHz)</span>
+              <button class="btn no-print" id="btnOpenPlateModal" type="button" onclick="openPlateModal()">Ampliar y hacer zoom</button>
+            </div>
+            <div class="plate-scroll" onclick="openPlateModal()" title="Haz clic para ampliar y hacer zoom">
+              <svg id="nichePlateSvg" viewBox="0 0 920 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema comparativo del nicho acústico entre ecosistema íntegro y ecosistema intervenido">
+                <rect x="0" y="0" width="920" height="398" fill="#ffffff" />
+                <defs>
+                  <pattern id="noiseHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#b45309" stroke-width="2" opacity="0.28" />
+                  </pattern>
+                </defs>
+
+                <!-- PANEL A -->
+                <text x="64" y="28" font-family="Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">A. Ecosistema íntegro — Partición de nichos</text>
+                <rect x="64" y="42" width="382" height="236" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+
+                <!-- Guias horizontales y verticales Panel A -->
+                <line x1="64" y1="91" x2="446" y2="91" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="64" y1="131" x2="446" y2="131" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="64" y1="189" x2="446" y2="189" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="64" y1="229" x2="446" y2="229" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="64" y1="254" x2="446" y2="254" stroke="#cbd5e1" stroke-dasharray="3 3" />
+                <line x1="160" y1="42" x2="160" y2="278" stroke="#f1f5f9" />
+                <line x1="255" y1="42" x2="255" y2="278" stroke="#f1f5f9" />
+                <line x1="350" y1="42" x2="350" y2="278" stroke="#f1f5f9" />
+
+                <!-- Eje Y compartido (0-12 kHz exacto: y = 278 - f_khz * 19.66) -->
+                <text x="56" y="47" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">12 kHz</text>
+                <text x="56" y="95" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">9,5 kHz</text>
+                <text x="56" y="135" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">7,5 kHz</text>
+                <text x="56" y="193" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">4,5 kHz</text>
+                <text x="56" y="233" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">2,5 kHz</text>
+                <text x="56" y="258" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">1,2 kHz</text>
+                <text x="56" y="279" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="end" fill="#334155">0 kHz</text>
+
+                <!-- Geofonía base (0-1.2 kHz) -->
+                <rect x="66" y="255" width="378" height="22" fill="#94a3b8" opacity="0.45" />
+                <text x="74" y="270" font-family="Roboto, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Geofonía basal (viento, caudal hídrico &lt;1,2 kHz)</text>
+
+                <!-- Anfibios y aves de canto grave (1.2-2.5 kHz) -->
+                <rect x="78" y="232" width="42" height="17" rx="3" fill="#0369a1" opacity="0.9" />
+                <rect x="142" y="232" width="42" height="17" rx="3" fill="#0369a1" opacity="0.9" />
+                <rect x="206" y="232" width="42" height="17" rx="3" fill="#0369a1" opacity="0.9" />
+                <rect x="270" y="232" width="42" height="17" rx="3" fill="#0369a1" opacity="0.9" />
+                <rect x="334" y="232" width="42" height="17" rx="3" fill="#0369a1" opacity="0.9" />
+                <rect x="394" y="232" width="40" height="17" rx="3" fill="#0369a1" opacity="0.9" />
+                <text x="74" y="224" font-family="Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#f8fafc" stroke-width="4">Anfibios y aves graves (p. ej. Turca, 1,2–2,5 kHz)</text>
+
+                <!-- Aves paseriformes (2.5-7.5 kHz) -->
+                <path d="M 76 184 Q 98 152 120 178 T 158 164" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 176 168 Q 200 138 222 162 T 254 150" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 268 186 Q 294 156 318 180 T 356 166" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 366 168 Q 392 140 416 164 T 438 154" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+                <text x="74" y="138" font-family="Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#f8fafc" stroke-width="4">Aves paseriformes (Zorzal, Chincol, Chercán, 2,5–7,5 kHz)</text>
+
+                <!-- Solape cigarras 4-10 kHz nota sutil -->
+                <rect x="292" y="106" width="136" height="12" rx="2" fill="none" stroke="#7c3aed" stroke-dasharray="3 2" stroke-width="1.2" />
+                <text x="360" y="115" font-family="Roboto, sans-serif" font-size="9.5" text-anchor="middle" fill="#6d28d9">Cigarras (4–10 kHz)</text>
+
+                <!-- Insectos y alta freq lluvia/granizo (7.5-12 kHz) -->
+                <rect x="74" y="66" width="166" height="13" rx="2" fill="#7c3aed" opacity="0.78" />
+                <rect x="258" y="66" width="176" height="13" rx="2" fill="#7c3aed" opacity="0.78" />
+                <text x="74" y="58" font-family="Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#5b21b6" paint-order="stroke" stroke="#f8fafc" stroke-width="4">Ortópteros y lluvia fina/granizo (&gt;7,5 kHz)</text>
+
+                <text x="255" y="297" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle" fill="#475569">Tiempo de grabación →</text>
+                <rect x="108" y="306" width="294" height="24" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1" />
+                <text x="255" y="322" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0f766e">Partición espectral estable · NDSI &gt; 0</text>
+
+                <!-- PANEL B -->
+                <text x="506" y="28" font-family="Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">B. Hábitat intervenido — Enmascaramiento</text>
+                <rect x="506" y="42" width="382" height="236" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" />
+
+                <line x1="506" y1="91" x2="888" y2="91" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="506" y1="131" x2="888" y2="131" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="506" y1="189" x2="888" y2="189" stroke="#e2e8f0" stroke-dasharray="4 3" />
+                <line x1="506" y1="229" x2="888" y2="229" stroke="#e2e8f0" stroke-dasharray="4 3" />
+
+                <!-- Banda densa de antropofonía (0-3.2 kHz) -->
+                <rect x="508" y="196" width="378" height="80" fill="#b45309" opacity="0.2" />
+                <rect x="508" y="196" width="378" height="80" fill="url(#noiseHatch)" />
+                <rect x="508" y="226" width="378" height="50" fill="#b45309" opacity="0.3" />
+                <text x="520" y="218" font-family="Roboto, sans-serif" font-size="12" font-weight="700" fill="#7c2d12" paint-order="stroke" stroke="#ffffff" stroke-width="4">Antropofonía continua (tránsito, motores)</text>
+                <text x="520" y="246" font-family="Roboto, sans-serif" font-size="11" font-weight="600" fill="#7c2d12" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">Satura 0–2,5 kHz y enmascara anfibios y aves graves</text>
+
+                <!-- Vocalizaciones aisladas y vacíos -->
+                <path d="M 552 152 Q 570 138 588 154" fill="none" stroke="#0f766e" stroke-width="3" opacity="0.78" stroke-linecap="round" />
+                <path d="M 768 144 Q 786 130 804 146" fill="none" stroke="#0f766e" stroke-width="3" opacity="0.78" stroke-linecap="round" />
+                <text x="697" y="176" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle" fill="#475569" font-style="italic" paint-order="stroke" stroke="#f8fafc" stroke-width="4">Vacíos espectrales y desplazamiento de cantos</text>
+
+                <!-- Insectos fragmentados -->
+                <rect x="536" y="68" width="52" height="10" rx="2" fill="#7c3aed" opacity="0.45" />
+                <rect x="752" y="68" width="60" height="10" rx="2" fill="#7c3aed" opacity="0.45" />
+                <text x="536" y="58" font-family="Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#475569">Actividad en banda alta fragmentada</text>
+
+                <text x="697" y="297" font-family="Roboto, sans-serif" font-size="11.5" text-anchor="middle" fill="#475569">Tiempo de grabación →</text>
+                <rect x="546" y="306" width="302" height="24" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1" />
+                <text x="697" y="322" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#9a3412">Pérdida de nichos biológicos · NDSI &lt; 0</text>
+
+                <!-- Leyenda inferior integrada -->
+                <line x1="64" y1="346" x2="888" y2="346" stroke="#e2e8f0" />
+                <rect x="64" y="362" width="13" height="12" rx="2" fill="#94a3b8" />
+                <text x="82" y="372" font-family="Roboto, sans-serif" font-size="11" fill="#334155">Geofonía (&lt;1,2 kHz)</text>
+                <rect x="202" y="362" width="13" height="12" rx="2" fill="#0369a1" />
+                <text x="220" y="372" font-family="Roboto, sans-serif" font-size="11" fill="#334155">Anfibios/aves graves</text>
+                <rect x="348" y="362" width="13" height="12" rx="2" fill="#0f766e" />
+                <text x="366" y="372" font-family="Roboto, sans-serif" font-size="11" fill="#334155">Paseriformes (2,5–7,5)</text>
+                <rect x="504" y="362" width="13" height="12" rx="2" fill="#7c3aed" opacity="0.82" />
+                <text x="522" y="372" font-family="Roboto, sans-serif" font-size="11" fill="#334155">Insectos / lluvia fina</text>
+                <rect x="664" y="362" width="13" height="12" rx="2" fill="#b45309" opacity="0.6" />
+                <text x="682" y="372" font-family="Roboto, sans-serif" font-size="11" fill="#334155">Antropofonía urbana</text>
+              </svg>
+            </div>
+            <figcaption>
+              <strong>Lámina 1.1.</strong> Comparación tiempo–frecuencia (0–12 kHz) de la hipótesis del nicho acústico: estratificación biológica y geofónica ordenada en un ecosistema íntegro (A) frente a enmascaramiento por ruido antrópico de baja frecuencia (B). Esta misma escala de bandas y colores vertebra la Estación de Espectro Acústico Real de la Sección 2. Adaptado de Krause (1993) y Pijanowski et al. (2011).
+            </figcaption>
+          </figure>
+          <p>
+            Incluso más allá del monitoreo pasivo, experimentos marinos demostraron que devolver la voz a un ecosistema degradado acelera su recuperación: al reproducir sonidos de arrecifes sanos mediante altavoces sobre coral muerto, se logró duplicar la llegada de peces juveniles y aumentar en 50% la riqueza de especies (<a class="cite-link" href="#ref-gordon2019" onclick="irARef('ref-gordon2019')">Gordon et al., 2019</a>). En Chile ya existen referentes notables de investigación bioacústica en humedales de Valdivia (<a class="cite-link" href="#ref-otondo2021" onclick="irARef('ref-otondo2021')">Otondo et al., 2021</a>), parques nacionales (<a class="cite-link" href="#ref-conaf2024" onclick="irARef('ref-conaf2024')">CONAF &amp; UCM, 2024</a>), bosques andinos (<a class="cite-link" href="#ref-fma2024" onclick="irARef('ref-fma2024')">Fundación Mar Adentro, 2024</a>), estudios de ruido urbano (<a class="cite-link" href="#ref-chucaolab2024" onclick="irARef('ref-chucaolab2024')">ChucaoLab, 2024</a>) y archivos sonoros abiertos (<a class="cite-link" href="#ref-museo2024" onclick="irARef('ref-museo2024')">Museo Bioacústico, 2024</a>; <a class="cite-link" href="#ref-audiomapa2024" onclick="irARef('ref-audiomapa2024')">Audiomapa, 2024</a>).
+          </p>
+          <p>
+            La creación del <strong>SBAP</strong> mediante la <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600 (2023)</a> abre la oportunidad de incorporar métricas acústicas dentro del monitoreo oficial de biodiversidad. Este observatorio reúne toda la data pública georreferenciada de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF (2026)</a> e <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist (2026)</a>, homologada con <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> y el <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a>.
+          </p>
+
+          <h3>1.2. Cifras maestras del inventario nacional</h3>
+          <p>
+            Los seis indicadores siguientes resumen la magnitud efectiva del inventario depurado tras la eliminación de registros duplicados. La distinción entre formatos resulta determinante para el análisis espectral: los archivos WAV preservan la onda acústica sin pérdida, en tanto que los formatos MP3 y M4A aplican compresión perceptiva que atenúa bandas de frecuencia utilizadas en el cálculo de índices ecoacústicos.
+          </p>
+
+          <div class="kpi-grid" id="kpiGridSec1"></div>
+
+          <div class="callout">
+            <strong>Diagnóstico nacional sintético:</strong> El crecimiento exponencial de registros desde 2018 responde a la masificación de grabaciones móviles en plataformas ciudadanas y a la exportación hacia GBIF (<a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto, 2026</a>; <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist, 2026</a>). Del total nacional, <strong>2.345 registros (24,7%)</strong> conservan formato WAV sin pérdida apto para análisis espectral, y la Región Metropolitana concentra el <strong>27,9%</strong> del país (2.641 audios). No obstante, el cruce territorial evidencia que solo <strong>91 (37,0%)</strong> de las <strong>246 unidades</strong> del Sistema Nacional de Áreas Protegidas (SINAP) poseen al menos un registro bioacústico, mientras <strong>155 áreas protegidas</strong> permanecen en silencio de datos y la cobertura está fuertemente sesgada hacia la clase Aves (62,7% del total).
+          </div>
+
+          <h3>1.3. Evolución temporal y distribución regional</h3>
+          <p>
+            Las figuras muestran la evolución temporal y distribución regional de los registros en Chile. En la serie temporal se aprecia que las grabaciones anteriores a 2015 correspondían casi exclusivamente a archivos MP3 aportados en Xeno-canto, mientras desde 2020 aumenta el registro móvil en WAV y M4A. La distribución regional evidencia la concentración en la zona central y sur lacustre.
+          </p>
+
+          <div class="chart-grid">
+            <div>
+              <div class="fig-caption"><strong>Figura 1.1.</strong> Serie temporal de registros sonoros en Chile por formato (1987–2026).</div>
+              <div class="chart-box" id="chartTemporalCl"></div>
+            </div>
+            <div>
+              <div class="fig-caption"><strong>Figura 1.2.</strong> Distribución regional de audios georreferenciados en Chile (total vs. WAV).</div>
+              <div class="chart-box" id="chartRegionalCl"></div>
+            </div>
+          </div>
+
+          <h3>1.4. Caracterización taxonómica y separación de paisajes sonoros (Tabla 1.1)</h3>
+          <p>
+            Al revisar los grupos biológicos presentes, se comprueba un sesgo marcado hacia las aves: <strong>5.943 grabaciones</strong> pertenecen explícitamente a la clase <code>Aves</code> (y buena parte de las 3.081 observaciones aún sin clase asignada en iNaturalist corresponden también a aves pendientes de validación). En cambio, grupos sensibles a cambios hídricos y microclimáticos como <strong>anfibios</strong> (339 registros), <strong>mamíferos</strong> (60) e <strong>insectos</strong> (52) están fuertemente subrepresentados. Adicionalmente, la auditoría ornitológica identificó <strong>157 registros ambientales</strong> ya contenidos en el catálogo nacional bajo la categoría genérica <code>Animalia</code> o <em>Xeno-canto Soundscapes</em> (<strong>45 en la RMS</strong> —27 de <em>Xeno-canto Soundscapes</em> y 18 registros sin taxón inferior— frente a 63 de <em>Xeno-canto Soundscapes</em> a nivel nacional), los cuales se integran analíticamente con 23 grabaciones externas curadas de lluvia, viento, esteros y oleaje desde iNaturalist Chile (3 en RMS) para conformar el módulo específico de <strong>180 eventos de geofonía y paisajes sonoros</strong> (48 en la RMS).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Clase biológica</th>
+                  <th>Audios CL</th>
+                  <th>% CL</th>
+                  <th>WAV CL</th>
+                  <th>M4A CL</th>
+                  <th>MP3 CL</th>
+                  <th>Códigos COL</th>
+                  <th>IDEspecie SBAP</th>
+                  <th>Audios RMS</th>
+                </tr>
+              </thead>
+              <tbody id="tblTaxonomiaBody"></tbody>
+            </table>
+          </div>
+
+          <h3>1.5. Desglose territorial por región y brecha SINAP (Tabla 1.2)</h3>
+          <p>
+            La Tabla 1.2 sintetiza la distribución regional del inventario nacional. Tres regiones (Metropolitana, Los Lagos y Valparaíso) concentran el <strong>50,7%</strong> de los registros acústicos chilenos. Sin embargo, el volumen agregado regional oculta disparidades críticas de representatividad espacial: en diversas regiones la captura proviene predominantemente de entornos urbanos o vialidad exterior al <code>SINAP</code>. Destacan los casos de <strong>Ñuble</strong> (145 registros, <strong>0 dentro de SINAP</strong>) y <strong>O'Higgins</strong> (185 registros, solo 4 en SINAP), lo que evidencia la urgencia de articular monitoreo acústico pasivo al interior de las áreas protegidas del Estado.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Región</th>
+                  <th>Total audios</th>
+                  <th>WAV</th>
+                  <th>% WAV</th>
+                  <th>M4A</th>
+                  <th>MP3</th>
+                  <th>En SINAP</th>
+                  <th>Códigos COL</th>
+                  <th>IDEspecie SBAP</th>
+                </tr>
+              </thead>
+              <tbody id="tblRegionesBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="chap-footer">
+          <span></span>
+          <button class="btn" onclick="irACapitulo('sec2')" type="button">Siguiente: 2. Mapa interactivo y escucha</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 2: MAPA Y AUDIO -->
+      <section class="chapter" id="sec2">
+        <article class="card">
+          <div class="sec-kicker">Sección 2</div>
+          <h2>Mapa sonoro interactivo y estación de escucha (Piloto RMS)</h2>
+          <div class="prose">
+            <p>
+              Este módulo cartográfico permite explorar y auditar los <strong>2.641 registros sonoros</strong> de la Región Metropolitana de Santiago sobre la base territorial oficial —límites comunales, áreas protegidas del <strong>SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>) y los 26 <strong>Cerros Isla</strong> metropolitanos—, e incorporar además la capa de <strong>180 paisajes sonoros y geofonía</strong> de Chile y la cuenca RMS. Utilice el carrusel territorial para recorrer hábitats representativos o seleccione cualquier punto en el mapa para escuchar el audio, inspeccionar su espectro real y contrastar su fotografía y vista satelital.
+            </p>
+          </div>
+
+          <section class="carousel-section" aria-label="Recorrido geográfico visual y sonoro">
+            <div class="carousel-head">
+              <div>
+                <div style="font-size:0.86rem; font-weight:700; color:#003865;">Recorrido geográfico · Biofonía y geofonía por ecosistemas</div>
+                <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT precalculado (0–12 kHz) y audio directo.</div>
+              </div>
+              <div class="carousel-nav no-print">
+                <button type="button" onclick="scrollCarousel(-1)" aria-label="Tarjeta anterior">‹</button>
+                <button type="button" onclick="scrollCarousel(1)" aria-label="Tarjeta siguiente">›</button>
+              </div>
+            </div>
+            <div class="carousel-track" id="geoCarouselTrack"></div>
+          </section>
+
+          <div class="spec-station" id="specStationWrap" aria-label="Estación de espectro acústico real">
+            <div class="spec-header">
+              <div>
+                <strong style="color:#f8fafc;">Estación de espectro acústico STFT (0–12 kHz · precalculado)</strong>
+                <span id="specActiveRecordLbl" style="margin-left:0.45rem; font-size:0.72rem; color:#e2e8f0; font-weight:600;">—</span>
+                <span id="specProvenanceBadge" style="margin-left:0.45rem; font-size:0.68rem; color:#93c5fd;">—</span>
+                <div style="font-size:0.69rem; color:#cbd5e1; margin-top:0.15rem;">Matrices STFT reales calculadas fuera de línea ($24\text{ kHz}$, Hann $1024$, solapamiento $50\%$, $\le 20\text{ s}$) para evitar bloqueos CORS sobre flujos externos; para análisis FFT en vivo de audio propio utilice la Sección 6.2.</div>
+              </div>
+              <div class="spec-mode-group no-print">
+                <button class="spec-mode-btn" id="specQuickPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
+                <button class="spec-mode-btn" type="button" onclick="playNextFiltered()">Siguiente ▶</button>
+                <button class="spec-mode-btn active" type="button" data-specmode="bandas" onclick="setSpecMode('bandas')">Colores por nicho</button>
+                <button class="spec-mode-btn" type="button" data-specmode="db" onclick="setSpecMode('db')">Mapa espectral (dB)</button>
+              </div>
+            </div>
+            <div class="spec-grid-outer">
+              <div class="spec-y-axis" aria-hidden="true">
+                <span class="spec-y-tick" style="top:4%;">12 kHz</span>
+                <span class="spec-y-tick" style="top:37.5%;">7,5 kHz</span>
+                <span class="spec-y-tick" style="top:79.2%;">2,5 kHz</span>
+                <span class="spec-y-tick" style="top:90%;">1,2 kHz</span>
+                <span class="spec-y-tick" style="top:97%;">0 kHz</span>
+              </div>
+              <div class="spec-canvas-col">
+                <div class="spec-canvas-wrap">
+                  <canvas id="specCanvas" width="720" height="192"></canvas>
+                </div>
+                <div class="spec-time-axis" id="specTimeAxis">
+                  <span>0 s</span>
+                  <span>Mitad de ventana</span>
+                  <span>20 s</span>
+                </div>
+              </div>
+            </div>
+            <div class="spec-hover-readout">
+              <span id="specHoverText">Toque o deslice sobre el espectrograma para leer tiempo, frecuencia y banda ecológica.</span>
+              <span id="specMetricsText">Pico: — Hz · Centroide: — Hz</span>
+            </div>
+            <div class="spec-bands" id="specBandsContainer"></div>
+          </div>
+
+          <section class="map-section-block" id="mapWorkspaceBlock" aria-label="Mapa georreferenciado de la Región Metropolitana y Chile">
+            <div class="map-section-head">
+              <h3>Mapa territorial georreferenciado, filtros y listado de registros</h3>
+              <span style="font-size:0.76rem; color:#475569;">Filtre por componente, formato, SINAP o comuna y seleccione cualquier marcador para escuchar y actualizar el espectro.</span>
+            </div>
+
+            <div class="map-toolbar">
+              <div class="map-toolbar-top">
+                <input class="quick-search" id="fltQuery" type="text" placeholder="Buscar especie (científico o común), geofonía, localidad, comuna o IDEspecie..." oninput="applyMapFilters()" aria-label="Buscar en mapa sonoro" />
+                <button class="link-quiet no-print" type="button" onclick="resetMapFilters()">Restablecer filtros</button>
+              </div>
+
+              <div class="filter-bar">
+                <label>Capa / Componente
+                  <select id="fltComponent" onchange="applyMapFilters()">
+                    <option value="ALL_RMS">Todo el piloto RMS (2.641)</option>
+                    <option value="BIO_RMS">Solo biofonía faunística RMS</option>
+                    <option value="GEOPHONY_CL">Geofonía y paisajes sonoros Chile + RMS (180)</option>
+                    <option value="ENDEMIC_RMS">Aves y fauna endémica de Chile (RMS)</option>
+                    <option value="INTRODUCED_RMS">Especies introducidas / invasoras (RMS)</option>
+                  </select>
+                </label>
+                <label>Formato de audio
+                  <select id="fltFormat" onchange="applyMapFilters()">
+                    <option value="ALL">Todos (2.641)</option>
+                    <option value="wav">WAV sin pérdida (830)</option>
+                    <option value="m4a">M4A / MP4 (528)</option>
+                    <option value="mp3">MP3 (1.283)</option>
+                  </select>
+                </label>
+                <label>Área protegida SINAP (SBAP)
+                  <select id="fltSinap" onchange="applyMapFilters()">
+                    <option value="ALL">Todas (dentro y fuera)</option>
+                    <option value="ONLY_SINAP">Solo dentro de SINAP (248)</option>
+                    <option value="OUT_SINAP">Fuera de SINAP (2.393)</option>
+                  </select>
+                </label>
+                <label>Comuna RMS
+                  <select id="fltComuna" onchange="applyMapFilters()">
+                    <option value="ALL">Todas las comunas</option>
+                  </select>
+                </label>
+                <label>Cobertura fotográfica
+                  <select id="fltPhoto" onchange="applyMapFilters()">
+                    <option value="ALL">Con y sin foto</option>
+                    <option value="ONLY_PHOTO">Solo foto de campo (392)</option>
+                    <option value="HAS_ANY_IMG">Con foto de campo o referencial</option>
+                  </select>
+                </label>
+                <label>Año mínimo
+                  <select id="fltYearMin" onchange="applyMapFilters()">
+                    <option value="1999">Desde 1999</option>
+                    <option value="2018">Desde 2018</option>
+                    <option value="2022">Desde 2022</option>
+                    <option value="2025">2025–2026</option>
+                  </select>
+                </label>
+                <label>Disponibilidad de audio
+                  <select id="fltAudioHost" onchange="applyMapFilters()">
+                    <option value="ALL">Todas las fuentes (2.641)</option>
+                    <option value="DIRECT">Reproducción directa rápida (1.574 · iNaturalist)</option>
+                    <option value="XC_EXT">Solo Xeno-canto (1.067 · enlace externo ↗)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="map-stage-shell" id="mapStageShell">
+              <div class="map-quick-bar no-print" id="mapQuickControls" aria-label="Controles de mapa base, coberturas y pantalla completa">
+                <div class="map-quick-group">
+                  <label class="base-sel-lbl">Mapa base
+                    <select id="mapBasemapSelect" onchange="setMapBasemap(this.value)" aria-label="Seleccionar mapa base">
+                      <option value="gray">Esri Gris claro</option>
+                      <option value="street">Esri Calles</option>
+                      <option value="topo">Esri Topográfico</option>
+                      <option value="sat">Esri Satélite</option>
+                    </select>
+                  </label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos sonoros</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> Áreas SINAP</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas RMS</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrCerros" checked onchange="toggleMapOverlay('cerros', this.checked)" /> Cerros Isla</label>
+                </div>
+                <div class="map-quick-group">
+                  <button class="btn" id="btnToggleLegend" type="button" onclick="toggleMapLegend()">Ocultar simbología</button>
+                  <button class="btn btn-dark" id="btnMapFullscreen" type="button" onclick="toggleMapFullscreen()">⛶ Ampliar mapa</button>
+                </div>
+              </div>
+
+              <div class="fs-mini-bar no-print" id="fsMiniAudioBar">
+                <div>
+                  <strong id="fsMiniTitle">Seleccione un punto en el mapa</strong>
+                  <span id="fsMiniSub" style="color:#475569; margin-left:0.4rem;"></span>
+                </div>
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                  <button class="btn" id="fsPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
+                  <button class="btn" type="button" onclick="playNextFiltered()">Siguiente ▶</button>
+                  <button class="btn btn-dark" type="button" onclick="toggleMapFullscreen()">✕ Salir pantalla completa</button>
+                </div>
+              </div>
+
+              <div class="map-workspace">
+                <div id="bioMap" aria-label="Mapa interactivo de eventos sonoros en la Región Metropolitana"></div>
+
+                <aside class="audio-panel" aria-label="Estación de escucha bioacústica">
+                  <div class="audio-card" id="audioDetailCard">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                      <div id="selTitle" style="font-size:1.03rem; font-weight:700; color:#0f172a;">Seleccione un punto del mapa</div>
+                      <span id="selOriginBadge"></span>
+                    </div>
+                    <div id="selSciSubtitle" style="font-size:0.78rem; color:#334155; font-style:italic; margin-top:0.12rem;"></div>
+                    <div id="selCodes" class="meta-codes"></div>
+                    <div id="selMeta" style="font-size:0.77rem; color:#475569; line-height:1.42;"></div>
+
+                    <div class="colocated-bar" id="colocatedBar">
+                      <div id="colocatedCountLabel" style="font-weight:700;"></div>
+                      <div class="colocated-controls">
+                        <button class="btn" type="button" onclick="cycleColocated(-1)" aria-label="Sonido anterior en este punto">‹</button>
+                        <select id="colocatedSelect" onchange="selectEvent(parseInt(this.value, 10), false, true)" aria-label="Elegir grabación en este punto"></select>
+                        <button class="btn" type="button" onclick="cycleColocated(1)" aria-label="Sonido siguiente en este punto">›</button>
+                      </div>
+                    </div>
+
+                    <div style="margin-top:0.6rem;">
+                      <audio id="audioPlayer" controls preload="auto" style="width:100%; height:38px;"></audio>
+                    </div>
+                    <div id="audioStatus" style="font-size:0.72rem; color:#475569; margin-top:0.25rem; font-weight:500;">
+                      Listo para reproducción.
+                    </div>
+                    <div style="margin-top:0.55rem; display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
+                      <button class="btn" type="button" onclick="playNextFiltered()">Siguiente registro</button>
+                      <a class="link-quiet" id="audioDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
+                      <a class="link-quiet" id="selSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
+                    </div>
+                  </div>
+
+                  <div class="audio-list-wrap">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem; font-size:0.75rem; color:#334155;">
+                      <strong>Registros filtrados (<span id="filteredCount">0</span>)</strong>
+                      <span id="filteredSubsetNote"></span>
+                    </div>
+                    <div class="audio-list" id="audioList"></div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="map-legend" id="mapLegendBox" aria-label="Leyenda del mapa">
+                <span><span class="dot" style="background:#0f766e;"></span>WAV (830)</span>
+                <span><span class="dot" style="background:#003865;"></span>M4A (528)</span>
+                <span><span class="dot" style="background:#d97706;"></span>MP3 (1.283)</span>
+                <span><span class="dot" style="background:#1d4ed8;"></span>Geofonía / Lluvia / Viento</span>
+                <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>Áreas SINAP</span>
+                <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla</span>
+                <span><span class="dot" style="background:#e0f2fe; border:2px solid #0284c7;"></span>Punto múltiple (toca para ver lista)</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="place-visual-section">
+            <h3 style="margin-top:0;">Contexto de terreno y emplazamiento</h3>
+            <p style="font-size:0.86rem; color:#475569; max-width:78ch;">
+              Evidencia visual del registro seleccionado, referencia territorial del sitio y vista satelital exacta.
+            </p>
+            <div class="place-visual-grid">
+              <div class="visual-card">
+                <h4>A. Fotografía de la observación / hábitat</h4>
+                <div id="obsPhotoWrap" style="font-size:0.82rem; color:#475569;">Selecciona un registro para ver su fotografía asociada.</div>
+              </div>
+              <div class="visual-card">
+                <h4>B. Referencia del lugar (Área SINAP / Cerro Isla)</h4>
+                <div id="placeRefWrap" style="font-size:0.82rem; color:#475569;">Selecciona un registro para ver la referencia territorial del sitio.</div>
+              </div>
+              <div class="visual-card">
+                <h4>C. Vista satelital exacta (zoom 16)</h4>
+                <div id="miniSatMap" aria-label="Vista satelital Esri en coordenadas exactas"></div>
+                <div id="satActions" style="margin-top:0.55rem; display:flex; gap:0.45rem; flex-wrap:wrap;"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec1')" type="button">Anterior: 1. Diagnóstico nacional</button>
+          <button class="btn" onclick="irACapitulo('sec3')" type="button">Siguiente: 3. Calidad de datos y SBAP</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 3 -->
+      <section class="chapter" id="sec3">
+        <article class="card prose">
+          <div class="sec-kicker">Sección 3</div>
+          <h2>Auditoría de calidad de datos, licencias y catálogo SBAP</h2>
+          <p>
+            Al integrar repositorios heterogéneos de biodiversidad, un mismo registro puede figurar duplicado entre plataformas cuando una observación ciudadana se exporta hacia agregadores globales. De no depurarse esa redundancia, los indicadores de riqueza y densidad territorial quedan sobreestimados. El procedimiento determinista de consolidación parsea el identificador numérico de <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist (2026)</a> desde los campos <code>occurrenceID</code> y <code>references</code> en las ocurrencias de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF (2026)</a> antes de consultar la API directa de iNaturalist Chile, removiendo exactamente <strong>2.122 registros duplicados</strong> y conservando <strong>6.486</strong> registros vía GBIF más <strong>2.992</strong> exclusivos de iNaturalist (<strong>9.478 registros nacionales</strong>). El protocolo completo, sus reglas de cruce y los resúmenes de auditoría se publican en el repositorio para verificación independiente.
+          </p>
+
+          <h3>3.1. Composición por conjunto de datos origen (Tabla 3.1)</h3>
+          <p>
+            La Tabla 3.1 desagrega la contribución de cada fuente. <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> concentra 4.098 registros en total: 4.021 audios en su colección ornitológica histórica (con 75,5% en formato MP3), 63 paisajes sonoros ambientales completos y 14 registros de anuros, ortópteros y quirópteros (75,2% en MP3 al considerar todas las colecciones). En contraste, iNaturalist aporta capturas contemporáneas con mayor proporción de archivos WAV sin pérdida (1.329 registros WAV al sumar las ocurrencias indexadas en GBIF y las recuperadas directamente desde su interfaz de consulta).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fuente</th>
+                  <th>Conjunto de datos (Dataset)</th>
+                  <th>Total CL</th>
+                  <th>WAV CL</th>
+                  <th>M4A CL</th>
+                  <th>MP3 CL</th>
+                  <th>Total RMS</th>
+                </tr>
+              </thead>
+              <tbody id="tblDatasetsBody"></tbody>
+            </table>
+          </div>
+
+          <h3>3.2. Precisión temporal, incertidumbre espacial y licencias (Tabla 3.2)</h3>
+          <p>
+            La calibración rigurosa de modelos ecoacústicos requiere caracterizar la precisión temporal y posicional de cada observación. A escala nacional, el <strong>53,0%</strong> de los registros (y el <strong>56,6%</strong> en la RMS) declara hora exacta de grabación; el porcentaje restante consigna únicamente fecha calendario, por lo que queda excluido de análisis de actividad circadiana. En la componente espacial, la mediana de incertidumbre declarada alcanza <strong>20,0 m</strong> para Chile y <strong>67,0 m</strong> para la RMS. Asimismo, la auditoría geométrica detectó 11 registros históricos declarados en «Putre, CH» cuya longitud en origen (-65,58°) cae fuera del polígono administrativo nacional (excluidos correctamente de la asignación regional) y 23 grabaciones compartidas entre pares de observaciones multi-especie.
+          </p>
+          <p>
+            Respecto de las condiciones de licenciamiento, la Tabla 3.2 indica que más del 82% de los archivos se distribuye bajo licencias Creative Commons no comerciales (<code>CC BY-NC</code>, <code>CC BY-NC-SA</code>, <code>CC BY-NC-ND</code>). Este marco habilita la investigación científica, la docencia y el entrenamiento de modelos académicos, restringiendo la redistribución o explotación comercial directa de grabaciones de terceros sin autorización de sus autores.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Licencia / Régimen de uso</th>
+                  <th>Registros CL</th>
+                  <th>% CL</th>
+                  <th>WAV CL</th>
+                  <th>Uso habilitado en investigación aplicada</th>
+                </tr>
+              </thead>
+              <tbody id="tblLicenciasBody"></tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Estándar de homologación taxonómica y alcance técnico de formatos WAV:</strong> Cada taxón fue enlazado por doble vía al código identificador de <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> (97,42% de cobertura) y a la columna oficial <code>IDEspecie</code> del registro oficial de especies del <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a> (85,16% de cobertura). La verificación técnica sobre la RMS confirmó <strong>0 URLs nulas</strong> (1.574 alojadas en iNaturalist y 1.067 en Xeno-canto), comprobando encabezados LPCM <code>RIFF/WAVE</code> (44,1 kHz / 16-bit en iNaturalist; 48–96 kHz / 24-bit en Xeno-canto), <code>MP3</code> y <code>M4A</code>, además de <strong>392 eventos sonoros con fotografía de campo</strong> asociada (correspondientes a 375 observaciones únicas). No obstante, conservar formato <code>WAV</code> sin compresión garantiza fidelidad frente al recorte psicoacústico de <code>MP3/M4A</code>, <strong>pero no implica calibración acústica de micrófono</strong> ni nivel absoluto de presión sonora ($\text{dB SPL}$), dado que los dispositivos ciudadanos pueden aplicar ganancia automática (AGC) sin curva de respuesta conocida; las mediciones intersitio calibradas corresponden al protocolo autónomo de la Sección 6. Para los registros sin fotografía in situ (especialmente los 1.067 de Xeno-canto), el enriquecimiento vía iNaturalist Taxa aporta fotografía referencial de la especie en el <strong>98,3%</strong> de la RMS, nombre común en español en el <strong>95,4%</strong> y estatus biogeográfico (181 endémicos, 1.684 nativos y 208 introducidos). Asimismo, se documenta la sinonimia de transición taxonómica entre <em>Troglodytes aedon</em> (49 registros), <em>Troglodytes musculus</em> (47) y la subespecie <em>Troglodytes aedon musculus</em> (48) —144 registros en conjunto para el chercán común en la RMS—, evitando conteos artificialmente inflados al interpretar riqueza de especies.
+          </div>
+
+          <h3>3.3. Catálogo maestro homologado SBAP (IDEspecie) × Catalogue of Life × GBIF (Tabla 3.3)</h3>
+          <p>
+            El buscador siguiente permite consultar las especies registradas en Chile por nombre científico, nombre común en español, origen biogeográfico o llaves de interoperabilidad (por ejemplo, el zorzal común <em>Turdus falcklandii</em> corresponde a <code>IDEspecie 5006</code> en el SBAP, código <code>7CZ7W</code> en Catalogue of Life y <code>2490775</code> en GBIF).
+          </p>
+          <div style="margin:0.75rem 0; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+            <input id="spSearch" type="text" placeholder="Filtrar por nombre científico o común, IDEspecie, código COL o familia..." oninput="renderSpeciesTable()" style="padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.45rem; width:100%; max-width:360px; min-width:0; font-size:0.84rem;" />
+            <select id="spOrigin" onchange="renderSpeciesTable()" style="padding:0.45rem 0.65rem; border:1px solid #cbd5e1; border-radius:0.45rem; font-size:0.82rem; background:#ffffff;">
+              <option value="ALL">Todos los orígenes</option>
+              <option value="Endémica">Solo endémicas</option>
+              <option value="Nativa">Solo nativas</option>
+              <option value="Introducida">Solo introducidas</option>
+            </select>
+            <span id="spCountLabel" style="font-size:0.8rem; color:#475569;"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>IDEspecie (SBAP)</th>
+                  <th>Código COL</th>
+                  <th>Código GBIF</th>
+                  <th>Especie canónica</th>
+                  <th>Nombre común</th>
+                  <th>Origen</th>
+                  <th>Familia</th>
+                  <th>Audios CL</th>
+                  <th>WAV CL</th>
+                  <th>Audios RMS</th>
+                  <th>WAV RMS</th>
+                  <th>Periodo</th>
+                </tr>
+              </thead>
+              <tbody id="speciesTbody"></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec2')" type="button">Anterior: 2. Mapa y escucha</button>
+          <button class="btn" onclick="irACapitulo('sec4')" type="button">Siguiente: 4. Formulación matemática</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 4 -->
+      <section class="chapter" id="sec4">
+        <article class="card prose">
+          <div class="sec-kicker">Sección 4</div>
+          <h2>Algoritmo de captura, formulación matemática e invariantes ecoacústicos</h2>
+          <p>
+            Para transformar grabaciones de campo en métricas comparables entre sitios y temporadas, la ecoacústica calcula descriptores matemáticos sobre el espectrograma. Es indispensable separar tres planos metodológicos: (i) la visualización exploratoria STFT en archivos ciudadanos ya grabados, (ii) el cálculo cuantitativo de índices físicos —que requiere <code>WAV</code> sin compresión, micrófonos con respuesta conocida, control de ganancia fija y calibración de nivel ($\text{dB SPL}$)—, y (iii) los modelos estadísticos de presencia taxonómica, que pueden incorporar registros comprimidos verificados. Asimismo, los índices clásicos presentados abajo constituyen la <strong>especificación operacional para análisis cuantitativo y monitoreo pasivo</strong>, no valores atribuidos de manera indiscriminada a grabaciones ciudadanas heterogéneas.
+          </p>
+
+          <div class="eq-box">
+            <div class="eq-title">1. Criterio de Nyquist, transformada de Fourier de tiempo corto (STFT) y parámetros del visor</div>
+            <p class="eq-plain">Para reconstruir fielmente una señal acústica de frecuencia máxima $f_{\max}$ sin solapamiento espectral (<em>aliasing</em>), la frecuencia de muestreo debe satisfacer $f_s \ge 2 f_{\max}$. En la estación precalculada de este observatorio se remuestrea cada audio a $f_s = 24\text{ kHz}$ ($f_{\max} = 12\text{ kHz}$), aplicando ventana de Hann de longitud $N_{\text{FFT}} = 1024$ muestras con salto $H = 512$ ($50\%$ de solapamiento, $\le 20\text{ s}$), lo que entrega resolución espectral $\Delta f = 23{,}44\text{ Hz}$ y temporal $\Delta t = 21{,}33\text{ ms}$:</p>
+            $$f_s \ge 2\,f_{\max}, \qquad X(m, k) = \sum_{n=0}^{N_{\text{FFT}}-1} x[n + mH]\,w[n]\,e^{-j\frac{2\pi k n}{N_{\text{FFT}}}}, \qquad \Delta f = \frac{f_s}{N_{\text{FFT}}}, \quad \Delta t = \frac{H}{f_s}$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Para aves, anfibios e insectos audibles en Chile bastan $f_s \in [24, 48]\text{ kHz}$; el monitoreo de ecolocalización ultrasónica de quirópteros exige $f_s \ge 192\text{ kHz}$ (<a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al., 2011</a>; <a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).</p>
+          </div>
+
+          <div class="eq-box">
+            <div class="eq-title">2. Índice de Diferencia Sonora Normalizada (NDSI)</div>
+            <p class="eq-plain">Cuantifica el balance relativo de densidad espectral de potencia lineal $S(f)$ (W/Hz o potencia $\lvert X \rvert^2$ promediada por Welch, nunca en $\text{dB}$ logarítmicos negativos) entre la banda biofónica canónica $[2, 11]\text{ kHz}$ y la banda antropofónica $[1, 2]\text{ kHz}$:</p>
+            $$\text{NDSI} = \frac{B - A}{B + A} \in [-1, +1], \qquad A = \sum_{f_k \in [1, 2]\text{ kHz}} S(f_k)\,\Delta f, \quad B = \sum_{f_k \in [2, 11]\text{ kHz}} S(f_k)\,\Delta f$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Formulación canónica de <a class="cite-link" href="#ref-kasten2012" onclick="irARef('ref-kasten2012')">Kasten et al. (2012)</a>. En ecosistemas chilenos con viento fuerte o caudales torrenciales, parte de la geofonía ($&lt; 1{,}2\text{ kHz}$) invadirá $A$, y en vías urbanas chilenas el tráfico denso alcanza $2{,}5\text{ kHz}$; por ello la interpretación territorial del NDSI debe contrastarse siempre con la banda visual geofónica ($&lt; 1{,}2\text{ kHz}$) y la Tabla 4.1.</p>
+          </div>
+
+          <div class="eq-box">
+            <div class="eq-title">3. Índice de Complejidad Acústica (ACI)</div>
+            <p class="eq-plain">Evalúa la variabilidad temporal relativa de las intensidades espectrales lineales $I_{k,t} = \lvert X(t, k)\rvert^2 \ge 0$ (escala lineal, nunca $\text{dBFS}$) en ventanas temporales de agrupación $J$ (típicamente bloques de $5\text{ s}$ sobre intervalos $\Delta f \approx 23{,}4\text{ Hz}$ o $46{,}9\text{ Hz}$) para distinguir vocalizaciones biológicas moduladas frente a ruido estacionario:</p>
+            $$\text{ACI}_{k,j} = \frac{\sum_{t=1}^{n_j-1} \lvert I_{k,t+1} - I_{k,t} \rvert}{\sum_{t=1}^{n_j} I_{k,t}}, \qquad \text{ACI}_{\text{total}} = \sum_{j=1}^{M} \sum_{k=1}^{K} \text{ACI}_{k,j}$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Introducido por <a class="cite-link" href="#ref-pieretti2011" onclick="irARef('ref-pieretti2011')">Pieretti et al. (2011)</a>. Para comparar campañas intersitio deben mantenerse idénticos duración de grabación, $N_{\text{FFT}}$, $n_j$ y paso temporal $J$.</p>
+          </div>
+
+          <div class="eq-box">
+            <div class="eq-title">4. Índice Bioacústico (BIO) y Diversidad Acústica (ADI)</div>
+            <p class="eq-plain">BIO calcula el área bajo la curva del espectro medio en decibelios ($\bar{S}_{\text{dB}}(f)$) por sobre su nivel base mínimo $S_{\min} = \min_{f \in [2,8]\text{ kHz}} \bar{S}_{\text{dB}}(f)$ en $\text{dB}\cdot\text{kHz}$ (banda aviar $2\text{–}8\text{ kHz}$), mientras ADI calcula la entropía de Shannon sobre $B = 10$ bandas discretas de $1\text{ kHz}$ ($0\text{–}10\text{ kHz}$), donde $p_b$ es la proporción de celdas STFT en la banda $b$ que supera un umbral de amplitud definido (usualmente $\theta = -50\text{ dBFS}$):</p>
+            $$\text{BIO} = \sum_{f_k \in [2, 8]\text{ kHz}} \big(\bar{S}_{\text{dB}}(f_k) - S_{\min}\big)\,\Delta f_{\text{kHz}}, \qquad \text{ADI} = -\sum_{b=1}^{10} p_b \ln(p_b)$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Propuestos por <a class="cite-link" href="#ref-boelman2007" onclick="irARef('ref-boelman2007')">Boelman et al. (2007)</a> y <a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al. (2011)</a>, respectivamente. En sensores heterogéneos sin calibración absoluta, $S_{\min}$ actúa como normalización relativa de piso de ruido dentro de cada audio.</p>
+          </div>
+
+          <div class="eq-box">
+            <div class="eq-title">5. Formulación metodológica propuesta: modelo jerárquico de ocupación (fase de monitoreo pasivo)</div>
+            <p class="eq-plain">Esta ecuación representa la <strong>arquitectura estadística propuesta para la etapa de monitoreo autónomo sistemático (Sección 6)</strong> —y no un modelo aún estimado sobre los registros ciudadanos oportunistas, que carecen de visitas repetidas estandarizadas y supuesto de cierre poblacional— para desacoplar la ocupación latente ($\psi_i$) de la probabilidad de detección acústica ($p_{ij}$):</p>
+            $$\text{logit}(\psi_i) = \beta_0 + \mathbf{X}_i^\top \boldsymbol{\beta}_{\text{SBAP}}, \qquad \text{logit}(p_{ij}) = \alpha_0 + \alpha_1 \ln(E_{ij} + 1) + \alpha_2\,\text{antropofonía}_i$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Basado en <a class="cite-link" href="#ref-mackenzie2002" onclick="irARef('ref-mackenzie2002')">MacKenzie et al. (2002)</a>: $\mathbf{X}_i$ incorpora covariables del SBAP, pisos vegetacionales (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>) y campos geotensoriales de heterogeneidad territorial (<a class="cite-link" href="#ref-treimun2025" onclick="irARef('ref-treimun2025')">Treimun Ríos, 2025</a>), en tanto $E_{ij}$ controla el esfuerzo efectivo por visita y estación.</p>
+          </div>
+
+          <h3>4.1. Matriz maestra de bandas espectrales, convenciones e índices (Tabla 4.1)</h3>
+          <p>
+            Para eliminar toda ambigüedad entre la lectura visual de los espectrogramas de la Sección 2, la Lámina 1.1 y las fórmulas ecoacústicas anteriores, la Tabla 4.1 fija qué intervalos frecuenciales operan únicamente como partición descriptiva y cuáles intervienen en los índices matemáticos. <strong>Advertencia de no exclusividad ecológica:</strong> estas bandas constituyen referencias heurísticas; en terreno existen armónicos, variaciones por edad o distancia y superposiciones entre gremios, de modo que un pico espectral en una banda nunca acredita por sí solo la presencia de un taxón sin validación de la señal o del contexto biogeográfico.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Convención / Módulo</th>
+                  <th>Intervalo frecuencial</th>
+                  <th>Rol en el observatorio</th>
+                  <th>Referente principal o criterio operacional</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Visual STFT · Banda 1</strong></td>
+                  <td><code>0,05 – 1,2 kHz</code></td>
+                  <td>Partición descriptiva (Geofonía basal)</td>
+                  <td>Viento en follaje, caudales fluviales, oleaje, rapaces graves y ruido basal urbano</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual STFT · Banda 2</strong></td>
+                  <td><code>1,2 – 2,5 kHz</code></td>
+                  <td>Partición descriptiva (Anfibios y aves graves)</td>
+                  <td>Sapos nativos, rinocríptidos de canto grave y zona superior de enmascaramiento vial</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual STFT · Banda 3</strong></td>
+                  <td><code>2,5 – 7,5 kHz</code></td>
+                  <td>Partición descriptiva (Paseriformes y cantos medios)</td>
+                  <td>Coro de paseriformes chilenos, palustres y llamados sociales audibles de quirópteros</td>
+                </tr>
+                <tr>
+                  <td><strong>Visual STFT · Banda 4</strong></td>
+                  <td><code>7,5 – 12,0 kHz</code></td>
+                  <td>Partición descriptiva (Insectos y lluvia fina)</td>
+                  <td>Estridulación de cigarras y ortópteros, granizo e impacto fino de precipitación</td>
+                </tr>
+                <tr>
+                  <td><strong>Índice NDSI</strong></td>
+                  <td><code>1–2 kHz</code> vs <code>2–11 kHz</code></td>
+                  <td>Cálculo cuantitativo ($S(f)$ lineal)</td>
+                  <td>Escala canónica de Kasten et al. (2012); requiere control previo de geofonía $&lt;1{,}2\text{ kHz}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Índice BIO</strong></td>
+                  <td><code>2 – 8 kHz</code></td>
+                  <td>Cálculo cuantitativo ($\text{dB}\cdot\text{kHz}$)</td>
+                  <td>Banda aviar de Boelman et al. (2007) sobre piso relativo $S_{\min}$ del archivo WAV</td>
+                </tr>
+                <tr>
+                  <td><strong>Índice ADI</strong></td>
+                  <td><code>0 – 10 kHz</code> ($10\times 1\text{ kHz}$)</td>
+                  <td>Cálculo cuantitativo (entropía $H'$)</td>
+                  <td>Equitatividad frecuencial de Villanueva-Rivera et al. (2011) bajo umbral $-50\text{ dBFS}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4.2. Evaluación técnica sobre modulación, filtrado y limpieza acústica del espécimen</h3>
+          <p>
+            Una pregunta operativa recurrente en bioacústica aplicada es si la cadena algorítmica debe modular o filtrar el audio para suprimir el ruido ambiental y aislar la vocalización del individuo antes de reproducirlo. En la arquitectura actual de este observatorio <strong>no se aplica ninguna ecualización, sustracción espectral ni modulación digital previa</strong>: tanto los metadatos indexados como los flujos reproducidos en la Sección 2 conservan íntegramente la grabación original provista por iNaturalist y Xeno-canto.
+          </p>
+          <p>
+            Preservar la onda acústica cruda responde a un criterio metodológico estricto: cualquier transformación no lineal aplicada de forma destructiva sobre el archivo fuente introduce distorsiones de fase o artefactos espectrales que invalidan la comparación intersitio de $\text{NDSI}$, $\text{ACI}$ y $\text{ADI}$. No obstante, cuando el objetivo es la <strong>escucha focalizada de un espécimen</strong> en ambientes ruidosos o señales ultrasónicas, el análisis de procesamiento digital distingue tres operaciones y su respectiva condición de validez:
+          </p>
+
+          <div class="eq-box">
+            <div class="eq-title">A. Filtrado pasa-banda lineal no destructivo y sustracción espectral (Wiener)</div>
+            <p class="eq-plain">Para atenuar antropofonía grave ($&lt; 1{,}2\text{ kHz}$) y aislar vocalizaciones biológicas ($[f_1, f_2]$) sin deformar la fase, se emplea un filtro pasa-banda lineal $H_{\text{BP}}(f)$. Cuando existe ruido estacionario dentro de la propia banda del canto, la ganancia espectral de Wiener $G(m,k)$ pondera cada celda tiempo–frecuencia según el perfil estimado de ruido $\hat{S}_{nn}(k)$:</p>
+            $$Y_{\text{BP}}(m, k) = H_{\text{BP}}(k)\,X(m, k), \qquad G_{\text{Wiener}}(m, k) = \max\!\left(1 - \alpha\,\frac{\hat{S}_{nn}(k)}{\lvert X(m, k)\rvert^2},\;\beta\right)$$
+            <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Mientras el filtro lineal $H_{\text{BP}}$ conserva intacta la estructura temporal en banda útil, la sustracción espectral con piso $\beta \in [0{,}05, 0{,}15]$ mejora la inteligibilidad auditiva humana pero atenúa fluctuaciones débiles del canto e introduce ruido residual artificial (<em>musical noise</em>), alterando directamente el cálculo de $\text{ACI}$ y $\text{BIO}$.</p>
+          </div>
+
+          <div class="callout">
+            <strong>Regla de bifurcación señal–audición y señales ultrasónicas:</strong> Todo análisis cuantitativo o entrenamiento acústico (como BirdNET) debe ejecutarse sobre el archivo WAV original sin filtrar. Para audición humana focalizada, la modulación —ya sea un filtro pasa-banda en tiempo real o la expansión temporal $M\times$ ($f'_s = f_s / M$) necesaria para bajar señales ultrasónicas de quirópteros ($&gt; 20\text{ kHz}$) al rango audible— debe ejecutarse únicamente sobre una copia efímera o capa de escucha reversible, nunca sobrescribiendo la fuente ni forzando intercepciones Web Audio bloqueadas por políticas de origen cruzado (CORS) en reproductores web sin servidor proxy.
+          </div>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec3')" type="button">Anterior: 3. Calidad y SBAP</button>
+          <button class="btn" onclick="irACapitulo('sec5')" type="button">Siguiente: 5. Diagnóstico Piloto RMS</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 5 -->
+      <section class="chapter" id="sec5">
+        <article class="card prose">
+          <div class="sec-kicker">Sección 5</div>
+          <h2>Diagnóstico territorial del Piloto Región Metropolitana (RMS)</h2>
+          <p>
+            La Región Metropolitana concentra <strong>2.641 eventos sonoros</strong> (1999–2026), con <strong>830 archivos <code>WAV</code></strong> sin pérdida y <strong>248 registros</strong> dentro del <code>SINAP</code> oficial (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>). Gracias a su fuerte contraste en pocos kilómetros —desde el núcleo urbano de Santiago hasta humedales periurbanos, bosque esclerófilo y alta montaña—, constituye un laboratorio natural ideal para calibrar modelos antes de escalarlos al resto del país.
+          </p>
+
+          <h3>5.1. Estacionalidad anual y sesgo horario de la captura ciudadana</h3>
+          <p>
+            La Figura 5.1 describe la fenología acústica propia del clima mediterráneo: los registros vocales se intensifican entre septiembre y diciembre (período reproductivo primaveral, arribo de aves migratorias como el fío-fío y mayor actividad de anfibios) y descienden en otoño e invierno. En contraste, la Figura 5.2 evidencia un sesgo antrópico marcado: el esfuerzo de captura ciudadana se concentra en horas vespertinas de esparcimiento público y no en las franjas de máxima actividad vocal biológica.
+          </p>
+
+          <div class="chart-grid">
+            <div>
+              <div class="fig-caption"><strong>Figura 5.1.</strong> Fenología mensual de registros sonoros en RMS (ene–dic).</div>
+              <div class="chart-box" id="chartMonthlyRms"></div>
+            </div>
+            <div>
+              <div class="fig-caption"><strong>Figura 5.2.</strong> Distribución por franja horaria en RMS (n = 1.495 con hora exacta).</div>
+              <div class="chart-box" id="chartHorariosRms"></div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Sesgo circadiano detectado:</strong> De los 1.495 registros con hora exacta en la RMS, el <strong>27,8% (416)</strong> fue grabado en la tarde (13–17 h) y solo el <strong>26,2% (392)</strong> en el amanecer (06–09 h), mientras que noche y madrugada combinadas suman apenas <strong>188 registros (12,6%)</strong>. Esto subestima sistemáticamente el coro matinal de paseriformes, la actividad crepuscular de aves rapaces nocturnas y los coros de anfibios y quirópteros, justificando la instalación de sensores autónomos programados en terreno (<a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).
+          </div>
+
+          <h3>5.2. Cobertura por piso vegetacional de Luebert &amp; Pliscoff (Tabla 5.1)</h3>
+          <p>
+            Al cruzar los puntos de la RMS con la cartografía oficial de ecosistemas terrestres (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>), se observa que <strong>1.000 eventos (37,9%)</strong> ocurren dentro de la matriz urbana o agrícola sin piso vegetacional remanente. Entre los ecosistemas nativos destaca el <em>Bosque espinoso mediterráneo interior</em> (<code>P32</code>, 807 audios y 422 <code>WAV</code>), impulsado por la alta visitación al Humedal de Batuco en Lampa; en el extremo opuesto, el emblemático <em>Bosque caducifolio mediterráneo costero de Nothofagus macrocarpa</em> (<code>P46</code>, roble de Santiago) suma apenas 14 audios (3 <code>WAV</code>).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código SBAP</th>
+                  <th>Cód. L&amp;P</th>
+                  <th>Piso vegetacional (Luebert &amp; Pliscoff)</th>
+                  <th>Formación</th>
+                  <th>Audios RMS</th>
+                  <th>WAV RMS</th>
+                  <th>IDEspecie únicas</th>
+                </tr>
+              </thead>
+              <tbody id="tblEcosistemasRmsBody"></tbody>
+            </table>
+          </div>
+
+          <h3>5.3. Brechas en áreas protegidas SINAP de la RMS (Tabla 5.2)</h3>
+          <p>
+            La Tabla 5.2 constituye un insumo operativo directo para planificar el levantamiento en terreno. Identifica tres unidades con línea base para calibración de modelos (<em>Santuario Yerba Loca</em> con 146 audios, <em>Santuario Laguna de Batuco</em> con 64 audios y 33 <code>WAV</code>, y <em>Parque Nacional Río Clarillo</em> con 17 audios y 14 <code>WAV</code>), frente a <strong>siete áreas protegidas oficiales con cero audios</strong> (<em>Cruz de Piedra</em>, <em>Los Nogales</em>, <em>Roblería del Cobre de Loncha</em>, <em>El Morado</em>, <em>El Ajial</em>, <em>Horcón de Piedra</em> y <em>Las Torcazas de Pirque</em>).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Área Protegida (SINAP / SBAP)</th>
+                  <th>Categoría</th>
+                  <th>Superficie (ha)</th>
+                  <th>Audios</th>
+                  <th>WAV</th>
+                  <th>Especies SBAP</th>
+                  <th>Estado diagnóstico</th>
+                </tr>
+              </thead>
+              <tbody id="sinapRmsTbody"></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec4')" type="button">Anterior: 4. Formulación</button>
+          <button class="btn" onclick="irACapitulo('sec6')" type="button">Siguiente: 6. Protocolo e integración SIG</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 6 -->
+      <section class="chapter" id="sec6">
+        <article class="card prose">
+          <div class="sec-kicker">Sección 6</div>
+          <h2>Protocolo de terreno en la RMS e integración SIG</h2>
+          <p>
+            Para superar los sesgos de horario y accesibilidad de los registros ciudadanos, el paso siguiente hacia la investigación aplicada consiste en desplegar campañas de <strong>Monitoreo Acústico Pasivo (MAP)</strong> en sitios contrastantes de la Región Metropolitana. Esto se logra instalando grabadoras autónomas de bajo costo y bajo consumo (<a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>; <a class="cite-link" href="#ref-hill2019" onclick="irARef('ref-hill2019')">Hill et al., 2019</a>) programadas para grabar de manera automática en ciclos intermitentes (por ejemplo, 1 minuto cada 10 minutos durante 24 horas), técnica conocida como <em>duty cycling</em> que permite autonomías de semanas sin saturar baterías ni tarjetas de memoria.
+          </p>
+          <p>
+            Cada archivo debe registrarse obligatoriamente en formato <code>WAV</code> sin compresión e incrustar sus coordenadas, fecha exacta, temperatura y ganancia del micrófono dentro del propio encabezado mediante el estándar abierto <strong>GUANO</strong> (<a class="cite-link" href="#ref-guano2017" onclick="irARef('ref-guano2017')">Riggs, 2017</a>). Luego, los cientos de horas recolectadas pueden ser tamizados automáticamente con modelos de aprendizaje profundo como <strong>BirdNET</strong> (<a class="cite-link" href="#ref-kahl2021" onclick="irARef('ref-kahl2021')">Kahl et al., 2021</a>) y resumidos en cápsulas temporales mediante métodos de <em>time-lapse</em> sonoro probados en Chile (<a class="cite-link" href="#ref-otondo2021" onclick="irARef('ref-otondo2021')">Otondo et al., 2021</a>), validando manualmente una submuestra para medir precisión y exhaustividad.
+          </p>
+
+          <h3>6.1. Diseño estratificado de sitios de contraste en terreno (Tabla 6.1)</h3>
+          <p>
+            La Tabla 6.1 ordena cuatro estratos territoriales reales en la RMS que permiten someter a prueba tanto hipótesis ecológicas (efecto del ruido urbano y cobertura vegetal) como el llenado de brechas del SBAP.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estrato del gradiente RMS</th>
+                  <th>Sitios sugeridos de contraste</th>
+                  <th>Hipótesis ecoacústica</th>
+                  <th>Protocolo operativo (ARU)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Matriz urbana / Cerros Isla</strong></td>
+                  <td>Cerro San Cristóbal, Santa Lucía, Renca, Chena</td>
+                  <td>$\text{NDSI} &lt; 0$ por banda $1\text{–}2\text{ kHz}$; desplazamiento espectral o temporal en aves urbanas (<code>7CZ7W</code>, <code>5D763</code>).</td>
+                  <td>WAV 48 kHz / 16-bit, 1 min c/10 min, 24 h (3–7 días).</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Humedal periurbano</strong></td>
+                  <td>S.N. Laguna de Batuco (Lampa), Tranque Carén</td>
+                  <td>Máximo <code>ACI</code> y riqueza biofónica al amanecer; alta densidad de <code>WAV</code> previos para validar clasificadores.</td>
+                  <td>Grilla de 3–4 nodos ($\ge 300\text{ m}$), enfoque coro amanecer/atardecer.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Bosque esclerófilo con línea base</strong></td>
+                  <td>P.N. Río Clarillo, S.N. Yerba Loca, Quebrada de Macul</td>
+                  <td>Comparación directa entre riqueza observada en ciencia ciudadana vs. tasa de detección pasiva continua.</td>
+                  <td>Transecto altitudinal con metadatos <strong>GUANO</strong> embebidos.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Áreas SINAP en silencio de datos</strong></td>
+                  <td>M.N. El Morado, R.N. Roblería del Cobre de Loncha, R.N. Las Torcazas de Pirque</td>
+                  <td>Llenado de brecha oficial SBAP (0 audios actuales); levantamiento de línea base para pisos andinos y caducifolios.</td>
+                  <td>Campaña estacional (primavera-verano), respaldo <code>WAV + GUANO</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Integración en Sistemas de Información Geográfica (SIG):</strong> La arquitectura espacial y temporal de la Región Metropolitana se encuentra compilada en un modelo cartográfico profesional bajo proyección métrica oficial <strong>WGS 84 / UTM Huso 19 Sur (EPSG:32719)</strong>, articulando cinco capas vectoriales interoperables con atributo temporal estandarizado para análisis dinámico en series de tiempo.
+          </div>
+
+          <details class="pilot-submit-box no-print" id="pilotCitizenDetails" ontoggle="if(this.open) setTimeout(initCitizenPilotOnce, 80)">
+            <summary>6.2. Estación piloto de registro ciudadano georreferenciado (prueba local sin servidor)</summary>
+            <p style="font-size:0.84rem; color:#334155; margin-top:0.6rem;">
+              Este módulo experimental permite probar en su propio navegador cómo aportar futuras grabaciones de terreno —lluvia intensa, granizada, viento en quebradas, cursos de agua o vocalizaciones— fijando coordenadas exactas en el mapa y generando un paquete georreferenciado listo para validación en el repositorio sin almacenar archivos en servidores externos.
+            </p>
+            <div class="pilot-grid">
+              <div>
+                <div id="citizenMap" aria-label="Mapa selector de coordenadas para registro ciudadano piloto"></div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-top:0.5rem;">
+                  <button class="btn" type="button" onclick="useBrowserGeolocation()">Usar mi ubicación GPS</button>
+                  <span class="mono" id="citCoordLabel" style="font-size:0.75rem; color:#334155;">Haga clic en el mapa: -33.4489, -70.6693</span>
+                </div>
+              </div>
+              <div class="pilot-form-fields">
+                <label>Tipo de fenómeno sonoro
+                  <select id="citType">
+                    <option value="Geofonía · Precipitación y granizo">Geofonía · Precipitación, lluvia o granizo</option>
+                    <option value="Geofonía · Régimen eólico">Geofonía · Viento en cordillera o follaje</option>
+                    <option value="Geofonía · Hidrología fluvial">Geofonía · Río, estero o quebrada</option>
+                    <option value="Geofonía · Litoral y oleaje">Geofonía · Litoral y oleaje</option>
+                    <option value="Biofonía · Avifauna / anfibios">Biofonía · Vocalización de fauna</option>
+                  </select>
+                </label>
+                <label>Localidad / Comuna / Ambiente
+                  <input id="citPlace" type="text" placeholder="Ej. Quebrada de Macul, Peñalolén — matorral esclerófilo" />
+                </label>
+                <label>Archivo de audio local de prueba (.wav, .mp3, .m4a)
+                  <input id="citAudioFile" type="file" accept="audio/*" onchange="previewCitizenAudio(this)" />
+                </label>
+                <audio id="citAudioPlayer" controls style="width:100%; height:34px; margin-top:0.4rem; display:none;"></audio>
+                <canvas id="liveSpecCanvas" width="460" height="120" style="display:none;"></canvas>
+                <div id="citLiveStatus" style="font-size:0.72rem; color:#475569; margin-top:0.25rem;">Seleccione un audio local para visualizar su espectro FFT en tiempo real.</div>
+                <label>Observación de terreno
+                  <textarea id="citNotes" rows="2" placeholder="Condición climática, hora aproximada, especie o intensidad del fenómeno..."></textarea>
+                </label>
+                <div style="margin-top:0.65rem; display:flex; gap:0.55rem; flex-wrap:wrap;">
+                  <button class="btn btn-dark" type="button" onclick="downloadCitizenGeoJSON()">Descargar ficha GeoJSON</button>
+                  <button class="btn" type="button" onclick="openCitizenGithubIssue()">Preparar aporte en GitHub ↗</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec5')" type="button">Anterior: 5. Piloto RMS</button>
+          <button class="btn" onclick="irACapitulo('sec7')" type="button">Siguiente: 7. Iniciativas en Chile</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 7: ECOSISTEMA NACIONAL -->
+      <section class="chapter" id="sec7">
+        <article class="card prose">
+          <div class="sec-kicker">Sección 7</div>
+          <h2>Ecosistema nacional de plataformas, mapas sonoros e iniciativas bioacústicas</h2>
+          <p>
+            El desarrollo de la bioacústica y de la cartografía sonora en Chile reúne iniciativas artísticas, laboratorios universitarios, redes de ciencia ciudadana, plataformas de evaluación ambiental y pilotos en áreas protegidas. Sin embargo, este ecosistema opera de manera fragmentada: las iniciativas patrimoniales carecen habitualmente de codificación taxonómica estandarizada y los repositorios académicos permanecen acotados a sitios experimentales específicos. La Tabla 7.1 sistematiza los 14 referentes nacionales activos verificados y provee acceso directo a cada sitio.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Iniciativa o plataforma</th>
+                  <th>Institución o nodo</th>
+                  <th>Enfoque predominante</th>
+                  <th>Cobertura territorial y temática</th>
+                  <th>Vínculo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Audiomapa</strong> (<a class="cite-link" href="#ref-audiomapa2024" onclick="irARef('ref-audiomapa2024')">2024</a>)</td>
+                  <td>Tsonami Arte Sonoro (Valparaíso)</td>
+                  <td>Cartografía sonora colaborativa</td>
+                  <td>Chile y Latinoamérica; paisajes naturales, urbanos y culturales.</td>
+                  <td><a href="https://audiomapa.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Museo Bioacústico</strong> (<a class="cite-link" href="#ref-museo2024" onclick="irARef('ref-museo2024')">2024</a>)</td>
+                  <td>Concepción (Región del Biobío)</td>
+                  <td>Mapa biofónico y espectrogramas</td>
+                  <td>Registros geolocalizados de aves, anfibios, insectos y mamíferos.</td>
+                  <td><a href="https://museobioacustico.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Proyecto SÓNEC</strong> (<a class="cite-link" href="#ref-sonec2024" onclick="irARef('ref-sonec2024')">2024</a>)</td>
+                  <td>Sonoteca Arte Sonoro (Valparaíso)</td>
+                  <td>Mapa sonoro local y archivo libre</td>
+                  <td>Gran Valparaíso; grabaciones ambientales de una sola toma.</td>
+                  <td><a href="https://proyectosonec.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>AOIR / Mapa Sonoro del Biobío</strong></td>
+                  <td>Redes de Arte y Medios (Biobío)</td>
+                  <td>Memoria acústica y territorio</td>
+                  <td>Región del Biobío; ecosistemas amenazados y entorno industrial.</td>
+                  <td><a href="https://arteymedios.org/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Soundlapse</strong> (<a class="cite-link" href="#ref-otondo2021" onclick="irARef('ref-otondo2021')">2021</a>)</td>
+                  <td>Instituto de Acústica UACh</td>
+                  <td>Monitoreo pasivo y time-lapse</td>
+                  <td>Humedales urbanos de Valdivia y bosques templados del sur.</td>
+                  <td><a href="https://soundlapse.net/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>LABACAM</strong> (<a class="cite-link" href="#ref-labacam2024" onclick="irARef('ref-labacam2024')">2024</a>)</td>
+                  <td>Universidad Austral de Chile</td>
+                  <td>Acústica ambiental e IA urbana</td>
+                  <td>Valdivia y ciudades chilenas; mapas acústicos y redes neuronales.</td>
+                  <td><a href="https://acusticauach.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>ChucaoLab</strong> (<a class="cite-link" href="#ref-chucaolab2024" onclick="irARef('ref-chucaolab2024')">2024</a>)</td>
+                  <td>Universidad de Chile</td>
+                  <td>Paisajes sonoros y antropofonía</td>
+                  <td>Investigación en biodiversidad, bosque y acústica urbana.</td>
+                  <td><a href="https://www.chucaolab.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Reserva Bosque Pehuén</strong> (<a class="cite-link" href="#ref-fma2024" onclick="irARef('ref-fma2024')">2024</a>)</td>
+                  <td>Fundación Mar Adentro</td>
+                  <td>Sensores autónomos de bosque</td>
+                  <td>Bosques templados andinos de La Araucanía.</td>
+                  <td><a href="https://fundacionmaradentro.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Parque Oncol</strong> (<a class="cite-link" href="#ref-parqueoncol2024" onclick="irARef('ref-parqueoncol2024')">2024</a>)</td>
+                  <td>Área de conservación privada (Los Ríos)</td>
+                  <td>Monitoreo multitaxonómico</td>
+                  <td>Bosque templado lluvioso costero; clima y fauna nativa.</td>
+                  <td><a href="https://www.parqueoncol.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Pilotos MAP en Parques</strong> (<a class="cite-link" href="#ref-conaf2024" onclick="irARef('ref-conaf2024')">2024</a>)</td>
+                  <td>CONAF y U. Católica del Maule</td>
+                  <td>AudioMoth en áreas protegidas</td>
+                  <td>Parque Nacional Radal Siete Tazas; aves y anfibios en riesgo.</td>
+                  <td><a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Club de Bioacústica ROC</strong> (<a class="cite-link" href="#ref-roc2026" onclick="irARef('ref-roc2026')">2026</a>)</td>
+                  <td>Red de Observadores de Aves</td>
+                  <td>Ciencia ciudadana y formación</td>
+                  <td>Alcance nacional; grabación y análisis de vocalizaciones de aves.</td>
+                  <td><a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>eBird Chile / Macaulay</strong> (<a class="cite-link" href="#ref-ebird2026" onclick="irARef('ref-ebird2026')">2026</a>)</td>
+                  <td>Cornell Lab / ROC Chile</td>
+                  <td>Repositorio ornitológico abierto</td>
+                  <td>Cobertura nacional de listas y grabaciones de aves chilenas.</td>
+                  <td><a href="https://ebird.org/region/CL" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Tetrapoda SpA</strong> (<a class="cite-link" href="#ref-tetrapoda2024" onclick="irARef('ref-tetrapoda2024')">2024</a>)</td>
+                  <td>Ingeniería y monitoreo ambiental</td>
+                  <td>Detección automatizada SEIA</td>
+                  <td>Quirópteros, avifauna y anfibios para evaluación ambiental.</td>
+                  <td><a href="https://tetrapoda.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Mapas de Ruido Ambiental</strong> (<a class="cite-link" href="#ref-mma2026" onclick="irARef('ref-mma2026')">2026</a>)</td>
+                  <td>Ministerio del Medio Ambiente</td>
+                  <td>Cartografía oficial de ruido</td>
+                  <td>Áreas metropolitanas y ciudades principales; foco en antropofonía.</td>
+                  <td><a href="https://ruido.mma.gob.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Síntesis comparativa y aporte específico:</strong> A diferencia de los mapas sonoros temáticos o archivos de sitio único, este observatorio articula por primera vez a escala nacional un corpus deduplicado de 9.478 audios con trazabilidad taxonómica triple (IDEspecie SBAP × Catalogue of Life × GBIF) y evaluación explícita de vacíos dentro de las 246 unidades del Sistema Nacional de Áreas Protegidas (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>; <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600, 2023</a>).
+          </div>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec6')" type="button">Anterior: 6. Protocolo y SIG</button>
+          <button class="btn" onclick="irACapitulo('sec8')" type="button">Siguiente: 8. Bibliografía</button>
+        </div>
+      </section>
+
+      <!-- CAPITULO 8: BIBLIOGRAFIA APA 7 -->
+      <section class="chapter" id="sec8">
+        <article class="card">
+          <div class="sec-kicker">Sección 8</div>
+          <h2>Referencias bibliográficas, normativa y fuentes institucionales (APA 7)</h2>
+          <p class="prose">
+            Este capítulo reúne las <strong>33 referencias</strong> verificadas y citadas bidireccionalmente a lo largo del manuscrito (14 publicaciones y obras científicas o teóricas con identificador directo, y 19 fuentes normativas, estándares técnicos, plataformas nacionales e infraestructuras de datos abiertos).
+          </p>
+
+          <h3>8.1. Literatura científica en ecoacústica, ecología del paisaje y teoría territorial</h3>
+          <ul class="bib-list">
+            <li class="bib-item" id="ref-boelman2007">Boelman, N. T., Asner, G. P., Hart, P. J., &amp; Martin, R. E. (2007). Multi-trophic invasion resistance in Hawaii: Bioacoustics, field surveys, and airborne remote sensing. <em>Ecological Applications</em>, 17(8), 2137–2144. <a href="https://doi.org/10.1890/07-0004.1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1890/07-0004.1</a></li>
+            <li class="bib-item" id="ref-gordon2019">Gordon, T. A. C., Radford, A. N., Davidson, I. K., Barnes, K., McCloskey, K., Nedelec, S. L., Meekan, M. G., McCormick, M. I., &amp; Simpson, S. D. (2019). Acoustic enrichment can enhance fish community development on degraded coral reef habitat. <em>Nature Communications</em>, 10, Artículo 5414. <a href="https://doi.org/10.1038/s41467-019-13186-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41467-019-13186-2</a></li>
+            <li class="bib-item" id="ref-hill2018">Hill, A. P., Prince, P., Piña Covarrubias, E., Doncaster, C. P., Snaddon, J. L., &amp; Rogers, A. (2018). AudioMoth: Evaluation of a smart open acoustic device for monitoring biodiversity and the environment. <em>Methods in Ecology and Evolution</em>, 9(5), 1199–1211. <a href="https://doi.org/10.1111/2041-210X.12955" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/2041-210X.12955</a></li>
+            <li class="bib-item" id="ref-hill2019">Hill, A. P., Prince, P., Snaddon, J. L., Doncaster, C. P., &amp; Rogers, A. (2019). AudioMoth: A low-cost acoustic device for monitoring biodiversity and the environment. <em>HardwareX</em>, 6, e00073. <a href="https://doi.org/10.1016/j.ohx.2019.e00073" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ohx.2019.e00073</a></li>
+            <li class="bib-item" id="ref-kahl2021">Kahl, S., Wood, C. M., Eibl, M., &amp; Klinck, H. (2021). BirdNET: A deep learning solution for avian diversity monitoring. <em>Ecological Informatics</em>, 61, 101236. <a href="https://doi.org/10.1016/j.ecoinf.2021.101236" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ecoinf.2021.101236</a></li>
+            <li class="bib-item" id="ref-kasten2012">Kasten, E. P., Gage, S. H., Fox, J., &amp; Joo, W. (2012). The remote environmental assessment laboratory's acoustic library: An archive for studying soundscape ecology. <em>Ecological Informatics</em>, 12, 50–67. <a href="https://doi.org/10.1016/j.ecoinf.2012.08.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ecoinf.2012.08.001</a></li>
+            <li class="bib-item" id="ref-krause1993">Krause, B. L. (1993). The niche hypothesis: A virtual symphony of animal sounds, the origins of musical expression and the health of habitats. <em>The Soundscape Newsletter</em>, 6, 6–10.</li>
+            <li class="bib-item" id="ref-luebert2017">Luebert, F., &amp; Pliscoff, P. (2017). <em>Sinopsis bioclimática y vegetacional de Chile</em> (2.ª ed.). Editorial Universitaria.</li>
+            <li class="bib-item" id="ref-mackenzie2002">MacKenzie, D. I., Nichols, J. D., Lachman, G. B., Droege, S., Royle, J. A., &amp; Langtimm, C. A. (2002). Estimating site occupancy rates when detection probabilities are less than one. <em>Ecology</em>, 83(8), 2248–2255. <a href="https://doi.org/10.1890/0012-9658(2002)083[2248:ESORWD]2.0.CO;2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1890/0012-9658(2002)083[2248:ESORWD]2.0.CO;2</a></li>
+            <li class="bib-item" id="ref-otondo2021">Otondo, F., Morales, G., &amp; Proyecto Soundlapse. (2021). Monitoreo acústico pasivo, audio inmersivo y time-lapse sonoro en humedales urbanos de Valdivia. Instituto de Acústica, Universidad Austral de Chile (Proyectos FONDECYT / ANID). <a href="https://soundlapse.net/" target="_blank" rel="noopener noreferrer">https://soundlapse.net/</a></li>
+            <li class="bib-item" id="ref-pieretti2011">Pieretti, N., Farina, A., &amp; Morri, D. (2011). A new methodology to infer the singing activity of an avian community: The Acoustic Complexity Index (ACI). <em>Ecological Indicators</em>, 11(3), 868–873. <a href="https://doi.org/10.1016/j.ecolind.2010.11.005" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ecolind.2010.11.005</a></li>
+            <li class="bib-item" id="ref-pijanowski2011">Pijanowski, B. C., Villanueva-Rivera, L. J., Dumyahn, S. L., Farina, A., Krause, B. L., Napoletano, B. M., Gage, S. H., &amp; Pieretti, N. (2011). Soundscape Ecology: The Science of Sound in the Landscape. <em>BioScience</em>, 61(3), 203–216. <a href="https://doi.org/10.1525/bio.2011.61.3.6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1525/bio.2011.61.3.6</a></li>
+            <li class="bib-item" id="ref-treimun2025">Treimun Ríos, J. P. (2025). <em>Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad. Tomo I</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.17444604" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.17444604</a></li>
+            <li class="bib-item" id="ref-villanueva2011">Villanueva-Rivera, L. J., Pijanowski, B. C., Doucette, J. S., &amp; Pekin, B. K. (2011). A primer of acoustic analysis for landscape ecologists. <em>Landscape Ecology</em>, 26(9), 1233–1246. <a href="https://doi.org/10.1007/s10980-011-9636-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10980-011-9636-9</a></li>
+          </ul>
+
+          <h3>8.2. Normativa, iniciativas chilenas, estándares e infraestructuras de datos</h3>
+          <ul class="bib-list">
+            <li class="bib-item" id="ref-audiomapa2024">Audiomapa. (2024). Plataforma de cartografía sonora colaborativa de Latinoamérica y Chile. <a href="https://audiomapa.org/" target="_blank" rel="noopener noreferrer">https://audiomapa.org/</a></li>
+            <li class="bib-item" id="ref-col2026">Catalogue of Life. (2026). <em>Catalogue of Life Extended Release (ChecklistBank)</em> [Base taxonómica y servicio de correspondencia]. <a href="https://www.catalogueoflife.org/" target="_blank" rel="noopener noreferrer">https://www.catalogueoflife.org/</a></li>
+            <li class="bib-item" id="ref-chucaolab2024">ChucaoLab. (2024). Laboratorio de investigación en paisajes sonoros, biodiversidad y antropofonía en Chile. Universidad de Chile. <a href="https://www.chucaolab.cl/" target="_blank" rel="noopener noreferrer">https://www.chucaolab.cl/</a></li>
+            <li class="bib-item" id="ref-conaf2024">Corporación Nacional Forestal &amp; Universidad Católica del Maule. (2024). Piloto de monitoreo acústico pasivo en el Parque Nacional Radal Siete Tazas. CONAF. <a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">https://www.conaf.cl/</a></li>
+            <li class="bib-item" id="ref-ebird2026">eBird Chile &amp; Macaulay Library. (2026). <em>Archivo ciudadano de observaciones y grabaciones aviares de Chile</em>. Cornell Lab of Ornithology &amp; Red de Observadores de Aves. <a href="https://ebird.org/region/CL" target="_blank" rel="noopener noreferrer">https://ebird.org/region/CL</a></li>
+            <li class="bib-item" id="ref-fma2024">Fundación Mar Adentro. (2024). Monitoreo bioacústico en bosques templados andinos de Reserva Bosque Pehuén. <a href="https://fundacionmaradentro.cl/" target="_blank" rel="noopener noreferrer">https://fundacionmaradentro.cl/</a></li>
+            <li class="bib-item" id="ref-gbif2026">Global Biodiversity Information Facility. (2026). <em>GBIF Occurrence Search: Registros sonoros georreferenciados en Chile</em> [Conjunto de datos]. <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">https://www.gbif.org/</a></li>
+            <li class="bib-item" id="ref-inat2026">iNaturalist. (2026). <em>Observaciones georreferenciadas con registro de audio en Chile</em> [Conjunto de datos]. <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">https://www.inaturalist.org/</a></li>
+            <li class="bib-item" id="ref-labacam2024">Laboratorio de Acústica Ambiental. (2024). <em>Investigación en mapas de ruido urbano y análisis acústico automatizado</em>. Instituto de Acústica, Universidad Austral de Chile. <a href="https://acusticauach.cl/" target="_blank" rel="noopener noreferrer">https://acusticauach.cl/</a></li>
+            <li class="bib-item" id="ref-ley21600">Ley N° 21.600. (2023). Crea el Servicio de Biodiversidad y Áreas Protegidas y el Sistema Nacional de Áreas Protegidas. Biblioteca del Congreso Nacional de Chile. <a href="https://sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://sbap.gob.cl/</a></li>
+            <li class="bib-item" id="ref-mma2026">Ministerio del Medio Ambiente. (2026). <em>Mapas de ruido ambiental en centros urbanos de Chile</em>. Gobierno de Chile. <a href="https://ruido.mma.gob.cl/" target="_blank" rel="noopener noreferrer">https://ruido.mma.gob.cl/</a></li>
+            <li class="bib-item" id="ref-museo2024">Museo Bioacústico. (2024). Mapa biofónico y archivo del patrimonio acústico natural de Chile. Concepción, Región del Biobío. <a href="https://museobioacustico.org/" target="_blank" rel="noopener noreferrer">https://museobioacustico.org/</a></li>
+            <li class="bib-item" id="ref-parqueoncol2024">Parque Oncol. (2024). <em>Iniciativa de conservación privada y monitoreo acústico en bosque templado lluvioso</em>. Región de Los Ríos. <a href="https://www.parqueoncol.cl/" target="_blank" rel="noopener noreferrer">https://www.parqueoncol.cl/</a></li>
+            <li class="bib-item" id="ref-sonec2024">Proyecto SÓNEC. (2024). <em>Sonoteca de música experimental y mapa sonoro de Valparaíso</em>. <a href="https://proyectosonec.org/" target="_blank" rel="noopener noreferrer">https://proyectosonec.org/</a></li>
+            <li class="bib-item" id="ref-roc2026">Red de Observadores de Aves y Vida Silvestre de Chile. (2026). <em>Club de bioacústica y programas de monitoreo ciudadano</em>. <a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">https://www.redobservadores.cl/</a></li>
+            <li class="bib-item" id="ref-guano2017">Riggs, D. A. (2017). <em>GUANO: Grand Unified Acoustic Notation Ontology — Metadata specification for bioacoustics WAV files</em>. <a href="https://github.com/riggsd/guano-spec" target="_blank" rel="noopener noreferrer">https://github.com/riggsd/guano-spec</a></li>
+            <li class="bib-item" id="ref-sbap2026">Servicio de Biodiversidad y Áreas Protegidas. (2026). <em>Sistema de Información de la Biodiversidad (Geoportal SIB-SBAP): Capas SINAP, Especímenes (IDEspecie) y Ecosistemas Terrestres</em> [Servicios cartográficos REST]. <a href="https://geoportal.sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://geoportal.sbap.gob.cl/</a></li>
+            <li class="bib-item" id="ref-tetrapoda2024">Tetrapoda SpA. (2024). <em>Tecnologías de monitoreo acústico pasivo y detección bioacústica en Chile</em>. <a href="https://tetrapoda.cl/" target="_blank" rel="noopener noreferrer">https://tetrapoda.cl/</a></li>
+            <li class="bib-item" id="ref-xenocanto2026">Xeno-canto Foundation. (2026). <em>Sharing wildlife sounds from around the world (Chile recordings and soundscapes)</em>. <a href="https://xeno-canto.org/" target="_blank" rel="noopener noreferrer">https://xeno-canto.org/</a></li>
+          </ul>
+        </article>
+        <div class="chap-footer">
+          <button class="btn" onclick="irACapitulo('sec7')" type="button">Anterior: 7. Iniciativas en Chile</button>
+          <button class="btn" onclick="irACapitulo('sec1')" type="button">Volver al inicio (Sección 1)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="ide-footer">
+    <div class="ide-footer-inner">
+      <div>
+        <strong>Observatorio Bioacústico Territorial de Chile (1987–2026)</strong>
+      </div>
+      <div>
+        Fuentes: GBIF · iNaturalist · Catalogue of Life · SIB-SBAP · Obra vinculada: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="scroll-top-btn no-print" id="btnScrollTop" type="button" onclick="scrollPageToTop()" aria-label="Subir al inicio">↑ Subir</button>
+
+  <div class="plate-modal no-print" id="plateModal" role="dialog" aria-modal="true" aria-labelledby="plateModalTitle" onclick="if (event.target === this) closePlateModal()">
+    <div class="plate-modal-bar">
+      <strong id="plateModalTitle" style="font-size:0.86rem; color:#0f172a;">Lámina 1.1 · Hipótesis del nicho acústico</strong>
+      <div class="plate-modal-controls">
+        <button class="btn" type="button" onclick="adjustPlateZoom(-0.25)" aria-label="Alejar lámina">− Alejar</button>
+        <span class="plate-zoom-label" id="plateZoomPct">100%</span>
+        <button class="btn" type="button" onclick="adjustPlateZoom(0.25)" aria-label="Acercar lámina">+ Acercar</button>
+        <button class="btn" type="button" onclick="setPlateZoom(1)">100%</button>
+        <button class="btn btn-dark" type="button" onclick="closePlateModal()">Cerrar</button>
+      </div>
+    </div>
+    <div class="plate-modal-stage" id="plateModalStage">
+      <div id="plateModalCanvas"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+/* __BIOFONIA_INLINE_DATA__ */
+  </script>
+  <script>
+    const D = window.BIOFONIA_BOOK_DATA;
+    const CHAPTER_ORDER = ['sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7', 'sec8'];
+    let viewMode = 'chapters'; // 'chapters' | 'full'
+    let map = null;
+    let miniMap = null;
+    let miniMarker = null;
+    let clusterGroup = null;
+    let mapBasemaps = null;
+    let mapOverlays = null;
+    let colocatedIndices = [];
+    let isMapFullscreen = false;
+    let filteredEvents = [];
+    let selectedEventIdx = -1;
+    let markerById = {};
+    let chartsInitialized = { sec1: false, sec5: false };
+    let specMode = 'bandas'; // 'bandas' | 'db'
+    let currentSpecProfile = null;
+    let currentSpecBytes = null;
+    let specOffscreen = null;
+    let specRafId = null;
+    let activeCarouselId = null;
+    let citMap = null;
+    let citMarker = null;
+    let citLat = -33.4489;
+    let citLon = -70.6693;
+    let citAudioCtx = null;
+    let citAnalyser = null;
+    let citLiveRafId = null;
+
+    function abrirMapaDesdeInicio() {
+      irACapitulo('sec2');
+      setTimeout(() => {
+        initMapOnce();
+        if (map) map.invalidateSize();
+        renderSpecCanvas(null);
+        const target = document.getElementById('sec2');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 90);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function copiarApa() {
+      const txt = 'Treimun Ríos, J. (2026). Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026). Ontología Territorial y Geotensores. https://ontologiaterritorial.github.io/biofonia.chile/';
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt)
+          .then(() => showToast('Cita APA 7 copiada al portapapeles'))
+          .catch(() => fallbackCopyText(txt));
+      } else {
+        fallbackCopyText(txt);
+      }
+    }
+
+    function fallbackCopyText(txt) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Cita APA 7 copiada al portapapeles');
+      } catch (_e) {
+        showToast('Cita APA 7 lista para copiar manualmente');
+      }
+    }
+
+    function descargarJson() {
+      try {
+        const payload = JSON.stringify(D, null, 2);
+        const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ObservatorioBioacusticoChile.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('JSON del observatorio descargado');
+      } catch (_e) {
+        showToast('No fue posible generar la descarga JSON en este visor');
+      }
+    }
+
+    function setActiveNavHighlight(capId) {
+      document.querySelectorAll('.toc-btn').forEach(b => b.classList.toggle('active', b.dataset.cap === capId));
+    }
+
+    function ensureSectionAssets(capId) {
+      if (capId === 'sec2') {
+        setTimeout(() => {
+          initMapOnce();
+          if (map) map.invalidateSize();
+          if (miniMap) miniMap.invalidateSize();
+          if (citMap) citMap.invalidateSize();
+          renderSpecCanvas(null);
+        }, 80);
+      } else if (capId === 'sec1' && !chartsInitialized.sec1) {
+        setTimeout(renderSec1Charts, 80);
+      } else if (capId === 'sec5' && !chartsInitialized.sec5) {
+        setTimeout(renderSec5Charts, 80);
+      }
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const mainEl = document.getElementById('bookMain');
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      if (mode === 'full') {
+        mainEl.classList.add('full-book-mode');
+        setTimeout(() => {
+          renderSec1Charts();
+          renderSec5Charts();
+          initMapOnce();
+          if (map) map.invalidateSize();
+          if (miniMap) miniMap.invalidateSize();
+          if (citMap) citMap.invalidateSize();
+          renderSpecCanvas(null);
+        }, 120);
+      } else {
+        mainEl.classList.remove('full-book-mode');
+        const currentBtn = document.querySelector('.toc-aside .toc-btn.active');
+        const capId = currentBtn ? currentBtn.dataset.cap : 'sec1';
+        cambiarCapitulo(capId, true);
+      }
+    }
+
+    function irACapitulo(capId) {
+      if (viewMode === 'full') {
+        setActiveNavHighlight(capId);
+        const el = document.getElementById(capId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        ensureSectionAssets(capId);
+      } else {
+        cambiarCapitulo(capId, true);
+      }
+    }
+
+    function irARef(refId) {
+      irACapitulo('sec8');
+      setTimeout(() => {
+        const el = document.getElementById(refId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.style.background = '#eff6ff';
+        }
+      }, 150);
+    }
+
+    function cambiarCapitulo(capId, shouldScroll = true) {
+      document.querySelectorAll('.chapter').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(capId);
+      if (target) target.classList.add('active');
+      setActiveNavHighlight(capId);
+      if (shouldScroll) {
+        const shell = document.getElementById('main-content');
+        if (shell) shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      ensureSectionAssets(capId);
+    }
+
+    function renderKpis() {
+      const k = D.kpis;
+      const cards = [
+        { label: 'Audios Chile (dedup.)', val: k.total_chile.toLocaleString('es-CL'), sub: `${k.year_min_chile}–${k.year_max_chile} · GBIF + iNaturalist` },
+        { label: 'WAV sin pérdida (CL)', val: (k.by_format_chile.wav || 0).toLocaleString('es-CL'), sub: `MP3: ${(k.by_format_chile.mp3 || 0).toLocaleString('es-CL')} · M4A: ${(k.by_format_chile.m4a || 0).toLocaleString('es-CL')}` },
+        { label: 'Mapeo Catalogue of Life', val: k.col_pct + '%', sub: `${k.unique_col} códigos taxonómicos únicos` },
+        { label: 'Mapeo IDEspecie SBAP', val: k.sbap_pct + '%', sub: `${k.unique_sbap} IDEspecie oficiales` },
+        { label: 'Cobertura SINAP Chile', val: `${k.sinap_con_audio} / ${k.sinap_total}`, sub: `${k.en_sinap_chile.toLocaleString('es-CL')} audios dentro de SINAP` },
+        { label: 'Piloto RMS', val: k.total_rms.toLocaleString('es-CL'), sub: `${k.by_format_rms.wav || 0} WAV · ${k.en_sinap_rms} en SINAP` },
+      ];
+      document.getElementById('kpiGridSec1').innerHTML = cards.map(c => `
+        <div class="kpi">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-val">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function fmtDatasetLabel(name) {
+      return String(name || '')
+        .replace('(needs_id)', '(por validar)')
+        .replace('(research)', '(grado investigación)')
+        .replace('(casual)', '(registro casual)');
+    }
+
+    function fmtLicenciaLabel(name) {
+      const s = String(name || '');
+      if (s === 'http://creativecommons.org/licenses/by-sa/4.0/') return 'CC BY-SA 4.0 (Atribución, compartir igual)';
+      if (s === 'cc-by-sa') return 'CC BY-SA (Atribución, compartir igual)';
+      return s;
+    }
+
+    function populateDiagnosticTables() {
+      const totCl = D.kpis.total_chile;
+
+      document.getElementById('tblTaxonomiaBody').innerHTML = D.tables.taxonomia_cl.map(r => `
+        <tr>
+          <td><strong>${r.clase}</strong></td>
+          <td class="mono"><strong>${r.total_cl.toLocaleString('es-CL')}</strong></td>
+          <td class="mono">${(100 * r.total_cl / totCl).toFixed(1)}%</td>
+          <td class="mono">${r.wav_cl.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.m4a_cl.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.mp3_cl.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.col_unicos}</td>
+          <td class="mono">${r.sbap_unicos}</td>
+          <td class="mono">${r.total_rms.toLocaleString('es-CL')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tblRegionesBody').innerHTML = D.charts.regional_cl_full.map(r => `
+        <tr>
+          <td><strong>${r.region}</strong></td>
+          <td class="mono"><strong>${r.total.toLocaleString('es-CL')}</strong></td>
+          <td class="mono">${r.wav.toLocaleString('es-CL')}</td>
+          <td class="mono">${(100 * r.wav / r.total).toFixed(1)}%</td>
+          <td class="mono">${r.m4a.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.mp3.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.sinap.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.col_unicos}</td>
+          <td class="mono">${r.sbap_unicos}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tblDatasetsBody').innerHTML = D.tables.datasets_cl.map(r => `
+        <tr>
+          <td>${r.source}</td>
+          <td><strong>${fmtDatasetLabel(r.dataset)}</strong></td>
+          <td class="mono"><strong>${r.total_cl.toLocaleString('es-CL')}</strong></td>
+          <td class="mono">${r.wav_cl.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.m4a_cl.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.mp3_cl.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.total_rms.toLocaleString('es-CL')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tblLicenciasBody').innerHTML = D.tables.licencias_cl.map(r => {
+        const licLabel = fmtLicenciaLabel(r.licencia);
+        const uso = licLabel.includes('CC0') || licLabel.includes('abierta') || licLabel.includes('BY-SA')
+          ? 'Libre (académico y derivación con atribución)'
+          : (licLabel.includes('No comercial') || licLabel.includes('Borror')
+            ? 'Investigación científica y docencia (no comercial)'
+            : 'Revisar ficha de origen antes de redistribuir');
+        return `<tr>
+          <td><strong>${licLabel}</strong></td>
+          <td class="mono"><strong>${r.total_cl.toLocaleString('es-CL')}</strong></td>
+          <td class="mono">${(100 * r.total_cl / totCl).toFixed(1)}%</td>
+          <td class="mono">${r.wav_cl.toLocaleString('es-CL')}</td>
+          <td>${uso}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('tblEcosistemasRmsBody').innerHTML = D.tables.ecosistemas_rms.map(r => `
+        <tr>
+          <td class="mono">${r.cod_etr}</td>
+          <td class="mono">${r.codigo_lp}</td>
+          <td><strong>${r.piso}</strong></td>
+          <td>${r.formacion}</td>
+          <td class="mono"><strong>${r.total_rms.toLocaleString('es-CL')}</strong></td>
+          <td class="mono">${r.wav_rms.toLocaleString('es-CL')}</td>
+          <td class="mono">${r.sbap_unicos}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSec1Charts() {
+      if (typeof Plotly === 'undefined') return;
+      if (chartsInitialized.sec1) {
+        Plotly.Plots.resize('chartTemporalCl');
+        Plotly.Plots.resize('chartRegionalCl');
+        return;
+      }
+      chartsInitialized.sec1 = true;
+      const t = D.charts.temporal_cl;
+      Plotly.newPlot('chartTemporalCl', [
+        { x: t.years, y: t.wav, name: 'WAV (sin pérdida)', type: 'bar', marker: { color: '#0f766e' } },
+        { x: t.years, y: t.m4a, name: 'M4A / MP4', type: 'bar', marker: { color: '#003865' } },
+        { x: t.years, y: t.mp3, name: 'MP3', type: 'bar', marker: { color: '#d97706' } },
+      ], {
+        barmode: 'stack',
+        margin: { t: 15, r: 15, b: 40, l: 48 },
+        legend: { orientation: 'h', y: 1.12 },
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: 'transparent',
+        font: { family: 'Roboto, sans-serif', size: 11 },
+      }, { responsive: true, displayModeBar: false });
+
+      const r = D.charts.regional_cl;
+      const isNarrow = window.innerWidth <= 640;
+      Plotly.newPlot('chartRegionalCl', [
+        { y: r.map(x => x.region), x: r.map(x => x.total), name: 'Total audios', type: 'bar', orientation: 'h', marker: { color: '#6493B5' } },
+        { y: r.map(x => x.region), x: r.map(x => x.wav), name: 'WAV', type: 'bar', orientation: 'h', marker: { color: '#0f766e' } },
+      ], {
+        barmode: 'overlay',
+        margin: { t: 15, r: 18, b: 36, l: isNarrow ? 128 : 215 },
+        legend: { orientation: 'h', y: 1.1 },
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: 'transparent',
+        font: { family: 'Roboto, sans-serif', size: isNarrow ? 10 : 11 },
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function renderSec5Charts() {
+      if (typeof Plotly === 'undefined') return;
+      if (chartsInitialized.sec5) {
+        Plotly.Plots.resize('chartMonthlyRms');
+        Plotly.Plots.resize('chartHorariosRms');
+        return;
+      }
+      chartsInitialized.sec5 = true;
+      const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      Plotly.newPlot('chartMonthlyRms', [{
+        x: meses,
+        y: D.charts.monthly_rms,
+        type: 'scatter',
+        mode: 'lines+markers',
+        fill: 'tozeroy',
+        line: { color: '#003865', width: 2.5 },
+        marker: { color: '#0f766e', size: 7 },
+      }], {
+        margin: { t: 15, r: 15, b: 36, l: 45 },
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: 'transparent',
+        font: { family: 'Roboto, sans-serif', size: 11 },
+      }, { responsive: true, displayModeBar: false });
+
+      const h = D.charts.horarios_rms;
+      Plotly.newPlot('chartHorariosRms', [
+        { x: h.map(x => x.franja), y: h.map(x => x.total), name: 'Total con hora', type: 'bar', marker: { color: '#6493B5' } },
+        { x: h.map(x => x.franja), y: h.map(x => x.wav), name: 'WAV', type: 'bar', marker: { color: '#0f766e' } },
+      ], {
+        barmode: 'overlay',
+        margin: { t: 15, r: 15, b: 68, l: 45 },
+        legend: { orientation: 'h', y: 1.12 },
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: 'transparent',
+        font: { family: 'Roboto, sans-serif', size: 11 },
+      }, { responsive: true, displayModeBar: false });
+    }
+
+    function populateSinapRmsTable() {
+      const tb = document.getElementById('sinapRmsTbody');
+      tb.innerHTML = D.sinap_rms_table.map(u => {
+        const estado = u.audios_total === 0
+          ? 'Sin registros'
+          : (u.audios_wav >= 10
+            ? 'Con línea base WAV'
+            : 'Cobertura inicial');
+        return `<tr>
+          <td><strong>${u.Nombre}</strong></td>
+          <td>${u['Categoría'] || ''}</td>
+          <td class="mono">${Number(u.Sup_Dec_ha || 0).toLocaleString('es-CL', { maximumFractionDigits: 1 })}</td>
+          <td class="mono"><strong>${u.audios_total}</strong></td>
+          <td class="mono">${u.audios_wav}</td>
+          <td class="mono">${u.especies_sbap_unicas}</td>
+          <td>${estado}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function originPillHtml(org, iucn) {
+      let cls = 'origin-native';
+      if (org === 'Endémica') cls = 'origin-endemic';
+      else if (org && org.includes('Introducida')) cls = 'origin-introduced';
+      else if (org === 'Geofonía') cls = 'origin-geofonia';
+      const base = org ? `<span class="origin-pill ${cls}">${escapeHtml(org)}</span>` : '';
+      const cs = iucn ? ` <span class="origin-pill origin-iucn" title="Categoría IUCN global">IUCN ${escapeHtml(iucn)}</span>` : '';
+      return base + cs;
+    }
+
+    function renderSpeciesTable() {
+      const q = (document.getElementById('spSearch').value || '').trim().toLowerCase();
+      const orgFlt = document.getElementById('spOrigin') ? document.getElementById('spOrigin').value : 'ALL';
+      const rows = D.species.filter(s => {
+        if (orgFlt !== 'ALL') {
+          const o = String(s.origin || '');
+          if (!o.includes(orgFlt)) return false;
+        }
+        if (!q) return true;
+        return (
+          String(s.name || '').toLowerCase().includes(q) ||
+          String(s.name_es || '').toLowerCase().includes(q) ||
+          String(s.origin || '').toLowerCase().includes(q) ||
+          String(s.sbap || '').toLowerCase().includes(q) ||
+          String(s.col || '').toLowerCase().includes(q) ||
+          String(s.gbif || '').includes(q) ||
+          String(s.fam || '').toLowerCase().includes(q)
+        );
+      });
+      document.getElementById('spCountLabel').textContent = `${rows.length} taxones coinciden (mostrando primeros 100)`;
+      document.getElementById('speciesTbody').innerHTML = rows.slice(0, 100).map(s => `
+        <tr>
+          <td class="mono"><strong>${s.sbap || '—'}</strong></td>
+          <td class="mono">${s.col || '—'}</td>
+          <td class="mono">${s.gbif || '—'}</td>
+          <td><em>${escapeHtml(s.name)}</em></td>
+          <td>${escapeHtml(s.name_es || '—')}</td>
+          <td>${originPillHtml(s.origin, s.iucn) || '—'}</td>
+          <td>${escapeHtml(s.fam || '—')}</td>
+          <td class="mono">${s.cl}</td>
+          <td class="mono">${s.wav_cl}</td>
+          <td class="mono"><strong>${s.rms}</strong></td>
+          <td class="mono">${s.wav_rms}</td>
+          <td class="mono">${s.ymin || '?'}–${s.ymax || '?'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderGeoCarousel() {
+      const track = document.getElementById('geoCarouselTrack');
+      if (!track || !D.spectral || !D.spectral.carousel) return;
+      const items = D.spectral.carousel;
+      const cnote = document.getElementById('carouselCountNote');
+      if (cnote) {
+        cnote.textContent = `${items.length} estaciones curadas con fotografía, espectrograma STFT real (0–12 kHz) y audio directo en línea.`;
+      }
+      track.innerHTML = items.map(c => {
+        const imgHtml = c.photo_url
+          ? `<img class="carousel-thumb" src="${c.photo_url}" alt="${escapeHtml(c.title)}" loading="eager" onerror="this.style.display='none'" />`
+          : `<div class="carousel-thumb-empty"><div><strong>${escapeHtml(c.habitat || 'Paisaje sonoro')}</strong><br/><span>Solo audio de terreno</span></div></div>`;
+        const ecoKey = escapeHtml(c.category || (c.kind === 'geofonia' ? 'hidrologia' : 'esclerofilo'));
+        const kindLbl = c.kind === 'geofonia' ? 'Geofonía' : 'Biofonía';
+        return `<article class="carousel-card ${c.id === activeCarouselId ? 'active-card' : ''}" data-eco="${ecoKey}" data-cid="${escapeHtml(c.id)}">
+          ${imgHtml}
+          <div class="carousel-body">
+            <div class="carousel-eyebrow">${kindLbl} · ${escapeHtml(c.com || 'Chile')}</div>
+            <div class="carousel-title">${escapeHtml(c.title)}</div>
+            <div class="carousel-sub">${escapeHtml(c.subtitle || c.habitat || '')}</div>
+            <div class="carousel-metrics">Pico ${c.peak_hz} Hz · Aves ${c.bands.paseriformes}% · Geof. ${c.bands.geofonia}%</div>
+          </div>
+          <div class="carousel-actions no-print">
+            <button class="btn" type="button" onclick="focusCarouselItem('${escapeHtml(c.id)}', true)">▶ Escuchar</button>
+            <button class="link-quiet" type="button" onclick="focusCarouselItem('${escapeHtml(c.id)}', false)">⌖ Mapa</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function scrollCarousel(dir) {
+      const track = document.getElementById('geoCarouselTrack');
+      if (track) track.scrollBy({ left: dir * 280, behavior: 'smooth' });
+    }
+
+    function focusCarouselItem(cardId, autoplay) {
+      activeCarouselId = cardId;
+      document.querySelectorAll('.carousel-card').forEach(el => {
+        el.classList.toggle('active-card', el.dataset.cid === cardId);
+      });
+      initMapOnce();
+      const inGeo = (D.geophony && D.geophony.events || []).some(e => e.id === cardId);
+      const inRms = D.rms_events.some(e => e.id === cardId);
+      document.getElementById('fltComponent').value = (inGeo && !inRms) ? 'GEOPHONY_CL' : (inGeo ? 'GEOPHONY_CL' : 'ALL_RMS');
+      document.getElementById('fltFormat').value = 'ALL';
+      document.getElementById('fltSinap').value = 'ALL';
+      document.getElementById('fltComuna').value = 'ALL';
+      document.getElementById('fltPhoto').value = 'ALL';
+      document.getElementById('fltYearMin').value = '1999';
+      const fltHost = document.getElementById('fltAudioHost');
+      if (fltHost) fltHost.value = 'ALL';
+      document.getElementById('fltQuery').value = '';
+      selectedEventIdx = -1;
+      applyMapFilters();
+      const idx = filteredEvents.findIndex(e => e.id === cardId);
+      if (idx >= 0) {
+        selectEvent(idx, true, autoplay);
+      }
+      const scrollEl = document.getElementById(autoplay ? 'specStationWrap' : 'mapWorkspaceBlock');
+      if (scrollEl) scrollEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function initMapOnce() {
+      if (map) return;
+      if (typeof L === 'undefined') {
+        const el = document.getElementById('bioMap');
+        if (el) el.innerHTML = '<div style="padding:1.5rem; color:#334155; font-size:0.86rem;">Mapa cartográfico interactivo no disponible sin conexión a librerías externas; el listado lateral, espectrograma y reproductor siguen operando normalmente.</div>';
+        renderGeoCarousel();
+        applyMapFilters();
+        return;
+      }
+      map = L.map('bioMap', { preferCanvas: true, tap: true, tapTolerance: 22 }).setView([-33.48, -70.66], 9);
+
+      // Basemaps libres sin API key (proveedores Esri de leaflet-providers)
+      const esriGray = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+        maxZoom: 16,
+      }).addTo(map);
+      const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19,
+      });
+      const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19,
+      });
+      const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19,
+      });
+
+      const comunasLayer = L.geoJSON(D.layers.comunas_rms, {
+        style: { color: '#64748b', weight: 1, fillOpacity: 0 },
+        onEachFeature: (f, l) => l.bindTooltip(f.properties.COMUNA || '', { sticky: true }),
+      }).addTo(map);
+
+      const sinapLayer = L.geoJSON(D.layers.sinap_rms, {
+        style: { color: '#0f766e', weight: 1.8, fillColor: '#14b8a6', fillOpacity: 0.22 },
+        onEachFeature: (f, l) => {
+          const p = f.properties;
+          l.bindPopup(`<strong>${p.Nombre}</strong><br/>${p['Categoría'] || ''}<br/>Sup: ${Number(p.Sup_Dec_ha || 0).toLocaleString('es-CL')} ha<br/>Audios: <b>${p.audios_total || 0}</b> (WAV: ${p.audios_wav || 0})`);
+        },
+      }).addTo(map);
+
+      const cerrosLayer = L.geoJSON(D.layers.cerros_rms, {
+        pointToLayer: (f, latlng) => L.circleMarker(latlng, { radius: 5, color: '#7c2d12', fillColor: '#ea580c', fillOpacity: 0.85, weight: 1 }),
+        onEachFeature: (f, l) => l.bindPopup(`<strong>Cerro Isla: ${f.properties.nombre || ''}</strong><br/>Comunas: ${f.properties.comunas || ''}<br/>Altitud: ${f.properties.altitud || '?'} m`),
+      }).addTo(map);
+
+      clusterGroup = L.markerClusterGroup({
+        chunkedLoading: true,
+        maxClusterRadius: 36,
+        spiderfyOnMaxZoom: true,
+        spiderfyDistanceMultiplier: 1.9,
+        showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+      });
+      map.addLayer(clusterGroup);
+
+      clusterGroup.on('clusterclick', (a) => {
+        const b = a.layer.getBounds();
+        const span = Math.max(Math.abs(b.getNorth() - b.getSouth()), Math.abs(b.getEast() - b.getWest()));
+        if (span < 0.00055) {
+          const center = b.getCenter();
+          const nearIdx = findColocatedIndices(center.lat, center.lng);
+          if (nearIdx.length > 0) {
+            handleMarkerTap(nearIdx[0], false);
+          }
+        }
+      });
+
+      mapBasemaps = { gray: esriGray, street: esriStreet, topo: esriTopo, sat: esriSat };
+      mapOverlays = { events: clusterGroup, sinap: sinapLayer, comunas: comunasLayer, cerros: cerrosLayer };
+
+      L.control.layers(
+        { 'Esri Gris claro (Libre)': esriGray, 'Esri Calles': esriStreet, 'Esri Topográfico': esriTopo, 'Esri Satélite': esriSat },
+        { 'Áreas SINAP (SBAP)': sinapLayer, 'Comunas RMS': comunasLayer, 'Cerros Isla': cerrosLayer, 'Eventos Sonoros': clusterGroup },
+        { collapsed: true }
+      ).addTo(map);
+
+      map.on('baselayerchange', (ev) => {
+        const sel = document.getElementById('mapBasemapSelect');
+        if (!sel) return;
+        Object.keys(mapBasemaps).forEach(k => {
+          if (mapBasemaps[k] === ev.layer) sel.value = k;
+        });
+      });
+      const syncOverlayCheck = (ev, checked) => {
+        const mapIds = { events: 'chkLyrEvents', sinap: 'chkLyrSinap', comunas: 'chkLyrComunas', cerros: 'chkLyrCerros' };
+        Object.keys(mapOverlays).forEach(k => {
+          if (mapOverlays[k] === ev.layer) {
+            const cb = document.getElementById(mapIds[k]);
+            if (cb) cb.checked = checked;
+          }
+        });
+      };
+      map.on('overlayadd', (ev) => syncOverlayCheck(ev, true));
+      map.on('overlayremove', (ev) => syncOverlayCheck(ev, false));
+
+      const comSet = Array.from(new Set(D.rms_events.map(e => e.com).filter(Boolean))).sort();
+      const selCom = document.getElementById('fltComuna');
+      comSet.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        selCom.appendChild(opt);
+      });
+
+      renderGeoCarousel();
+      applyMapFilters();
+    }
+
+    function initMiniMap(lat, lon) {
+      if (typeof L === 'undefined') return;
+      if (!miniMap) {
+        miniMap = L.map('miniSatMap', { zoomControl: true, attributionControl: false }).setView([lat, lon], 16);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19,
+        }).addTo(miniMap);
+        miniMarker = L.circleMarker([lat, lon], {
+          radius: 7, color: '#ffffff', weight: 2, fillColor: '#0f766e', fillOpacity: 0.95,
+        }).addTo(miniMap);
+      } else {
+        miniMap.setView([lat, lon], 16);
+        miniMarker.setLatLng([lat, lon]);
+      }
+      setTimeout(() => { if (miniMap) miniMap.invalidateSize(); }, 60);
+    }
+
+    function resetMapFilters() {
+      document.getElementById('fltComponent').value = 'ALL_RMS';
+      document.getElementById('fltYearMin').value = '1999';
+      document.getElementById('fltComuna').value = 'ALL';
+      document.getElementById('fltFormat').value = 'ALL';
+      document.getElementById('fltSinap').value = 'ALL';
+      document.getElementById('fltPhoto').value = 'ALL';
+      const fltHost = document.getElementById('fltAudioHost');
+      if (fltHost) fltHost.value = 'ALL';
+      document.getElementById('fltQuery').value = '';
+      selectedEventIdx = -1;
+      applyMapFilters();
+      if (map) map.setView([-33.48, -70.66], 9);
+      if (filteredEvents.length > 0) selectEvent(0, true, false);
+    }
+
+    function extColor(ext, ev) {
+      if (ev && (ev.is_sc || ev.cls === 'Geofonía')) return '#1d4ed8';
+      if (ext === 'wav') return '#0f766e';
+      if (ext === 'm4a') return '#003865';
+      return '#d97706';
+    }
+
+    function applyMapFilters() {
+      const comp = document.getElementById('fltComponent') ? document.getElementById('fltComponent').value : 'ALL_RMS';
+      const fmt = document.getElementById('fltFormat').value;
+      const sinap = document.getElementById('fltSinap').value;
+      const com = document.getElementById('fltComuna').value;
+      const ph = document.getElementById('fltPhoto').value;
+      const q = (document.getElementById('fltQuery').value || '').trim().toLowerCase();
+      const ymin = parseInt(document.getElementById('fltYearMin').value, 10);
+      const hostFlt = document.getElementById('fltAudioHost') ? document.getElementById('fltAudioHost').value : 'ALL';
+
+      const baseList = (comp === 'GEOPHONY_CL' && D.geophony && D.geophony.events)
+        ? D.geophony.events
+        : D.rms_events;
+
+      filteredEvents = baseList.filter(e => {
+        if (comp === 'BIO_RMS' && e.is_sc) return false;
+        if (comp === 'ENDEMIC_RMS' && e.sp_org !== 'Endémica') return false;
+        if (comp === 'INTRODUCED_RMS' && !String(e.sp_org || '').includes('Introducida')) return false;
+        if (fmt !== 'ALL' && e.ext !== fmt) return false;
+        if (hostFlt === 'DIRECT' && !e.direct) return false;
+        if (hostFlt === 'XC_EXT' && e.direct) return false;
+        if (sinap === 'ONLY_SINAP' && !e.sinap) return false;
+        if (sinap === 'OUT_SINAP' && e.sinap) return false;
+        if (com !== 'ALL' && e.com !== com) return false;
+        if (ph === 'ONLY_PHOTO' && !e.img) return false;
+        if (ph === 'HAS_ANY_IMG' && !e.img && !e.ref_img) return false;
+        if (e.yr && e.yr < ymin) return false;
+        if (q) {
+          const hay = `${e.sp} ${e.sp_es || ''} ${e.sp_org || ''} ${e.geo_sub || ''} ${e.sbap || ''} ${e.col || ''} ${e.gbif || ''} ${e.sinap || ''} ${e.com || ''} ${e.loc || ''} ${e.cerro || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      // Priorizar registros con streaming directo rápido (iNaturalist) sobre fuentes externas con desafío web (Xeno-canto)
+      filteredEvents.sort((a, b) => (b.direct ? 1 : 0) - (a.direct ? 1 : 0));
+
+      document.getElementById('filteredCount').textContent = filteredEvents.length.toLocaleString('es-CL');
+      const subsetNote = document.getElementById('filteredSubsetNote');
+      if (subsetNote) {
+        subsetNote.textContent = filteredEvents.length > 80 ? 'Mostrando 80 primeros' : '';
+      }
+
+      if (clusterGroup) {
+        clusterGroup.clearLayers();
+        markerById = {};
+        const isTouchOrNarrow = window.innerWidth <= 768 || ('ontouchstart' in window);
+        const markers = filteredEvents.map((ev, idx) => {
+          const m = L.circleMarker([ev.lat, ev.lon], {
+            radius: isTouchOrNarrow ? 8 : 7,
+            color: '#ffffff',
+            weight: 1.8,
+            fillColor: extColor(ev.ext, ev),
+            fillOpacity: 0.92,
+          });
+          m.on('click', () => handleMarkerTap(idx, true));
+          const lbl = ev.sp_es ? `${ev.sp_es} (${ev.sp})` : ev.sp;
+          m.bindTooltip(`${lbl} [${(ev.ext || '').toUpperCase()}]`);
+          markerById[ev.id] = m;
+          return m;
+        });
+        clusterGroup.addLayers(markers);
+        if (comp === 'GEOPHONY_CL' && filteredEvents.length > 1 && map) {
+          map.fitBounds(L.latLngBounds(filteredEvents.map(x => [x.lat, x.lon])), { padding: [24, 24], maxZoom: 10 });
+        }
+      }
+
+      const listEl = document.getElementById('audioList');
+      const subset = filteredEvents.slice(0, 80);
+      listEl.innerHTML = subset.map((ev, idx) => {
+        const displayTitle = ev.sp_es && ev.cls !== 'Geofonía' ? `${ev.sp_es} (<em>${ev.sp}</em>)` : escapeHtml(ev.sp);
+        return `<button class="audio-list-item ${idx === selectedEventIdx ? 'selected' : ''}" type="button" onclick="selectEvent(${idx}, true)">
+          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            <strong>${displayTitle}</strong> · ${escapeHtml(ev.com || 'Chile')} (${ev.yr || '?'})
+          </span>
+          <span class="fmt-tag" title="${ev.direct ? 'Reproducción directa en visor (iNaturalist)' : 'Fuente externa Xeno-canto (enlace oficial)'}">${(ev.ext || '?').toUpperCase()}${ev.direct ? '' : ' · ↗'}</span>
+        </button>`;
+      }).join('');
+
+      if (filteredEvents.length > 0 && (selectedEventIdx < 0 || selectedEventIdx >= filteredEvents.length)) {
+        const firstDirectSpec = filteredEvents.findIndex(e => e.direct && e.spec_exact);
+        const firstDirectRich = filteredEvents.findIndex(e => e.direct && e.img);
+        const firstDirect = filteredEvents.findIndex(e => e.direct);
+        const firstSpec = filteredEvents.findIndex(e => e.spec_exact);
+        const pick = firstDirectSpec >= 0 ? firstDirectSpec : (firstDirectRich >= 0 ? firstDirectRich : (firstDirect >= 0 ? firstDirect : (firstSpec >= 0 ? firstSpec : 0)));
+        selectEvent(pick, false, false);
+      }
+    }
+
+    function fmtDur(sec) {
+      if (!isFinite(sec) || sec <= 0) return '';
+      const m = Math.floor(sec / 60);
+      const s = Math.round(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function decodeSpecBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function nicheRgbAtFreq(khz, valNorm) {
+      if (valNorm < 0.08) return [2, 6, 23];
+      const v = Math.pow(valNorm, 0.9);
+      let base;
+      if (khz < 1.2) base = [148, 163, 184];       // Geofonía (<1.2 kHz)
+      else if (khz < 2.5) base = [56, 189, 248];   // Anfibios / aves graves (1.2-2.5)
+      else if (khz < 7.5) base = [52, 211, 153];   // Aves paseriformes (2.5-7.5)
+      else base = [192, 132, 252];                 // Ortópteros / lluvia fina (7.5-12)
+      const boost = Math.min(1, 0.22 + v * 0.95);
+      return [
+        Math.round(base[0] * boost + 255 * Math.max(0, v - 0.85) * 0.6),
+        Math.round(base[1] * boost + 255 * Math.max(0, v - 0.85) * 0.6),
+        Math.round(base[2] * boost + 255 * Math.max(0, v - 0.85) * 0.6),
+      ];
+    }
+
+    function dbRgb(valNorm) {
+      const v = Math.max(0, Math.min(1, valNorm));
+      if (v < 0.06) return [2, 6, 23];
+      if (v < 0.45) {
+        const t = v / 0.45;
+        return [Math.round(15 + 15 * t), Math.round(35 + 110 * t), Math.round(70 + 75 * t)];
+      }
+      if (v < 0.8) {
+        const t = (v - 0.45) / 0.35;
+        return [Math.round(30 + 215 * t), Math.round(145 + 50 * t), Math.round(145 - 95 * t)];
+      }
+      const t = (v - 0.8) / 0.2;
+      return [250, Math.round(195 + 55 * t), Math.round(50 + 170 * t)];
+    }
+
+    function buildSpecBitmap() {
+      if (!currentSpecProfile || !currentSpecBytes) {
+        specOffscreen = null;
+        return;
+      }
+      const sw = currentSpecProfile.w;
+      const sh = currentSpecProfile.h;
+      const off = document.createElement('canvas');
+      off.width = sw;
+      off.height = sh;
+      const octx = off.getContext('2d');
+      const imgData = octx.createImageData(sw, sh);
+      const buf = imgData.data;
+      for (let r = 0; r < sh; r++) {
+        const khz = 12.0 * (1 - (r + 0.5) / sh);
+        for (let c = 0; c < sw; c++) {
+          const val = currentSpecBytes[r * sw + c] / 255.0;
+          const rgb = specMode === 'bandas' ? nicheRgbAtFreq(khz, val) : dbRgb(val);
+          const p = (r * sw + c) * 4;
+          buf[p] = rgb[0];
+          buf[p + 1] = rgb[1];
+          buf[p + 2] = rgb[2];
+          buf[p + 3] = 255;
+        }
+      }
+      octx.putImageData(imgData, 0, 0);
+      specOffscreen = off;
+    }
+
+    function setSpecMode(mode) {
+      specMode = mode;
+      document.querySelectorAll('.spec-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.specmode === mode));
+      buildSpecBitmap();
+      renderSpecCanvas(null);
+    }
+
+    function renderSpecCanvas(playProgress) {
+      const canvas = document.getElementById('specCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const cssW = rect.width > 30 ? rect.width : 720;
+      const cssH = rect.height > 30 ? rect.height : (window.innerWidth <= 640 ? 188 : 168);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(0, 0, W, H);
+
+      if (!currentSpecProfile || !currentSpecBytes || !specOffscreen) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `${Math.round(12 * dpr)}px Roboto, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Seleccione un registro o especie con espectrograma', W / 2, H / 2);
+        return;
+      }
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(specOffscreen, 0, 0, W, H);
+      ctx.restore();
+
+      // Guías sutiles del nicho acustico (7.5 kHz, 2.5 kHz, 1.2 kHz) — etiquetas nítidas en eje HTML externo
+      ctx.save();
+      ctx.setLineDash([4 * dpr, 4 * dpr]);
+      ctx.lineWidth = Math.max(1, dpr * 0.8);
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.34)';
+      [7.5, 2.5, 1.2].forEach(f => {
+        const y = Math.round(H * (1 - f / 12.0)) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      if (playProgress !== null && isFinite(playProgress) && playProgress >= 0 && playProgress <= 1) {
+        const px = Math.round(playProgress * W);
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = Math.max(2, 2 * dpr);
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, H);
+        ctx.stroke();
+      }
+    }
+
+    function updateSpectrogramForEvent(ev) {
+      const prov = document.getElementById('specProvenanceBadge');
+      const lbl = document.getElementById('specActiveRecordLbl');
+      const met = document.getElementById('specMetricsText');
+      const bars = document.getElementById('specBandsContainer');
+      const tAxis = document.getElementById('specTimeAxis');
+      if (lbl) {
+        lbl.textContent = (ev.sp_es && ev.cls !== 'Geofonía') ? `${ev.sp_es} (${ev.sp})` : ev.sp;
+      }
+      const profiles = D.spectral ? (D.spectral.profiles_by_id || {}) : {};
+      const bySp = D.spectral ? (D.spectral.profiles_by_species || {}) : {};
+      const byGeo = D.spectral ? (D.spectral.profiles_by_geophony_subtype || {}) : {};
+      let spec = null;
+      let provText = '';
+
+      if (profiles[ev.id]) {
+        spec = profiles[ev.id];
+        provText = `Cálculo STFT exacto sobre esta grabación (${spec.dur} s analizados)`;
+      } else if (ev.sp && bySp[ev.sp] && profiles[bySp[ev.sp]]) {
+        spec = profiles[bySp[ev.sp]];
+        provText = `Espectrograma STFT real de la especie (${ev.sp}, ${spec.dur} s)`;
+      } else if (ev.geo_sub && byGeo[ev.geo_sub] && profiles[byGeo[ev.geo_sub]]) {
+        spec = profiles[byGeo[ev.geo_sub]];
+        provText = `Espectrograma STFT representativo de ${ev.geo_sub} (${spec.dur} s)`;
+      } else if (ev.spec_id && profiles[ev.spec_id]) {
+        spec = profiles[ev.spec_id];
+        provText = `Perfil acústico STFT (${spec.dur} s)`;
+      } else if (D.spectral && D.spectral.default_bio_id && profiles[D.spectral.default_bio_id]) {
+        spec = profiles[D.spectral.default_bio_id];
+        provText = `Perfil espectral referencial (${spec.dur} s)`;
+      }
+
+      if (!spec) {
+        currentSpecProfile = null;
+        currentSpecBytes = null;
+        specOffscreen = null;
+        prov.textContent = 'Sin espectrograma disponible';
+        met.textContent = 'Pico: — Hz · Centroide: — Hz';
+        if (tAxis) tAxis.innerHTML = '<span>0 s</span><span>—</span><span>—</span>';
+        bars.innerHTML = '';
+        renderSpecCanvas(null);
+        return;
+      }
+
+      currentSpecProfile = spec;
+      currentSpecBytes = decodeSpecBytes(spec.data_b64);
+      buildSpecBitmap();
+      prov.textContent = provText;
+      met.textContent = `Pico: ${spec.peak_hz.toLocaleString('es-CL')} Hz · Centroide: ${spec.centroid_hz.toLocaleString('es-CL')} Hz`;
+      if (tAxis) {
+        const mid = (spec.dur / 2).toFixed(1).replace('.', ',');
+        const end = Number(spec.dur).toFixed(1).replace('.', ',');
+        tAxis.innerHTML = `<span>0 s</span><span>${mid} s</span><span>${end} s</span>`;
+      }
+
+      const b = spec.bands;
+      const rows = [
+        { lbl: 'Geofonía / base (<1,2 kHz)', pct: b.geofonia, col: '#94a3b8' },
+        { lbl: 'Anfibios / aves graves (1,2–2,5 kHz)', pct: b.graves, col: '#38bdf8' },
+        { lbl: 'Aves paseriformes (2,5–7,5 kHz)', pct: b.paseriformes, col: '#34d399' },
+        { lbl: 'Ortópteros / lluvia fina (>7,5 kHz)', pct: b.alta, col: '#c084fc' },
+      ];
+      bars.innerHTML = rows.map(r => `
+        <div>
+          <div class="band-row-top"><span>${r.lbl}</span><strong class="mono">${r.pct}%</strong></div>
+          <div class="band-bar-bg"><div class="band-bar-fill" style="width:${Math.min(100, r.pct)}%; background:${r.col};"></div></div>
+        </div>
+      `).join('');
+      renderSpecCanvas(null);
+    }
+
+    function stopSpecPlayhead() {
+      if (specRafId) {
+        cancelAnimationFrame(specRafId);
+        specRafId = null;
+      }
+    }
+
+    function startSpecPlayhead() {
+      stopSpecPlayhead();
+      const player = document.getElementById('audioPlayer');
+      const tick = () => {
+        if (!player || player.paused || player.ended) {
+          stopSpecPlayhead();
+          return;
+        }
+        const winDur = currentSpecProfile ? currentSpecProfile.dur : (player.duration || 20);
+        const prog = winDur > 0 ? Math.min(1, (player.currentTime % Math.max(winDur, 1)) / Math.max(winDur, 1)) : 0;
+        renderSpecCanvas(prog);
+        specRafId = requestAnimationFrame(tick);
+      };
+      specRafId = requestAnimationFrame(tick);
+    }
+
+    function selectEvent(idx, panTo, autoplay = true) {
+      if (idx < 0 || idx >= filteredEvents.length) return;
+      selectedEventIdx = idx;
+      const ev = filteredEvents[idx];
+
+      const hasCommon = Boolean(ev.sp_es && ev.cls !== 'Geofonía');
+      document.getElementById('selTitle').textContent = hasCommon ? ev.sp_es : ev.sp;
+      document.getElementById('selOriginBadge').innerHTML = originPillHtml(ev.sp_org, ev.sp_iucn);
+      document.getElementById('selSciSubtitle').textContent = hasCommon ? ev.sp : (ev.sp_es ? `Contexto: ${ev.sp_es}` : '');
+      document.getElementById('selCodes').textContent =
+        `${(ev.ext || '?').toUpperCase()} · SBAP IDEspecie ${ev.sbap || '—'} · COL ${ev.col || '—'} · GBIF ${ev.gbif || '—'}`;
+      document.getElementById('selMeta').innerHTML = `
+        <b>Fecha:</b> ${ev.dt || 'N/D'} · <b>Fuente:</b> ${ev.src}<br/>
+        <b>Lugar:</b> ${ev.loc || ev.com || 'Chile'}${ev.cerro ? ' · <b>Cerro Isla:</b> ' + ev.cerro : ''}<br/>
+        <b>Territorio:</b> ${ev.com || 'Chile'}${ev.sinap ? ' · <b>SINAP:</b> ' + ev.sinap : ''}<br/>
+        <b>Ecosistema:</b> ${ev.eco || 'Matriz urbana / sin piso remanente'}
+      `;
+
+      const isXeno = Boolean(ev.url && !ev.direct && String(ev.url).includes('xeno-canto.org'));
+      const link = document.getElementById('selSourceLink');
+      if (ev.page) {
+        link.href = ev.page;
+        link.textContent = isXeno ? 'Abrir en Xeno-canto ↗' : 'Ficha origen ↗';
+        link.style.display = 'inline-flex';
+      } else {
+        link.style.display = 'none';
+      }
+
+      const directLink = document.getElementById('audioDirectLink');
+      if (ev.url) {
+        directLink.href = ev.url;
+        directLink.textContent = 'Audio original ↗';
+        directLink.style.display = 'inline-flex';
+      } else {
+        directLink.style.display = 'none';
+      }
+
+      const player = document.getElementById('audioPlayer');
+      const status = document.getElementById('audioStatus');
+      stopSpecPlayhead();
+      player.dataset.isXeno = isXeno ? '1' : '0';
+      player.preload = 'auto';
+      if (ev.url) {
+        player.pause();
+        player.innerHTML = '';
+        player.src = ev.url;
+        player.load();
+        status.textContent = isXeno
+          ? 'Conectando archivo externo (Xeno-canto)...'
+          : (autoplay ? 'Conectando flujo directo de audio...' : 'Precargando audio directo...');
+        if (autoplay) {
+          const playPromise = player.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (player.dataset.isXeno === '1') {
+                status.textContent = 'Xeno-canto exige verificación anti-bot en audio incrustado; ábralo con «Abrir en Xeno-canto ↗» o filtre por «Reproducción directa rápida».';
+              } else {
+                status.textContent = 'Audio listo; pulse ▶ en el reproductor para iniciar.';
+              }
+            });
+          }
+        }
+      } else {
+        player.pause();
+        player.innerHTML = '';
+        player.removeAttribute('src');
+        player.load();
+        status.textContent = 'Este registro no posee URL directa de audio.';
+      }
+
+      updateSpectrogramForEvent(ev);
+
+      const obsWrap = document.getElementById('obsPhotoWrap');
+      if (ev.img) {
+        obsWrap.innerHTML = `
+          <img class="place-thumb" src="${ev.img}" alt="Fotografía de terreno de ${escapeHtml(ev.sp)}" loading="lazy" onerror="this.style.display='none'" />
+          <div style="margin-top:0.45rem; font-size:0.75rem; color:#475569;">
+            <strong>Fotografía de terreno (observación original):</strong> <em>${escapeHtml(ev.sp)}</em><br/>
+            ${ev.img_attr ? `<span>Crédito: ${escapeHtml(ev.img_attr)}</span><br/>` : ''}
+            ${ev.desc ? `<span>Nota: ${escapeHtml(ev.desc)}</span>` : ''}
+          </div>
+        `;
+      } else if (ev.ref_img) {
+        obsWrap.innerHTML = `
+          <img class="place-thumb" src="${ev.ref_img}" alt="Fotografía referencial de ${escapeHtml(ev.sp)}" loading="lazy" onerror="this.style.display='none'" />
+          <div style="margin-top:0.45rem; font-size:0.75rem; color:#475569;">
+            <strong>Fotografía referencial de la especie (iNaturalist):</strong> <em>${escapeHtml(ev.sp)}</em><br/>
+            <span style="color:#64748b;">Aviso metodológico: el audio (${escapeHtml(ev.src)}) no trajo fotografía de campo adjunta; esta imagen ilustra el taxón observado.</span>
+            ${ev.ref_attr ? `<br/><span>Crédito ref.: ${escapeHtml(ev.ref_attr)}</span>` : ''}
+            ${ev.desc ? `<br/><span>Nota de terreno: ${escapeHtml(ev.desc)}</span>` : ''}
+          </div>
+        `;
+      } else {
+        obsWrap.innerHTML = `
+          <div style="padding:0.75rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:0.45rem;">
+            Registro solo-audio (${escapeHtml(ev.src)}${ev.rec ? ' · ' + escapeHtml(ev.rec) : ''}) sin fotografía asociada.${ev.desc ? '<br/><span>Nota: ' + escapeHtml(ev.desc) + '</span>' : ''}
+          </div>
+        `;
+      }
+
+      const placeWrap = document.getElementById('placeRefWrap');
+      const pInfo = ev.pref && D.places ? D.places[ev.pref] : null;
+      if (pInfo && pInfo.thumb) {
+        placeWrap.innerHTML = `
+          <img class="place-thumb" src="${pInfo.thumb}" alt="Vista de referencia de ${ev.pref}" loading="lazy" />
+          <div style="margin-top:0.45rem; font-size:0.76rem; color:#334155;">
+            <strong>${pInfo.title || ev.pref}</strong><br/>
+            <span>${(pInfo.extract || '').slice(0, 210)}${(pInfo.extract || '').length > 210 ? '…' : ''}</span>
+            ${pInfo.wiki_url ? `<br/><a href="${pInfo.wiki_url}" target="_blank" rel="noopener noreferrer">Referencia Wikimedia / Wikipedia ↗</a>` : ''}
+          </div>
+        `;
+      } else {
+        placeWrap.innerHTML = `
+          <div style="padding:0.75rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:0.45rem;">
+            <strong>Localidad:</strong> ${escapeHtml(ev.loc || ev.com || 'Región Metropolitana')}<br/>
+            <strong>Piso vegetacional:</strong> ${escapeHtml(ev.eco || 'Matriz urbana / periurbana')}<br/>
+            <span style="font-size:0.76rem; color:#64748b;">Coordenadas: ${ev.lat}, ${ev.lon}.</span>
+          </div>
+        `;
+      }
+
+      initMiniMap(ev.lat, ev.lon);
+      document.getElementById('satActions').innerHTML = `
+        <a class="link-quiet" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ev.lat},${ev.lon}" target="_blank" rel="noopener noreferrer">Street View en el punto ↗</a>
+        <a class="link-quiet" href="https://www.google.com/maps/search/?api=1&query=${ev.lat},${ev.lon}" target="_blank" rel="noopener noreferrer">Google Maps Satélite ↗</a>
+      `;
+
+      if (panTo && map) {
+        map.setView([ev.lat, ev.lon], Math.max(map.getZoom(), 13));
+        const m = markerById[ev.id];
+        if (m) m.openTooltip();
+      }
+
+      document.querySelectorAll('.audio-list-item').forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+
+      const fsTitle = document.getElementById('fsMiniTitle');
+      const fsSub = document.getElementById('fsMiniSub');
+      if (fsTitle) fsTitle.textContent = hasCommon ? `${ev.sp_es} (${ev.sp})` : ev.sp;
+      if (fsSub) fsSub.textContent = `${(ev.ext || '').toUpperCase()} · ${ev.com || 'Chile'}`;
+      refreshColocatedBar(idx);
+    }
+
+    function setMapBasemap(key) {
+      if (!map || !mapBasemaps || !mapBasemaps[key]) return;
+      Object.keys(mapBasemaps).forEach(k => {
+        if (k !== key && map.hasLayer(mapBasemaps[k])) map.removeLayer(mapBasemaps[k]);
+      });
+      if (!map.hasLayer(mapBasemaps[key])) map.addLayer(mapBasemaps[key]);
+    }
+
+    function toggleMapOverlay(key, visible) {
+      if (!map || !mapOverlays || !mapOverlays[key]) return;
+      if (visible && !map.hasLayer(mapOverlays[key])) map.addLayer(mapOverlays[key]);
+      if (!visible && map.hasLayer(mapOverlays[key])) map.removeLayer(mapOverlays[key]);
+    }
+
+    function toggleMapLegend() {
+      const box = document.getElementById('mapLegendBox');
+      const btn = document.getElementById('btnToggleLegend');
+      if (!box) return;
+      const collapsed = box.classList.toggle('collapsed');
+      if (btn) btn.textContent = collapsed ? 'Mostrar simbología' : 'Ocultar simbología';
+    }
+
+    function toggleMapFullscreen() {
+      const shell = document.getElementById('mapStageShell');
+      const btn = document.getElementById('btnMapFullscreen');
+      if (!shell) return;
+      isMapFullscreen = !isMapFullscreen;
+      shell.classList.toggle('map-fullscreen', isMapFullscreen);
+      document.body.style.overflow = isMapFullscreen ? 'hidden' : '';
+      if (btn) btn.textContent = isMapFullscreen ? '✕ Salir pantalla completa' : '⛶ Ampliar mapa';
+      setTimeout(() => { if (map) map.invalidateSize(); }, 90);
+    }
+
+    function findColocatedIndices(lat, lon) {
+      const tol = 0.00045;
+      const hits = [];
+      for (let i = 0; i < filteredEvents.length; i++) {
+        const e = filteredEvents[i];
+        if (Math.abs(e.lat - lat) <= tol && Math.abs(e.lon - lon) <= tol) hits.push(i);
+      }
+      return hits;
+    }
+
+    function refreshColocatedBar(activeIdx) {
+      const bar = document.getElementById('colocatedBar');
+      const lbl = document.getElementById('colocatedCountLabel');
+      const sel = document.getElementById('colocatedSelect');
+      if (!bar || !sel || activeIdx < 0 || activeIdx >= filteredEvents.length) return;
+      const ev = filteredEvents[activeIdx];
+      colocatedIndices = findColocatedIndices(ev.lat, ev.lon);
+      if (colocatedIndices.length <= 1) {
+        bar.classList.remove('active');
+        sel.innerHTML = '';
+        return;
+      }
+      const pos = colocatedIndices.indexOf(activeIdx);
+      lbl.textContent = `En este punto hay ${colocatedIndices.length} grabaciones (${pos + 1}/${colocatedIndices.length}):`;
+      sel.innerHTML = colocatedIndices.map((gi, k) => {
+        const item = filteredEvents[gi];
+        const nm = item.sp_es && item.cls !== 'Geofonía' ? `${item.sp_es} (${item.sp})` : item.sp;
+        return `<option value="${gi}" ${gi === activeIdx ? 'selected' : ''}>${k + 1}. ${escapeHtml(nm)} [${(item.ext || '').toUpperCase()}${item.direct ? '' : ' · ↗'} · ${item.yr || '?'}]</option>`;
+      }).join('');
+      bar.classList.add('active');
+    }
+
+    function cycleColocated(delta) {
+      if (colocatedIndices.length <= 1) return;
+      const curPos = colocatedIndices.indexOf(selectedEventIdx);
+      const nextPos = (curPos + delta + colocatedIndices.length) % colocatedIndices.length;
+      selectEvent(colocatedIndices[nextPos], false, true);
+      const curEv = filteredEvents[colocatedIndices[nextPos]];
+      if (map && map._popup && curEv) openColocatedPopup(curEv.lat, curEv.lon, colocatedIndices[nextPos]);
+    }
+
+    function openColocatedPopup(lat, lon, activeIdx) {
+      if (!map || typeof L === 'undefined') return;
+      const hits = findColocatedIndices(lat, lon);
+      if (!hits.length) return;
+      const ev0 = filteredEvents[activeIdx >= 0 ? activeIdx : hits[0]];
+      const rowsHtml = hits.slice(0, 40).map((gi, k) => {
+        const item = filteredEvents[gi];
+        const nm = item.sp_es && item.cls !== 'Geofonía' ? `${item.sp_es} (<em>${escapeHtml(item.sp)}</em>)` : escapeHtml(item.sp);
+        return `<div class="map-popup-row ${gi === activeIdx ? 'is-active' : ''}">
+          <div style="min-width:0; font-size:0.74rem; line-height:1.25;">
+            <div><strong>${k + 1}. ${nm}</strong></div>
+            <div style="color:#475569; font-size:0.69rem;">${(item.ext || '').toUpperCase()}${item.direct ? '' : ' · ↗'} · ${item.dt || item.yr || ''}</div>
+          </div>
+          <button class="map-popup-btn" type="button" onclick="selectEvent(${gi}, false, true); openColocatedPopup(${lat}, ${lon}, ${gi});">▶ Oír</button>
+        </div>`;
+      }).join('');
+      const header = hits.length > 1
+        ? `${hits.length} grabaciones en este punto · ${escapeHtml(ev0.loc || ev0.com || 'Chile')}`
+        : `${escapeHtml(ev0.sp_es || ev0.sp)}`;
+      const html = `<div class="map-popup-multi"><div class="map-popup-head">${header}</div><div class="map-popup-list">${rowsHtml}</div></div>`;
+      L.popup({ maxWidth: 300, autoPan: true }).setLatLng([lat, lon]).setContent(html).openOn(map);
+    }
+
+    function handleMarkerTap(idx, autoplay) {
+      selectEvent(idx, false, autoplay);
+      const ev = filteredEvents[idx];
+      if (ev) {
+        const hits = findColocatedIndices(ev.lat, ev.lon);
+        if (hits.length > 1 || window.innerWidth <= 900) {
+          openColocatedPopup(ev.lat, ev.lon, idx);
+        }
+      }
+    }
+
+    function initCitizenPilotOnce() {
+      if (citMap) return;
+      if (typeof L === 'undefined') {
+        const cm = document.getElementById('citizenMap');
+        if (cm) cm.innerHTML = '<div style="padding:1rem; font-size:0.8rem; color:#334155;">Mapa selector sin conexión; use «Usar mi ubicación GPS» o ingrese localidad manualmente.</div>';
+        return;
+      }
+      citMap = L.map('citizenMap', { zoomControl: true }).setView([citLat, citLon], 10);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 18,
+      }).addTo(citMap);
+      citMarker = L.circleMarker([citLat, citLon], {
+        radius: 8, color: '#ffffff', weight: 2, fillColor: '#003865', fillOpacity: 0.95,
+      }).addTo(citMap);
+      citMap.on('click', (e) => {
+        citLat = Number(e.latlng.lat.toFixed(5));
+        citLon = Number(e.latlng.lng.toFixed(5));
+        citMarker.setLatLng([citLat, citLon]);
+        document.getElementById('citCoordLabel').textContent = `Coordenadas: ${citLat}, ${citLon}`;
+      });
+      setTimeout(() => { if (citMap) citMap.invalidateSize(); }, 80);
+    }
+
+    function useBrowserGeolocation() {
+      if (!navigator.geolocation) {
+        showToast('Geolocalización no disponible en este navegador');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition((pos) => {
+        citLat = Number(pos.coords.latitude.toFixed(5));
+        citLon = Number(pos.coords.longitude.toFixed(5));
+        initCitizenPilotOnce();
+        if (citMarker && citMap) {
+          citMarker.setLatLng([citLat, citLon]);
+          citMap.setView([citLat, citLon], 14);
+        }
+        document.getElementById('citCoordLabel').textContent = `GPS: ${citLat}, ${citLon} (±${Math.round(pos.coords.accuracy)} m)`;
+      }, () => showToast('No se pudo obtener ubicación GPS; marque el punto en el mapa.'));
+    }
+
+    function previewCitizenAudio(input) {
+      const file = input.files && input.files[0];
+      const player = document.getElementById('citAudioPlayer');
+      const canvas = document.getElementById('liveSpecCanvas');
+      const status = document.getElementById('citLiveStatus');
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      player.src = objUrl;
+      player.style.display = 'block';
+      canvas.style.display = 'block';
+      status.textContent = `Archivo local cargado: ${file.name}. Reproduzca para ver su espectro FFT en vivo.`;
+      if (!citAudioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          citAudioCtx = new AC();
+          const src = citAudioCtx.createMediaElementSource(player);
+          citAnalyser = citAudioCtx.createAnalyser();
+          citAnalyser.fftSize = 1024;
+          src.connect(citAnalyser);
+          citAnalyser.connect(citAudioCtx.destination);
+          const drawLive = () => {
+            citLiveRafId = requestAnimationFrame(drawLive);
+            if (player.paused) return;
+            const bins = citAnalyser.frequencyBinCount;
+            const arr = new Uint8Array(bins);
+            citAnalyser.getByteFrequencyData(arr);
+            const ctx = canvas.getContext('2d');
+            const img = ctx.getImageData(2, 0, canvas.width - 2, canvas.height);
+            ctx.putImageData(img, 0, 0);
+            const nyq = citAudioCtx.sampleRate / 2;
+            for (let y = 0; y < canvas.height; y++) {
+              const hz = 12000 * (1 - y / canvas.height);
+              const idx = Math.min(bins - 1, Math.floor((hz / nyq) * bins));
+              const val = arr[idx] / 255.0;
+              const rgb = nicheRgbAtFreq(hz / 1000, val);
+              ctx.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+              ctx.fillRect(canvas.width - 2, y, 2, 1);
+            }
+          };
+          player.addEventListener('play', () => {
+            if (citAudioCtx && citAudioCtx.state === 'suspended') citAudioCtx.resume();
+          });
+          drawLive();
+        } catch (_err) {
+          status.textContent = `Archivo local cargado: ${file.name}. Audio listo (espectro FFT no disponible en este navegador).`;
+        }
+      }
+    }
+
+    function buildCitizenFeature() {
+      return {
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [citLon, citLat] },
+        properties: {
+          phenomenon_type: document.getElementById('citType').value,
+          locality: (document.getElementById('citPlace').value || '').trim() || 'Sin especificar',
+          notes: (document.getElementById('citNotes').value || '').trim(),
+          captured_at_iso: new Date().toISOString(),
+          crs: 'EPSG:4326',
+        },
+      };
+    }
+
+    function downloadCitizenGeoJSON() {
+      const feat = { type: 'FeatureCollection', features: [buildCitizenFeature()] };
+      const blob = new Blob([JSON.stringify(feat, null, 2)], { type: 'application/geo+json;charset=utf-8' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = `aporte_biofonia_${citLat}_${citLon}.geojson`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(u), 1500);
+      showToast('Ficha GeoJSON descargada');
+    }
+
+    function openCitizenGithubIssue() {
+      const feat = buildCitizenFeature();
+      const title = encodeURIComponent(`[Aporte Georreferenciado] ${feat.properties.phenomenon_type} · ${feat.properties.locality}`);
+      const body = encodeURIComponent(
+        `### Registro piloto para validación del Observatorio\n\n` +
+        `- **Latitud / Longitud (WGS84):** \`${citLat}, ${citLon}\`\n` +
+        `- **Tipo:** ${feat.properties.phenomenon_type}\n` +
+        `- **Localidad / Ambiente:** ${feat.properties.locality}\n` +
+        `- **Observación:** ${feat.properties.notes || 'N/D'}\n\n` +
+        `\`\`\`geojson\n${JSON.stringify(feat, null, 2)}\n\`\`\`\n` +
+        `*(Adjuntar enlace o archivo de audio al crear este reporte)*`
+      );
+      window.open(`https://github.com/OntologiaTerritorial/biofonia.chile/issues/new?title=${title}&body=${body}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function playNextFiltered() {
+      if (!filteredEvents.length) return;
+      const next = (selectedEventIdx + 1) % filteredEvents.length;
+      selectEvent(next, true, true);
+    }
+
+    function toggleAudioFromSpec() {
+      const p = document.getElementById('audioPlayer');
+      if (!p) return;
+      if (p.paused) {
+        const pr = p.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(() => showToast('Use el reproductor inferior para iniciar el audio.'));
+      } else {
+        p.pause();
+      }
+    }
+
+    function scrollPageToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let plateZoom = 1;
+
+    function openPlateModal() {
+      const modal = document.getElementById('plateModal');
+      const srcSvg = document.getElementById('nichePlateSvg');
+      const canvas = document.getElementById('plateModalCanvas');
+      if (!modal || !srcSvg || !canvas) return;
+      canvas.innerHTML = '';
+      const clone = srcSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      canvas.appendChild(clone);
+      modal.classList.add('open');
+      setPlateZoom(window.innerWidth <= 640 ? 1.35 : 1.15);
+    }
+
+    function closePlateModal() {
+      const modal = document.getElementById('plateModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function setPlateZoom(val) {
+      plateZoom = Math.min(2.5, Math.max(0.75, val));
+      const canvas = document.getElementById('plateModalCanvas');
+      const lbl = document.getElementById('plateZoomPct');
+      const svg = canvas ? canvas.querySelector('svg') : null;
+      if (svg) svg.style.width = `${Math.round(920 * plateZoom)}px`;
+      if (lbl) lbl.textContent = `${Math.round(plateZoom * 100)}%`;
+    }
+
+    function adjustPlateZoom(delta) {
+      setPlateZoom(plateZoom + delta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const player = document.getElementById('audioPlayer');
+      const status = document.getElementById('audioStatus');
+      player.addEventListener('loadedmetadata', () => {
+        const d = fmtDur(player.duration);
+        status.textContent = d ? `Audio listo (${d}) · Pulse ▶ para reproducir.` : 'Audio listo para reproducir.';
+      });
+      player.addEventListener('canplay', () => {
+        if (player.paused) {
+          const d = fmtDur(player.duration);
+          status.textContent = d ? `Audio en búfer (${d}) · Listo para reproducir.` : 'Audio en búfer · Listo para reproducir.';
+        }
+      });
+      player.addEventListener('waiting', () => {
+        status.textContent = 'Almacenando búfer de audio...';
+      });
+      player.addEventListener('stalled', () => {
+        if (player.dataset.isXeno === '1') {
+          status.textContent = 'Xeno-canto requiere verificación externa; utilice «Abrir en Xeno-canto ↗».';
+        } else {
+          status.textContent = 'Esperando respuesta del servidor de audio...';
+        }
+      });
+      player.addEventListener('playing', () => {
+        const d = fmtDur(player.duration);
+        status.textContent = d ? `Reproduciendo grabación (${d})...` : 'Reproduciendo grabación de campo...';
+        const qbtn = document.getElementById('specQuickPlayBtn');
+        const fsbtn = document.getElementById('fsPlayBtn');
+        if (qbtn) qbtn.textContent = '⏸ Pausar';
+        if (fsbtn) fsbtn.textContent = '⏸ Pausar';
+        startSpecPlayhead();
+      });
+      player.addEventListener('pause', () => {
+        stopSpecPlayhead();
+        const qbtn = document.getElementById('specQuickPlayBtn');
+        const fsbtn = document.getElementById('fsPlayBtn');
+        if (qbtn) qbtn.textContent = '▶ Reproducir';
+        if (fsbtn) fsbtn.textContent = '▶ Reproducir';
+        if (!player.ended && player.currentTime > 0) status.textContent = 'Reproducción en pausa.';
+      });
+      player.addEventListener('ended', () => {
+        stopSpecPlayhead();
+        const qbtn = document.getElementById('specQuickPlayBtn');
+        const fsbtn = document.getElementById('fsPlayBtn');
+        if (qbtn) qbtn.textContent = '▶ Reproducir';
+        if (fsbtn) fsbtn.textContent = '▶ Reproducir';
+        renderSpecCanvas(null);
+        status.textContent = 'Reproducción finalizada.';
+      });
+      player.addEventListener('error', () => {
+        stopSpecPlayhead();
+        if (player.dataset.isXeno === '1') {
+          status.textContent = 'Xeno-canto exige verificación anti-bot en audio incrustado; ábralo con «Abrir en Xeno-canto ↗» o filtre por «Reproducción directa rápida (iNaturalist)».';
+        } else {
+          status.textContent = 'El navegador no pudo decodificar el flujo en línea; utilice el enlace «Audio original ↗» para abrirlo directamente.';
+        }
+      });
+
+      const specCanvas = document.getElementById('specCanvas');
+      if (specCanvas) {
+        const readSpecPointer = (clientX, clientY, seekAudio) => {
+          const rect = specCanvas.getBoundingClientRect();
+          const xr = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(rect.width, 1)));
+          const yr = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(rect.height, 1)));
+          const khz = 12.0 * (1 - yr);
+          const winDur = currentSpecProfile ? currentSpecProfile.dur : 20.0;
+          const sec = winDur * xr;
+          let band = 'Geofonía / base (<1,2 kHz)';
+          if (khz >= 7.5) band = 'Ortópteros / lluvia fina (>7,5 kHz)';
+          else if (khz >= 2.5) band = 'Aves paseriformes (2,5–7,5 kHz)';
+          else if (khz >= 1.2) band = 'Anfibios / aves graves (1,2–2,5 kHz)';
+          const hoverEl = document.getElementById('specHoverText');
+          if (hoverEl) hoverEl.textContent = `t = ${sec.toFixed(1)} s · f = ${khz.toFixed(2)} kHz · ${band}`;
+          if (seekAudio && player && isFinite(player.duration) && player.duration > 0) {
+            const targetSec = Math.min(player.duration, Math.max(0, xr * Math.min(winDur, player.duration)));
+            player.currentTime = targetSec;
+            renderSpecCanvas(xr);
+          }
+        };
+        specCanvas.addEventListener('pointerdown', (ev) => readSpecPointer(ev.clientX, ev.clientY, true));
+        specCanvas.addEventListener('pointermove', (ev) => readSpecPointer(ev.clientX, ev.clientY, false));
+        specCanvas.addEventListener('touchstart', (ev) => {
+          if (ev.touches && ev.touches[0]) readSpecPointer(ev.touches[0].clientX, ev.touches[0].clientY, false);
+        }, { passive: true });
+        specCanvas.addEventListener('touchmove', (ev) => {
+          if (ev.touches && ev.touches[0]) readSpecPointer(ev.touches[0].clientX, ev.touches[0].clientY, false);
+        }, { passive: true });
+        specCanvas.addEventListener('mouseleave', () => {
+          const hoverEl = document.getElementById('specHoverText');
+          if (hoverEl) hoverEl.textContent = 'Toque o deslice sobre el espectrograma para leer tiempo, frecuencia y banda ecológica.';
+        });
+      }
+
+      renderKpis();
+      populateDiagnosticTables();
+      populateSinapRmsTable();
+      renderSpeciesTable();
+      renderGeoCarousel();
+      if (window.renderMathInElement) {
+        ['sec1', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7'].forEach(secId => {
+          const el = document.getElementById(secId);
+          if (el) {
+            renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+              ],
+              ignoredClasses: ['leaflet-container', 'leaflet-control-attribution'],
+            });
+          }
+        });
+      }
+      // Inicia ordenadamente en la Seccion 1 sin forzar desplazamiento
+      cambiarCapitulo('sec1', false);
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          if (viewMode !== 'full') return;
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActiveNavHighlight(entry.target.id);
+              break;
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        document.querySelectorAll('section.chapter').forEach(s => obs.observe(s));
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (typeof Plotly !== 'undefined') {
+            if (chartsInitialized.sec1) {
+              const isNarrow = window.innerWidth <= 640;
+              Plotly.relayout('chartRegionalCl', { 'margin.l': isNarrow ? 128 : 215, 'font.size': isNarrow ? 10 : 11 });
+              Plotly.Plots.resize('chartTemporalCl');
+              Plotly.Plots.resize('chartRegionalCl');
+            }
+            if (chartsInitialized.sec5) {
+              Plotly.Plots.resize('chartMonthlyRms');
+              Plotly.Plots.resize('chartHorariosRms');
+            }
+          }
+          if (map) map.invalidateSize();
+          if (miniMap) miniMap.invalidateSize();
+          if (citMap) citMap.invalidateSize();
+          renderSpecCanvas(null);
+        }, 120);
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          closePlateModal();
+          if (isMapFullscreen) toggleMapFullscreen();
+        }
+      });
+
+      const scrollTopBtn = document.getElementById('btnScrollTop');
+      const syncScrollTopVisibility = () => {
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle('visible', window.scrollY > 260);
+        }
+      };
+      window.addEventListener('scroll', syncScrollTopVisibility, { passive: true });
+      syncScrollTopVisibility();
+
+      const stage = document.getElementById('plateModalStage');
+      if (stage) {
+        stage.addEventListener('wheel', (ev) => {
+          if (ev.ctrlKey || ev.metaKey) {
+            ev.preventDefault();
+            adjustPlateZoom(ev.deltaY < 0 ? 0.15 : -0.15);
+          }
+        }, { passive: false });
+      }
+
+      attachExcelExportBars();
+    });
+
+    function getFilteredSpeciesRows() {
+      const q = (document.getElementById('spSearch').value || '').trim().toLowerCase();
+      const orgFlt = document.getElementById('spOrigin') ? document.getElementById('spOrigin').value : 'ALL';
+      return D.species.filter(s => {
+        if (orgFlt !== 'ALL' && !String(s.origin || '').includes(orgFlt)) return false;
+        if (!q) return true;
+        return (
+          String(s.name || '').toLowerCase().includes(q) ||
+          String(s.name_es || '').toLowerCase().includes(q) ||
+          String(s.origin || '').toLowerCase().includes(q) ||
+          String(s.sbap || '').toLowerCase().includes(q) ||
+          String(s.col || '').toLowerCase().includes(q) ||
+          String(s.gbif || '').includes(q) ||
+          String(s.fam || '').toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function xmlEsc(v) {
+      return String(v == null ? '' : v)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function excelColLetter(idx) {
+      let s = '';
+      let n = idx + 1;
+      while (n > 0) {
+        const m = (n - 1) % 26;
+        s = String.fromCharCode(65 + m) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function crc32Bytes(u8) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) {
+        crc ^= u8[i];
+        for (let j = 0; j < 8; j++) {
+          crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+        }
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function makeZipStore(files) {
+      const enc = new TextEncoder();
+      const entries = files.map(f => {
+        const nameBytes = enc.encode(f.name);
+        const dataBytes = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+        return { nameBytes, dataBytes, crc: crc32Bytes(dataBytes) };
+      });
+      let localOffset = 0;
+      const localChunks = [];
+      const centralChunks = [];
+      entries.forEach(e => {
+        const nLen = e.nameBytes.length;
+        const dLen = e.dataBytes.length;
+        const lh = new ArrayBuffer(30 + nLen);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8
+        lv.setUint16(8, 0, true); // STORE
+        lv.setUint32(14, e.crc, true);
+        lv.setUint32(18, dLen, true);
+        lv.setUint32(22, dLen, true);
+        lv.setUint16(26, nLen, true);
+        new Uint8Array(lh, 30).set(e.nameBytes);
+        localChunks.push(new Uint8Array(lh), e.dataBytes);
+
+        const ch = new ArrayBuffer(46 + nLen);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, e.crc, true);
+        cv.setUint32(20, dLen, true);
+        cv.setUint32(24, dLen, true);
+        cv.setUint16(28, nLen, true);
+        cv.setUint32(42, localOffset, true);
+        new Uint8Array(ch, 46).set(e.nameBytes);
+        centralChunks.push(new Uint8Array(ch));
+        localOffset += 30 + nLen + dLen;
+      });
+      const cdSize = centralChunks.reduce((a, b) => a + b.length, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, localOffset, true);
+      return new Blob([...localChunks, ...centralChunks, new Uint8Array(eocd)], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+    }
+
+    function buildXlsxBlob(headers, rows, sheetName) {
+      const safeSheet = String(sheetName || 'Datos').replace(/[\\\/\?\*\[\]:]/g, '').slice(0, 31) || 'Datos';
+      const widths = headers.map((h, ci) => {
+        let w = String(h || '').length + 3;
+        rows.slice(0, 200).forEach(r => {
+          const len = String(r[ci] == null ? '' : r[ci]).length + 2;
+          if (len > w) w = len;
+        });
+        return Math.min(46, Math.max(10, w));
+      });
+      const colsXml = `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`;
+      const renderCell = (val, rIdx, cIdx, isHeader, keepString) => {
+        const ref = `${excelColLetter(cIdx)}${rIdx + 1}`;
+        if (isHeader) {
+          return `<c r="${ref}" s="1" t="inlineStr"><is><t>${xmlEsc(val)}</t></is></c>`;
+        }
+        if (typeof val === 'number' && isFinite(val) && !keepString) {
+          return `<c r="${ref}" t="n"><v>${val}</v></c>`;
+        }
+        const s = String(val == null ? '' : val).trim();
+        if (!keepString && s && /^\d{1,3}(\.\d{3})+$/.test(s)) {
+          return `<c r="${ref}" t="n"><v>${Number(s.replace(/\./g, ''))}</v></c>`;
+        }
+        if (!keepString && s && /^\d+$/.test(s) && s.length <= 9) {
+          return `<c r="${ref}" t="n"><v>${Number(s)}</v></c>`;
+        }
+        if (!keepString && s && /^\d{1,3}(\.\d{3})*,\d+$/.test(s)) {
+          return `<c r="${ref}" t="n"><v>${Number(s.replace(/\./g, '').replace(',', '.'))}</v></c>`;
+        }
+        return `<c r="${ref}" t="inlineStr"><is><t>${xmlEsc(s)}</t></is></c>`;
+      };
+      const codeCols = headers.map(h => /c[oó]digo|idespecie|gbif|col\b|sbap|periodo/i.test(String(h || '')));
+      const rowXmls = [];
+      rowXmls.push(`<row r="1">${headers.map((h, ci) => renderCell(h, 0, ci, true, true)).join('')}</row>`);
+      rows.forEach((r, ri) => {
+        rowXmls.push(`<row r="${ri + 2}">${headers.map((_, ci) => renderCell(r[ci], ri + 1, ci, false, codeCols[ci])).join('')}</row>`);
+      });
+
+      const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `${colsXml}<sheetData>${rowXmls.join('')}</sheetData></worksheet>`;
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+        `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+        `<Default Extension="xml" ContentType="application/xml"/>` +
+        `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+        `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+        `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>` +
+        `</Types>`;
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+        `</Relationships>`;
+      const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+        `<sheets><sheet name="${xmlEsc(safeSheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+      const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
+        `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+        `</Relationships>`;
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF003865"/><name val="Calibri"/></font></fonts>` +
+        `<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill></fills>` +
+        `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>` +
+        `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+        `<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>` +
+        `</styleSheet>`;
+
+      return makeZipStore([
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: rootRels },
+        { name: 'xl/workbook.xml', data: wbXml },
+        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+        { name: 'xl/styles.xml', data: stylesXml },
+        { name: 'xl/worksheets/sheet1.xml', data: sheetXml },
+      ]);
+    }
+
+    function cleanCellText(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('.katex-mathml').forEach(n => n.remove());
+      return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function downloadTableAsExcel(tableEl, filename, sheetName) {
+      const tbody = tableEl.querySelector('tbody');
+      if (tbody && tbody.id === 'speciesTbody') {
+        const headers = ['IDEspecie (SBAP)', 'Código COL', 'Código GBIF', 'Especie canónica', 'Nombre común', 'Origen', 'Categoría IUCN', 'Familia', 'Audios CL', 'WAV CL', 'Audios RMS', 'WAV RMS', 'Periodo'];
+        const spRows = getFilteredSpeciesRows().map(s => [
+          s.sbap || '',
+          s.col || '',
+          s.gbif || '',
+          s.name || '',
+          s.name_es || '',
+          s.origin || '',
+          s.iucn || '',
+          s.fam || '',
+          s.cl,
+          s.wav_cl,
+          s.rms,
+          s.wav_rms,
+          `${s.ymin || '?'}–${s.ymax || '?'}`,
+        ]);
+        const blob = buildXlsxBlob(headers, spRows, sheetName);
+        triggerBlobDownload(blob, filename);
+        showToast(`Excel descargado (${spRows.length} taxones)`);
+        return;
+      }
+      const headers = Array.from(tableEl.querySelectorAll('thead th')).map(cleanCellText);
+      const rows = Array.from(tableEl.querySelectorAll('tbody tr')).map(tr =>
+        Array.from(tr.querySelectorAll('td')).map(td => {
+          const a = td.querySelector('a[href]');
+          const txt = cleanCellText(td);
+          if (a && /visitar/i.test(txt)) return a.getAttribute('href') || txt;
+          return txt;
+        })
+      );
+      const blob = buildXlsxBlob(headers, rows, sheetName);
+      triggerBlobDownload(blob, filename);
+      showToast(`Excel descargado (${rows.length} filas)`);
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function attachExcelExportBars() {
+      const wraps = document.querySelectorAll('.table-wrap');
+      wraps.forEach((wrap, idx) => {
+        if (wrap.previousElementSibling && wrap.previousElementSibling.classList.contains('table-export-bar')) return;
+        const tableEl = wrap.querySelector('table');
+        if (!tableEl) return;
+        let m = null;
+        let prev = wrap.previousElementSibling;
+        while (prev) {
+          if (/^(H[234]|P)$/.test(prev.tagName)) {
+            const hit = prev.textContent.match(/Tabla\s+\d+\.\d+/i);
+            if (hit) { m = hit; break; }
+          }
+          prev = prev.previousElementSibling;
+        }
+        const tag = m ? m[0].replace(/\s+/g, '_').replace('.', '_') : `Cuadro_${idx + 1}`;
+        const fname = `Observatorio_${tag}.xlsx`;
+        const bar = document.createElement('div');
+        bar.className = 'table-export-bar no-print';
+        const tbody = tableEl.querySelector('tbody');
+        const note = (tbody && tbody.id === 'speciesTbody')
+          ? 'Exporta todos los taxones filtrados'
+          : 'Exportar cuadro completo';
+        bar.innerHTML = `<span class="table-export-meta">${escapeHtml(m ? m[0] : `Cuadro ${idx + 1}`)} · ${note}</span>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-xls';
+        btn.textContent = 'Descargar Excel (.xlsx)';
+        btn.addEventListener('click', () => downloadTableAsExcel(tableEl, fname, tag));
+        bar.appendChild(btn);
+        wrap.parentNode.insertBefore(bar, wrap);
+      });
+    }
+  </script>
+</body>
+</html>
+"""

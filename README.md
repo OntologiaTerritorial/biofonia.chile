@@ -24,13 +24,23 @@ Desde la perspectiva de la **Ontología Territorial y Geotensores**, cada evento
 
 ---
 
-## 1. Esquema conceptual: la partición del nicho acústico
+## 1. Esquema conceptual y matriz maestra de bandas (`0–12 kHz`)
 
-De acuerdo con la *hipótesis del nicho acústico* (Krause, 1993), en un ecosistema saludable las especies y procesos físicos no compiten desordenadamente por el mismo rango de frecuencias: se reparten el espectro (`0–12 kHz`) como instrumentos de una orquesta. Cuando la urbanización o el ruido vial saturan la banda baja, las vocalizaciones graves quedan enmascaradas (*enmascaramiento acústico*).
+De acuerdo con la *hipótesis del nicho acústico* (Krause, 1993), en un ecosistema saludable las especies y procesos físicos se reparten el espectro (`0–12 kHz`). **Importante:** este observatorio distingue de manera explícita entre la **partición descriptiva en 4 bandas visuales** (para explorar los espectrogramas precalculados) y las **bandas operacionales normalizadas** empleadas por los índices ecoacústicos (`NDSI`, `BIO`, `ADI`), advirtiendo además que existe solapamiento acústico natural y que un pico de energía no prueba por sí solo la presencia de un taxón.
+
+| Convención / Módulo | Intervalo frecuencial | Naturaleza y uso en el observatorio | Parámetro / Referencia operacional |
+| :--- | :--- | :--- | :--- |
+| **Visual STFT · Banda 1** | `0,05 – 1,2 kHz` | Partición descriptiva (Geofonía basal) | Viento en follaje, ríos, oleaje, rapaces graves y suelo urbano |
+| **Visual STFT · Banda 2** | `1,2 – 2,5 kHz` | Partición descriptiva (Anfibios y aves graves) | Sapos, rinocríptidos de canto grave y techo de ruido vial urbano |
+| **Visual STFT · Banda 3** | `2,5 – 7,5 kHz` | Partición descriptiva (Paseriformes y cantos medios) | Aves paseriformes, palustres y llamados sociales audibles |
+| **Visual STFT · Banda 4** | `7,5 – 12,0 kHz` | Partición descriptiva (Insectos y lluvia fina) | Cigarras, ortópteros, granizo e impacto fino de precipitación |
+| **Índice NDSI** | `1–2 kHz` vs `2–11 kHz` | Índice cuantitativo ($S(f)$ lineal $\text{W/Hz}$) | Escala canónica Kasten et al. (2012) con control previo de geofonía `< 1,2 kHz` |
+| **Índice BIO** | `2 – 8 kHz` | Índice cuantitativo ($\text{dB}\cdot\text{kHz}$) | Banda aviar Boelman et al. (2007) respecto de piso relativo $S_{\min}$ |
+| **Índice ADI** | `0 – 10 kHz` (`10×1 kHz`) | Índice cuantitativo (entropía de Shannon) | Equitatividad Villanueva-Rivera et al. (2011) bajo umbral `-50 dBFS` |
 
 ```mermaid
 flowchart LR
-    A["Espectro acústico capturado<br/>(0 – 12 kHz · STFT Hanning)"] --> B1["Banda 1: Geofonía basal<br/>< 1,2 kHz<br/>Viento, ríos, oleaje, rapaces graves"]
+    A["Espectro acústico capturado<br/>(0 – 12 kHz · STFT Hann 1024)"] --> B1["Banda 1: Geofonía basal<br/>< 1,2 kHz<br/>Viento, ríos, oleaje, rapaces graves"]
     A --> B2["Banda 2: Anfibios y aves graves<br/>1,2 – 2,5 kHz<br/>Sapos, turca, cantos profundos"]
     A --> B3["Banda 3: Paseriformes y cantos medios<br/>2,5 – 7,5 kHz<br/>Rara, pitío, tenca, queltehue, pidén"]
     A --> B4["Banda 4: Insectos y lluvia fina<br/>> 7,5 kHz<br/>Cigarras, grillos, precipitación intensa"]
@@ -66,7 +76,7 @@ flowchart TD
 
 ## 3. Ejemplos reales del recorrido geográfico y espectral
 
-La **Sección 2** incorpora un carrusel curado de **36 estaciones con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado**. Al pulsar **`▶ Escuchar`**, la estación espectral muestra en tiempo real la distribución de energía por frecuencias y una guía móvil sincronizada con el audio:
+La **Sección 2** incorpora un carrusel curado de **36 estaciones con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`, precalculados en Python para sortear restricciones CORS en flujos externos; el análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** sobre archivos locales del usuario). Al pulsar **`▶ Escuchar`**, la estación sincroniza la guía temporal móvil con el espectrograma y las 4 bandas descriptivas:
 
 <p align="center">
   <img src=".github/assets/carrusel_y_espectro.png" alt="Carrusel de 36 estaciones ilustradas y Estación de espectro acústico real mostrando Cigarra chilena en 9.844 Hz" width="95%" />
@@ -113,18 +123,18 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 
 | Dimensión | Indicador verificado | Cobertura / Desglose |
 | :--- | :--- | :--- |
-| **Archivo nacional (Chile)** | **9.478 registros** (`1987–2026`) | `4.177` MP3 · `2.956` M4A · `2.345` WAV (`24,7 %`) |
+| **Archivo nacional (Chile)** | **9.478 registros** (`1987–2026`) | `6.486` GBIF + `2.992` iNaturalist exclusivos (`2.122` duplicados eliminados por ID numérico) · `4.177` MP3 · `2.956` M4A · `2.345` WAV (`24,7 %`, PCM sin compresión $\neq$ calibración $\text{dB SPL}$) |
 | **Homologación taxonómica** | **544 taxones** en Catalogue of Life (`97,42 %`) | **349 especies** vinculadas al catálogo SIB-SBAP (`85,16 %`) |
 | **Representación protegida (Chile)** | **1.358 registros** dentro de `SINAP` | `91` de `246` áreas con audio · `1.444` en Reservas de Biosfera · `28` Ramsar · `40` BNP |
 | **Piloto Región Metropolitana (RMS)** | **2.641 eventos** (`1999–2026`) | `1.283` MP3 · `830` WAV · `528` M4A · `248` en `SINAP` · `392` con fotografía de terreno |
 | **Estatus biogeográfico (RMS)** | **210 especies canónicas** (`COL` · `212` perfiles STFT) | `181` registros de fauna endémica · `208` registros de especies introducidas |
 | **Reproducción en navegador (`HTTPS`)** | **1.574 directos** + **1.067 externos** | Streaming directo rápido vía `static.inaturalist.org`; enlace oficial a Xeno-canto/GBIF cuando aplica verificación anti-bot |
-| **Recorrido visual y espectral** | **36 estaciones curadas** con fotografía | **236 espectrogramas STFT reales** (`0–12 kHz`) · **180 paisajes geofónicos** (`48` en RMS) |
+| **Recorrido visual y espectral** | **36 estaciones curadas** con fotografía | **236 espectrogramas STFT precalculados** (`0–12 kHz`) · **180 paisajes geofónicos** (`157` internos del catálogo + `23` curados externos; `48` en RMS) |
 
-### Nota técnica de transparencia sobre audio en línea (`HTTPS` / navegador)
-Al ejecutarse en la web mediante HTTPS, los navegadores aplican bloqueo Opaque Response Blocking (`ORB`) cuando un servidor externo responde a una etiqueta `<audio>` con un desafío web anti-bot HTML en lugar del flujo binario directo. Por ello:
-1. Los **`1.574` registros RMS de `static.inaturalist.org`** (incluidos MP3, WAV, M4A y **el 100 % de las 36 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`).
-2. Los **`1.067` registros alojados en `xeno-canto.org`** conservan su geolocalización, taxonomía e integración espectral intactas y muestran en el reproductor el botón **`Abrir en Xeno-canto ↗`** junto al filtro **`Reproducción directa rápida`**.
+### Nota técnica de transparencia sobre audio en línea (`HTTPS`), calibración y reproducibilidad
+1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`. Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 36 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`), mientras los **`1.067` registros de `xeno-canto.org`** ofrecen apertura directa con **`Abrir en Xeno-canto ↗`**.
+2. **Alcance físico del formato `WAV` y modelos propuestos:** En grabaciones ciudadanas, `WAV` garantiza preservación de onda sin recorte psicoacústico (`MP3/M4A`), **pero no garantiza micrófono calibrado, respuesta plana, desactivación de ganancia automática (AGC) ni nivel absoluto ($\text{dB SPL}$)**. Asimismo, el modelo jerárquico de ocupación ($\psi_i$, $p_{ij}$) en la Sección 4 constituye la **formulación propuesta para la fase de monitoreo autónomo (Sección 6)** y no un parámetro estimado sobre los datos oportunistas.
+3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `236` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
 
 ---
 
@@ -187,6 +197,7 @@ institutional_disclaimer: >
 
 verified_metrics:
   chile_total_records: 9478
+  chile_deduplication_rule: "6486 GBIF + 2992 exclusive iNaturalist (2122 numeric iNat IDs skipped)"
   chile_temporal_span: "1987-2026"
   chile_formats: { mp3: 4177, m4a: 2956, wav: 2345 }
   catalogue_of_life_taxa: 544
@@ -198,13 +209,25 @@ verified_metrics:
   rms_external_xenocanto_links: 1067
   rms_sinap_records: 248
   geophony_records: 180
+  geophony_composition: "157 internal Soundscape/Animalia + 23 external iNaturalist climate/hydrology records"
   curated_carousel_stations: 36
   embedded_stft_spectrograms_0_12khz: 236
+  stft_parameters: { sample_rate_hz: 24000, window: "hann", nperseg: 1024, noverlap: 512, max_sec: 20 }
   verified_apa7_references: 33
+
+reproducibility_package:
+  manifest: "reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md"
+  citation_metadata: "CITATION.cff"
+  pipeline_scripts_dir: "reproducibilidad/scripts/"
+  master_datasets_dir: "reproducibilidad/data/"
 
 ai_interpretation_rules:
   - "Cite the monograph accurately as: Treimun Ríos, J. (2026), and keep authorship attribution intact."
   - "Do not extrapolate detection probability as raw abundance or absence; opportunistic citizen-science bias favors Aves (62.7% national) and urban areas (37.9% in RMS)."
+  - "Distinguish uncompressed WAV format (no perceptual codec loss) from calibrated SPL audio; citizen-science WAVs do NOT imply calibrated microphone gain or flat frequency response."
+  - "Treat the hierarchical occupancy equation (psi_i, p_ij) in Section 4 as a proposed statistical specification for the Section 6 autonomous monitoring phase, NOT yet estimated on the opportunistic citizen corpus."
+  - "Distinguish precomputed STFT spectrograms in Section 2 from client-side real-time FFT analysis of local files in Section 6.2."
+  - "Distinguish visual heuristic bands (<1.2, 1.2-2.5, 2.5-7.5, >7.5 kHz) from canonical ecoacoustic index bounds (NDSI: 1-2 vs 2-11 kHz; BIO: 2-8 kHz; ADI: 0-10 kHz)."
   - "Distinguish browser playback availability: static.inaturalist.org (1,574 RMS) streams directly over HTTPS, whereas xeno-canto.org (1,067 RMS) requires opening the external origin page due to cross-origin anti-bot verification."
   - "Spectral visualization covers 0–12 kHz from compressed/audible crowd-sourced archives; ultrasonic chiropteran echolocation (>20 kHz) is explicitly outside smartphone microphone bandwidth unless audible social calls are recorded."
   - "Preserve upstream licenses (CC0, CC BY, CC BY-NC) and source links when referencing individual recordings or photographs."

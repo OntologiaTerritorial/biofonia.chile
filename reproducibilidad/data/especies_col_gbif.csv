@@ -1,0 +1,546 @@
+﻿col_id,col_canonical_name,col_rank,col_status,gbif_species_key,class_name,order_name,family,total_cl,wav_cl,m4a_cl,mp3_cl,year_min,year_max,total_rms,wav_rms
+7CZ7W,Turdus falcklandii,SPECIES,ACCEPTED,2490775.0,Aves,Passeriformes,Turdidae,427,152,104,171,2003.0,2026.0,164,48
+V2,Aves,CLASS,ACCEPTED,212.0,,,,361,48,197,116,2019.0,2026.0,151,28
+,,,,2660342.0,,,,245,21,206,18,2020.0,2026.0,49,6
+5D763,Zonotrichia capensis,SPECIES,ACCEPTED,5231103.0,Aves,Passeriformes,Passerellidae,200,71,63,66,2003.0,2026.0,85,34
+5VN2B,Aphrastura spinicauda,SPECIES,ACCEPTED,2485042.0,Aves,Passeriformes,Furnariidae,190,49,62,79,2003.0,2026.0,6,5
+32G3G,Curaeus curaeus,SPECIES,ACCEPTED,2484424.0,Aves,Passeriformes,Icteridae,184,42,65,77,2002.0,2026.0,70,15
+38XGD,Elaenia albiceps,SPECIES,ACCEPTED,5229651.0,Aves,Passeriformes,Tyrannidae,176,51,100,25,1999.0,2026.0,45,27
+43HTC,Mimus thenca,SPECIES,ACCEPTED,5231685.0,Aves,Passeriformes,Mimidae,170,34,90,46,2003.0,2026.0,69,11
+N,Animalia,KINGDOM,ACCEPTED,1.0,,,,166,36,68,62,2011.0,2026.0,45,14
+3G644,Glaucidium nana,SPECIES,ACCEPTED,5232138.0,Aves,Strigiformes,Strigidae,159,41,58,60,2003.0,2026.0,34,9
+7FFJ9,Vanellus chilensis,SPECIES,ACCEPTED,5229146.0,Aves,Charadriiformes,Charadriidae,150,60,38,52,2004.0,2026.0,71,39
+8J6ZP,Sephanoides sephaniodes,SPECIES,ACCEPTED,2476817.0,Aves,Apodiformes,Trochilidae,144,50,30,64,2003.0,2026.0,45,27
+4KBF3,Pleurodema thaul,SPECIES,ACCEPTED,2423479.0,Amphibia,Anura,Leptodactylidae,138,14,106,18,2019.0,2026.0,18,3
+4V5DH,Scelorchilus rubecula,SPECIES,ACCEPTED,2490973.0,Aves,Passeriformes,Rhinocryptidae,136,22,37,77,2003.0,2026.0,0,0
+Q6SG,Calyptocephalella gayi,SPECIES,ACCEPTED,2424658.0,Amphibia,Anura,Calyptocephalellidae,133,12,100,21,2018.0,2026.0,11,0
+3C8DF,Eugralla paradoxa,SPECIES,ACCEPTED,2490967.0,Aves,Passeriformes,Rhinocryptidae,133,21,38,74,2003.0,2026.0,0,0
+5LMNP,Troglodytes aedon musculus,SUBSPECIES,ACCEPTED,8346347.0,Aves,Passeriformes,Troglodytidae,109,40,41,28,2019.0,2026.0,48,13
+4532H,Myiopsitta monachus,SPECIES,ACCEPTED,2479407.0,Aves,Psittaciformes,Psittacidae,105,27,41,37,2016.0,2026.0,96,25
+4DJH9,Pardirallus sanguinolentus,SPECIES,ACCEPTED,2474715.0,Aves,Gruiformes,Rallidae,105,25,42,38,2010.0,2026.0,32,11
+4W5T7,Scytalopus magellanicus,SPECIES,ACCEPTED,2491010.0,Aves,Passeriformes,Rhinocryptidae,104,16,22,66,2003.0,2026.0,5,0
+4Z65L,Spinus barbatus,SPECIES,ACCEPTED,6092488.0,Aves,Passeriformes,Fringillidae,102,28,21,53,2002.0,2026.0,43,16
+PSBS,Callipepla californica,SPECIES,ACCEPTED,5228080.0,Aves,Galliformes,Odontophoridae,100,22,25,53,1999.0,2026.0,67,16
+598SY,Troglodytes aedon,SPECIES,ACCEPTED,5231459.0,Aves,Passeriformes,Troglodytidae,99,35,1,63,2003.0,2026.0,49,20
+5WG7B,Batrachyla leptopus,SPECIES,ACCEPTED,2424529.0,Amphibia,Anura,Batrachylidae,96,25,65,6,2019.0,2026.0,0,0
+4Q2S6,Pteroptochos megapodius,SPECIES,ACCEPTED,2491020.0,Aves,Passeriformes,Rhinocryptidae,94,19,17,58,2001.0,2026.0,59,9
+4W5SW,Scytalopus fuscus,SPECIES,ACCEPTED,2491007.0,Aves,Passeriformes,Rhinocryptidae,93,23,28,42,2003.0,2026.0,18,2
+DDCWV,Leistes loyca,SPECIES,ACCEPTED,2484272.0,Aves,Passeriformes,Icteridae,91,23,23,45,2003.0,2026.0,47,11
+36ZKR,Diuca diuca,SPECIES,ACCEPTED,2491645.0,Aves,Passeriformes,Thraupidae,86,29,25,32,2003.0,2026.0,29,6
+3THYS,Leptasthenura aegithaloides,SPECIES,ACCEPTED,2485141.0,Aves,Passeriformes,Furnariidae,85,30,11,44,2008.0,2026.0,40,15
+TS3P3,Troglodytes musculus,SPECIES,SYNONYM,8346347.0,,,,83,44,34,5,2020.0,2026.0,47,36
+4Q2S7,Pteroptochos tarnii,SPECIES,ACCEPTED,2491019.0,Aves,Passeriformes,Rhinocryptidae,81,10,22,49,2006.0,2026.0,0,0
+CQCBS,Elaenia chilensis,SPECIES,ACCEPTED,7488808.0,Aves,Passeriformes,Tyrannidae,80,5,0,75,2002.0,2025.0,14,1
+66K3Y,Anairetes parulus,SPECIES,ACCEPTED,2482688.0,Aves,Passeriformes,Tyrannidae,78,23,12,43,2006.0,2026.0,34,18
+DDD43,Sylviorthorhynchus desmurii,SPECIES,ACCEPTED,2485861.0,Aves,Passeriformes,Furnariidae,77,16,19,42,2003.0,2026.0,3,3
+532JZ,Strix rufipes,SPECIES,ACCEPTED,2497562.0,Aves,Strigiformes,Strigidae,74,16,29,29,2003.0,2026.0,4,1
+4GVP6,Phrygilus patagonicus,SPECIES,ACCEPTED,5231073.0,Aves,Passeriformes,Thraupidae,73,13,14,46,2003.0,2026.0,3,2
+DD9GP,Pseudasthenes humicola,SPECIES,ACCEPTED,5230083.0,Aves,Passeriformes,Furnariidae,69,30,2,37,1999.0,2026.0,44,25
+544PK,Systellura longirostris,SPECIES,ACCEPTED,7784172.0,Aves,Caprimulgiformes,Caprimulgidae,69,9,21,39,2007.0,2026.0,36,1
+4DXXM,Passer domesticus,SPECIES,ACCEPTED,5231190.0,Aves,Passeriformes,Passeridae,69,11,40,18,2012.0,2026.0,17,2
+5WFVH,Batrachyla taeniata,SPECIES,ACCEPTED,2424527.0,Amphibia,Anura,Batrachylidae,68,11,47,10,2019.0,2026.0,0,0
+7X7B8,Veniliornis lignarius,SPECIES,ACCEPTED,5789380.0,Aves,Piciformes,Picidae,63,15,11,37,2003.0,2026.0,23,5
+3RL,Passeriformes,ORDER,ACCEPTED,729.0,,,,63,12,43,8,2020.0,2026.0,20,4
+4V5DG,Scelorchilus albicollis,SPECIES,ACCEPTED,2490972.0,Aves,Passeriformes,Rhinocryptidae,61,14,3,44,2001.0,2026.0,18,4
+6F9ZK,Enicognathus ferrugineus,SPECIES,ACCEPTED,5229094.0,Aves,Psittaciformes,Psittacidae,57,8,20,29,2002.0,2026.0,0,0
+6YLFZ,Sicalis luteola,SPECIES,ACCEPTED,2491846.0,Aves,Passeriformes,Thraupidae,55,14,8,33,2003.0,2026.0,18,8
+VN7W7,Enicognathus leptorhynchus,SPECIES,ACCEPTED,5229097.0,Aves,Psittaciformes,Psittacidae,55,3,19,33,2006.0,2026.0,1,0
+7BX4X,Theristicus melanopis,SPECIES,ACCEPTED,2480786.0,Aves,Pelecaniformes,Threskiornithidae,54,14,20,20,2002.0,2026.0,2,0
+59ZVV,Tyto furcata,SPECIES,ACCEPTED,9568884.0,Aves,Strigiformes,Tytonidae,54,21,17,16,2019.0,2026.0,9,3
+9G88W,Rhopospina fruticeti,SPECIES,ACCEPTED,11002466.0,Aves,Passeriformes,Thraupidae,54,12,18,24,2005.0,2026.0,20,4
+5D2C2,Zenaida meloda,SPECIES,ACCEPTED,2495375.0,Aves,Columbiformes,Columbidae,54,15,17,22,1999.0,2026.0,12,2
+5TQ8W,Agelasticus thilius,SPECIES,ACCEPTED,2484205.0,Aves,Passeriformes,Icteridae,54,8,15,31,2001.0,2026.0,27,5
+WX2S,Colaptes pitius,SPECIES,ACCEPTED,2478271.0,Aves,Piciformes,Picidae,51,7,19,25,2003.0,2026.0,15,3
+4GVP5,Phrygilus gayi,SPECIES,ACCEPTED,5231088.0,Aves,Passeriformes,Thraupidae,51,15,10,26,2007.0,2025.0,25,6
+4QNH2,Pygarrhichas albogularis,SPECIES,ACCEPTED,2485838.0,Aves,Passeriformes,Furnariidae,51,11,11,29,2003.0,2026.0,6,0
+VDNW,Cinclodes fuscus,SPECIES,ACCEPTED,2485069.0,Aves,Passeriformes,Furnariidae,49,4,1,44,1999.0,2024.0,27,1
+KZTZ,Batrachyla antartandica,SPECIES,ACCEPTED,2424524.0,Amphibia,Anura,Batrachylidae,48,13,30,5,2003.0,2026.0,0,0
+4GFVG,Phleocryptes melanops,SPECIES,ACCEPTED,2485989.0,Aves,Passeriformes,Furnariidae,48,18,10,20,2006.0,2026.0,20,12
+3SBQ5,Larus dominicanus,SPECIES,ACCEPTED,2481173.0,Aves,Charadriiformes,Laridae,46,5,11,30,2006.0,2026.0,5,2
+4CN4R,Parabuteo unicinctus,SPECIES,ACCEPTED,2480410.0,Aves,Accipitriformes,Accipitridae,46,4,17,25,2007.0,2026.0,24,2
+4Q2S5,Pteroptochos castaneus,SPECIES,ACCEPTED,4966671.0,Aves,Passeriformes,Rhinocryptidae,46,3,12,31,2002.0,2026.0,0,0
+CQ6ND,Colorhamphus parvirostris,SPECIES,ACCEPTED,2483790.0,Aves,Passeriformes,Tyrannidae,46,9,8,29,2004.0,2026.0,11,5
+9HDMS,Gallinago magellanica,SPECIES,ACCEPTED,4352359.0,Aves,Charadriiformes,Scolopacidae,45,7,15,23,2006.0,2026.0,8,0
+CQY3W,Pyrope pyrope,SPECIES,ACCEPTED,2482738.0,Aves,Passeriformes,Tyrannidae,43,6,2,35,2001.0,2026.0,14,5
+7BF75,Tachycineta leucopyga,SPECIES,ACCEPTED,5789239.0,Aves,Passeriformes,Hirundinidae,43,6,6,31,2007.0,2025.0,8,2
+QCHG,Campephilus magellanicus,SPECIES,ACCEPTED,2478578.0,Aves,Piciformes,Picidae,42,4,15,23,2003.0,2026.0,0,0
+54GGQ,Tadarida brasiliensis,SPECIES,ACCEPTED,2433011.0,Mammalia,Chiroptera,Molossidae,42,41,1,0,2023.0,2026.0,34,34
+7KVWZ,Zonotrichia capensis chilensis,SUBSPECIES,ACCEPTED,5231103.0,,,,42,26,12,4,2020.0,2026.0,12,3
+3SHXZ,Laterallus jamaicensis,SPECIES,ACCEPTED,2474590.0,Aves,Gruiformes,Rallidae,40,15,4,21,2008.0,2026.0,6,0
+3NGPD,Hylorina sylvatica,SPECIES,ACCEPTED,2424412.0,Amphibia,Anura,Batrachylidae,39,5,25,9,2019.0,2026.0,0,0
+5VKCY,Anthus correndera,SPECIES,ACCEPTED,9286490.0,Aves,Passeriformes,Motacillidae,39,18,0,21,2007.0,2025.0,5,1
+VDP4,Cinclodes patagonicus,SPECIES,ACCEPTED,2485058.0,Aves,Passeriformes,Furnariidae,38,12,1,25,1999.0,2026.0,2,2
+77JGX,Phytotoma rara,SPECIES,ACCEPTED,2486493.0,Aves,Passeriformes,Cotingidae,38,7,14,17,2003.0,2026.0,18,4
+3HGLR,Gryllus fulvipennis,SPECIES,ACCEPTED,1716781.0,Insecta,Orthoptera,Gryllidae,36,5,28,3,2019.0,2026.0,23,1
+6KCTZ,Geositta rufipennis,SPECIES,ACCEPTED,2485868.0,Aves,Passeriformes,Furnariidae,36,9,1,26,2007.0,2026.0,28,7
+D5KD7,Ardenna creatopus,SPECIES,ACCEPTED,5229358.0,Aves,Procellariiformes,Procellariidae,35,3,0,32,2003.0,2023.0,0,0
+32NN5,Cyanoliseus patagonus,SPECIES,ACCEPTED,2479529.0,Aves,Psittaciformes,Psittacidae,34,5,11,18,2003.0,2026.0,2,1
+DD9BW,Ochetorhynchus melanurus,SPECIES,ACCEPTED,2485899.0,Aves,Passeriformes,Furnariidae,33,10,0,23,2001.0,2026.0,24,4
+5XX7T,Chloephaga melanoptera,SPECIES,ACCEPTED,5232422.0,Aves,Anseriformes,Anatidae,31,18,1,12,2006.0,2025.0,24,18
+4KPP2,Podiceps major,SPECIES,ACCEPTED,2482062.0,Aves,Podicipediformes,Podicipedidae,31,18,4,9,2010.0,2026.0,2,1
+43DZ9,Milvago chimango,SPECIES,ACCEPTED,2481065.0,Aves,Falconiformes,Falconidae,30,8,0,22,2003.0,2025.0,9,3
+3ZTV,Daptrius,GENUS,ACCEPTED,2481072.0,Aves,Falconiformes,Falconidae,29,21,4,4,2020.0,2026.0,21,17
+3J8XR,Haematopus palliatus,SPECIES,ACCEPTED,2480273.0,Aves,Charadriiformes,Haematopodidae,28,1,8,19,2007.0,2026.0,0,0
+6K3VT,Fulica rufifrons,SPECIES,ACCEPTED,2474390.0,Aves,Gruiformes,Rallidae,28,13,4,11,2007.0,2026.0,12,7
+43YJJ,Molothrus bonariensis,SPECIES,ACCEPTED,2484396.0,Aves,Passeriformes,Icteridae,28,5,8,15,2000.0,2026.0,17,3
+67VWJ,Asthenes pyrrholeuca,SPECIES,ACCEPTED,5230112.0,Aves,Passeriformes,Furnariidae,26,8,2,16,2004.0,2025.0,15,4
+485KR,Nycticorax nycticorax,SPECIES,ACCEPTED,2480863.0,Aves,Pelecaniformes,Ardeidae,26,6,3,17,2019.0,2026.0,8,4
+3DTGT,Falco sparverius,SPECIES,ACCEPTED,9685907.0,Aves,Falconiformes,Falconidae,25,3,5,17,2012.0,2026.0,13,1
+5VVWJ,Asthenes modesta,SPECIES,ACCEPTED,5230088.0,Aves,Passeriformes,Furnariidae,25,1,1,23,2001.0,2023.0,18,1
+5W7C4,Athene cunicularia,SPECIES,ACCEPTED,2497240.0,Aves,Strigiformes,Strigidae,25,0,11,14,2003.0,2026.0,15,0
+VLG8,Cistothorus platensis,SPECIES,ACCEPTED,2493890.0,Aves,Passeriformes,Troglodytidae,24,7,2,15,2009.0,2026.0,2,0
+5H32X,Elaenia albiceps chilensis,SUBSPECIES,SYNONYM,5229651.0,,,,24,6,15,3,2020.0,2026.0,4,1
+68SFN,Bubo magellanicus,SPECIES,ACCEPTED,5959144.0,Aves,Strigiformes,Strigidae,24,4,6,14,2012.0,2026.0,10,1
+6JS86,Fulica armillata,SPECIES,ACCEPTED,2474382.0,Aves,Gruiformes,Rallidae,24,10,0,14,2010.0,2025.0,8,7
+3CYJ3,Eupsophus roseus,SPECIES,ACCEPTED,5217383.0,Amphibia,Anura,Alsodidae,23,6,14,3,2020.0,2026.0,0,0
+5YGG2,Chroicocephalus maculipennis,SPECIES,ACCEPTED,6065823.0,Aves,Charadriiformes,Laridae,23,6,5,12,2007.0,2025.0,2,2
+9HJGT,Mareca sibilatrix,SPECIES,ACCEPTED,9508460.0,Aves,Anseriformes,Anatidae,22,4,1,17,2007.0,2025.0,8,3
+VN76G,Charadrius modestus,SPECIES,ACCEPTED,2480318.0,Aves,Charadriiformes,Charadriidae,22,3,1,18,2005.0,2022.0,0,0
+XP4K,Conirostrum tamarugense,SPECIES,ACCEPTED,5230616.0,Aves,Passeriformes,Thraupidae,22,2,4,16,2002.0,2025.0,0,0
+VCDMT,Daptrius chimango,SPECIES,SYNONYM,2481072.0,,,,21,11,8,2,2020.0,2026.0,16,10
+53N9Z,Sylviorthorhynchus desmursii,SPECIES,SYNONYM,2485861.0,,,,21,6,13,2,2021.0,2026.0,0,0
+4KPPM,Podilymbus podiceps,SPECIES,ACCEPTED,2482077.0,Aves,Podicipediformes,Podicipedidae,20,11,1,8,2010.0,2025.0,12,8
+VCDZD,Troglodytes musculus chilensis,SUBSPECIES,SYNONYM,8346347.0,,,,20,3,15,2,2020.0,2026.0,10,1
+DD9CF,Upucerthia saturatior,SPECIES,ACCEPTED,5788790.0,Aves,Passeriformes,Furnariidae,20,9,0,11,2014.0,2025.0,2,0
+DGNM,Anas flavirostris,SPECIES,ACCEPTED,2498065.0,Aves,Anseriformes,Anatidae,19,5,4,10,2008.0,2025.0,6,5
+9HJLV,Numenius hudsonicus,SPECIES,ACCEPTED,4408523.0,Aves,Charadriiformes,Scolopacidae,19,0,2,17,2010.0,2026.0,0,0
+54C2F,Tachuris rubrigastra,SPECIES,ACCEPTED,2482651.0,Aves,Passeriformes,Tyrannidae,19,12,0,7,2007.0,2024.0,13,11
+7DLH2,Upucerthia dumetaria,SPECIES,ACCEPTED,2485189.0,Aves,Passeriformes,Furnariidae,18,1,0,17,2002.0,2026.0,11,0
+DD8SV,Hydrobates tethys,SPECIES,ACCEPTED,2482020.0,Aves,Procellariiformes,Hydrobatidae,18,12,0,6,2024.0,2025.0,0,0
+764GY,Patagona gigas,SPECIES,ACCEPTED,2476964.0,Aves,Apodiformes,Trochilidae,18,4,5,9,2012.0,2025.0,9,3
+3CYH9,Eupsophus calcaratus,SPECIES,ACCEPTED,5217386.0,Amphibia,Anura,Alsodidae,18,4,11,3,2007.0,2026.0,0,0
+58VJ3,Tringa flavipes,SPECIES,ACCEPTED,2481721.0,Aves,Charadriiformes,Scolopacidae,17,4,1,12,2007.0,2025.0,6,1
+54CLQ,Tachyeres pteneres,SPECIES,ACCEPTED,2498234.0,Aves,Anseriformes,Anatidae,16,10,0,6,2010.0,2026.0,0,0
+4DZDP,Patagioenas araucana,SPECIES,ACCEPTED,2495293.0,Aves,Columbiformes,Columbidae,16,2,3,11,2017.0,2025.0,0,0
+6QXH7,Melanodera xanthogramma,SPECIES,ACCEPTED,2491655.0,Aves,Passeriformes,Thraupidae,16,0,2,14,2010.0,2024.0,7,0
+VDNX,Cinclodes nigrofumosus,SPECIES,ACCEPTED,2485053.0,Aves,Passeriformes,Furnariidae,15,3,1,11,2001.0,2023.0,0,0
+48C3D,Oceanites gracilis,SPECIES,ACCEPTED,5229416.0,Aves,Procellariiformes,Hydrobatidae,15,0,0,15,2020.0,2020.0,0,0
+CV6NK,Geranoaetus polyosoma polyosoma,SUBSPECIES,ACCEPTED,2480552.0,,,,15,15,0,0,2025.0,2025.0,0,0
+9FZZK,Cicadidae,FAMILY,ACCEPTED,6049.0,,,,14,3,9,2,2020.0,2026.0,7,3
+QZS5,Caracara plancus,SPECIES,ACCEPTED,2480989.0,Aves,Falconiformes,Falconidae,14,2,10,2,2011.0,2026.0,1,0
+VDNZ,Cinclodes oustaleti,SPECIES,ACCEPTED,2485054.0,Aves,Passeriformes,Furnariidae,14,1,0,13,2001.0,2026.0,6,0
+5ZPZZ,Columbina picui,SPECIES,ACCEPTED,2495865.0,Aves,Columbiformes,Columbidae,14,2,3,9,2012.0,2026.0,8,0
+6RRQT,Myocastor coypus,SPECIES,ACCEPTED,4264680.0,Mammalia,Rodentia,Myocastoridae,14,6,3,5,2021.0,2025.0,3,2
+5Y8VT,Chloephaga picta,SPECIES,ACCEPTED,5232428.0,Aves,Anseriformes,Anatidae,14,2,0,12,2002.0,2025.0,0,0
+B6LPD,Cicadoidea,SUPERFAMILY,ACCEPTED,,,,,14,5,9,0,2019.0,2026.0,5,2
+67QCM,Aptenodytes patagonicus,SPECIES,ACCEPTED,2481660.0,Aves,Sphenisciformes,Spheniscidae,14,2,0,12,2012.0,2025.0,0,0
+3LXZ9,Himantopus melanurus,SPECIES,ACCEPTED,5229127.0,Aves,Charadriiformes,Recurvirostridae,14,2,0,12,2007.0,2023.0,8,0
+3J8XL,Haematopus leucopodus,SPECIES,ACCEPTED,2480265.0,Aves,Charadriiformes,Haematopodidae,13,1,2,10,2010.0,2024.0,0,0
+4PWKH,Pterodroma externa,SPECIES,ACCEPTED,2481467.0,Aves,Procellariiformes,Procellariidae,13,0,0,13,2003.0,2003.0,0,0
+47TPJ,Nothoprocta perdicaria,SPECIES,ACCEPTED,2477581.0,Aves,Tinamiformes,Tinamidae,13,3,1,9,2009.0,2025.0,5,2
+67VWL,Asthenes anthoides,SPECIES,ACCEPTED,5230075.0,Aves,Passeriformes,Furnariidae,13,0,0,13,1999.0,2021.0,0,0
+5GQZF,Cyanoliseus patagonus bloxami,SUBSPECIES,ACCEPTED,2479529.0,,,,13,2,10,1,2014.0,2026.0,1,1
+6KWCG,Haematopus ater,SPECIES,ACCEPTED,2480262.0,Aves,Charadriiformes,Haematopodidae,13,1,1,11,2010.0,2024.0,0,0
+7D59V,Tringa melanoleuca,SPECIES,ACCEPTED,2481720.0,Aves,Charadriiformes,Scolopacidae,13,6,0,7,2018.0,2026.0,2,1
+5KRW5,Pteroptochos megapodius megapodius,SUBSPECIES,ACCEPTED,2491020.0,,,,13,13,0,0,2025.0,2026.0,0,0
+VN7FR,Rallus antarcticus,SPECIES,ACCEPTED,2474796.0,Aves,Gruiformes,Rallidae,12,0,0,12,2008.0,2022.0,0,0
+6MB3T,Homo sapiens,SPECIES,ACCEPTED,2436436.0,,,,12,1,11,0,2021.0,2026.0,3,1
+6KBB3,Geositta cunicularia,SPECIES,ACCEPTED,2485888.0,Aves,Passeriformes,Furnariidae,12,0,0,12,2008.0,2020.0,0,0
+6JS7T,Fulica gigantea,SPECIES,ACCEPTED,2474391.0,Aves,Gruiformes,Rallidae,12,0,0,12,2001.0,2019.0,0,0
+32ZQ8,Cygnus melancoryphus,SPECIES,ACCEPTED,2498335.0,Aves,Anseriformes,Anatidae,12,2,4,6,2011.0,2025.0,0,0
+8HRYY,Tettigades,GENUS,ACCEPTED,4778327.0,,,,12,4,6,2,2018.0,2026.0,4,2
+9GD9P,Porphyrospiza alaudina,SPECIES,ACCEPTED,10700051.0,Aves,Passeriformes,Thraupidae,11,1,1,9,2007.0,2025.0,7,1
+5GQS2,Curaeus curaeus curaeus,SUBSPECIES,ACCEPTED,2484424.0,,,,11,6,3,2,2020.0,2026.0,2,0
+5GGZG,Cistothorus platensis hornensis,SUBSPECIES,ACCEPTED,2493890.0,,,,11,11,0,0,2026.0,2026.0,0,0
+3F6VN,Gallinago stricklandii,SPECIES,ACCEPTED,2481811.0,Aves,Charadriiformes,Scolopacidae,11,6,0,5,2021.0,2024.0,0,0
+6LWTY,Himantopus mexicanus,SPECIES,ACCEPTED,5229128.0,Aves,Charadriiformes,Recurvirostridae,11,4,3,4,2021.0,2026.0,1,0
+6NYNX,Larosterna inca,SPECIES,ACCEPTED,2481125.0,Aves,Charadriiformes,Laridae,11,8,0,3,2019.0,2026.0,0,0
+78TQQ,Rhinoderma darwinii,SPECIES,ACCEPTED,5217388.0,Amphibia,Anura,Rhinodermatidae,11,2,4,5,2019.0,2026.0,0,0
+CV6ND,Geranoaetus polyosoma,SPECIES,ACCEPTED,2480552.0,Aves,Accipitriformes,Accipitridae,11,5,4,2,2003.0,2026.0,2,1
+DD9CH,Upucerthia validirostris jelskii,SUBSPECIES,ACCEPTED,2485170.0,Aves,Passeriformes,Furnariidae,11,0,0,11,2003.0,2020.0,0,0
+6Q4RB,Leucophaeus pipixcan,SPECIES,ACCEPTED,5846430.0,Aves,Charadriiformes,Laridae,10,4,0,6,2007.0,2023.0,0,0
+6Q53B,Leucophaeus scoresbii,SPECIES,ACCEPTED,4352370.0,Aves,Charadriiformes,Laridae,10,2,0,8,2010.0,2025.0,0,0
+VN74J,Tachyeres patachonicus,SPECIES,ACCEPTED,2498236.0,Aves,Anseriformes,Anatidae,10,3,0,7,2015.0,2025.0,0,0
+4WQCM,Sephanoides fernandensis,SPECIES,ACCEPTED,2476813.0,Aves,Apodiformes,Trochilidae,10,0,0,10,2016.0,2016.0,0,0
+4YDVR,Spalacopus cyanus,SPECIES,ACCEPTED,2439602.0,Mammalia,Rodentia,Octodontidae,10,6,4,0,2021.0,2026.0,0,0
+5LNP2,Turdus falcklandii magellanicus,SUBSPECIES,ACCEPTED,2490775.0,,,,10,1,8,1,2020.0,2026.0,3,0
+7L58V,Strix rufipes rufipes,SUBSPECIES,ACCEPTED,2497562.0,,,,10,1,9,0,2021.0,2025.0,0,0
+6HNKR,Falcidectes xyelus,SPECIES,ACCEPTED,1693343.0,,,,10,10,0,0,2022.0,2023.0,0,0
+5ZKSL,Colaptes rupicola,SPECIES,ACCEPTED,2478244.0,Aves,Piciformes,Picidae,10,0,0,10,2019.0,2019.0,0,0
+78Z8K,Rynchops niger,SPECIES,ACCEPTED,2481209.0,Aves,Charadriiformes,Laridae,9,3,0,6,2018.0,2024.0,0,0
+3FVCC,Geranoaetus melanoleucus,SPECIES,ACCEPTED,2480668.0,Aves,Accipitriformes,Accipitridae,9,0,1,8,2014.0,2025.0,6,0
+62RW8,Enicognathus,GENUS,ACCEPTED,2479586.0,,,,9,0,7,2,2019.0,2024.0,1,0
+6PT3B,Leucophaeus modestus,SPECIES,ACCEPTED,6065847.0,Aves,Charadriiformes,Laridae,9,1,2,6,2007.0,2023.0,0,0
+H6,Insecta,CLASS,ACCEPTED,216.0,,,,9,0,8,1,2019.0,2026.0,0,0
+PK43,Calidris bairdii,SPECIES,ACCEPTED,2481770.0,Aves,Charadriiformes,Scolopacidae,9,0,0,9,2010.0,2020.0,0,0
+3YR2Z,Megaceryle torquata,SPECIES,ACCEPTED,2475466.0,Aves,Coraciiformes,Alcedinidae,9,1,3,5,2008.0,2026.0,0,0
+3W3QK,Lophonetta specularioides,SPECIES,ACCEPTED,2498294.0,Aves,Anseriformes,Anatidae,9,0,0,9,2001.0,2026.0,0,0
+4PHVZ,Psilopsiagon aurifrons,SPECIES,ACCEPTED,2480021.0,Aves,Psittaciformes,Psittacidae,9,1,0,8,2019.0,2026.0,0,0
+9GBGW,Idiopsar speculifer,SPECIES,ACCEPTED,9513144.0,Aves,Passeriformes,Thraupidae,9,0,0,9,1999.0,2019.0,0,0
+DD9BV,Ochetorhynchus phoenicurus,SPECIES,ACCEPTED,5230280.0,Aves,Passeriformes,Furnariidae,9,1,0,8,2002.0,2023.0,0,0
+CVWCZ,Astur chilensis,SPECIES,ACCEPTED,4850140.0,Aves,Accipitriformes,Accipitridae,9,1,0,8,2014.0,2021.0,5,1
+5YGFN,Chroicocephalus serranus,SPECIES,ACCEPTED,6065825.0,Aves,Charadriiformes,Laridae,9,1,2,6,2015.0,2024.0,0,0
+4FY5D,Phegornis mitchellii,SPECIES,ACCEPTED,2480214.0,Aves,Charadriiformes,Charadriidae,9,0,0,9,2012.0,2016.0,6,0
+CQYHG,Pseudocolopteryx citreola,SPECIES,ACCEPTED,6087180.0,Aves,Passeriformes,Tyrannidae,9,1,0,8,2004.0,2021.0,3,1
+4LZ5B,Porphyriops melanops,SPECIES,ACCEPTED,5228216.0,Aves,Gruiformes,Rallidae,8,1,1,6,2018.0,2025.0,3,0
+YTG8,Coscoroba coscoroba,SPECIES,ACCEPTED,2498288.0,Aves,Anseriformes,Anatidae,8,1,0,7,2007.0,2021.0,2,0
+QLXF,Canis familiaris,SPECIES,ACCEPTED,5219173.0,,,,8,2,4,2,2023.0,2026.0,1,1
+DD9GR,Pseudasthenes humicola humicola,SUBSPECIES,ACCEPTED,5230083.0,,,,8,6,0,2,2025.0,2026.0,0,0
+DGNQ,Anas georgica,SPECIES,ACCEPTED,2498127.0,Aves,Anseriformes,Anatidae,8,1,0,7,2007.0,2025.0,1,1
+43HT8,Mimus patagonicus,SPECIES,ACCEPTED,5231683.0,Aves,Passeriformes,Mimidae,8,0,0,8,2011.0,2018.0,0,0
+6ZSD6,Sterna hirundinacea,SPECIES,ACCEPTED,5229231.0,Aves,Charadriiformes,Laridae,8,0,1,7,2010.0,2026.0,0,0
+BNKZR,Larus dominicanus dominicanus,SUBSPECIES,ACCEPTED,2481173.0,,,,8,8,0,0,2025.0,2026.0,6,6
+7C5G4,Thalasseus elegans,SPECIES,ACCEPTED,2481285.0,Aves,Charadriiformes,Laridae,8,1,2,5,2006.0,2025.0,0,0
+5W9ZF,Attagis gayi,SPECIES,ACCEPTED,2480958.0,Aves,Charadriiformes,Thinocoridae,8,0,1,7,2012.0,2025.0,6,0
+5LPBZ,Tyto furcata tuidara,SUBSPECIES,ACCEPTED,9568884.0,,,,8,0,0,8,2022.0,2025.0,1,0
+5GKFL,Columbina picui picui,SUBSPECIES,ACCEPTED,2495865.0,,,,8,8,0,0,2021.0,2025.0,0,0
+3CYJB,Eupsophus vertebralis,SPECIES,ACCEPTED,5217379.0,Amphibia,Anura,Alsodidae,8,1,6,1,2020.0,2026.0,0,0
+456DB,Myotis atacamensis,SPECIES,ACCEPTED,2432457.0,Mammalia,Chiroptera,Vespertilionidae,7,7,0,0,2023.0,2026.0,0,0
+7FFK3,Vanellus resplendens,SPECIES,ACCEPTED,5229141.0,Aves,Charadriiformes,Charadriidae,7,1,0,6,2010.0,2019.0,0,0
+73F6Z,Metriopelia melanoptera,SPECIES,ACCEPTED,2495178.0,Aves,Columbiformes,Columbidae,7,1,3,3,2013.0,2023.0,5,1
+6PBC,Phrygilus,GENUS,ACCEPTED,3242072.0,,,,7,0,6,1,2021.0,2025.0,0,0
+6KB9N,Geositta antarctica,SPECIES,ACCEPTED,2485881.0,Aves,Passeriformes,Furnariidae,7,0,0,7,2011.0,2023.0,0,0
+6YLFW,Sicalis auriventris,SPECIES,ACCEPTED,2491868.0,Aves,Passeriformes,Thraupidae,7,0,0,7,2007.0,2019.0,6,0
+6T5WM,Oreopholus ruficollis,SPECIES,ACCEPTED,2480254.0,Aves,Charadriiformes,Charadriidae,7,1,0,6,2011.0,2024.0,0,0
+48JVQ,Octodon degus,SPECIES,ACCEPTED,5219900.0,Mammalia,Rodentia,Octodontidae,7,7,0,0,2019.0,2026.0,2,2
+3CYHD,Eupsophus emiliopugini,SPECIES,ACCEPTED,5217378.0,Amphibia,Anura,Alsodidae,7,1,5,1,2020.0,2025.0,0,0
+38YJ8,Elanus leucurus,SPECIES,ACCEPTED,2480367.0,Aves,Accipitriformes,Accipitridae,7,1,0,6,2003.0,2024.0,4,0
+43YJM,Molothrus rufoaxillaris,SPECIES,ACCEPTED,9506351.0,Aves,Passeriformes,Icteridae,7,2,0,5,2015.0,2025.0,3,2
+5VKDB,Anthus hellmayri,SPECIES,ACCEPTED,2490280.0,Aves,Passeriformes,Motacillidae,7,5,0,2,2005.0,2024.0,0,0
+5TTRR,Agriornis lividus,SPECIES,ACCEPTED,2483470.0,Aves,Passeriformes,Tyrannidae,7,1,0,6,2012.0,2018.0,0,0
+D5K96,Nannopterum brasilianum,SPECIES,ACCEPTED,9399113.0,Aves,Suliformes,Phalacrocoracidae,7,3,2,2,2018.0,2026.0,0,0
+DDCWQ,Leistes bellicosus,SPECIES,ACCEPTED,2484251.0,Aves,Passeriformes,Icteridae,7,0,1,6,2015.0,2025.0,0,0
+7KVWY,Zonotrichia capensis australis,SUBSPECIES,ACCEPTED,5231103.0,,,,7,6,1,0,2026.0,2026.0,0,0
+XP4C,Conirostrum cinereum,SPECIES,ACCEPTED,5230612.0,Aves,Passeriformes,Thraupidae,6,1,0,5,1999.0,2023.0,0,0
+755ZP,Oreotrochilus estella,SPECIES,ACCEPTED,2476686.0,Aves,Apodiformes,Trochilidae,6,0,0,6,2011.0,2019.0,0,0
+7G885,Xenospingus concolor,SPECIES,ACCEPTED,2491716.0,Aves,Passeriformes,Thraupidae,6,0,2,4,2010.0,2021.0,0,0
+4SJCM,Rhodopis vesper,SPECIES,ACCEPTED,5228589.0,Aves,Apodiformes,Trochilidae,6,1,2,3,2019.0,2024.0,2,0
+CP2F9,Laterallus spiloptera,SPECIES,ACCEPTED,2474620.0,Aves,Gruiformes,Rallidae,6,0,0,6,2019.0,2021.0,0,0
+3MN5C,Hoplosphyrum griseum,SPECIES,ACCEPTED,7603903.0,Insecta,Orthoptera,Mogoplistidae,6,4,2,0,2019.0,2026.0,2,1
+6YLG6,Sicalis lebruni,SPECIES,ACCEPTED,2491869.0,Aves,Passeriformes,Thraupidae,6,1,0,5,2012.0,2026.0,0,0
+5W66M,Asio flammeus,SPECIES,ACCEPTED,2497295.0,Aves,Strigiformes,Strigidae,6,0,0,6,2003.0,2023.0,1,0
+CPZZL,Ardea ibis,SPECIES,ACCEPTED,2480830.0,Aves,Pelecaniformes,Ardeidae,6,1,0,5,2017.0,2024.0,5,1
+4Z663,Spinus uropygialis,SPECIES,ACCEPTED,6092495.0,Aves,Passeriformes,Fringillidae,6,1,0,5,2010.0,2026.0,3,0
+9G7WP,Geospizopsis unicolor,SPECIES,ACCEPTED,9491290.0,Aves,Passeriformes,Thraupidae,6,0,0,6,2017.0,2019.0,3,0
+8NQ2B,Gryllus,GENUS,ACCEPTED,1404683.0,,,,6,2,1,3,2020.0,2025.0,3,1
+5FL53,Anas georgica spinicauda,SUBSPECIES,ACCEPTED,2498127.0,,,,6,6,0,0,2025.0,2025.0,6,6
+5D2BV,Zenaida auriculata,SPECIES,ACCEPTED,2495358.0,Aves,Columbiformes,Columbidae,6,1,1,4,2016.0,2026.0,4,0
+CD54M,Conocephalus vitticollis,SPECIES,ACCEPTED,5095763.0,Insecta,Orthoptera,Tettigoniidae,6,0,6,0,2020.0,2026.0,0,0
+66K3X,Anairetes fernandezianus,SPECIES,ACCEPTED,2482695.0,Aves,Passeriformes,Tyrannidae,6,0,0,6,2016.0,2016.0,0,0
+62XT4,Lycalopex,GENUS,ACCEPTED,2434325.0,,,,6,0,5,1,2023.0,2025.0,5,0
+59PL8,Turdus chiguanco,SPECIES,ACCEPTED,2490735.0,Aves,Passeriformes,Turdidae,6,1,2,3,1999.0,2024.0,0,0
+3WJ95,Lycalopex griseus,SPECIES,ACCEPTED,2434333.0,,,,6,2,2,2,2019.0,2023.0,0,0
+64366,Pteroptochos,GENUS,ACCEPTED,2491018.0,,,,5,3,2,0,2020.0,2026.0,0,0
+5K7GZ,Pardirallus sanguinolentus luridus,SUBSPECIES,ACCEPTED,2474715.0,,,,5,5,0,0,2026.0,2026.0,0,0
+5L6C8,Sicalis luteola luteiventris,SUBSPECIES,ACCEPTED,2491846.0,,,,5,5,0,0,2025.0,2025.0,4,4
+67XZF,Attagis malouinus,SPECIES,ACCEPTED,2480957.0,Aves,Charadriiformes,Thinocoridae,5,1,0,4,2015.0,2023.0,0,0
+4X6V2,Sicalis olivascens,SPECIES,ACCEPTED,2491832.0,Aves,Passeriformes,Thraupidae,5,0,0,5,2015.0,2019.0,0,0
+PK48,Calidris fuscicollis,SPECIES,ACCEPTED,2481756.0,Aves,Charadriiformes,Scolopacidae,5,1,0,4,2010.0,2026.0,0,0
+DS979,Himantopus mexicanus melanurus,SUBSPECIES,SYNONYM,5229128.0,,,,5,5,0,0,2025.0,2025.0,5,5
+5FKZF,Anairetes parulus parulus,SUBSPECIES,ACCEPTED,2482688.0,,,,5,5,0,0,2025.0,2026.0,0,0
+44Q7N,Muscisaxicola albilora,SPECIES,ACCEPTED,2483719.0,Aves,Passeriformes,Tyrannidae,5,2,0,3,2012.0,2024.0,3,0
+4YH54,Speculanas specularis,SPECIES,ACCEPTED,2498322.0,Aves,Anseriformes,Anatidae,5,1,0,4,2011.0,2022.0,0,0
+4PWKL,Pterodroma heraldica,SPECIES,ACCEPTED,2481486.0,Aves,Procellariiformes,Procellariidae,5,0,0,5,2003.0,2003.0,0,0
+56H26,Thinocorus rumicivorus,SPECIES,ACCEPTED,2480961.0,Aves,Charadriiformes,Thinocoridae,5,0,0,5,2012.0,2018.0,0,0
+3Y3DY,Marenestha inconspicua,SPECIES,ACCEPTED,1686664.0,Insecta,Orthoptera,Tettigoniidae,5,3,2,0,2012.0,2022.0,0,0
+53FBK,Sula variegata,SPECIES,ACCEPTED,2480970.0,Aves,Suliformes,Sulidae,5,0,0,5,2021.0,2022.0,0,0
+4MMPZ,Procellaria aequinoctialis,SPECIES,ACCEPTED,2481495.0,Aves,Procellariiformes,Procellariidae,5,0,0,5,2010.0,2019.0,0,0
+5W88J,Asthenes pudibunda,SPECIES,ACCEPTED,5230097.0,Aves,Passeriformes,Furnariidae,5,0,0,5,1999.0,2020.0,0,0
+5Y8W5,Chloephaga poliocephala,SPECIES,ACCEPTED,5232423.0,Aves,Anseriformes,Anatidae,5,1,2,2,2011.0,2025.0,0,0
+4Z65M,Spinus crassirostris,SPECIES,ACCEPTED,7341760.0,Aves,Passeriformes,Fringillidae,5,0,0,5,2015.0,2023.0,2,0
+56H25,Thinocorus orbignyianus,SPECIES,ACCEPTED,2480960.0,Aves,Charadriiformes,Thinocoridae,5,0,1,4,2018.0,2024.0,4,0
+4FDYV,Petrochelidon pyrrhonota,SPECIES,ACCEPTED,2489169.0,Aves,Passeriformes,Hirundinidae,5,3,0,2,2021.0,2026.0,5,3
+DD8T2,Hydrobates markhami,SPECIES,ACCEPTED,2482004.0,Aves,Procellariiformes,Hydrobatidae,5,1,0,4,2016.0,2023.0,0,0
+4RP58,Recurvirostra andina,SPECIES,ACCEPTED,2480256.0,Aves,Charadriiformes,Recurvirostridae,5,1,0,4,2001.0,2022.0,0,0
+4QP4C,Pygochelidon cyanoleuca,SPECIES,ACCEPTED,2489208.0,Aves,Passeriformes,Hirundinidae,5,4,0,1,2019.0,2026.0,1,1
+6QXGV,Melanodera melanodera,SPECIES,ACCEPTED,2491658.0,Aves,Passeriformes,Thraupidae,5,0,0,5,2011.0,2023.0,0,0
+6KBB4,Geositta isabellina,SPECIES,ACCEPTED,2485880.0,Aves,Passeriformes,Furnariidae,5,0,0,5,2008.0,2023.0,5,0
+6KD6B,Geositta punensis,SPECIES,ACCEPTED,2485887.0,Aves,Passeriformes,Furnariidae,5,0,1,4,2019.0,2025.0,0,0
+7GLF,Sicalis,GENUS,ACCEPTED,2491831.0,,,,5,2,3,0,2020.0,2024.0,2,2
+CH2,Chordata,PHYLUM,ACCEPTED,44.0,,,,5,2,3,0,2021.0,2026.0,1,0
+CR94Z,Botaurus involucris,SPECIES,ACCEPTED,2480851.0,Aves,Pelecaniformes,Ardeidae,5,5,0,0,2012.0,2025.0,1,1
+GCHT,Ardea cocoi,SPECIES,ACCEPTED,2480951.0,Aves,Pelecaniformes,Ardeidae,5,4,0,1,2007.0,2025.0,4,3
+TMWW,Charadrius falklandicus,SPECIES,ACCEPTED,2480287.0,Aves,Charadriiformes,Charadriidae,4,0,0,4,2011.0,2020.0,0,0
+48G5B,Ochthoeca oenanthoides,SPECIES,ACCEPTED,2483149.0,Aves,Passeriformes,Tyrannidae,4,0,0,4,2001.0,2011.0,0,0
+NYVV,Buteo ventralis,SPECIES,ACCEPTED,2480565.0,Aves,Accipitriformes,Accipitridae,4,1,0,3,2014.0,2026.0,0,0
+5HBSY,Falco sparverius cinnamominus,SUBSPECIES,ACCEPTED,9685907.0,,,,4,4,0,0,2025.0,2026.0,0,0
+FNY,Rhinocryptidae,FAMILY,ACCEPTED,5281.0,,,,4,1,2,1,2021.0,2026.0,0,0
+DRXBF,Anas platyrhynchos domesticus,FORM,ACCEPTED,9761484.0,,,,4,0,4,0,2022.0,2022.0,4,0
+5FPVV,Aphrastura spinicauda spinicauda,SUBSPECIES,ACCEPTED,2485042.0,,,,4,1,3,0,2024.0,2026.0,0,0
+3DTGL,Falco peregrinus,SPECIES,ACCEPTED,2481047.0,Aves,Falconiformes,Falconidae,4,0,1,3,2021.0,2025.0,1,0
+3HG6Y,Gryllodes sigillatus,SPECIES,ACCEPTED,1722299.0,Insecta,Orthoptera,Gryllidae,4,1,3,0,2022.0,2026.0,0,0
+8TR6,Acanthinodera cumingii,SPECIES,ACCEPTED,9221288.0,Insecta,Coleoptera,Cerambycidae,4,2,2,0,2012.0,2021.0,0,0
+9GCQ5,Chilecicada partemporaria,SPECIES,ACCEPTED,11801164.0,Insecta,Hemiptera,Cicadidae,4,4,0,0,2018.0,2019.0,4,4
+4YV8G,Spheniscus magellanicus,SPECIES,ACCEPTED,5229385.0,Aves,Sphenisciformes,Spheniscidae,4,1,0,3,2009.0,2024.0,0,0
+HMW,Tyrannidae,FAMILY,ACCEPTED,5291.0,,,,4,0,1,3,2025.0,2026.0,3,0
+5VVWK,Asthenes dorbignyi,SPECIES,ACCEPTED,5230047.0,Aves,Passeriformes,Furnariidae,4,0,0,4,2001.0,2005.0,0,0
+5W6,Accipitridae,FAMILY,ACCEPTED,2877.0,,,,4,0,4,0,2021.0,2022.0,3,0
+9HKY4,Spatula cyanoptera,SPECIES,ACCEPTED,9345027.0,Aves,Anseriformes,Anatidae,4,2,0,2,2018.0,2024.0,2,2
+3RYF3,Lama guanicoe,SPECIES,ACCEPTED,5220190.0,,,,4,1,3,0,2024.0,2025.0,0,0
+9HP5V,Spatula puna,SPECIES,ACCEPTED,9583342.0,Aves,Anseriformes,Anatidae,4,1,0,3,2011.0,2022.0,0,0
+XC,Chiroptera,ORDER,ACCEPTED,734.0,,,,4,1,2,1,2021.0,2026.0,0,0
+5ZPZQ,Columbina cruziana,SPECIES,ACCEPTED,2495891.0,Aves,Columbiformes,Columbidae,4,2,0,2,2019.0,2023.0,0,0
+4BMPG,Oxyura ferruginea,SPECIES,ACCEPTED,5232468.0,Aves,Anseriformes,Anatidae,4,0,0,4,2002.0,2019.0,3,0
+4QFXX,Puffinus nativitatis,SPECIES,ACCEPTED,5229340.0,Aves,Procellariiformes,Procellariidae,4,0,0,4,2003.0,2003.0,0,0
+6YLG9,Sicalis flaveola,SPECIES,ACCEPTED,2491862.0,Aves,Passeriformes,Thraupidae,4,3,0,1,2016.0,2024.0,0,0
+7DLGR,Upucerthia albigula,SPECIES,ACCEPTED,2485178.0,Aves,Passeriformes,Furnariidae,4,0,0,4,2002.0,2011.0,0,0
+7C693,Tettigades ulnaria,SPECIES,ACCEPTED,7419430.0,Insecta,Hemiptera,Cicadidae,4,4,0,0,2024.0,2025.0,1,1
+62F2G,Batrachyla,GENUS,ACCEPTED,2424028.0,,,,4,0,3,1,2024.0,2026.0,0,0
+5Y97T,Chloephaga rubidiceps,SPECIES,ACCEPTED,5232427.0,Aves,Anseriformes,Anatidae,4,0,0,4,2011.0,2011.0,0,0
+6GXDH,Eulidia yarrellii,SPECIES,ACCEPTED,2476046.0,Aves,Apodiformes,Trochilidae,4,0,0,4,2011.0,2015.0,0,0
+7CB6X,Tinamotis pentlandii,SPECIES,ACCEPTED,2477459.0,Aves,Tinamiformes,Tinamidae,4,1,0,3,2019.0,2022.0,0,0
+46WLH,Neoxolmis rufiventris,SPECIES,ACCEPTED,2483147.0,Aves,Passeriformes,Tyrannidae,4,0,0,4,2011.0,2018.0,0,0
+4PWKS,Pterodroma longirostris,SPECIES,ACCEPTED,2481462.0,Aves,Procellariiformes,Procellariidae,4,0,0,4,2003.0,2003.0,0,0
+4Z65R,Spinus magellanicus,SPECIES,ACCEPTED,7341745.0,Aves,Passeriformes,Fringillidae,4,0,0,4,2005.0,2020.0,0,0
+3NKW3,Hymenops perspicillatus,SPECIES,ACCEPTED,2483857.0,Aves,Passeriformes,Tyrannidae,4,0,0,4,2008.0,2014.0,0,0
+KSTS,Bartramia longicauda,SPECIES,ACCEPTED,2481705.0,Aves,Charadriiformes,Scolopacidae,4,0,0,4,2024.0,2025.0,0,0
+5KDVX,Phrygilus gayi minor,SUBSPECIES,ACCEPTED,5231088.0,,,,4,4,0,0,2025.0,2025.0,0,0
+4LXT,Gallinago,GENUS,ACCEPTED,2481808.0,,,,4,0,3,1,2022.0,2025.0,0,0
+MFWK,Bombus terrestris,SPECIES,ACCEPTED,1340503.0,Insecta,Hymenoptera,Apidae,3,0,2,1,2024.0,2026.0,0,0
+44Q85,Muscisaxicola rufivertex,SPECIES,ACCEPTED,2483721.0,Aves,Passeriformes,Tyrannidae,3,0,2,1,2007.0,2020.0,3,0
+P,Plantae,KINGDOM,ACCEPTED,6.0,,,,3,0,2,1,2022.0,2026.0,0,0
+P79D,Cadeguala occidentalis,SPECIES,ACCEPTED,1350332.0,Insecta,Hymenoptera,Colletidae,3,0,3,0,2020.0,2026.0,0,0
+DGN4,Anas bahamensis,SPECIES,ACCEPTED,2498090.0,Aves,Anseriformes,Anatidae,3,0,0,3,2020.0,2021.0,0,0
+DD8SN,Hydrobates hornbyi,SPECIES,ACCEPTED,2482007.0,Aves,Procellariiformes,Hydrobatidae,3,0,0,3,2020.0,2021.0,0,0
+5LDK3,Systellura longirostris bifasciata,SUBSPECIES,ACCEPTED,7784172.0,,,,3,1,2,0,2021.0,2026.0,0,0
+DD8TJ,Poikilocarbo gaimardi,SPECIES,ACCEPTED,2481869.0,Aves,Suliformes,Phalacrocoracidae,3,0,0,3,2023.0,2024.0,0,0
+5TTS3,Agriornis montanus,SPECIES,ACCEPTED,2483480.0,Aves,Passeriformes,Tyrannidae,3,0,1,2,2018.0,2024.0,2,0
+5K6GG,Parabuteo unicinctus unicinctus,SUBSPECIES,ACCEPTED,2480410.0,,,,3,0,3,0,2023.0,2023.0,0,0
+9GCQ7,Chilecicada viridicitata,SPECIES,ACCEPTED,11459758.0,Insecta,Hemiptera,Cicadidae,3,3,0,0,2018.0,2018.0,0,0
+5XWW5,Chloephaga hybrida,SPECIES,ACCEPTED,5232424.0,Aves,Anseriformes,Anatidae,3,1,0,2,2010.0,2025.0,0,0
+4FRJF,Phalcoboenus megalopterus,SPECIES,ACCEPTED,2481092.0,Aves,Falconiformes,Falconidae,3,2,0,1,2020.0,2023.0,2,2
+625L8,Picidae,FAMILY,ACCEPTED,9333.0,,,,3,0,2,1,2022.0,2025.0,3,0
+3T789,Leopardus guigna,SPECIES,ACCEPTED,2434923.0,Mammalia,Carnivora,Felidae,3,0,3,0,2023.0,2026.0,0,0
+56543,Thaumastura cora,SPECIES,ACCEPTED,2476857.0,Aves,Apodiformes,Trochilidae,3,0,0,3,2015.0,2022.0,0,0
+BCZ,Icteridae,FAMILY,ACCEPTED,6176.0,,,,3,1,1,1,2022.0,2025.0,2,1
+BP2LB,Sicalis olivascens chloris,SUBSPECIES,ACCEPTED,2491832.0,,,,3,1,2,0,2025.0,2026.0,0,0
+544PJ,Systellura decussata,SPECIES,ACCEPTED,9038593.0,Aves,Caprimulgiformes,Caprimulgidae,3,2,0,1,2015.0,2025.0,0,0
+3X7,Psittaciformes,ORDER,ACCEPTED,1445.0,,,,3,1,2,0,2024.0,2025.0,2,0
+5CP8M,Xyrdectes fuscescens,SPECIES,ACCEPTED,1689256.0,Insecta,Orthoptera,Tettigoniidae,3,2,1,0,2018.0,2024.0,2,1
+7C66C,Tettigades lacertosa,SPECIES,ACCEPTED,7652899.0,Insecta,Hemiptera,Cicadidae,3,0,3,0,2026.0,2026.0,0,0
+8288,Tringa,GENUS,ACCEPTED,2481709.0,,,,3,0,1,2,2020.0,2024.0,0,0
+6ZSDJ,Sterna trudeaui,SPECIES,ACCEPTED,5229263.0,Aves,Charadriiformes,Laridae,3,2,0,1,2015.0,2025.0,0,0
+6224G,Mammalia,CLASS,ACCEPTED,359.0,,,,3,1,1,1,2023.0,2026.0,0,0
+8HG5L,Chilecicada,GENUS,ACCEPTED,7542365.0,,,,3,2,1,0,2012.0,2025.0,2,1
+6QFCR,Limosa haemastica,SPECIES,ACCEPTED,2481680.0,Aves,Charadriiformes,Scolopacidae,3,0,0,3,2012.0,2023.0,0,0
+6Q32C,Lessonia rufa,SPECIES,ACCEPTED,5229770.0,Aves,Passeriformes,Tyrannidae,3,0,1,2,2011.0,2023.0,0,0
+64ZXQ,Aeronautes andecolus,SPECIES,ACCEPTED,2477112.0,Aves,Apodiformes,Apodidae,3,1,0,2,2015.0,2023.0,0,0
+68TTX,Buteo albigula,SPECIES,ACCEPTED,2480535.0,Aves,Accipitriformes,Accipitridae,3,0,0,3,2004.0,2025.0,0,0
+4BMPL,Oxyura vittata,SPECIES,ACCEPTED,5232469.0,Aves,Anseriformes,Anatidae,3,3,0,0,2023.0,2025.0,0,0
+4S5KZ,Rhea pennata,SPECIES,ACCEPTED,2495160.0,Aves,Rheiformes,Rheidae,3,0,0,3,2011.0,2018.0,0,0
+6X5LS,Rhinella atacamensis,SPECIES,ACCEPTED,5216834.0,Amphibia,Anura,Bufonidae,3,2,1,0,2021.0,2026.0,0,0
+6STZN,Oreotrochilus leucopleurus,SPECIES,ACCEPTED,2476680.0,Aves,Apodiformes,Trochilidae,3,0,0,3,2021.0,2022.0,2,0
+XBFW,Columba livia,SPECIES,ACCEPTED,2495414.0,Aves,Columbiformes,Columbidae,3,1,1,1,2021.0,2023.0,2,0
+X2H5,Colibri coruscans,SPECIES,ACCEPTED,5228474.0,Aves,Apodiformes,Trochilidae,3,0,0,3,2019.0,2020.0,0,0
+TMWM,Charadrius alticola,SPECIES,ACCEPTED,2480324.0,Aves,Charadriiformes,Charadriidae,3,1,0,2,2001.0,2022.0,0,0
+3DTG7,Falco femoralis,SPECIES,ACCEPTED,2481006.0,Aves,Falconiformes,Falconidae,3,1,2,0,2023.0,2025.0,0,0
+4B23F,Otaria byronia,SPECIES,ACCEPTED,5218774.0,Mammalia,Carnivora,Otariidae,3,0,3,0,2021.0,2021.0,0,0
+VDNT,Cinclodes atacamensis,SPECIES,ACCEPTED,2485061.0,Aves,Passeriformes,Furnariidae,3,0,0,3,2001.0,2019.0,0,0
+4KPP7,Podiceps occipitalis,SPECIES,ACCEPTED,2482063.0,Aves,Podicipediformes,Podicipedidae,3,0,0,3,2019.0,2022.0,1,0
+3CYJ4,Eupsophus septentrionalis,SPECIES,ACCEPTED,5217382.0,,,,3,1,1,1,2025.0,2025.0,0,0
+4KKPZ,Pluvianellus socialis,SPECIES,ACCEPTED,2482087.0,Aves,Charadriiformes,Pluvianellidae,2,0,0,2,2011.0,2018.0,0,0
+4KKPY,Pluvialis squatarola,SPECIES,ACCEPTED,2480327.0,Aves,Charadriiformes,Charadriidae,2,1,0,1,2020.0,2022.0,0,0
+3WJ93,Lycalopex culpaeus,SPECIES,ACCEPTED,2434340.0,Mammalia,Carnivora,Canidae,2,1,1,0,2023.0,2025.0,0,0
+3DXV3,Felis catus,SPECIES,ACCEPTED,2435035.0,,,,2,0,2,0,2025.0,2025.0,0,0
+Y9SZ,Coragyps atratus,SPECIES,ACCEPTED,2481942.0,Aves,Accipitriformes,Cathartidae,2,0,1,1,2018.0,2025.0,0,0
+Z8,Columbiformes,ORDER,ACCEPTED,1446.0,,,,2,0,2,0,2024.0,2025.0,0,0
+VCDMV,Daptrius chimango chimango,SUBSPECIES,ACCEPTED,2481072.0,,,,2,1,1,0,2020.0,2021.0,1,0
+4K62K,Plegadis chihi,SPECIES,ACCEPTED,9375033.0,Aves,Pelecaniformes,Threskiornithidae,2,0,1,1,2019.0,2022.0,1,0
+48CTJ,Ochetorhynchus ruficaudus,SPECIES,ACCEPTED,2485183.0,Aves,Passeriformes,Furnariidae,2,0,0,2,2011.0,2017.0,1,0
+4WV6K,Serinus canaria,SPECIES,ACCEPTED,2494303.0,,,,2,0,2,0,2022.0,2022.0,2,0
+TMWS,Charadrius collaris,SPECIES,ACCEPTED,2480296.0,Aves,Charadriiformes,Charadriidae,2,1,0,1,2010.0,2026.0,1,0
+7BTWS,Tettigades undata,SPECIES,ACCEPTED,7348442.0,Insecta,Hemiptera,Cicadidae,2,0,0,2,2022.0,2022.0,0,0
+4B23J,Otaria flavescens,SPECIES,SYNONYM,5218774.0,,,,2,0,2,0,2025.0,2026.0,0,0
+6JMZD,Frickius variolosus,SPECIES,ACCEPTED,1085501.0,,,,2,1,1,0,2021.0,2022.0,0,0
+6488W,Tyto,GENUS,ACCEPTED,2497905.0,,,,2,2,0,0,2026.0,2026.0,1,1
+648XM,Zenaida,GENUS,ACCEPTED,2495346.0,,,,2,0,2,0,2026.0,2026.0,1,0
+74YK,Pterygota,GENUS,ACCEPTED,9502664.0,,,,2,0,1,1,2020.0,2024.0,0,0
+63RR4,Riparia,GENUS,ACCEPTED,2489158.0,,,,2,2,0,0,2026.0,2026.0,2,2
+79KX7,Sappho sparganurus,SPECIES,ACCEPTED,7544330.0,Aves,Apodiformes,Trochilidae,2,2,0,0,2025.0,2025.0,0,0
+75YWD,Pelecanoides magellani,SPECIES,ACCEPTED,2481428.0,Aves,Procellariiformes,Pelecanoididae,2,2,0,0,2024.0,2024.0,0,0
+4YV8F,Spheniscus humboldti,SPECIES,ACCEPTED,5229386.0,Aves,Sphenisciformes,Spheniscidae,2,0,0,2,2020.0,2020.0,0,0
+6X8J2,Rollandia rolland,SPECIES,ACCEPTED,5229424.0,Aves,Podicipediformes,Podicipedidae,2,1,0,1,2018.0,2023.0,0,0
+6KGLG,Glaucidium peruanum,SPECIES,ACCEPTED,5232094.0,Aves,Strigiformes,Strigidae,2,1,0,1,2020.0,2023.0,0,0
+6LSNP,Heteronetta atricapilla,SPECIES,ACCEPTED,2497999.0,Aves,Anseriformes,Anatidae,2,0,0,2,2017.0,2017.0,0,0
+8GD,Columbidae,FAMILY,ACCEPTED,5233.0,,,,2,0,1,1,2025.0,2025.0,1,0
+8NKYB,Nemobiinae,SUBFAMILY,ACCEPTED,,,,,2,1,1,0,2017.0,2024.0,0,0
+8NKR2,Tettigoniidae,FAMILY,ACCEPTED,3991.0,,,,2,0,2,0,2022.0,2022.0,0,0
+8NKFV,Gryllidea,INFRAORDER,ACCEPTED,,,,,2,0,2,0,2021.0,2021.0,0,0
+9GCQ9,Chilecicada citatatemporaria,SPECIES,ACCEPTED,11895184.0,,,,2,2,0,0,2018.0,2018.0,0,0
+6244D,Fringillidae,FAMILY,ACCEPTED,5242.0,,,,2,0,0,2,2025.0,2025.0,2,0
+679X7,Anser anser,SPECIES,ACCEPTED,2498036.0,Aves,Anseriformes,Anatidae,2,0,2,0,2025.0,2025.0,0,0
+456DX,Myotis chiloensis,SPECIES,ACCEPTED,2432419.0,Mammalia,Chiroptera,Vespertilionidae,2,2,0,0,2024.0,2026.0,1,1
+7JYB9,Leptasthenura aegithaloides aegithaloides,SUBSPECIES,ACCEPTED,2485141.0,,,,2,2,0,0,2023.0,2025.0,0,0
+7C667,Tettigades chilensis,SPECIES,ACCEPTED,7938555.0,,,,2,0,2,0,2023.0,2025.0,2,0
+7KNRM,Podiceps major major,SUBSPECIES,ACCEPTED,2482062.0,,,,2,2,0,0,2025.0,2025.0,2,2
+FN46,Apis mellifera,SPECIES,ACCEPTED,1341976.0,Insecta,Hymenoptera,Apidae,2,0,2,0,2020.0,2022.0,0,0
+JSQ,Larinae,SUBFAMILY,SYNONYM,,,,,2,0,0,2,2019.0,2021.0,1,0
+PQ,Anseriformes,ORDER,ACCEPTED,1108.0,,,,2,0,0,2,2025.0,2025.0,1,0
+TZPK,Chilecicada occidentis,SPECIES,ACCEPTED,7960140.0,Insecta,Hemiptera,Cicadidae,2,2,0,0,2018.0,2018.0,2,2
+V8R,Anas,GENUS,ACCEPTED,2498056.0,,,,2,0,0,2,2023.0,2025.0,1,0
+3THYY,Leptasthenura striata,SPECIES,ACCEPTED,2485147.0,Aves,Passeriformes,Furnariidae,2,0,0,2,2011.0,2015.0,0,0
+9H6K5,Anatidae,FAMILY,ACCEPTED,2986.0,,,,2,0,2,0,2023.0,2023.0,1,0
+9GDBJ,Rhopospina alaudina,SPECIES,SYNONYM,10700051.0,,,,2,1,1,0,2024.0,2024.0,0,0
+4ZD4C,Sporophila telasco,SPECIES,ACCEPTED,2491354.0,Aves,Passeriformes,Thraupidae,2,0,0,2,2015.0,2019.0,0,0
+CPWHP,Agriornis albicauda pollens,SUBSPECIES,ACCEPTED,2483467.0,Aves,Passeriformes,Tyrannidae,2,0,0,2,2009.0,2009.0,0,0
+4LC2,Fulica,GENUS,ACCEPTED,2474376.0,,,,2,0,1,1,2024.0,2024.0,1,0
+9GD77,Rauenia bonariensis,SPECIES,ACCEPTED,11345373.0,Aves,Passeriformes,Thraupidae,2,0,0,2,2011.0,2020.0,0,0
+9GD9V,Idiopsar dorsalis,SPECIES,ACCEPTED,10825210.0,Aves,Passeriformes,Thraupidae,2,0,0,2,2019.0,2019.0,0,0
+CQXZB,Pyrocephalus obscurus,SPECIES,ACCEPTED,8959307.0,Aves,Passeriformes,Tyrannidae,2,0,0,2,2017.0,2017.0,0,0
+4GKQ2,Phoenicopterus chilensis,SPECIES,ACCEPTED,2481110.0,Aves,Phoenicopteriformes,Phoenicopteridae,2,0,1,1,2019.0,2025.0,0,0
+8PL3B,Trimerotropis ochraceipennis,SPECIES,ACCEPTED,1709121.0,,,,2,2,0,0,2019.0,2019.0,0,0
+37HHL,Dotocryptus bellicosus,SPECIES,ACCEPTED,1282610.0,,,,2,0,2,0,2025.0,2025.0,0,0
+5FFZH,Agelasticus thilius thilius,SUBSPECIES,ACCEPTED,2484205.0,,,,2,1,1,0,2025.0,2025.0,2,1
+44Q84,Muscisaxicola maculirostris,SPECIES,ACCEPTED,2483709.0,Aves,Passeriformes,Tyrannidae,2,1,0,1,2012.0,2022.0,1,0
+44Q82,Muscisaxicola maclovianus,SPECIES,ACCEPTED,2483725.0,Aves,Passeriformes,Tyrannidae,2,1,1,0,2022.0,2026.0,0,0
+LLRL8,Anarhynchus collaris,SPECIES,SYNONYM,1.0,,,,2,0,0,2,2022.0,2022.0,0,0
+5BSLM,Vultur gryphus,SPECIES,ACCEPTED,2481907.0,Aves,Accipitriformes,Cathartidae,2,0,1,1,2021.0,2026.0,2,0
+VG7Y,Circus cinereus,SPECIES,ACCEPTED,5229170.0,Aves,Accipitriformes,Accipitridae,2,0,2,0,2023.0,2024.0,0,0
+5LQDR,Vanellus chilensis chilensis,SUBSPECIES,ACCEPTED,5229146.0,,,,2,0,2,0,2023.0,2026.0,0,0
+D5K94,Leucocarbo magellanicus,SPECIES,ACCEPTED,2481856.0,Aves,Suliformes,Phalacrocoracidae,2,0,0,2,2011.0,2011.0,0,0
+5LHS5,Thinocorus rumicivorus rumicivorus,SUBSPECIES,ACCEPTED,2480961.0,,,,2,2,0,0,2025.0,2026.0,1,1
+5LNNZ,Turdus falcklandii falcklandii,SUBSPECIES,ACCEPTED,2490775.0,,,,2,0,2,0,2026.0,2026.0,0,0
+3M4S7,Hirundo rustica,SPECIES,ACCEPTED,9515886.0,Aves,Passeriformes,Hirundinidae,2,2,0,0,2026.0,2026.0,0,0
+CT287,Ruizanthedella,GENUS,SYNONYM,4677521.0,,,,2,0,2,0,2026.0,2026.0,0,0
+GCHR,Ardea alba,SPECIES,ACCEPTED,9752617.0,Aves,Pelecaniformes,Ardeidae,2,0,0,2,2010.0,2022.0,1,0
+HMY,Tytonidae,FAMILY,ACCEPTED,5292.0,,,,2,0,0,2,2026.0,2026.0,0,0
+FJXV,Aphractus acuminatus,SPECIES,ACCEPTED,5097510.0,Insecta,Orthoptera,Tettigoniidae,2,2,0,0,2022.0,2022.0,0,0
+62LC4,Cinclodes,GENUS,ACCEPTED,2485047.0,,,,2,1,1,0,2026.0,2026.0,0,0
+62QQC,Elaenia,GENUS,ACCEPTED,2483089.0,,,,2,2,0,0,2026.0,2026.0,2,2
+5XG3M,Cathartes aura,SPECIES,ACCEPTED,2481930.0,Aves,Accipitriformes,Cathartidae,2,0,0,2,2020.0,2020.0,0,0
+9GBGV,Geospizopsis plebejus,SPECIES,ACCEPTED,9635084.0,Aves,Passeriformes,Thraupidae,2,1,0,1,2020.0,2022.0,0,0
+9GCQ8,Chilecicada impartemporaria,SPECIES,ACCEPTED,11648556.0,,,,2,2,0,0,2018.0,2018.0,0,0
+4R8D4,Rachiplusia ou,SPECIES,ACCEPTED,1766287.0,,,,1,0,1,0,2021.0,2021.0,0,0
+4X6V3,Sicalis raimondii,SPECIES,ACCEPTED,2491856.0,Aves,Passeriformes,Thraupidae,1,0,0,1,2016.0,2016.0,0,0
+47SZJ,Nothofagus dombeyi,SPECIES,ACCEPTED,2874895.0,Magnoliopsida,Fagales,Nothofagaceae,1,0,1,0,2024.0,2024.0,0,0
+483T6,Numenius phaeopus,SPECIES,ACCEPTED,2481784.0,Aves,Charadriiformes,Scolopacidae,1,1,0,0,2023.0,2023.0,0,0
+48C3F,Oceanites oceanicus,SPECIES,ACCEPTED,5229419.0,Aves,Procellariiformes,Hydrobatidae,1,0,0,1,2024.0,2024.0,0,0
+YSHK,Coryphoda albidicollis,SPECIES,ACCEPTED,1686900.0,,,,1,1,0,0,2022.0,2022.0,1,1
+3F72J,Gallus gallus,SPECIES,ACCEPTED,9326020.0,,,,1,0,1,0,2021.0,2021.0,1,0
+3F6VK,Gallinago paraguaiae,SPECIES,ACCEPTED,2481829.0,Aves,Charadriiformes,Scolopacidae,1,1,0,0,2022.0,2022.0,0,0
+7B78J,Symphalangus syndactylus,SPECIES,ACCEPTED,4267277.0,,,,1,0,1,0,2024.0,2024.0,1,0
+79ZX9,Scyllinula signatipennis,SPECIES,ACCEPTED,1702453.0,,,,1,1,0,0,2020.0,2020.0,0,0
+4X6V5,Sicalis uropigyalis,SPECIES,ACCEPTED,8387708.0,Aves,Passeriformes,Thraupidae,1,0,0,1,2019.0,2019.0,0,0
+3CYHQ,Eupsophus migueli,SPECIES,ACCEPTED,5217380.0,Amphibia,Anura,Alsodidae,1,0,1,0,2026.0,2026.0,0,0
+3WJ94,Lycalopex fulvipes,SPECIES,ACCEPTED,2434330.0,,,,1,0,0,1,2025.0,2025.0,0,0
+3C7B,Brachiomonas,GENUS,ACCEPTED,2638862.0,,,,1,0,1,0,2024.0,2024.0,0,0
+3BT5,Botaurus,GENUS,ACCEPTED,2480909.0,Aves,Pelecaniformes,Ardeidae,1,1,0,0,2026.0,2026.0,0,0
+36FGT,Diphaglossa gayi,SPECIES,ACCEPTED,1349359.0,Insecta,Hymenoptera,Colletidae,1,0,1,0,2020.0,2020.0,0,0
+7KW9Q,Zonotrichia capensis matutina,SUBSPECIES,ACCEPTED,5231103.0,,,,1,0,0,1,2020.0,2020.0,0,0
+7NVTB,Deroceras,GENUS,ACCEPTED,5190776.0,,,,1,1,0,0,2020.0,2020.0,0,0
+7PQ,Caprimulgidae,FAMILY,ACCEPTED,5225.0,Aves,Caprimulgiformes,Caprimulgidae,1,0,0,1,2022.0,2022.0,0,0
+7RV7,Tadarida,GENUS,ACCEPTED,2433008.0,,,,1,0,1,0,2026.0,2026.0,0,0
+66JSC,Anairetes reguloides,SPECIES,ACCEPTED,2482677.0,Aves,Passeriformes,Tyrannidae,1,0,0,1,2015.0,2015.0,0,0
+84CR,Tyrannus,GENUS,ACCEPTED,2483336.0,,,,1,1,0,0,2026.0,2026.0,1,1
+66K49,Anairetes flavirostris,SPECIES,ACCEPTED,2482680.0,Aves,Passeriformes,Tyrannidae,1,0,0,1,2016.0,2016.0,0,0
+67RLB,Arenaria interpres,SPECIES,ACCEPTED,2481776.0,Aves,Charadriiformes,Scolopacidae,1,0,0,1,2020.0,2020.0,0,0
+622QK,Abrocomidae,FAMILY,ACCEPTED,5488.0,,,,1,0,1,0,2026.0,2026.0,0,0
+5ZLT2,Colletes cyanescens,SPECIES,ACCEPTED,1348678.0,,,,1,0,0,1,2019.0,2019.0,0,0
+62299,Ostracoda,CLASS,ACCEPTED,353.0,,,,1,0,1,0,2014.0,2014.0,0,0
+7JSHK,Geranoaetus melanoleucus australis,SUBSPECIES,ACCEPTED,2480668.0,,,,1,0,0,1,2023.0,2023.0,1,0
+8NPMZ,Eunemobius,GENUS,ACCEPTED,1721568.0,,,,1,1,0,0,2020.0,2020.0,0,0
+8NKKY,Gryllidae,FAMILY,ACCEPTED,5925.0,,,,1,1,0,0,2021.0,2021.0,0,0
+8NKGT,Acrididae,FAMILY,ACCEPTED,9394.0,,,,1,0,1,0,2025.0,2025.0,0,0
+8KW79,Cnemalobus,GENUS,ACCEPTED,4718776.0,,,,1,0,1,0,2025.0,2025.0,0,0
+7KD9C,Muscisaxicola maculirostris maculirostris,SUBSPECIES,ACCEPTED,2483709.0,,,,1,1,0,0,2026.0,2026.0,0,0
+7GJ,Burhinidae,FAMILY,ACCEPTED,9697.0,Aves,Charadriiformes,Burhinidae,1,0,0,1,2018.0,2018.0,0,0
+7DFC,Schinus,GENUS,ACCEPTED,3190641.0,,,,1,0,1,0,2025.0,2025.0,0,0
+7C5H9,Thalassarche melanophris,SPECIES,ACCEPTED,2481410.0,Aves,Procellariiformes,Diomedeidae,1,0,0,1,2003.0,2003.0,0,0
+4XN2,Histiotus,GENUS,ACCEPTED,2432298.0,,,,1,1,0,0,2026.0,2026.0,1,1
+6SRQ,Pleurodema,GENUS,ACCEPTED,2422525.0,,,,1,0,1,0,2024.0,2024.0,0,0
+65ZQ,Nycticorax,GENUS,ACCEPTED,2480856.0,,,,1,1,0,0,2026.0,2026.0,1,1
+74G8B,Ochthoeca leucophrys,SPECIES,ACCEPTED,2483165.0,Aves,Passeriformes,Tyrannidae,1,0,0,1,2011.0,2011.0,0,0
+63SYR,Scytalopus,GENUS,ACCEPTED,2490976.0,,,,1,0,0,1,2024.0,2024.0,0,0
+755,Batrachylidae,FAMILY,ACCEPTED,10144317.0,,,,1,0,1,0,2026.0,2026.0,0,0
+6JRVT,Fulica cornuta,SPECIES,ACCEPTED,2474389.0,Aves,Gruiformes,Rallidae,1,0,0,1,1997.0,1997.0,0,0
+6JRW6,Fulica ardesiaca,SPECIES,ACCEPTED,2474383.0,Aves,Gruiformes,Rallidae,1,0,0,1,,,0,0
+6FYH3,Equisetum giganteum,SPECIES,ACCEPTED,7287808.0,,,,1,0,0,1,2025.0,2025.0,0,0
+73F7B,Metriopelia aymara,SPECIES,ACCEPTED,2495177.0,Aves,Columbiformes,Columbidae,1,0,0,1,2019.0,2019.0,0,0
+72MJW,Lophura nycthemera,SPECIES,ACCEPTED,5227966.0,,,,1,0,1,0,2026.0,2026.0,0,0
+725KJ,Leucocarbo atriceps,SPECIES,ACCEPTED,4848927.0,Aves,Suliformes,Phalacrocoracidae,1,1,0,0,2025.0,2025.0,0,0
+4R6SG,Quillaja saponaria,SPECIES,ACCEPTED,3029379.0,,,,1,0,1,0,2026.0,2026.0,0,0
+6KD6C,Geositta maritima,SPECIES,ACCEPTED,2485864.0,Aves,Passeriformes,Furnariidae,1,0,0,1,2011.0,2011.0,0,0
+6RLTS,Mimus triurus,SPECIES,ACCEPTED,5231682.0,Aves,Passeriformes,Mimidae,1,0,0,1,2016.0,2016.0,1,0
+6QZN6,Merganetta armata,SPECIES,ACCEPTED,2498275.0,Aves,Anseriformes,Anatidae,1,0,0,1,2019.0,2019.0,0,0
+7B7VW,Synallaxis frontalis,SPECIES,ACCEPTED,2484977.0,,,,1,0,0,1,2025.0,2025.0,1,0
+BXVWV,Hemiptera,ORDER,ACCEPTED,809.0,,,,1,1,0,0,2021.0,2021.0,0,0
+9GCQC,Chilecicada trifasciunca,SPECIES,ACCEPTED,11912438.0,,,,1,0,1,0,2023.0,2023.0,0,0
+C3K84,Canidae,FAMILY,ACCEPTED,9701.0,,,,1,0,1,0,2023.0,2023.0,0,0
+4GKNY,Phoenicoparrus jamesi,SPECIES,ACCEPTED,2481108.0,,,,1,0,1,0,2025.0,2025.0,0,0
+3SGW2,Lasiurus varius,SPECIES,ACCEPTED,5707210.0,,,,1,1,0,0,2023.0,2023.0,0,0
+5T9,Vespertilionoidea,SUPERFAMILY,ACCEPTED,,,,,1,1,0,0,2023.0,2023.0,1,1
+4PWKX,Pterodroma neglecta,SPECIES,ACCEPTED,2481488.0,Aves,Procellariiformes,Procellariidae,1,0,0,1,2003.0,2003.0,0,0
+4D8G3,Paraphractus abbreviatus,SPECIES,ACCEPTED,1685606.0,,,,1,1,0,0,2019.0,2019.0,0,0
+4DQDH,Paroaria coronata,SPECIES,ACCEPTED,2492081.0,Aves,Passeriformes,Thraupidae,1,0,1,0,2026.0,2026.0,0,0
+4DZDY,Patagioenas maculosa,SPECIES,ACCEPTED,2495335.0,Aves,Columbiformes,Columbidae,1,0,0,1,2020.0,2020.0,0,0
+4GKNX,Phoenicoparrus andinus,SPECIES,ACCEPTED,2481106.0,Aves,Phoenicopteriformes,Phoenicopteridae,1,1,0,0,2022.0,2022.0,0,0
+8P2DS,Trimerotropis,GENUS,ACCEPTED,9793490.0,,,,1,0,1,0,2021.0,2021.0,0,0
+8NZ36,Scyllinula,GENUS,ACCEPTED,1702449.0,,,,1,1,0,0,2019.0,2019.0,0,0
+9GD67,Idiopsar erythronotus,SPECIES,ACCEPTED,11010239.0,Aves,Passeriformes,Thraupidae,1,0,0,1,1987.0,1987.0,0,0
+8NXSB,Polycleptis,GENUS,ACCEPTED,1685898.0,,,,1,0,0,1,2013.0,2013.0,1,0
+4JP8G,Platycercus eximius,SPECIES,ACCEPTED,2479329.0,,,,1,0,0,1,2024.0,2024.0,0,0
+4J2CJ,Pinus mugo,SPECIES,ACCEPTED,5285385.0,,,,1,0,0,1,2025.0,2025.0,0,0
+4HK3Z,Phytholaema herrmanni,SPECIES,ACCEPTED,1060686.0,Insecta,Coleoptera,Scarabaeidae,1,0,1,0,2020.0,2020.0,0,0
+9GBGS,Conirostrum binghami,SPECIES,ACCEPTED,9594691.0,Aves,Passeriformes,Thraupidae,1,0,0,1,2020.0,2020.0,0,0
+63843,Lama,GENUS,ACCEPTED,2441239.0,Mammalia,Artiodactyla,Camelidae,1,1,0,0,2025.0,2025.0,0,0
+4Z65J,Spinus atratus,SPECIES,ACCEPTED,6092503.0,Aves,Passeriformes,Fringillidae,1,0,0,1,2019.0,2019.0,0,0
+9G6YK,Passerellidae,FAMILY,ACCEPTED,9410667.0,,,,1,0,0,1,2025.0,2025.0,1,0
+62XFH,Larus,GENUS,ACCEPTED,2481126.0,Aves,Charadriiformes,Laridae,1,0,0,1,2024.0,2024.0,0,0
+625P3,Pittosporaceae,FAMILY,ACCEPTED,6666.0,,,,1,0,1,0,2021.0,2021.0,0,0
+6245S,Furnariidae,FAMILY,ACCEPTED,5243.0,,,,1,0,1,0,2022.0,2022.0,0,0
+9CKHH,Cytisus,GENUS,ACCEPTED,8089532.0,,,,1,0,1,0,2024.0,2024.0,0,0
+9GCQ6,Chilecicada oraria,SPECIES,ACCEPTED,11513008.0,,,,1,1,0,0,2018.0,2018.0,0,0
+DDCWX,Leistes loyca loyca,SUBSPECIES,ACCEPTED,2484272.0,,,,1,0,1,0,2026.0,2026.0,1,0
+CJBKK,Orthoptera,ORDER,ACCEPTED,,,,,1,1,0,0,2023.0,2023.0,0,0
+5WNS,Myrmelachista,GENUS,ACCEPTED,1319000.0,,,,1,0,1,0,2024.0,2024.0,0,0
+5WGF,Myotis,GENUS,ACCEPTED,2432384.0,,,,1,1,0,0,2026.0,2026.0,0,0
+5K2H7,Oreopholus ruficollis ruficollis,SUBSPECIES,ACCEPTED,2480254.0,,,,1,1,0,0,2026.0,2026.0,0,0
+5K8P7,Passer domesticus domesticus,SUBSPECIES,ACCEPTED,5231190.0,,,,1,1,0,0,2025.0,2025.0,0,0
+CQY3Y,Pyrope pyrope pyrope,SUBSPECIES,ACCEPTED,2482738.0,,,,1,1,0,0,2025.0,2025.0,0,0
+5L33T,Scelorchilus albicollis albicollis,SUBSPECIES,ACCEPTED,2490972.0,,,,1,1,0,0,2025.0,2025.0,0,0
+42YHD,Microlophus quadrivittatus,SPECIES,ACCEPTED,5224978.0,Squamata,,Tropiduridae,1,0,1,0,2026.0,2026.0,0,0
+3YXDD,Megarynchus pitangua,SPECIES,ACCEPTED,2483410.0,Aves,Passeriformes,Tyrannidae,1,1,0,0,2024.0,2024.0,0,0
+3YWY2,Megaptera novaeangliae,SPECIES,ACCEPTED,5220086.0,Mammalia,Cetacea,Balaenopteridae,1,0,1,0,2024.0,2024.0,0,0
+3RYF2,Lama glama,SPECIES,ACCEPTED,5220190.0,Mammalia,Artiodactyla,Camelidae,1,1,0,0,2023.0,2023.0,0,0
+55ZCB,Thalassarche chrysostoma,SPECIES,ACCEPTED,2481408.0,Aves,Procellariiformes,Diomedeidae,1,0,0,1,2001.0,2001.0,0,0
+55ZCG,Thalassarche salvini,SPECIES,ACCEPTED,4847291.0,Aves,Procellariiformes,Diomedeidae,1,0,0,1,2019.0,2019.0,0,0
+9H73F,Anarhynchus,GENUS,ACCEPTED,2480251.0,Aves,Charadriiformes,Charadriidae,1,1,0,0,2026.0,2026.0,0,0
+9H84Y,Leucophaeus,GENUS,ACCEPTED,4352369.0,,,,1,0,1,0,2026.0,2026.0,0,0
+B77MK,Rhopospina fruticeti fruticeti,SUBSPECIES,ACCEPTED,11002466.0,,,,1,0,0,1,2026.0,2026.0,0,0
+B77MB,Rhopospina alaudina alaudina,SUBSPECIES,SYNONYM,10700051.0,,,,1,0,0,1,2026.0,2026.0,0,0
+BSK,Laridae,FAMILY,ACCEPTED,9316.0,,,,1,0,1,0,2022.0,2022.0,0,0
+B3Y,Hirundinidae,FAMILY,ACCEPTED,5248.0,,,,1,0,0,1,2023.0,2023.0,0,0
+3VZKT,Lontra provocax,SPECIES,ACCEPTED,2433736.0,Mammalia,Carnivora,Mustelidae,1,0,1,0,2025.0,2025.0,0,0
+59ZVQ,Tyto alba,SPECIES,ACCEPTED,2497921.0,Aves,Strigiformes,Tytonidae,1,1,0,0,2024.0,2024.0,0,0
+JK8,Euphractinae,SUBFAMILY,ACCEPTED,,,,,1,0,1,0,2023.0,2023.0,0,0
+4LCHG,Polynoncus bullatus,SPECIES,ACCEPTED,1095014.0,Insecta,Coleoptera,Trogidae,1,1,0,0,2019.0,2019.0,0,0
+CTQ6H,Astur,GENUS,ACCEPTED,3242735.0,Aves,Accipitriformes,Accipitridae,1,1,0,0,2026.0,2026.0,0,0
+D5JWP,Columba livia domestica,SUBSPECIES,ACCEPTED,2495414.0,,,,1,0,1,0,2022.0,2022.0,0,0
+5LNNW,Turdus chiguanco anthracinus,SUBSPECIES,ACCEPTED,2490735.0,,,,1,0,1,0,2025.0,2025.0,0,0
+DD8TX,Nannopterum brasilianum brasilianum,SUBSPECIES,ACCEPTED,9399113.0,,,,1,0,1,0,2023.0,2023.0,0,0
+5CGDQ,Xolmis irupero,SPECIES,ACCEPTED,2482747.0,Aves,Passeriformes,Tyrannidae,1,1,0,0,2026.0,2026.0,0,0
+57DKC,Tomopisthes varius,SPECIES,ACCEPTED,2154645.0,Arachnida,Araneae,Anyphaenidae,1,0,1,0,2023.0,2023.0,0,0
+3P9X,Chroicocephalus,GENUS,ACCEPTED,4848452.0,,,,1,0,1,0,2024.0,2024.0,0,0
+DD8SK,Oceanites pincoyae,SPECIES,ACCEPTED,8218518.0,Aves,Procellariiformes,Hydrobatidae,1,0,0,1,2018.0,2018.0,0,0
+NPZQ7,Elminius kingii,SPECIES,ACCEPTED,2115743.0,,,,1,0,0,1,2020.0,2020.0,0,0
+NX9BB,Gallus gallus domesticus,SUBSPECIES,SYNONYM,9326020.0,,,,1,1,0,0,2023.0,2023.0,0,0
+P7C84,Euspinolia,GENUS,PROVISIONALLY_ACCEPTED,4679819.0,Insecta,Hymenoptera,,1,0,1,0,2022.0,2022.0,0,0
+PK3Z,Calidris alba,SPECIES,ACCEPTED,2481748.0,Aves,Charadriiformes,Scolopacidae,1,0,0,1,2006.0,2006.0,0,0
+DGP6,Anas platyrhynchos,SPECIES,ACCEPTED,9761484.0,,,,1,0,1,0,2022.0,2022.0,1,0
+JF94,Athyonidium chilensis,SPECIES,ACCEPTED,7686777.0,,,,1,0,1,0,2026.0,2026.0,0,0
+HTH,Vespertilionidae,FAMILY,ACCEPTED,9368.0,,,,1,0,1,0,2026.0,2026.0,0,0
+HHZ,Trochilidae,FAMILY,ACCEPTED,5289.0,,,,1,0,1,0,2025.0,2025.0,0,0
+PZ8C6,Loboglossa,GENUS,ACCEPTED,4764671.0,,,,1,1,0,0,2018.0,2018.0,0,0
+Q9,Apodiformes,ORDER,ACCEPTED,1448.0,,,,1,0,1,0,2025.0,2025.0,0,0
+5JG3H,Lycalopex culpaeus magellanicus,SUBSPECIES,ACCEPTED,2434340.0,,,,1,0,1,0,2026.0,2026.0,0,0
+5JSYT,Myocastor coypus coypus,SUBSPECIES,ACCEPTED,4264680.0,,,,1,1,0,0,2025.0,2025.0,1,1
+5HG3C,Geositta rufipennis fasciata,SUBSPECIES,ACCEPTED,2485868.0,,,,1,0,0,1,2026.0,2026.0,0,0
+QS68,Capra hircus,SPECIES,ACCEPTED,2441056.0,,,,1,0,0,1,2019.0,2019.0,0,0
+R6M2J,Neogale vison,SPECIES,ACCEPTED,4833733.0,,,,1,0,1,0,2022.0,2022.0,0,0
+MNC5J,Colletes cyaniventris,SPECIES,ACCEPTED,9268637.0,,,,1,0,1,0,2026.0,2026.0,0,0
+MB,Accipitriformes,ORDER,ACCEPTED,7191147.0,,,,1,0,0,1,2022.0,2022.0,1,0
+MG,Magnoliopsida,CLASS,ACCEPTED,220.0,,,,1,0,1,0,2026.0,2026.0,0,0
+MLQ5,Bos taurus,SPECIES,ACCEPTED,2441022.0,,,,1,0,1,0,2024.0,2024.0,0,0
+L2BMK,Lycalopex gymnocercus,SPECIES,ACCEPTED,2434333.0,Mammalia,Carnivora,Canidae,1,0,1,0,2025.0,2025.0,0,0
+VS,Carnivora,ORDER,ACCEPTED,732.0,,,,1,0,1,0,2025.0,2025.0,0,0
+KZPW7,Apocrita,SUBORDER,ACCEPTED,,,,,1,0,1,0,2024.0,2024.0,0,0
+44Q7X,Muscisaxicola frontalis,SPECIES,ACCEPTED,2483708.0,Aves,Passeriformes,Tyrannidae,1,0,0,1,2009.0,2009.0,0,0
+44Q7V,Muscisaxicola flavinucha,SPECIES,ACCEPTED,2483697.0,Aves,Passeriformes,Tyrannidae,1,0,0,1,2018.0,2018.0,1,0
+3265F,Ctenomys magellanicus,SPECIES,ACCEPTED,2439613.0,Mammalia,Rodentia,Ctenomyidae,1,1,0,0,2023.0,2023.0,0,0
+SXN,Alsodes,GENUS,ACCEPTED,2424417.0,,,,1,0,1,0,2026.0,2026.0,0,0
+RS24,Catamenia analis,SPECIES,ACCEPTED,2491185.0,Aves,Passeriformes,Thraupidae,1,0,0,1,2011.0,2011.0,0,0
+RG3R4,Orochelidon andecola,SPECIES,ACCEPTED,5789234.0,Aves,Passeriformes,Hirundinidae,1,0,0,1,2019.0,2019.0,0,0
+TMXQ,Charadrius vociferus,SPECIES,ACCEPTED,2480320.0,Aves,Charadriiformes,Charadriidae,1,1,0,0,2023.0,2023.0,0,0
+3K7N,Centris,GENUS,ACCEPTED,1342796.0,,,,1,0,1,0,2024.0,2024.0,0,0
+3HGLB,Gryllus capitatus,SPECIES,ACCEPTED,1716792.0,,,,1,1,0,0,2020.0,2020.0,0,0
+WGGZ,Cnemalobus pulchellus,SPECIES,ACCEPTED,7521037.0,,,,1,0,0,1,2021.0,2021.0,1,0

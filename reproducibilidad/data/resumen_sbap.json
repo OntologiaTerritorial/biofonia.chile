@@ -1,0 +1,270 @@
+{
+  "total_chile": 9478,
+  "sbap_id_especie_coverage_pct": 85.16,
+  "unique_sbap_id_especie_chile": 349,
+  "unique_col_id_chile": 544,
+  "en_sinap_chile": 1358,
+  "sinap_unidades_con_audio_chile": 91,
+  "sinap_unidades_totales_chile": 246,
+  "en_sitio_ramsar_chile": 28,
+  "en_reserva_biosfera_chile": 1444,
+  "en_bnp_chile": 40,
+  "total_rms": 2641,
+  "en_sinap_rms": 248,
+  "sinap_rms_unidades": [
+    {
+      "Nombre": "Santuario de la Naturaleza Yerba Loca",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 39029.0,
+      "audios_total": 146,
+      "audios_wav": 11,
+      "especies_sbap_unicas": 42
+    },
+    {
+      "Nombre": "Parque Nacional La Campana",
+      "Categoría": "Parque Nacional",
+      "Sup_Dec_ha": 8000.0,
+      "audios_total": 113,
+      "audios_wav": 3,
+      "especies_sbap_unicas": 28
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Laguna de Batuco",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 274.0,
+      "audios_total": 64,
+      "audios_wav": 33,
+      "especies_sbap_unicas": 26
+    },
+    {
+      "Nombre": "Parque Nacional Río Clarillo",
+      "Categoría": "Parque Nacional",
+      "Sup_Dec_ha": 13134.2,
+      "audios_total": 17,
+      "audios_wav": 14,
+      "especies_sbap_unicas": 11
+    },
+    {
+      "Nombre": "Reserva Nacional Predios San Francisco de Lagunilla y Quillayal",
+      "Categoría": "Reserva Nacional",
+      "Sup_Dec_ha": 13426.0,
+      "audios_total": 9,
+      "audios_wav": 4,
+      "especies_sbap_unicas": 5
+    },
+    {
+      "Nombre": "Monumento Natural Quebrada de La Plata",
+      "Categoría": "Monumento Natural",
+      "Sup_Dec_ha": 1110.7,
+      "audios_total": 4,
+      "audios_wav": 1,
+      "especies_sbap_unicas": 3
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Predio Sector \"Altos de Cantillana - Horcón de Piedra y Roblería Cajón de Lisboa\"",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 2743.0,
+      "audios_total": 3,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 3
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Predio Cascada de las Ánimas",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 3600.0,
+      "audios_total": 2,
+      "audios_wav": 1,
+      "especies_sbap_unicas": 2
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Cerro Poqui",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 1026.0,
+      "audios_total": 2,
+      "audios_wav": 1,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Parque Nacional Glaciares de Santiago",
+      "Categoría": "Parque Nacional",
+      "Sup_Dec_ha": 75114.6,
+      "audios_total": 1,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 1
+    },
+    {
+      "Nombre": "Parque Nacional Palmas de Cocalán",
+      "Categoría": "Parque Nacional",
+      "Sup_Dec_ha": 3709.0,
+      "audios_total": 1,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 1
+    },
+    {
+      "Nombre": "Reserva Nacional San Juan de Piche",
+      "Categoría": "Reserva Nacional",
+      "Sup_Dec_ha": 1610.6,
+      "audios_total": 1,
+      "audios_wav": 1,
+      "especies_sbap_unicas": 1
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Sector del Cerro El Roble",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 996.1,
+      "audios_total": 1,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 1
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Cruz de Piedra",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 92953.5,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Los Nogales (SN)",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 11025.0,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Reserva Nacional Roblería del Cobre de Loncha",
+      "Categoría": "Reserva Nacional",
+      "Sup_Dec_ha": 5870.0,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Monumento Natural El Morado",
+      "Categoría": "Monumento Natural",
+      "Sup_Dec_ha": 2900.0,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Reserva Nacional El Ajial",
+      "Categoría": "Reserva Nacional",
+      "Sup_Dec_ha": 2134.0,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Santuario de la Naturaleza Horcón de Piedra (Fundo Rinconada de Chocalán)",
+      "Categoría": "Santuario de la Naturaleza",
+      "Sup_Dec_ha": 1968.0,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    },
+    {
+      "Nombre": "Reserva Nacional Las Torcazas de Pirque",
+      "Categoría": "Reserva Nacional",
+      "Sup_Dec_ha": 827.0,
+      "audios_total": 0,
+      "audios_wav": 0,
+      "especies_sbap_unicas": 0
+    }
+  ],
+  "top_ecosistemas_rms": {
+    "Bosque espinoso mediterráneo interior de Acacia caven - Prosopis chilensis": 807,
+    "Bosque esclerofilo mediterráneo andino de Quillaja saponaria - Lithraea caustica": 353,
+    "Bosque esclerofilo mediterráneo andino de Kageneckia angustifolia / Guindilia trinervis": 123,
+    "Matorral bajo mediterráneo andino de Chuquiraga oppositifolia - Nardophyllum lanatum": 121,
+    "Bosque espinoso mediterráneo andino de Acacia caven / Baccharis paniculata": 69,
+    "Bosque esclerofilo mediterráneo costero de Cryptocarya alba - Peumus boldus": 60,
+    "Bosque esclerofilo mediterráneo costero de Lithraea caustica - Cryptocarya alba": 50,
+    "Sin vegetación": 25,
+    "Bosque caducifolio mediterráneo costero de Nothofagus macrocarpa / Ribes punctatum": 14,
+    "Matorral bajo mediterráneo andino de Laretia acaulis - Berberis empetrifolia": 12
+  },
+  "top_species_sbap_rms": [
+    {
+      "sbap_id_especie": "5006",
+      "col_id": "7CZ7W",
+      "col_canonical_name": "Turdus falcklandii",
+      "gbif_species_key": 2490775.0,
+      "total_rms": 164,
+      "wav_rms": 48
+    },
+    {
+      "sbap_id_especie": NaN,
+      "col_id": "V2",
+      "col_canonical_name": "Aves",
+      "gbif_species_key": 212.0,
+      "total_rms": 151,
+      "wav_rms": 28
+    },
+    {
+      "sbap_id_especie": NaN,
+      "col_id": NaN,
+      "col_canonical_name": NaN,
+      "gbif_species_key": 2660342.0,
+      "total_rms": 49,
+      "wav_rms": 6
+    },
+    {
+      "sbap_id_especie": "12386",
+      "col_id": "5D763",
+      "col_canonical_name": "Zonotrichia capensis",
+      "gbif_species_key": 5231103.0,
+      "total_rms": 85,
+      "wav_rms": 34
+    },
+    {
+      "sbap_id_especie": "4958",
+      "col_id": "5VN2B",
+      "col_canonical_name": "Aphrastura spinicauda",
+      "gbif_species_key": 2485042.0,
+      "total_rms": 6,
+      "wav_rms": 5
+    },
+    {
+      "sbap_id_especie": "4955",
+      "col_id": "32G3G",
+      "col_canonical_name": "Curaeus curaeus",
+      "gbif_species_key": 2484424.0,
+      "total_rms": 70,
+      "wav_rms": 15
+    },
+    {
+      "sbap_id_especie": "12359",
+      "col_id": "38XGD",
+      "col_canonical_name": "Elaenia albiceps",
+      "gbif_species_key": 5229651.0,
+      "total_rms": 45,
+      "wav_rms": 27
+    },
+    {
+      "sbap_id_especie": "12392",
+      "col_id": "43HTC",
+      "col_canonical_name": "Mimus thenca",
+      "gbif_species_key": 5231685.0,
+      "total_rms": 69,
+      "wav_rms": 11
+    },
+    {
+      "sbap_id_especie": NaN,
+      "col_id": "N",
+      "col_canonical_name": "Animalia",
+      "gbif_species_key": 1.0,
+      "total_rms": 45,
+      "wav_rms": 14
+    },
+    {
+      "sbap_id_especie": "12395",
+      "col_id": "3G644",
+      "col_canonical_name": "Glaucidium nana",
+      "gbif_species_key": 5232138.0,
+      "total_rms": 34,
+      "wav_rms": 9
+    }
+  ]
+}

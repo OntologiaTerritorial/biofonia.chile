@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Observatorio Bioacústico Territorial de Chile (1987–2026)"
+message: "Si utiliza esta monografía digital, su código fuente de análisis o el catálogo bioacústico homologado, cite esta obra según las referencias siguientes."
+type: software
+authors:
+  - family-names: "Treimun Ríos"
+    given-names: "John"
+    email: "john.treimun.r@uai.cl"
+    affiliation: "Investigación Territorial Aplicada"
+repository-code: "https://github.com/OntologiaTerritorial/biofonia.chile"
+url: "https://ontologiaterritorial.github.io/biofonia.chile/"
+date-released: "2026-12-13"
+version: "2.1.0"
+keywords:
+  - bioacoustics
+  - soundscape-ecology
+  - territorial-ontology
+  - chile
+  - sbap
+  - sinap
+  - gbif
+  - inaturalist
+  - stft
+references:
+  - type: book
+    title: "Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad. Tomo I"
+    authors:
+      - family-names: "Treimun Ríos"
+        given-names: "John Paul"
+    year: 2025
+    doi: "10.5281/zenodo.17444604"
+    url: "https://zenodo.org/records/17444604"
