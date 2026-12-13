@@ -38,6 +38,9 @@
 
 * { box-sizing: border-box; }
 html { font-size: 16px; scroll-behavior: smooth; overflow-y: scroll; overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+@media (min-width: 1440px) {
+  html { font-size: 17px; }
+}
 body {
   margin: 0;
   font-family: var(--cit-font-sans);
@@ -85,7 +88,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   z-index: 1000;
 }
 .ide-header-inner {
-  max-width: 1440px;
+  max-width: 1620px;
   width: 100%;
   margin: 0 auto;
   padding: 0 1.5rem;
@@ -114,7 +117,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 1.5rem 1.5rem;
 }
 .editorial-hero-inner {
-  max-width: 1440px;
+  max-width: 1620px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -124,8 +127,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: var(--cit-subtle); margin-bottom: 0.45rem; }
 .breadcrumb strong { color: var(--cit-ink); }
-.editorial-hero h1 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 700; color: var(--cit-ink); line-height: 1.22; max-width: 960px; }
-.editorial-hero p { margin: 0.45rem 0 0 0; font-size: 0.93rem; color: var(--cit-muted); max-width: 920px; }
+.editorial-hero h1 { margin: 0; font-size: clamp(1.35rem, 2.25vw, 1.9rem); font-weight: 700; color: var(--cit-ink); line-height: 1.22; max-width: 1120px; }
+.editorial-hero p { margin: 0.45rem 0 0 0; font-size: 0.94rem; color: var(--cit-muted); max-width: 1080px; }
 .author-line {
   margin-top: 0.65rem;
   font-size: 0.81rem;
@@ -187,12 +190,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Estructura 2 columnas */
 .book-shell {
-  max-width: 1440px;
+  max-width: 1620px;
   width: 100%;
   margin: 0 auto;
   padding: 1.5rem;
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr);
+  grid-template-columns: 286px minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -542,7 +545,7 @@ tr:hover td { background: #f8fafc; }
 .scroll-top-btn:hover { background: var(--cit-navy-dark); }
 .ide-footer { background: #0f172a; color: #cbd5e1; padding: 1.5rem; margin-top: 2rem; font-size: 0.78rem; }
 .ide-footer a { color: #f8fafc; text-decoration: underline; text-underline-offset: 2px; }
-.ide-footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.ide-footer-inner { max-width: 1620px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
 @media (max-width: 1024px) {
   .ide-header-inner { padding: 0.65rem 1rem; gap: 0.65rem; }
@@ -2178,7 +2181,7 @@ window.BIOFONIA_BOOK_DATA = {"meta": {"titulo": "Observatorio Bioacústico Terri
     }
 
     function copiarApa() {
-      const txt = 'Treimun Ríos, J. (2026). Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026). Ontología Territorial y Geotensores. https://github.com/OntologiaTerritorial';
+      const txt = 'Treimun Ríos, J. (2026). Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026). Ontología Territorial y Geotensores. https://ontologiaterritorial.github.io/biofonia.chile/';
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(txt)
           .then(() => showToast('Cita APA 7 copiada al portapapeles'))

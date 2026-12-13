@@ -2,6 +2,7 @@
 
 Monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro en un **documento HTML único autocontenido** ([`index.html`](index.html)), desarrollado por **John Treimun Ríos** — Geógrafo e Investigador Territorial Aplicado ([john.treimun.r@uai.cl](mailto:john.treimun.r@uai.cl) · [OntologiaTerritorial](https://github.com/OntologiaTerritorial)).
 
+> **Visor web en línea:** **[https://ontologiaterritorial.github.io/biofonia.chile/](https://ontologiaterritorial.github.io/biofonia.chile/)**  
 > **Marco teórico vinculado:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) (`doi:10.5281/zenodo.17444604`)
 
 <p align="center">
@@ -78,7 +79,7 @@ La **Sección 2** incorpora un carrusel curado de **36 estaciones con fotografí
 | **Viento en palma chilena** (*Jubaea chilensis*) | PN La Campana (Valparaíso) | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/773940377/medium.jpg" width="135" alt="Palma chilena en PN La Campana" /> | **Geofonía: `99,6 %`** (`pico = 94 Hz`, `centroide = 159 Hz`) | Energía eólica pura concentrada bajo `1,2 kHz` por roce de frondas y brisa en ladera. |
 | **Estero en Cerro El Roble** (*Calyptocephalella gayi*) | Tiltil · Santuario RMS | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/69691825/medium.jpg" width="135" alt="Rana chilena" /> | **Geofonía: `72,8 %` · Graves: `26,8 %`** (`pico = 844 Hz`) | Coexistencia de flujo hídrico basal (`<1,2 kHz`) y vocalización grave de anfibio endémico. |
 | **Chuncho** (*Glaucidium nana*) | Lo Barnechea · Santuario Yerba Loca | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/719133847/medium.jpg" width="135" alt="Chuncho en Yerba Loca" /> | **Baja frecuencia** (`pico = 94 Hz`, `centroide = 233 Hz`) | Rapaz nocturna en quebrada andina; su firma grave explica su vulnerabilidad al ruido urbano bajo `1 kHz`. |
-| **Rara** (*Phytotoma rara*) | Recoleta · Cerro San Cristóbal | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/242264199/medium.jpeg" width="135" alt="Phytotoma rara" /> | **Paseriformes: `74,1 %`** (`pico = 3.070 Hz`) | Ave nativa en cerro isla metropolitano cuyo canto áspero sobresale sobre el piso sonoro urbano. |
+| **Rara** (*Phytotoma rara*) | Recoleta · Cerro San Cristóbal | <img src="https://static.inaturalist.org/photos/242264199/medium.jpeg" width="135" alt="Phytotoma rara" /> | **Paseriformes: `74,1 %`** (`pico = 3.070 Hz`) | Ave nativa en cerro isla metropolitano cuyo canto áspero sobresale sobre el piso sonoro urbano. |
 | **Pidén** (*Pardirallus sanguinolentus*) | Pudahuel · Humedal periurbano | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/134985815/medium.jpeg" width="135" alt="Pidén en Pudahuel" /> | **Banda media: `96,4 %`** (`pico = 4.617 Hz`, formato `MP3`) | Ave palustre con vocalización nítida en banda media-alta y reproducción directa inmediata. |
 | **Cigarra chilena** (*Chilecicada partemporaria*) | Peñalolén · Precordillera RMS | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/13262678/medium.jpg" width="135" alt="Cigarra chilena en Peñalolén" /> | **Alta frecuencia: `99,9 %`** (`pico = 9.844 Hz`, `centroide = 10.065 Hz`) | Caso extremo de partición espectral: estridulación continua por encima de las aves paseriformes. |
 
@@ -150,7 +151,7 @@ El sitio opera íntegramente desde archivos estáticos (`index.html` autoconteni
 - En **GitHub → Settings → Pages**, configura `Deploy from a branch` (`main` / `(root)`).
 
 ### Cómo citar esta obra
-> Treimun Ríos, J. (2026). *Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026)*. Ontología Territorial y Geotensores. https://github.com/OntologiaTerritorial
+> Treimun Ríos, J. (2026). *Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026)*. Ontología Territorial y Geotensores. https://ontologiaterritorial.github.io/biofonia.chile/
 
 Obra teórica de referencia vinculada:
 > Treimun Ríos, J. P. (2025). *Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad. Tomo I*. Zenodo. https://doi.org/10.5281/zenodo.17444604
@@ -176,6 +177,7 @@ author: "John Treimun Ríos (Geógrafo e Investigador Territorial Aplicado)"
 contact: "john.treimun.r@uai.cl"
 theoretical_framework: "Ontología Territorial y Geotensores (Tomo I) · https://doi.org/10.5281/zenodo.17444604"
 repository_owner: "https://github.com/OntologiaTerritorial"
+live_url: "https://ontologiaterritorial.github.io/biofonia.chile/"
 entry_point: "index.html"
 data_snapshot: "2026-12-12"
 institutional_disclaimer: >
