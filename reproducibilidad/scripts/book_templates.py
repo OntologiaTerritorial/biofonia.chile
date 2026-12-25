@@ -4366,7 +4366,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       return { khz, band };
     }
 
-    function renderSpecCanvas(playProgress, timeLabel = null, clamped = false) {
+    function renderSpecCanvas(playProgress, timeLabel = null, clamped = false, isRef = false) {
       const canvas = document.getElementById('specCanvas');
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -4414,19 +4414,23 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
       if (playProgress !== null && isFinite(playProgress) && playProgress >= 0 && playProgress <= 1) {
         const px = Math.min(W - Math.max(2, dpr), Math.max(Math.max(1, dpr), Math.round(playProgress * W)));
-        ctx.strokeStyle = clamped ? 'rgba(254, 240, 138, 0.65)' : '#fef08a';
-        ctx.lineWidth = Math.max(2, 2 * dpr);
+        const lineColor = isRef ? '#38bdf8' : (clamped ? 'rgba(254, 240, 138, 0.72)' : '#fef08a');
+        ctx.save();
+        if (isRef) ctx.setLineDash([6 * dpr, 3 * dpr]);
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = Math.max(2, 2.2 * dpr);
         ctx.beginPath();
         ctx.moveTo(px, 0);
         ctx.lineTo(px, H);
         ctx.stroke();
+        ctx.restore();
         if (timeLabel) {
           ctx.font = `700 ${Math.round(10 * dpr)}px "JetBrains Mono", monospace`;
           const tw = ctx.measureText(timeLabel).width + 10 * dpr;
           const bx = Math.min(W - tw - 2 * dpr, Math.max(2 * dpr, px - tw / 2));
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
           ctx.fillRect(bx, 3 * dpr, tw, 15 * dpr);
-          ctx.fillStyle = '#fef08a';
+          ctx.fillStyle = lineColor;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           ctx.fillText(timeLabel, bx + 5 * dpr, 10.5 * dpr);
@@ -4446,10 +4450,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const hasStarted = ct > 0.02 || (!player.paused && !player.ended);
 
       if (!currentSpecIsExact) {
-        renderSpecCanvas(null);
-        if (hoverEl && hasStarted) {
+        if (!hasStarted) {
+          renderSpecCanvas(null);
+          return;
+        }
+        const audioDur = (isFinite(player.duration) && player.duration > 0) ? player.duration : winDur;
+        const prog = Math.max(0, Math.min(1, ct / Math.max(0.1, audioDur)));
+        const lbl = `${ct.toFixed(1).replace('.', ',')} s (ref.)`;
+        renderSpecCanvas(prog, lbl, false, true);
+        if (hoverEl) {
           const totalTxt = isFinite(player.duration) && player.duration > 0 ? ` / ${fmtDur(player.duration)}` : '';
-          hoverEl.textContent = `▶ Audio: ${fmtDur(ct) || '0:00'}${totalTxt} · Gráfica referencial (${winDur.toFixed(1).replace('.', ',')} s). Use «⌖ Audio 1:1» para sincronía exacta.`;
+          hoverEl.textContent = `▶ Audio: ${fmtDur(ct) || '0:00'}${totalTxt} · Avance temporal sobre gráfica referencial (use «⌖ Audio 1:1» para sincronía STFT exacta).`;
         }
         return;
       }
@@ -5050,6 +5061,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           status.textContent = 'Esperando respuesta del servidor de audio...';
         }
       });
+      player.addEventListener('play', () => {
+        startSpecPlayhead();
+      });
       player.addEventListener('playing', () => {
         const hp = document.getElementById('homeAudioPlayer');
         if (hp && !hp.paused) hp.pause();
@@ -5071,7 +5085,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         if (!player.ended && player.currentTime > 0) status.textContent = 'Reproducción en pausa.';
       });
       player.addEventListener('timeupdate', () => {
-        if (player.paused) syncSpecPlayhead();
+        syncSpecPlayhead();
       });
       player.addEventListener('seeked', () => {
         syncSpecPlayhead();
@@ -5111,8 +5125,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
           const hoverEl = document.getElementById('specHoverText');
           if (seekAudio && player) {
             if (!currentSpecIsExact) {
-              if (currentSpecExactId) {
-                showToast('Esta gráfica es referencial; use «⌖ Audio 1:1» para escuchar el espectro exacto.');
+              if (isFinite(player.duration) && player.duration > 0) {
+                const targetRefSec = Math.min(Math.max(0, player.duration - 0.05), Math.max(0, player.duration * xr));
+                player.currentTime = targetRefSec;
+                syncSpecPlayhead();
               }
               return;
             }
@@ -5121,7 +5137,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
               player.currentTime = targetSec;
               syncSpecPlayhead();
             } else {
-              renderSpecCanvas(xr, `${sec.toFixed(1).replace('.', ',')} s`, false);
+              renderSpecCanvas(xr, `${sec.toFixed(1).replace('.', ',')} s`, false, false);
             }
           }
           if (hoverEl && (player.paused || !currentSpecIsExact)) {
