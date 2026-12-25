@@ -2708,6 +2708,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="callout">
             <strong>Síntesis comparativa y aporte específico:</strong> A diferencia de los mapas sonoros temáticos o archivos de sitio único, este observatorio articula por primera vez a escala nacional un corpus deduplicado de 9.478 audios con trazabilidad taxonómica triple (IDEspecie SBAP × Catalogue of Life × GBIF) y evaluación explícita de vacíos dentro de las 246 unidades del Sistema Nacional de Áreas Protegidas (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>; <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600, 2023</a>).
           </div>
+
+          <h3>Transparencia en el uso de inteligencia artificial y responsabilidad investigativa</h3>
+          <div class="callout">
+            <strong>Colaboración humano–inteligencia artificial y rendición de cuentas:</strong> La elaboración de esta monografía e infraestructura digital integró sistemas de inteligencia artificial como apoyo analítico y computacional en la depuración de registros, la organización documental y la verificación técnica, operando en colaboración continua bajo dirección experta. Con todo, el diseño conceptual, la contrastación empírica de las fuentes y la responsabilidad científica, ética y editorial íntegra de la obra recaen exclusivamente en la persona investigadora, conforme a la <em>Política Nacional de Inteligencia Artificial</em> de Chile (MinCiencia, actualización 2024), la Ley N° 21.719 (2024) sobre protección y tratamiento de datos personales, la <em>Recomendación sobre la Ética de la Inteligencia Artificial</em> de la UNESCO (2021) y los criterios internacionales de integridad científica sobre autoría y rendición de cuentas (COPE e ICMJE).
+          </div>
         </article>
         <div class="chap-footer">
           <button class="btn" onclick="irACapitulo('sec6')" type="button">Anterior: 6. Protocolo y SIG</button>

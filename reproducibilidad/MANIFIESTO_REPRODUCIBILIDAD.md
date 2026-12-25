@@ -29,7 +29,7 @@ Los `577` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
 | `CITATION.cff` | `1.0 KB` | `ab369e0bb16d3cdccbb5e38a49027d497549516024c216ea178c7a623f609e61` |
-| `index.html` | `15,554.0 KB` | `9adadaa878e74c36fb3265e0f478270ae1f4a946154c696600be6efc4ad08c19` |
+| `index.html` | `15,555.1 KB` | `bad684f35d0c9a3efa65150014a20db7211c92532af98b0ace63470198e830b0` |
 | `README.md` | `25.0 KB` | `42367fd2ee7fd5a1a95e9837e0683c3a507d59e14a32399ac224db1e9a10b58d` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
@@ -52,4 +52,4 @@ Los `577` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `16.3 KB` | `0559a65cf4f5a771ca3515765e359fa92a98616fee029e940dc5881a8b44531c` |
 | `reproducibilidad/scripts/09_enrich_taxa_geophony.py` | `23.5 KB` | `d3a287b734f2104519382c30df5fa936110157c326b542b53e19c22e14aab5b8` |
 | `reproducibilidad/scripts/10_compute_spectral_profiles.py` | `37.3 KB` | `2799313b201d07c3a3b80fb01d8df885dae818ed263d9487a9fc3272e857ae78` |
-| `reproducibilidad/scripts/book_templates.py` | `302.9 KB` | `447b3b95bc482f06ba6f3d59beae782727e7ee9dd6070e576625bab76774e065` |
+| `reproducibilidad/scripts/book_templates.py` | `304.0 KB` | `61f9ec300977debd3baecfe2a6908d8c3739d5af82884e29bdd2c3264568ea9b` |
