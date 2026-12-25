@@ -604,13 +604,15 @@ main.full-book-mode .chap-footer { display: none; }
 .eq-title { font-size: 0.86rem; font-weight: 700; color: var(--cit-navy); margin-bottom: 0.35rem; }
 .eq-plain { font-size: 0.85rem; color: var(--cit-secondary); margin-bottom: 0.45rem; width: 100%; }
 
-/* Controles sobrios del Mapa (Cap 2) */
+/* Barra de control geoespacial y acustico: quiebre visual sobrio en pizarra oscura */
 .map-toolbar {
-  background: var(--cit-surface-alt);
-  border: 1px solid var(--cit-border);
-  border-radius: 0.65rem;
-  padding: 0.85rem 1rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-top: 3px solid var(--cit-slate-accent);
+  border-radius: 0.7rem;
+  padding: 0.95rem 1.1rem;
   margin-bottom: 0.85rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 .map-toolbar-top {
   display: flex;
@@ -618,12 +620,15 @@ main.full-book-mode .chap-footer { display: none; }
   justify-content: space-between;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.75rem;
 }
 .quick-search {
-  padding: 0.45rem 0.72rem; border: 1px solid var(--cit-border-strong);
-  border-radius: 0.45rem; font-size: 0.82rem; flex: 1 1 320px; width: 100%; min-width: 220px; background: #ffffff;
+  padding: 0.45rem 0.72rem; border: 1px solid #475569;
+  border-radius: 0.45rem; font-size: 0.82rem; flex: 1 1 320px; width: 100%; min-width: 220px;
+  background: #ffffff; color: var(--cit-ink);
 }
+.map-toolbar .link-quiet { color: #bae6fd; }
+.map-toolbar .link-quiet:hover { color: #ffffff; }
 .link-quiet {
   background: none;
   border: none;
@@ -639,13 +644,13 @@ main.full-book-mode .chap-footer { display: none; }
 .filter-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem 0.75rem;
+  gap: 0.65rem 0.8rem;
   align-items: end;
 }
-.filter-bar label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.72rem; font-weight: 600; color: var(--cit-secondary); min-width: 0; }
-.filter-bar label.region-scope-lbl { color: var(--cit-navy); }
-.filter-bar label.region-scope-lbl select { border-color: var(--cit-navy); background: #f0f9ff; font-weight: 600; }
-.filter-bar select { width: 100%; min-width: 0; padding: 0.4rem 0.5rem; border: 1px solid var(--cit-border-strong); border-radius: 0.4rem; font-size: 0.79rem; background: #ffffff; color: var(--cit-ink); }
+.filter-bar label { display: flex; flex-direction: column; gap: 0.24rem; font-size: 0.72rem; font-weight: 600; color: #cbd5e1; min-width: 0; }
+.filter-bar label.region-scope-lbl { color: #93c5fd; }
+.filter-bar label.region-scope-lbl select { border-color: #60a5fa; background: #eff6ff; color: var(--cit-ink); font-weight: 700; }
+.filter-bar select { width: 100%; min-width: 0; padding: 0.42rem 0.52rem; border: 1px solid #475569; border-radius: 0.4rem; font-size: 0.79rem; background: #ffffff; color: var(--cit-ink); }
 @media (max-width: 980px) {
   .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
