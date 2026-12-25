@@ -336,6 +336,8 @@ main.full-book-mode .chap-footer { display: none; }
   gap: 0.6rem;
 }
 .filter-bar label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.73rem; font-weight: 600; color: var(--cit-secondary); }
+.filter-bar label.region-scope-lbl { color: var(--cit-navy); }
+.filter-bar label.region-scope-lbl select { border-color: var(--cit-navy); background: #f0f9ff; font-weight: 600; }
 .filter-bar select { padding: 0.4rem 0.55rem; border: 1px solid var(--cit-border-strong); border-radius: 0.4rem; font-size: 0.8rem; background: #ffffff; color: var(--cit-ink); }
 
 .map-legend {
@@ -1298,6 +1300,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
               <tbody id="tblRegionesBody"></tbody>
             </table>
           </div>
+          <p style="font-size:0.86rem; color:#475569;">
+            <strong>Despliegue nacional por regiones (Etapa 1):</strong> El selector territorial de la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> ya permite conmutar directamente entre el piloto metropolitano, cualquiera de las 16 regiones, los 264 registros de borde costero o la vista nacional completa (<strong>9.478 audios</strong>) sobre las <strong>246 unidades SINAP</strong>, diferenciando las 91 áreas con registros de las 155 áreas aún en silencio de datos. La auditoría espacial de los 264 puntos sin polígono comunal identificó 252 registros litorales o insulares y <strong>12 registros históricos con anomalía de coordenada en fuente</strong> (11 entradas en Putre con longitud desplazada 4° hacia el este y 1 en Farellones desplazada 2° al norte), preservados con bandera explícita de control de calidad.
+          </p>
         </article>
         <div class="chap-footer">
           <span></span>
@@ -1309,10 +1314,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <section class="chapter" id="sec2">
         <article class="card">
           <div class="sec-kicker">Sección 2</div>
-          <h2>Mapa sonoro interactivo y estación de escucha (Piloto RMS)</h2>
+          <h2>Mapa sonoro interactivo y estación de escucha (16 regiones y Piloto RMS)</h2>
           <div class="prose">
             <p>
-              Este módulo cartográfico permite explorar y auditar los <strong>2.641 registros sonoros</strong> de la Región Metropolitana de Santiago sobre la base territorial oficial —límites comunales, áreas protegidas del <strong>SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>) y los 26 <strong>Cerros Isla</strong> metropolitanos—, e incorporar además la capa de <strong>180 paisajes sonoros y geofonía</strong> de Chile y la cuenca RMS. Utilice el carrusel territorial para recorrer hábitats representativos o seleccione cualquier punto en el mapa para escuchar el audio, inspeccionar su espectro real y contrastar su fotografía y vista satelital.
+              Este módulo cartográfico inicia enfocado en el piloto de la Región Metropolitana de Santiago (<strong>2.641 registros</strong> con límites comunales y los 26 <strong>Cerros Isla</strong>) para garantizar una respuesta ágil, y permite conmutar en tiempo real a cualquiera de las <strong>16 regiones de Chile</strong>, al <strong>borde costero</strong> o a la vista nacional completa (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>), distinguiendo gráficamente las 91 unidades con evidencia acústica (verde) de las 155 áreas en silencio de datos (rojo punteado). Utilice el carrusel territorial o seleccione cualquier punto en el mapa para escuchar el audio, inspeccionar su espectro y contrastar fotografía y vista satelital.
             </p>
           </div>
 
@@ -1384,31 +1389,37 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </div>
 
               <div class="filter-bar">
+                <label class="region-scope-lbl">Ámbito territorial / Región
+                  <select id="fltRegion" onchange="onRegionScopeChange()">
+                    <option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (2.641)</option>
+                    <option value="ALL_CHILE">Todo Chile · Nacional (9.478)</option>
+                  </select>
+                </label>
                 <label>Capa / Componente
                   <select id="fltComponent" onchange="applyMapFilters()">
-                    <option value="ALL_RMS">Todo el piloto RMS (2.641)</option>
-                    <option value="BIO_RMS">Solo biofonía faunística RMS</option>
-                    <option value="GEOPHONY_CL">Geofonía y paisajes sonoros Chile + RMS (180)</option>
-                    <option value="ENDEMIC_RMS">Aves y fauna endémica de Chile (RMS)</option>
-                    <option value="INTRODUCED_RMS">Especies introducidas / invasoras (RMS)</option>
+                    <option value="ALL_RMS">Todos los registros del ámbito</option>
+                    <option value="BIO_RMS">Solo biofonía faunística</option>
+                    <option value="GEOPHONY_CL">Geofonía y paisajes sonoros (180)</option>
+                    <option value="ENDEMIC_RMS">Especies endémicas de Chile</option>
+                    <option value="INTRODUCED_RMS">Especies introducidas / invasoras</option>
                   </select>
                 </label>
                 <label>Formato de audio
                   <select id="fltFormat" onchange="applyMapFilters()">
-                    <option value="ALL">Todos (2.641)</option>
-                    <option value="wav">WAV sin pérdida (830)</option>
-                    <option value="m4a">M4A / MP4 (528)</option>
-                    <option value="mp3">MP3 (1.283)</option>
+                    <option value="ALL">Todos los formatos</option>
+                    <option value="wav">WAV sin pérdida</option>
+                    <option value="m4a">M4A / MP4</option>
+                    <option value="mp3">MP3</option>
                   </select>
                 </label>
                 <label>Área protegida SINAP (SBAP)
                   <select id="fltSinap" onchange="applyMapFilters()">
                     <option value="ALL">Todas (dentro y fuera)</option>
-                    <option value="ONLY_SINAP">Solo dentro de SINAP (248)</option>
-                    <option value="OUT_SINAP">Fuera de SINAP (2.393)</option>
+                    <option value="ONLY_SINAP">Solo dentro de SINAP</option>
+                    <option value="OUT_SINAP">Fuera de SINAP</option>
                   </select>
                 </label>
-                <label>Comuna RMS
+                <label>Comuna del ámbito
                   <select id="fltComuna" onchange="applyMapFilters()">
                     <option value="ALL">Todas las comunas</option>
                   </select>
@@ -1416,12 +1427,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
                 <label>Cobertura fotográfica
                   <select id="fltPhoto" onchange="applyMapFilters()">
                     <option value="ALL">Con y sin foto</option>
-                    <option value="ONLY_PHOTO">Solo foto de campo (392)</option>
+                    <option value="ONLY_PHOTO">Solo foto de campo</option>
                     <option value="HAS_ANY_IMG">Con foto de campo o referencial</option>
                   </select>
                 </label>
                 <label>Año mínimo
                   <select id="fltYearMin" onchange="applyMapFilters()">
+                    <option value="1987" selected>Desde 1987 (Histórico)</option>
                     <option value="1999">Desde 1999</option>
                     <option value="2018">Desde 2018</option>
                     <option value="2022">Desde 2022</option>
@@ -1430,9 +1442,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
                 </label>
                 <label>Disponibilidad de audio
                   <select id="fltAudioHost" onchange="applyMapFilters()">
-                    <option value="ALL">Todas las fuentes (2.641)</option>
-                    <option value="DIRECT">Reproducción directa rápida (1.574 · iNaturalist)</option>
-                    <option value="XC_EXT">Solo Xeno-canto (1.067 · enlace externo ↗)</option>
+                    <option value="ALL">Todas las fuentes</option>
+                    <option value="DIRECT">Reproducción directa rápida (iNaturalist)</option>
+                    <option value="XC_EXT">Solo Xeno-canto (enlace externo ↗)</option>
                   </select>
                 </label>
               </div>
@@ -1450,7 +1462,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
                     </select>
                   </label>
                   <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos sonoros</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> Áreas SINAP</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP Chile (246)</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrRegiones" onchange="toggleMapOverlay('regiones', this.checked)" /> Regiones (16)</label>
                   <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas RMS</label>
                   <label class="layer-chip"><input type="checkbox" id="chkLyrCerros" checked onchange="toggleMapOverlay('cerros', this.checked)" /> Cerros Isla</label>
                 </div>
@@ -1518,12 +1531,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </div>
 
               <div class="map-legend" id="mapLegendBox" aria-label="Leyenda del mapa">
-                <span><span class="dot" style="background:#0f766e;"></span>WAV (830)</span>
-                <span><span class="dot" style="background:#003865;"></span>M4A (528)</span>
-                <span><span class="dot" style="background:#d97706;"></span>MP3 (1.283)</span>
+                <span><span class="dot" style="background:#0f766e;"></span>WAV</span>
+                <span><span class="dot" style="background:#003865;"></span>M4A</span>
+                <span><span class="dot" style="background:#d97706;"></span>MP3</span>
                 <span><span class="dot" style="background:#1d4ed8;"></span>Geofonía / Lluvia / Viento</span>
-                <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>Áreas SINAP</span>
-                <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla</span>
+                <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>SINAP con audio (91)</span>
+                <span><span class="dot" style="background:#ef4444; border:1px dashed #b91c1c; border-radius:2px;"></span>SINAP en silencio (155)</span>
+                <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla (RMS)</span>
                 <span><span class="dot" style="background:#e0f2fe; border:2px solid #0284c7;"></span>Punto múltiple (toca para ver lista)</span>
               </div>
             </div>
@@ -2213,7 +2227,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let colocatedIndices = [];
     let isMapFullscreen = false;
     let filteredEvents = [];
+    let allNationalCache = null;
     let selectedEventIdx = -1;
+
+    function getAllNationalEvents() {
+      if (!allNationalCache) {
+        allNationalCache = [...D.rms_events, ...(D.national_events || [])];
+      }
+      return allNationalCache;
+    }
     let markerById = {};
     let chartsInitialized = { sec1: false, sec5: false };
     let specMode = 'bandas'; // 'bandas' | 'db'
@@ -2670,12 +2692,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
       initMapOnce();
       const inGeo = (D.geophony && D.geophony.events || []).some(e => e.id === cardId);
       const inRms = D.rms_events.some(e => e.id === cardId);
+      const fltReg = document.getElementById('fltRegion');
+      if (fltReg) {
+        fltReg.value = inRms ? 'Metropolitana de Santiago' : 'ALL_CHILE';
+        populateComunasForRegion(fltReg.value);
+      }
       document.getElementById('fltComponent').value = (inGeo && !inRms) ? 'GEOPHONY_CL' : (inGeo ? 'GEOPHONY_CL' : 'ALL_RMS');
       document.getElementById('fltFormat').value = 'ALL';
       document.getElementById('fltSinap').value = 'ALL';
       document.getElementById('fltComuna').value = 'ALL';
       document.getElementById('fltPhoto').value = 'ALL';
-      document.getElementById('fltYearMin').value = '1999';
+      document.getElementById('fltYearMin').value = '1987';
       const fltHost = document.getElementById('fltAudioHost');
       if (fltHost) fltHost.value = 'ALL';
       document.getElementById('fltQuery').value = '';
@@ -2689,11 +2716,81 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (scrollEl) scrollEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    function regionFillColor(total) {
+      if (total >= 1500) return '#0f766e';
+      if (total >= 600) return '#0284c7';
+      if (total >= 200) return '#38bdf8';
+      return '#94a3b8';
+    }
+
+    function populateRegionSelector() {
+      const selReg = document.getElementById('fltRegion');
+      if (!selReg || !Array.isArray(D.regiones_meta)) return;
+      const rmsMeta = D.regiones_meta.find(r => r.region === 'Metropolitana de Santiago');
+      const totalCl = (D.kpis && D.kpis.total_chile) || getAllNationalEvents().length;
+      const opts = [
+        `<option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (${(rmsMeta ? rmsMeta.total : D.rms_events.length).toLocaleString('es-CL')})</option>`,
+        `<option value="ALL_CHILE">Todo Chile · Vista Nacional (${totalCl.toLocaleString('es-CL')})</option>`,
+      ];
+      D.regiones_meta.forEach(m => {
+        if (m.region === 'Metropolitana de Santiago') return;
+        opts.push(`<option value="${escapeHtml(m.region)}">${escapeHtml(m.region)} (${m.total.toLocaleString('es-CL')})</option>`);
+      });
+      selReg.innerHTML = opts.join('');
+      selReg.value = 'Metropolitana de Santiago';
+    }
+
+    function populateComunasForRegion(regScope) {
+      const selCom = document.getElementById('fltComuna');
+      if (!selCom) return;
+      const pool = regScope === 'ALL_CHILE'
+        ? getAllNationalEvents()
+        : getAllNationalEvents().filter(e => (e.reg || 'Metropolitana de Santiago') === regScope);
+      const comSet = Array.from(new Set(pool.map(e => e.com).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
+      selCom.innerHTML = '<option value="ALL">Todas las comunas</option>' + comSet.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+
+    function setOverlayState(key, visible) {
+      const mapIds = { events: 'chkLyrEvents', sinap: 'chkLyrSinap', regiones: 'chkLyrRegiones', comunas: 'chkLyrComunas', cerros: 'chkLyrCerros' };
+      const cb = document.getElementById(mapIds[key]);
+      if (cb) cb.checked = visible;
+      toggleMapOverlay(key, visible);
+    }
+
+    function onRegionScopeChange() {
+      const selReg = document.getElementById('fltRegion');
+      const regScope = selReg ? selReg.value : 'Metropolitana de Santiago';
+      const isRms = regScope === 'Metropolitana de Santiago';
+      if (mapOverlays) {
+        setOverlayState('regiones', !isRms);
+        setOverlayState('comunas', isRms);
+        setOverlayState('cerros', isRms);
+      }
+      populateComunasForRegion(regScope);
+      document.getElementById('fltComuna').value = 'ALL';
+      selectedEventIdx = -1;
+      applyMapFilters();
+      if (map) {
+        if (regScope === 'ALL_CHILE') {
+          map.setView([-36.5, -71.5], 4);
+        } else if (isRms) {
+          map.setView([-33.48, -70.66], 9);
+        } else if (Array.isArray(D.regiones_meta)) {
+          const meta = D.regiones_meta.find(m => m.region === regScope);
+          if (meta && meta.bbox) {
+            map.fitBounds(meta.bbox, { padding: [20, 20], maxZoom: 10 });
+          }
+        }
+      }
+    }
+
     function initMapOnce() {
       if (map) return;
       if (typeof L === 'undefined') {
         const el = document.getElementById('bioMap');
         if (el) el.innerHTML = '<div style="padding:1.5rem; color:#334155; font-size:0.86rem;">Mapa cartográfico interactivo no disponible sin conexión a librerías externas; el listado lateral, espectrograma y reproductor siguen operando normalmente.</div>';
+        populateRegionSelector();
+        populateComunasForRegion('Metropolitana de Santiago');
         renderGeoCarousel();
         applyMapFilters();
         return;
@@ -2723,11 +2820,38 @@ INDEX_HTML = r"""<!DOCTYPE html>
         onEachFeature: (f, l) => l.bindTooltip(f.properties.COMUNA || '', { sticky: true }),
       }).addTo(map);
 
-      const sinapLayer = L.geoJSON(D.layers.sinap_rms, {
-        style: { color: '#0f766e', weight: 1.8, fillColor: '#14b8a6', fillOpacity: 0.22 },
+      const regionesLayer = L.geoJSON(D.layers.regiones_chile || { type: 'FeatureCollection', features: [] }, {
+        style: (f) => {
+          const p = f.properties || {};
+          return {
+            color: '#1e293b',
+            weight: 1.4,
+            fillColor: regionFillColor(p.total || 0),
+            fillOpacity: 0.14,
+          };
+        },
         onEachFeature: (f, l) => {
-          const p = f.properties;
-          l.bindPopup(`<strong>${p.Nombre}</strong><br/>${p['Categoría'] || ''}<br/>Sup: ${Number(p.Sup_Dec_ha || 0).toLocaleString('es-CL')} ha<br/>Audios: <b>${p.audios_total || 0}</b> (WAV: ${p.audios_wav || 0})`);
+          const p = f.properties || {};
+          l.bindPopup(`<strong>${escapeHtml(p.REGION || '')}</strong><br/>Macrozona: ${escapeHtml(p.macrozona || '')}<br/>Registros: <b>${Number(p.total || 0).toLocaleString('es-CL')}</b> (WAV: ${Number(p.wav || 0).toLocaleString('es-CL')})<br/>En SINAP: ${Number(p.sinap || 0).toLocaleString('es-CL')} · Especies SBAP: ${Number(p.sbap_unicos || 0)}`);
+        },
+      });
+
+      const sinapSrc = D.layers.sinap_chile || D.layers.sinap_rms;
+      const sinapLayer = L.geoJSON(sinapSrc, {
+        style: (f) => {
+          const p = f.properties || {};
+          const hasAudio = Number(p.audios_total || 0) > 0;
+          return hasAudio
+            ? { color: '#0f766e', weight: 1.8, fillColor: '#14b8a6', fillOpacity: 0.22 }
+            : { color: '#b91c1c', weight: 1.3, dashArray: '4 3', fillColor: '#ef4444', fillOpacity: 0.13 };
+        },
+        onEachFeature: (f, l) => {
+          const p = f.properties || {};
+          const hasAudio = Number(p.audios_total || 0) > 0;
+          const brechaTxt = hasAudio
+            ? `Audios: <b>${Number(p.audios_total).toLocaleString('es-CL')}</b> (WAV: ${Number(p.audios_wav || 0).toLocaleString('es-CL')}) · SBAP: ${Number(p.especies_sbap_unicas || 0)}`
+            : `<span style="color:#b91c1c; font-weight:700;">Brecha prioritaria: 0 grabaciones en inventario</span>`;
+          l.bindPopup(`<strong>${escapeHtml(p.Nombre || '')}</strong><br/>${escapeHtml(p['Categoría'] || '')}${p['Región'] ? ' · ' + escapeHtml(p['Región']) : ''}<br/>Sup: ${Number(p.Sup_Dec_ha || 0).toLocaleString('es-CL')} ha<br/>${brechaTxt}`);
         },
       }).addTo(map);
 
@@ -2759,11 +2883,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
       });
 
       mapBasemaps = { gray: esriGray, street: esriStreet, topo: esriTopo, sat: esriSat };
-      mapOverlays = { events: clusterGroup, sinap: sinapLayer, comunas: comunasLayer, cerros: cerrosLayer };
+      mapOverlays = { events: clusterGroup, sinap: sinapLayer, regiones: regionesLayer, comunas: comunasLayer, cerros: cerrosLayer };
 
       L.control.layers(
         { 'Esri Gris claro (Libre)': esriGray, 'Esri Calles': esriStreet, 'Esri Topográfico': esriTopo, 'Esri Satélite': esriSat },
-        { 'Áreas SINAP (SBAP)': sinapLayer, 'Comunas RMS': comunasLayer, 'Cerros Isla': cerrosLayer, 'Eventos Sonoros': clusterGroup },
+        { 'Eventos Sonoros': clusterGroup, 'SINAP Chile (246)': sinapLayer, 'Regiones de Chile (16)': regionesLayer, 'Comunas RMS': comunasLayer, 'Cerros Isla (RMS)': cerrosLayer },
         { collapsed: true }
       ).addTo(map);
 
@@ -2775,7 +2899,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         });
       });
       const syncOverlayCheck = (ev, checked) => {
-        const mapIds = { events: 'chkLyrEvents', sinap: 'chkLyrSinap', comunas: 'chkLyrComunas', cerros: 'chkLyrCerros' };
+        const mapIds = { events: 'chkLyrEvents', sinap: 'chkLyrSinap', regiones: 'chkLyrRegiones', comunas: 'chkLyrComunas', cerros: 'chkLyrCerros' };
         Object.keys(mapOverlays).forEach(k => {
           if (mapOverlays[k] === ev.layer) {
             const cb = document.getElementById(mapIds[k]);
@@ -2786,15 +2910,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
       map.on('overlayadd', (ev) => syncOverlayCheck(ev, true));
       map.on('overlayremove', (ev) => syncOverlayCheck(ev, false));
 
-      const comSet = Array.from(new Set(D.rms_events.map(e => e.com).filter(Boolean))).sort();
-      const selCom = document.getElementById('fltComuna');
-      comSet.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        selCom.appendChild(opt);
-      });
-
+      populateRegionSelector();
+      populateComunasForRegion('Metropolitana de Santiago');
       renderGeoCarousel();
       applyMapFilters();
     }
@@ -2817,8 +2934,18 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function resetMapFilters() {
+      const fltReg = document.getElementById('fltRegion');
+      if (fltReg) fltReg.value = 'Metropolitana de Santiago';
+      populateComunasForRegion('Metropolitana de Santiago');
+      if (mapOverlays) {
+        setOverlayState('regiones', false);
+        setOverlayState('comunas', true);
+        setOverlayState('cerros', true);
+        setOverlayState('sinap', true);
+        setOverlayState('events', true);
+      }
       document.getElementById('fltComponent').value = 'ALL_RMS';
-      document.getElementById('fltYearMin').value = '1999';
+      document.getElementById('fltYearMin').value = '1987';
       document.getElementById('fltComuna').value = 'ALL';
       document.getElementById('fltFormat').value = 'ALL';
       document.getElementById('fltSinap').value = 'ALL';
@@ -2840,6 +2967,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function applyMapFilters() {
+      const regScope = document.getElementById('fltRegion') ? document.getElementById('fltRegion').value : 'Metropolitana de Santiago';
       const comp = document.getElementById('fltComponent') ? document.getElementById('fltComponent').value : 'ALL_RMS';
       const fmt = document.getElementById('fltFormat').value;
       const sinap = document.getElementById('fltSinap').value;
@@ -2849,9 +2977,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const ymin = parseInt(document.getElementById('fltYearMin').value, 10);
       const hostFlt = document.getElementById('fltAudioHost') ? document.getElementById('fltAudioHost').value : 'ALL';
 
-      const baseList = (comp === 'GEOPHONY_CL' && D.geophony && D.geophony.events)
-        ? D.geophony.events
-        : D.rms_events;
+      let baseList;
+      if (comp === 'GEOPHONY_CL' && D.geophony && D.geophony.events) {
+        baseList = (regScope === 'Metropolitana de Santiago' || regScope === 'ALL_CHILE')
+          ? D.geophony.events
+          : D.geophony.events.filter(e => (e.es_rms ? 'Metropolitana de Santiago' : (e.reg || e.com)) === regScope);
+      } else {
+        const natAll = getAllNationalEvents();
+        baseList = (regScope === 'ALL_CHILE')
+          ? natAll
+          : natAll.filter(e => (e.reg || 'Metropolitana de Santiago') === regScope);
+      }
 
       filteredEvents = baseList.filter(e => {
         if (comp === 'BIO_RMS' && e.is_sc) return false;
@@ -2867,7 +3003,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         if (ph === 'HAS_ANY_IMG' && !e.img && !e.ref_img) return false;
         if (e.yr && e.yr < ymin) return false;
         if (q) {
-          const hay = `${e.sp} ${e.sp_es || ''} ${e.sp_org || ''} ${e.geo_sub || ''} ${e.sbap || ''} ${e.col || ''} ${e.gbif || ''} ${e.sinap || ''} ${e.com || ''} ${e.loc || ''} ${e.cerro || ''}`.toLowerCase();
+          const hay = `${e.sp} ${e.sp_es || ''} ${e.sp_org || ''} ${e.geo_sub || ''} ${e.sbap || ''} ${e.col || ''} ${e.gbif || ''} ${e.sinap || ''} ${e.reg || ''} ${e.mz || ''} ${e.com || ''} ${e.loc || ''} ${e.cerro || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2909,9 +3045,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const subset = filteredEvents.slice(0, 80);
       listEl.innerHTML = subset.map((ev, idx) => {
         const displayTitle = ev.sp_es && ev.cls !== 'Geofonía' ? `${ev.sp_es} (<em>${ev.sp}</em>)` : escapeHtml(ev.sp);
+        const placeLbl = ev.com || ev.reg_adj || ev.reg || 'Chile';
         return `<button class="audio-list-item ${idx === selectedEventIdx ? 'selected' : ''}" type="button" onclick="selectEvent(${idx}, true)">
           <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-            <strong>${displayTitle}</strong> · ${escapeHtml(ev.com || 'Chile')} (${ev.yr || '?'})
+            <strong>${displayTitle}</strong> · ${escapeHtml(placeLbl)} (${ev.yr || '?'})
           </span>
           <span class="fmt-tag" title="${ev.direct ? 'Reproducción directa en visor (iNaturalist)' : 'Fuente externa Xeno-canto (enlace oficial)'}">${(ev.ext || '?').toUpperCase()}${ev.direct ? '' : ' · ↗'}</span>
         </button>`;
@@ -3170,11 +3307,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
       document.getElementById('selSciSubtitle').textContent = hasCommon ? ev.sp : (ev.sp_es ? `Contexto: ${ev.sp_es}` : '');
       document.getElementById('selCodes').textContent =
         `${(ev.ext || '?').toUpperCase()} · SBAP IDEspecie ${ev.sbap || '—'} · COL ${ev.col || '—'} · GBIF ${ev.gbif || '—'}`;
+      const terrParts = [ev.com, ev.reg_adj ? `Borde cercano a ${ev.reg_adj}` : ev.reg].filter(Boolean);
       document.getElementById('selMeta').innerHTML = `
-        <b>Fecha:</b> ${ev.dt || 'N/D'} · <b>Fuente:</b> ${ev.src}<br/>
-        <b>Lugar:</b> ${ev.loc || ev.com || 'Chile'}${ev.cerro ? ' · <b>Cerro Isla:</b> ' + ev.cerro : ''}<br/>
-        <b>Territorio:</b> ${ev.com || 'Chile'}${ev.sinap ? ' · <b>SINAP:</b> ' + ev.sinap : ''}<br/>
-        <b>Ecosistema:</b> ${ev.eco || 'Matriz urbana / sin piso remanente'}
+        <b>Fecha:</b> ${ev.dt || 'N/D'} · <b>Fuente:</b> ${ev.src}${ev.mz ? ' · <b>Macrozona:</b> ' + escapeHtml(ev.mz) : ''}<br/>
+        <b>Lugar:</b> ${escapeHtml(ev.loc || ev.com || ev.reg || 'Chile')}${ev.cerro ? ' · <b>Cerro Isla:</b> ' + escapeHtml(ev.cerro) : ''}<br/>
+        <b>Territorio:</b> ${escapeHtml(terrParts.join(' · ') || 'Chile')}${ev.sinap ? ' · <b>SINAP:</b> ' + escapeHtml(ev.sinap) : ''}<br/>
+        <b>Ecosistema:</b> ${escapeHtml(ev.eco || 'Matriz urbana / sin piso remanente')}${ev.qa ? `<br/><span style="color:#b91c1c; font-weight:700;">Control QA: ${escapeHtml(ev.qa)}</span>` : ''}
       `;
 
       const isXeno = Boolean(ev.url && !ev.direct && String(ev.url).includes('xeno-canto.org'));

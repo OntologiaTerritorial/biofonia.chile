@@ -17,12 +17,37 @@ from typing import Any
 import geopandas as gpd
 import pandas as pd
 
+from shapely.geometry import MultiPolygon, Polygon
+
 from book_templates import INDEX_HTML, STYLES_CSS
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 BOOK_DIR = BASE_DIR / "libro"
 BOOK_DIR.mkdir(parents=True, exist_ok=True)
+
+BORDER_REGION_LBL = "Borde costero / Fuera de polígono"
+
+MACROZONA_BY_REGION = {
+    "Arica y Parinacota": "Norte Grande",
+    "Tarapacá": "Norte Grande",
+    "Antofagasta": "Norte Grande",
+    "Atacama": "Norte Chico",
+    "Coquimbo": "Norte Chico",
+    "Valparaíso": "Zona Central",
+    "Metropolitana de Santiago": "Zona Central",
+    "Libertador General Bernardo O'Higgins": "Zona Central",
+    "Maule": "Zona Central",
+    "Ñuble": "Zona Sur",
+    "Biobío": "Zona Sur",
+    "La Araucanía": "Zona Sur",
+    "Los Ríos": "Zona Sur",
+    "Los Lagos": "Zona Sur",
+    "Aysén del General Carlos Ibáñez del Campo": "Zona Austral",
+    "Magallanes y de la Antártica Chilena": "Zona Austral",
+}
+
+REGION_ORDER_NS = list(MACROZONA_BY_REGION.keys())
 
 
 def clean_val(v: Any) -> Any:
@@ -34,12 +59,178 @@ def clean_val(v: Any) -> Any:
     return v
 
 
-def gdf_to_compact_geojson(gdf: gpd.GeoDataFrame, cols: list[str], simplify_tol: float | None = 0.0008) -> dict[str, Any]:
+def clean_overview_geom(geom: Any, min_area: float = 0.0008, tol: float = 0.015) -> Any:
+    """Simplifica poligonos complejos removiendo microislotes y huecos residuales."""
+    if geom is None or geom.is_empty:
+        return geom
+    geom = geom.simplify(tol, preserve_topology=True)
+
+    def _clean_poly(p: Polygon) -> Polygon:
+        interiors = [ring for ring in p.interiors if Polygon(ring).area >= min_area]
+        return Polygon(p.exterior, interiors)
+
+    if geom.geom_type == "Polygon":
+        return _clean_poly(geom)
+    if geom.geom_type == "MultiPolygon":
+        parts = [_clean_poly(p) for p in geom.geoms if p.area >= min_area]
+        if not parts:
+            parts = [_clean_poly(max(geom.geoms, key=lambda p: p.area))]
+        return MultiPolygon(parts) if len(parts) > 1 else parts[0]
+    if geom.geom_type == "GeometryCollection":
+        polys = [g for g in geom.geoms if g.geom_type in ("Polygon", "MultiPolygon")]
+        all_p: list[Polygon] = []
+        for g in polys:
+            if g.geom_type == "Polygon" and g.area >= min_area:
+                all_p.append(_clean_poly(g))
+            elif g.geom_type == "MultiPolygon":
+                all_p.extend(_clean_poly(p) for p in g.geoms if p.area >= min_area)
+        return MultiPolygon(all_p) if len(all_p) > 1 else (all_p[0] if all_p else geom)
+    return geom
+
+
+def _round_coords(obj: Any, dec: int = 4) -> Any:
+    if isinstance(obj, list):
+        return [_round_coords(x, dec) for x in obj]
+    if isinstance(obj, float):
+        return round(obj, dec)
+    return obj
+
+
+def gdf_to_compact_geojson(
+    gdf: gpd.GeoDataFrame,
+    cols: list[str],
+    simplify_tol: float | None = 0.0008,
+    min_area: float | None = None,
+    coord_dec: int | None = None,
+) -> dict[str, Any]:
     """Convierte un GeoDataFrame a GeoJSON ligero."""
     sub = gdf[[c for c in cols if c in gdf.columns] + ["geometry"]].copy()
-    if simplify_tol is not None and not sub.empty:
-        sub["geometry"] = sub["geometry"].simplify(simplify_tol, preserve_topology=True)
-    return json.loads(sub.to_json(drop_id=True))
+    if not sub.empty:
+        if min_area is not None and simplify_tol is not None:
+            sub["geometry"] = sub["geometry"].make_valid().apply(lambda g: clean_overview_geom(g, min_area=min_area, tol=simplify_tol))
+        elif simplify_tol is not None:
+            sub["geometry"] = sub["geometry"].simplify(simplify_tol, preserve_topology=True)
+    gj = json.loads(sub.to_json(drop_id=True))
+    if coord_dec is not None:
+        for feat in gj.get("features", []):
+            geom = feat.get("geometry")
+            if geom and "coordinates" in geom:
+                geom["coordinates"] = _round_coords(geom["coordinates"], coord_dec)
+    return gj
+
+
+def _https_url(val: Any) -> Any:
+    if isinstance(val, str) and val.startswith("http://"):
+        return "https://" + val[7:]
+    return val
+
+
+def build_event_dict(
+    r: Any,
+    *,
+    inat_media: dict[str, Any],
+    wiki_places: dict[str, Any],
+    taxa_by_name: dict[str, Any],
+    geo_by_uid: dict[str, Any],
+    profiles_by_id: dict[str, Any],
+    profiles_by_species: dict[str, str],
+    profiles_by_geophony_subtype: dict[str, str],
+    default_bio_id: str | None,
+    nearest_cerro_by_uid: dict[str, str],
+    border_info_by_uid: dict[str, dict[str, Any]],
+    compact: bool = False,
+) -> dict[str, Any]:
+    """Construye un registro de evento bioacustico (detallado para RMS o compacto nacional)."""
+    uid = str(clean_val(r.event_uid))
+    inat_id = None
+    if pd.notna(r.inat_obs_id):
+        try:
+            inat_id = str(int(float(r.inat_obs_id)))
+        except Exception:
+            inat_id = str(r.inat_obs_id)
+    m_info = inat_media.get(inat_id or "", {})
+    loc_txt = m_info.get("place_guess") or clean_val(r.locality_raw)
+    sinap_nm = clean_val(r.sinap_nombre)
+    cerro_nm = nearest_cerro_by_uid.get(uid)
+    place_ref_key = sinap_nm if (sinap_nm and sinap_nm in wiki_places) else (cerro_nm if (cerro_nm and cerro_nm in wiki_places) else None)
+    sp_canonical = clean_val(r.col_canonical_name) or clean_val(r.species) or clean_val(r.scientific_name) or "Sin determinar"
+    tx_info = {}
+    for cand_sp in (clean_val(r.col_canonical_name), clean_val(r.species), clean_val(r.scientific_name)):
+        if cand_sp and cand_sp in taxa_by_name:
+            tx_info = taxa_by_name[cand_sp]
+            break
+    g_info = geo_by_uid.get(uid)
+    is_soundscape = bool("Soundscape" in str(r.dataset_name or "") or str(r.scientific_name or "") == "Animalia")
+    geo_sub = g_info.get("subtype") if g_info else None
+    spec_id = (
+        uid if uid in profiles_by_id
+        else (
+            profiles_by_species.get(sp_canonical)
+            or (profiles_by_geophony_subtype.get(geo_sub) if geo_sub else None)
+            or (profiles_by_geophony_subtype.get("Paisaje sonoro ambiental (mixto)") if is_soundscape else None)
+            or default_bio_id
+        )
+    )
+    spec_exact = bool(uid in profiles_by_id)
+    reg_raw = clean_val(r.REGION)
+    b_info = border_info_by_uid.get(uid, {})
+    reg_lbl = str(reg_raw) if reg_raw else BORDER_REGION_LBL
+    reg_adj = b_info.get("reg_adj")
+    mz = MACROZONA_BY_REGION.get(reg_lbl) or (MACROZONA_BY_REGION.get(reg_adj) if reg_adj else None)
+    qa_flag = b_info.get("qa")
+
+    ev: dict[str, Any] = {
+        "id": uid,
+        "src": clean_val(r.source),
+        "ds": clean_val(r.dataset_name),
+        "sbap": clean_val(r.sbap_id_especie),
+        "col": clean_val(r.col_id),
+        "gbif": int(r.gbif_species_key) if pd.notna(r.gbif_species_key) else None,
+        "sp": sp_canonical,
+        "sp_es": tx_info.get("name_es"),
+        "sp_org": tx_info.get("origin_cl"),
+        "sp_iucn": tx_info.get("iucn_status"),
+        "cls": clean_val(r.class_name),
+        "ord": clean_val(r.order_name),
+        "fam": clean_val(r.family),
+        "dt": clean_val(r.fecha_iso),
+        "yr": int(r.year) if pd.notna(r.year) else None,
+        "mo": int(r.month) if pd.notna(r.month) else None,
+        "hr": int(r.hour_local) if pd.notna(r.hour_local) else None,
+        "lat": round(float(r.lat), 5),
+        "lon": round(float(r.lon), 5),
+        "reg": reg_lbl,
+        "reg_adj": reg_adj,
+        "mz": mz,
+        "com": clean_val(r.COMUNA),
+        "sinap": sinap_nm,
+        "scat": clean_val(r.sinap_categoria),
+        "eco": clean_val(r.eco_piso),
+        "loc": loc_txt,
+        "cerro": cerro_nm,
+        "pref": place_ref_key,
+        "img": _https_url(m_info.get("photo_url")),
+        "img_attr": m_info.get("photo_attr"),
+        "ref_img": _https_url(tx_info.get("ref_photo_url")),
+        "ref_attr": tx_info.get("ref_photo_attr"),
+        "desc": m_info.get("obs_desc") or (g_info.get("desc") if g_info else None),
+        "is_sc": is_soundscape,
+        "geo_sub": geo_sub,
+        "spec_id": spec_id,
+        "spec_exact": spec_exact,
+        "qa": qa_flag,
+        "url": clean_val(r.audio_url),
+        "direct": bool("static.inaturalist.org" in str(clean_val(r.audio_url) or "")),
+        "ext": clean_val(r.audio_ext),
+        "lic": clean_val(r.license),
+        "rec": clean_val(r.recorded_by),
+        "page": clean_val(r.source_page_url),
+    }
+    if compact:
+        for drop_k in ("ds", "ord", "mo", "hr", "cerro", "pref", "img_attr", "ref_attr", "lic"):
+            ev.pop(drop_k, None)
+        return {k: v for k, v in ev.items() if v is not None and v is not False}
+    return ev
 
 
 def normalize_license_group(lic: str | None) -> str:
@@ -294,15 +485,44 @@ def build_book_data() -> dict[str, Any]:
         "incertidumbre_rms_mediana_m": float(df_rms["coord_uncertainty_m"].dropna().median()),
     }
 
-    # 10. Capas vectoriales RMS para Leaflet
+    # 10. Capas vectoriales RMS y nacionales para Leaflet
     sinap_rms_gdf = gpd.read_file(gpkg, layer="sinap_rms")
+    sinap_chile_gdf = gpd.read_file(gpkg, layer="sinap_chile")
+    comunas_chile_gdf = gpd.read_file(gpkg, layer="comunas_chile")
     comunas_rms_gdf = gpd.read_file(gpkg, layer="comunas_rms")
     cerros_rms_gdf = gpd.read_file(gpkg, layer="rms_cerros_isla")
     rms_lim_gdf = gpd.read_file(gpkg, layer="rms_limite")
 
     brecha_cols = df_brechas[["Nombre", "audios_total", "audios_wav", "especies_sbap_unicas", "especies_col_unicas"]]
     sinap_rms_gdf = sinap_rms_gdf.merge(brecha_cols, on="Nombre", how="left")
+    sinap_chile_gdf = sinap_chile_gdf.merge(brecha_cols, on="Nombre", how="left")
+    sinap_chile_gdf["audios_total"] = sinap_chile_gdf["audios_total"].fillna(0).astype(int)
+    sinap_chile_gdf["audios_wav"] = sinap_chile_gdf["audios_wav"].fillna(0).astype(int)
+    sinap_chile_gdf["especies_sbap_unicas"] = sinap_chile_gdf["especies_sbap_unicas"].fillna(0).astype(int)
+    sinap_chile_gdf["tiene_datos"] = sinap_chile_gdf["audios_total"] > 0
 
+    com_simp = comunas_chile_gdf[["REGION", "CUT_REG", "geometry"]].copy()
+    com_simp["geometry"] = com_simp["geometry"].make_valid().simplify(0.012, preserve_topology=True).make_valid()
+    reg_chile_gdf = com_simp.dissolve(by="REGION", as_index=False)[["REGION", "CUT_REG", "geometry"]].copy()
+    reg_stats_map = {r["region"]: r for r in regional_cl_full}
+    reg_chile_gdf["macrozona"] = reg_chile_gdf["REGION"].map(MACROZONA_BY_REGION)
+    for col_k in ("total", "wav", "m4a", "mp3", "sinap", "col_unicos", "sbap_unicos"):
+        reg_chile_gdf[col_k] = reg_chile_gdf["REGION"].map(lambda nm, ck=col_k: int(reg_stats_map.get(nm, {}).get(ck, 0)))
+
+    regiones_chile_geo = gdf_to_compact_geojson(
+        reg_chile_gdf,
+        ["REGION", "macrozona", "total", "wav", "m4a", "mp3", "sinap", "col_unicos", "sbap_unicos"],
+        simplify_tol=0.015,
+        min_area=0.001,
+        coord_dec=3,
+    )
+    sinap_chile_geo = gdf_to_compact_geojson(
+        sinap_chile_gdf,
+        ["Nombre", "Categoría", "Región", "Sup_Dec_ha", "audios_total", "audios_wav", "especies_sbap_unicas", "tiene_datos"],
+        simplify_tol=0.015,
+        min_area=0.0003,
+        coord_dec=3,
+    )
     sinap_rms_geo = gdf_to_compact_geojson(
         sinap_rms_gdf,
         ["Nombre", "Categoría", "Codrnap", "Sup_Dec_ha", "audios_total", "audios_wav", "especies_sbap_unicas"],
@@ -311,6 +531,31 @@ def build_book_data() -> dict[str, Any]:
     comunas_rms_geo = gdf_to_compact_geojson(comunas_rms_gdf, ["COMUNA", "PROVINCIA"], simplify_tol=0.0008)
     cerros_rms_geo = gdf_to_compact_geojson(cerros_rms_gdf, ["nombre", "comunas", "altitud", "cob_arbore"], simplify_tol=None)
     rms_lim_geo = gdf_to_compact_geojson(rms_lim_gdf, ["REGION"], simplify_tol=0.001)
+
+    # Asociar cada punto sin poligono comunal con su region adyacente y bandera QA (>20 km en continente)
+    border_info_by_uid: dict[str, dict[str, Any]] = {}
+    df_border = df_cl[df_cl["REGION"].isna()].copy()
+    if not df_border.empty:
+        pts_border_utm = gpd.GeoDataFrame(
+            df_border[["event_uid", "lon", "lat"]],
+            geometry=gpd.points_from_xy(df_border["lon"], df_border["lat"]),
+            crs="EPSG:4326",
+        ).to_crs(32719)
+        joined_b = gpd.sjoin_nearest(
+            pts_border_utm,
+            reg_chile_gdf[["REGION", "geometry"]].to_crs(32719),
+            how="left",
+            distance_col="dist_reg_m",
+        )
+        joined_b = joined_b[~joined_b.index.duplicated(keep="first")]
+        for row_b in joined_b.itertuples(index=False):
+            qa_msg = None
+            if float(row_b.dist_reg_m) > 20000.0 and float(row_b.lon) > -75.0:
+                qa_msg = f"Coordenada atípica fuera de límite continental ({round(float(row_b.dist_reg_m) / 1000.0, 1)} km)"
+            border_info_by_uid[str(row_b.event_uid)] = {
+                "reg_adj": clean_val(row_b.REGION),
+                "qa": qa_msg,
+            }
 
     # Asociar cada punto RMS con el Cerro Isla mas cercano (<= 1.8 km) si aplica
     cerros_utm = cerros_rms_gdf.to_crs(32719)
@@ -333,88 +578,51 @@ def build_book_data() -> dict[str, Any]:
             if pd.notna(row_c.nombre):
                 nearest_cerro_by_uid[str(row_c.event_uid)] = str(row_c.nombre)
 
-    rms_events = []
-    for r in df_rms.itertuples(index=False):
-        uid = clean_val(r.event_uid)
-        inat_id = None
-        if pd.notna(r.inat_obs_id):
-            try:
-                inat_id = str(int(float(r.inat_obs_id)))
-            except Exception:
-                inat_id = str(r.inat_obs_id)
-        m_info = inat_media.get(inat_id or "", {})
-        loc_txt = m_info.get("place_guess") or clean_val(r.locality_raw)
-        sinap_nm = clean_val(r.sinap_nombre)
-        cerro_nm = nearest_cerro_by_uid.get(str(uid))
-        place_ref_key = sinap_nm if (sinap_nm and sinap_nm in wiki_places) else (cerro_nm if (cerro_nm and cerro_nm in wiki_places) else None)
-        sp_canonical = clean_val(r.col_canonical_name) or clean_val(r.species) or clean_val(r.scientific_name) or "Sin determinar"
-        tx_info = {}
-        for cand_sp in (clean_val(r.col_canonical_name), clean_val(r.species), clean_val(r.scientific_name)):
-            if cand_sp and cand_sp in taxa_by_name:
-                tx_info = taxa_by_name[cand_sp]
-                break
-        g_info = geo_by_uid.get(str(uid))
-        is_soundscape = bool("Soundscape" in str(r.dataset_name or "") or str(r.scientific_name or "") == "Animalia")
-        geo_sub = g_info.get("subtype") if g_info else None
-        spec_id = (
-            str(uid) if str(uid) in profiles_by_id
-            else (
-                profiles_by_species.get(sp_canonical)
-                or (profiles_by_geophony_subtype.get(geo_sub) if geo_sub else None)
-                or (profiles_by_geophony_subtype.get("Paisaje sonoro ambiental (mixto)") if is_soundscape else None)
-                or default_bio_id
-            )
-        )
-        spec_exact = bool(str(uid) in profiles_by_id)
-        ref_url = tx_info.get("ref_photo_url")
-        if isinstance(ref_url, str) and ref_url.startswith("http://"):
-            ref_url = "https://" + ref_url[7:]
-        obs_img = m_info.get("photo_url")
-        if isinstance(obs_img, str) and obs_img.startswith("http://"):
-            obs_img = "https://" + obs_img[7:]
-        rms_events.append(
+    event_ctx = {
+        "inat_media": inat_media,
+        "wiki_places": wiki_places,
+        "taxa_by_name": taxa_by_name,
+        "geo_by_uid": geo_by_uid,
+        "profiles_by_id": profiles_by_id,
+        "profiles_by_species": profiles_by_species,
+        "profiles_by_geophony_subtype": profiles_by_geophony_subtype,
+        "default_bio_id": default_bio_id,
+        "nearest_cerro_by_uid": nearest_cerro_by_uid,
+        "border_info_by_uid": border_info_by_uid,
+    }
+    rms_events = [build_event_dict(r, **event_ctx, compact=False) for r in df_rms.itertuples(index=False)]
+    national_events = [
+        build_event_dict(r, **event_ctx, compact=True)
+        for r in df_cl[~df_cl["es_rms"].fillna(False).astype(bool)].itertuples(index=False)
+    ]
+
+    all_ev_combined = rms_events + national_events
+    reg_bounds_map: dict[str, list[list[float]]] = {}
+    for row_reg in reg_chile_gdf.itertuples(index=False):
+        b = row_reg.geometry.bounds  # minx, miny, maxx, maxy
+        reg_bounds_map[str(row_reg.REGION)] = [[round(b[1], 3), round(b[0], 3)], [round(b[3], 3), round(b[2], 3)]]
+
+    regiones_meta = []
+    for reg_name in REGION_ORDER_NS + [BORDER_REGION_LBL]:
+        evs_r = [e for e in all_ev_combined if e.get("reg") == reg_name]
+        st_key = "Sin polígono comunal (borde/marino)" if reg_name == BORDER_REGION_LBL else reg_name
+        st = reg_stats_map.get(st_key, {})
+        evs_ok = [e for e in evs_r if not e.get("qa")]
+        if evs_ok:
+            lats = [e["lat"] for e in evs_ok]
+            lons = [e["lon"] for e in evs_ok]
+            bbox = [[round(min(lats) - 0.25, 3), round(min(lons) - 0.25, 3)], [round(max(lats) + 0.25, 3), round(max(lons) + 0.25, 3)]]
+        else:
+            bbox = reg_bounds_map.get(reg_name)
+        regiones_meta.append(
             {
-                "id": uid,
-                "src": clean_val(r.source),
-                "ds": clean_val(r.dataset_name),
-                "sbap": clean_val(r.sbap_id_especie),
-                "col": clean_val(r.col_id),
-                "gbif": int(r.gbif_species_key) if pd.notna(r.gbif_species_key) else None,
-                "sp": sp_canonical,
-                "sp_es": tx_info.get("name_es"),
-                "sp_org": tx_info.get("origin_cl"),
-                "sp_iucn": tx_info.get("iucn_status"),
-                "cls": clean_val(r.class_name),
-                "ord": clean_val(r.order_name),
-                "fam": clean_val(r.family),
-                "dt": clean_val(r.fecha_iso),
-                "yr": int(r.year) if pd.notna(r.year) else None,
-                "mo": int(r.month) if pd.notna(r.month) else None,
-                "hr": int(r.hour_local) if pd.notna(r.hour_local) else None,
-                "lat": round(float(r.lat), 5),
-                "lon": round(float(r.lon), 5),
-                "com": clean_val(r.COMUNA),
-                "sinap": sinap_nm,
-                "scat": clean_val(r.sinap_categoria),
-                "eco": clean_val(r.eco_piso),
-                "loc": loc_txt,
-                "cerro": cerro_nm,
-                "pref": place_ref_key,
-                "img": obs_img,
-                "img_attr": m_info.get("photo_attr"),
-                "ref_img": ref_url,
-                "ref_attr": tx_info.get("ref_photo_attr"),
-                "desc": m_info.get("obs_desc") or (g_info.get("desc") if g_info else None),
-                "is_sc": is_soundscape,
-                "geo_sub": g_info.get("subtype") if g_info else None,
-                "spec_id": spec_id,
-                "spec_exact": spec_exact,
-                "url": clean_val(r.audio_url),
-                "direct": bool("static.inaturalist.org" in str(clean_val(r.audio_url) or "")),
-                "ext": clean_val(r.audio_ext),
-                "lic": clean_val(r.license),
-                "rec": clean_val(r.recorded_by),
-                "page": clean_val(r.source_page_url),
+                "region": reg_name,
+                "macrozona": MACROZONA_BY_REGION.get(reg_name, "Borde costero / ZEE"),
+                "total": int(st.get("total", len(evs_r))),
+                "wav": int(st.get("wav", sum(1 for e in evs_r if e.get("ext") == "wav"))),
+                "en_sinap": int(st.get("sinap", sum(1 for e in evs_r if e.get("sinap")))),
+                "qa_outliers": sum(1 for e in evs_r if e.get("qa")),
+                "bbox": bbox,
             }
         )
 
@@ -474,6 +682,7 @@ def build_book_data() -> dict[str, Any]:
                 "yr": g.get("year"),
                 "lat": g.get("lat"),
                 "lon": g.get("lon"),
+                "reg": g.get("region") or ("Metropolitana de Santiago" if g.get("es_rms") else None),
                 "com": g.get("comuna") or g.get("region") or "Chile",
                 "sinap": g.get("sinap"),
                 "eco": g.get("eco_piso") or "Ambiente regional / cuenca",
@@ -554,8 +763,10 @@ def build_book_data() -> dict[str, Any]:
             "ecosistemas_rms": ecosistemas_rms_tbl,
         },
         "sinap_rms_table": sinap_rms_tbl,
+        "regiones_meta": regiones_meta,
         "species": species_rows,
         "rms_events": rms_events,
+        "national_events": national_events,
         "geophony": {
             "total_cl": geo_data.get("total_geophony_cl", len(geophony_events)),
             "total_rms": geo_data.get("total_geophony_rms", sum(1 for x in geophony_events if x["es_rms"])),
@@ -574,6 +785,8 @@ def build_book_data() -> dict[str, Any]:
             "rms_limite": rms_lim_geo,
             "comunas_rms": comunas_rms_geo,
             "sinap_rms": sinap_rms_geo,
+            "sinap_chile": sinap_chile_geo,
+            "regiones_chile": regiones_chile_geo,
             "cerros_rms": cerros_rms_geo,
         },
     }
@@ -582,7 +795,7 @@ def build_book_data() -> dict[str, Any]:
 
 def main() -> None:
     data = build_book_data()
-    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     inline_data_js = f"window.BIOFONIA_BOOK_DATA = {data_json};"
 
     html = INDEX_HTML.replace("/* __BIOFONIA_INLINE_CSS__ */", STYLES_CSS, 1)
