@@ -342,13 +342,69 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .spec-station.spec-fullscreen .spec-canvas-wrap { flex: 1; min-height: 240px; display: flex; }
 .spec-station.spec-fullscreen #specCanvas { height: 100%; min-height: 260px; }
 
-/* Cabecera editorial */
+/* Cabecera editorial y presentacion del visor con fondo fotografico dinamico */
+.visor-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  margin-bottom: 1rem;
+  border: 1px solid #1e293b;
+  color: #f8fafc;
+  min-height: 148px;
+  display: flex;
+  align-items: center;
+}
+.visor-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 1.25rem 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+.visor-hero h2 {
+  margin: 0.25rem 0 0 0;
+  font-size: clamp(1.18rem, 2vw, 1.58rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.22;
+}
+.visor-hero p {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.87rem;
+  color: #e2e8f0;
+  max-width: 78ch;
+  line-height: 1.48;
+}
+.hero-scene-pill {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  font-size: 0.72rem;
+  font-family: var(--cit-font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-scene-pill:hover { background: rgba(30, 41, 59, 0.9); border-color: #93c5fd; color: #ffffff; }
+
 .editorial-hero {
-  background: #ffffff;
-  border-bottom: 1px solid var(--cit-border);
-  padding: 1.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: 2px solid var(--cit-slate-accent);
+  padding: 1.85rem 1.5rem;
 }
 .editorial-hero-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1620px;
   margin: 0 auto;
   display: flex;
@@ -357,19 +413,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   justify-content: space-between;
   gap: 1.1rem;
 }
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: var(--cit-subtle); margin-bottom: 0.45rem; }
-.breadcrumb strong { color: var(--cit-ink); }
-.editorial-hero h1 { margin: 0; font-size: clamp(1.35rem, 2.25vw, 1.9rem); font-weight: 700; color: var(--cit-ink); line-height: 1.22; max-width: 1120px; }
-.editorial-hero p { margin: 0.45rem 0 0 0; font-size: 0.94rem; color: var(--cit-muted); max-width: 1080px; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.45rem; }
+.breadcrumb strong { color: #ffffff; }
+.editorial-hero h1 { margin: 0; font-size: clamp(1.35rem, 2.25vw, 1.92rem); font-weight: 700; color: #ffffff; line-height: 1.22; max-width: 1120px; }
+.editorial-hero p { margin: 0.48rem 0 0 0; font-size: 0.94rem; color: #e2e8f0; max-width: 1080px; }
 .author-line {
   margin-top: 0.65rem;
   font-size: 0.81rem;
-  color: var(--cit-secondary);
+  color: #cbd5e1;
   line-height: 1.5;
 }
-.author-line a { color: var(--cit-navy); text-decoration: none; border-bottom: 1px solid var(--cit-border-strong); font-weight: 500; }
-.author-line a:hover { color: var(--cit-ink); border-bottom-color: var(--cit-navy); }
+.author-line strong { color: #ffffff; }
+.author-line a { color: #bae6fd; text-decoration: none; border-bottom: 1px solid rgba(147, 197, 253, 0.45); font-weight: 500; }
+.author-line a:hover { color: #ffffff; border-bottom-color: #ffffff; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.editorial-hero .btn-dark { background: #ffffff; border-color: #ffffff; color: var(--cit-ink); }
+.editorial-hero .btn-dark:hover { background: #e2e8f0; }
+.editorial-hero .btn:not(.btn-dark) {
+  background: rgba(15, 23, 42, 0.62);
+  border-color: rgba(203, 213, 225, 0.5);
+  color: #f8fafc;
+}
+.editorial-hero .btn:not(.btn-dark):hover { background: rgba(30, 41, 59, 0.9); border-color: #ffffff; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -808,7 +873,8 @@ tr:hover td { background: #f8fafc; }
   .ide-brand-title { white-space: normal; font-size: 0.84rem; line-height: 1.25; flex: 1 1 100%; }
   .app-tabs { width: 100%; justify-content: space-between; }
   .app-tab-btn { flex: 1; text-align: center; padding: 0.42rem 0.45rem; font-size: 0.76rem; }
-  .editorial-hero { padding: 1rem 0.85rem; }
+  .editorial-hero { padding: 1.1rem 0.9rem; }
+  .visor-hero-inner { padding: 1rem; }
   .home-body { padding: 0.9rem; }
   .visor-shell { padding: 0.65rem; }
   .visor-card { padding: 0.75rem; }
@@ -822,8 +888,10 @@ tr:hover td { background: #f8fafc; }
   .hero-actions { width: 100%; }
 }
 @media print {
-  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer, #tab-inicio, #tab-visor { display: none !important; }
+  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer, #tab-inicio, #tab-visor, .home-bg-stack, .home-scrim { display: none !important; }
   #tab-libro { display: block !important; }
+  .editorial-hero { background: #ffffff !important; color: #0f172a !important; border-bottom: 1px solid #cbd5e1 !important; }
+  .editorial-hero h1, .editorial-hero strong, .editorial-hero p, .author-line, .author-line a, .breadcrumb, .breadcrumb strong { color: #0f172a !important; }
   .chapter { display: block !important; page-break-after: always; }
   .table-wrap { max-height: none !important; overflow: visible !important; }
   body { background: #ffffff; }
@@ -1374,6 +1442,20 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <!-- PESTAÑA 2: VISOR NACIONAL Y ESPECTRO (ANCHO COMPLETO 8:4) -->
   <section class="app-view" id="tab-visor" aria-label="Visor cartográfico nacional y espectrograma STFT">
     <div class="visor-shell">
+      <section class="visor-hero" aria-label="Presentación del Visor Nacional y Espectro STFT">
+        <div class="home-bg-stack" id="visorBgStack" aria-hidden="true"></div>
+        <div class="home-scrim" aria-hidden="true"></div>
+        <div class="visor-hero-inner">
+          <div>
+            <span class="home-kicker" style="margin-bottom:0.2rem;">Cartografía Sonora Nacional · Mapa 8:4 y Espectro STFT</span>
+            <h2>Visor territorial interactivo y análisis espectral sincronizado</h2>
+            <p>
+              Explore las <strong>16 regiones</strong>, <strong>345 comunas</strong> y <strong>246 unidades del SINAP</strong> en paralelo al espectrograma STFT (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
+            </p>
+          </div>
+          <button class="hero-scene-pill no-print" id="visorBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
+        </div>
+      </section>
       <div class="visor-card">
         <section class="carousel-section" aria-label="Recorrido geográfico visual y sonoro" style="margin-top:0; margin-bottom:0.9rem;">
           <div class="carousel-head">
@@ -1637,8 +1719,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
   <!-- PESTAÑA 3: LIBRO DIGITAL METODOLOGICO -->
   <section class="app-view" id="tab-libro" aria-label="Monografía metodológica y datos">
-    <!-- Cabecera editorial del libro -->
+    <!-- Cabecera editorial del libro con fondo dinamico -->
     <section class="editorial-hero">
+      <div class="home-bg-stack" id="libroBgStack" aria-hidden="true"></div>
+      <div class="home-scrim" aria-hidden="true"></div>
       <div class="editorial-hero-inner">
         <div>
           <nav class="breadcrumb" aria-label="Ruta de navegación">
@@ -1658,6 +1742,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <button class="btn" id="btnCopyApa" type="button" onclick="copiarApa()">Copiar cita (APA 7)</button>
           <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
           <button class="btn" id="btnDownloadJson" type="button" onclick="descargarJson()">Descargar JSON</button>
+          <button class="hero-scene-pill" id="libroBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar fotografía de ecosistema">Paisaje · Cargando...</button>
         </div>
       </div>
     </section>
@@ -2762,7 +2847,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let selectedEventIdx = -1;
     let homeScenes = [];
     let homeSceneIdx = 0;
+    let galleryBgIdx = 2;
     let homeCarouselTimer = null;
+    let galleryBgTimer = null;
 
     const HOME_SCENE_SPECS = [
       {
@@ -2976,6 +3063,34 @@ INDEX_HTML = r"""<!DOCTYPE html>
       }
     }
 
+    function renderBgStackInto(elId, scenes, activeIdx) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = scenes.map((s, idx) =>
+        `<div class="home-bg-slide ${idx === activeIdx ? 'active' : ''}" data-bg-idx="${idx}" style="background-image:url('${s.bg}');"></div>`
+      ).join('');
+    }
+
+    function applyGalleryBackdrop(idx) {
+      if (!homeScenes.length) return;
+      galleryBgIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
+      ['visorBgStack', 'libroBgStack'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.querySelectorAll('.home-bg-slide').forEach((s, i) => s.classList.toggle('active', i === galleryBgIdx));
+      });
+      const sc = homeScenes[galleryBgIdx];
+      const cap = sc ? `${sc.mz} · ${sc.title.split('·')[0].trim()}` : 'Paisaje chileno';
+      ['visorBgCaption', 'libroBgCaption'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.textContent = cap;
+      });
+    }
+
+    function stepGalleryBackdrop() {
+      applyGalleryBackdrop(galleryBgIdx + 1);
+    }
+
     function initHomeShowcase() {
       const stack = document.getElementById('homeBgStack');
       const pills = document.getElementById('homeScenePills');
@@ -2999,9 +3114,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
         };
       });
 
-      stack.innerHTML = homeScenes.map((s, idx) =>
-        `<div class="home-bg-slide ${idx === 0 ? 'active' : ''}" data-bg-idx="${idx}" style="background-image:url('${s.bg}');"></div>`
-      ).join('');
+      renderBgStackInto('homeBgStack', homeScenes, 0);
+      renderBgStackInto('visorBgStack', homeScenes, galleryBgIdx % homeScenes.length);
+      renderBgStackInto('libroBgStack', homeScenes, (galleryBgIdx + 1) % homeScenes.length);
+      applyGalleryBackdrop(galleryBgIdx);
+
       pills.innerHTML = homeScenes.map((s, idx) =>
         `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, homeSoundEnabled)">${s.mz}</button>`
       ).join('');
@@ -3035,13 +3152,20 @@ INDEX_HTML = r"""<!DOCTYPE html>
           selectHomeScene((homeSceneIdx + 1) % homeScenes.length, false);
         }
       }, 9000);
+
+      if (galleryBgTimer) clearInterval(galleryBgTimer);
+      galleryBgTimer = setInterval(() => {
+        if (activeVista === 'visor' || activeVista === 'libro') {
+          stepGalleryBackdrop();
+        }
+      }, 8500);
     }
 
     function selectHomeScene(idx, shouldPlay = homeSoundEnabled) {
       if (!homeScenes.length) return;
       homeSceneIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
       const sc = homeScenes[homeSceneIdx];
-      document.querySelectorAll('.home-bg-slide').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
+      document.querySelectorAll('#homeBgStack .home-bg-slide').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
       document.querySelectorAll('.home-mz-pill').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
 
       const coordsEl = document.getElementById('homeSceneCoords');
