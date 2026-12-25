@@ -97,7 +97,7 @@ La **Sección 2** incorpora un carrusel curado de **51 estaciones a lo largo de 
 
 ## 4. Visor cartográfico nacional (16 regiones + Piloto RMS) y modelamiento matemático
 
-El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos**, sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`SINAP Chile`, `Regiones`, `Comunas RMS`, `Cerros Isla`), modo **pantalla completa** y un **selector táctil de puntos múltiples**.
+El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`SINAP Chile`, `Regiones`, `Comunas RMS`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), modo **pantalla completa** y un **selector táctil de puntos múltiples**.
 
 <p align="center">
   <img src=".github/assets/mapa_sonoro_rms.png" alt="Visor cartográfico RMS con áreas protegidas SINAP, filtros combinados y reproductor lateral" width="95%" />
@@ -132,9 +132,9 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 | **Recorrido visual y macrozonas** | **51 estaciones curadas** con fotografía | **576 espectrogramas STFT (`0–12 kHz`)** en **5 macrozonas** · **180 paisajes geofónicos** (`157` internos + `23` curados externos; `48` en RMS) |
 
 ### Nota técnica de transparencia sobre audio en línea (`HTTPS`), calibración y reproducibilidad
-1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`. Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 51 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`), mientras los registros de `xeno-canto.org` ofrecen apertura directa con **`Abrir en Xeno-canto ↗`**.
+1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`, y restringen `38` grabaciones históricas alojadas en servidores HTTP heredados (Borror Lab / `osuc.osu.edu`). Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 51 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`), mientras los registros externos muestran aviso transparente y apertura directa con **`Audio original ↗`** o **`Abrir en Xeno-canto ↗`**.
 2. **Alcance físico del formato `WAV`, control QA y modelos propuestos:** En grabaciones ciudadanas, `WAV` garantiza preservación de onda sin recorte psicoacústico (`MP3/M4A`), **pero no garantiza micrófono calibrado, respuesta plana, desactivación de ganancia automática (AGC) ni nivel absoluto ($\text{dB SPL}$)**. Asimismo, se preservan con bandera explícita **`Control QA`** `12` registros históricos de GBIF con anomalía de coordenada en fuente (Putre y Farellones), y el modelo jerárquico de ocupación ($\psi_i$, $p_{ij}$) de la Sección 4 constituye la **especificación propuesta para monitoreo autónomo (Sección 6)**, no un resultado estimado sobre datos oportunistas.
-3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `576` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
+3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `607` taxones enriquecidos (`taxa_es_enrichment.json`), la geofonía clasificada (`inat_geofonia_chile.json`), los `576` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
 
 ---
 
@@ -151,7 +151,7 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 | **7. Iniciativas en Chile** | Catastro verificado de laboratorios, sonotecas y proyectos bioacústicos nacionales con enlace directo. |
 | **8. Bibliografía (APA 7)** | **33 referencias** científicas, normativas e institucionales trazadas bidireccionalmente y exportables. |
 
-Todos los cuadros diagnósticos incorporan descarga directa a **Excel (`.xlsx`)** sin dependencias de servidor, y el encabezado ofrece exportación íntegra de la base estructurada a **JSON**.
+Todos los **13 cuadros diagnósticos** incorporan descarga directa a **Excel (`.xlsx`)** sin dependencias de servidor (incluida la exportación completa de los 546 taxones filtrados en la Tabla 3.3), y el encabezado ofrece exportación íntegra de la base estructurada a **JSON**.
 
 ---
 
@@ -209,6 +209,7 @@ verified_metrics:
   rms_external_xenocanto_links: 1067
   rms_sinap_records: 248
   geophony_records: 180
+  geophony_rms_records: 48
   geophony_composition: "157 internal Soundscape/Animalia + 23 external iNaturalist climate/hydrology records"
   curated_carousel_stations: 51
   national_stft_species_covered: 549
@@ -217,6 +218,8 @@ verified_metrics:
   chile_regions_interactive: 16
   sinap_units_mapped: 246
   macrozonas_bioclimaticas: 5
+  diagnostic_tables_excel_exportable: 13
+  http_legacy_borror_lab_urls: 38
   stft_parameters: { sample_rate_hz: 24000, window: "hann", nperseg: 1024, noverlap: 512, max_sec: 20 }
   verified_apa7_references: 33
 

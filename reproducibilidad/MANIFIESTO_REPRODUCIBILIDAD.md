@@ -1,6 +1,6 @@
 # Manifiesto de Reproducibilidad Técnica · Biofonía Chile (1987–2026)
 
-Este directorio expone los **datos maestros verificados, los resúmenes ETL/SBAP, los `236` espectrogramas STFT precalculados y el pipeline Python completo** necesarios para auditar de manera independiente y ortogonal cada cifra publicada en [`index.html`](../index.html).
+Este directorio expone los **datos maestros verificados, los resúmenes ETL/SBAP, los `576` espectrogramas STFT precalculados, las fichas taxonómicas (`taxa_es_enrichment.json`) y el pipeline Python completo** necesarios para auditar de manera independiente y ortogonal cada cifra publicada en [`index.html`](../index.html).
 
 ## 1. Trazabilidad de fuentes y regla determinista de deduplicación (`9.478` registros)
 
@@ -28,9 +28,9 @@ Los `576` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
-| `CITATION.cff` | `1.0 KB` | `868aec20adf9c0e5a67707e22093d18bf7f39895bc08345494d212aa8ca270ff` |
+| `CITATION.cff` | `1.0 KB` | `ab369e0bb16d3cdccbb5e38a49027d497549516024c216ea178c7a623f609e61` |
 | `index.html` | `11,924.9 KB` | `aa2f852f61b98702e3ca4bce390bc1fcf95405b14fa55896635f7167fecea5d4` |
-| `README.md` | `23.0 KB` | `6dbc234ab7a05e4163d4ce56b5c8d61684dce975c97bdf839f7919cb5b2e598c` |
+| `README.md` | `23.6 KB` | `89ca61e0e694172b2474fa979bcfcdda9b8bc33526194396b54367ef0e0a39d5` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
 | `reproducibilidad/data/especies_col_gbif.csv` | `53.7 KB` | `0bbd20d08e3092091215ee1867cb9f477ed369fa5df550426c16497838531f71` |
@@ -38,8 +38,10 @@ Los `576` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/data/inat_geofonia_chile.json` | `529.6 KB` | `a017122083f244515837da745adad97a1a0a50ab4e434d1a474cec7da1b35c5c` |
 | `reproducibilidad/data/resumen_etl.json` | `3.5 KB` | `b4a5992a81c071f503548a132a771250efeb0e48d9a2c8f38881cda3b2e7749f` |
 | `reproducibilidad/data/resumen_sbap.json` | `8.0 KB` | `9acbbf0c7cd0f15570b994aa544bdb173f49cf96abcc88d8a945534fadb5b684` |
+| `reproducibilidad/data/rms_media_enrichment.json` | `310.1 KB` | `40dbf261f750d78ca3ca486b1370623abe667bb8d5cd41c6033eb2df3370c79a` |
 | `reproducibilidad/data/sinap_brechas_bioacusticas.csv` | `28.0 KB` | `de1001fef90d7c61fdc32e5986316dcee8d7f8e511114f4baa6e2445851b5337` |
 | `reproducibilidad/data/spectral_profiles.json` | `2,778.5 KB` | `e6a7e0a79f14f1867bf4fd7d043a71b02edfd704fb030934ed7ae036182dad24` |
+| `reproducibilidad/data/taxa_es_enrichment.json` | `264.1 KB` | `f8f0a1b0ada51795653e3dc4ed8f4e2bf319e475ad3e9fd8e4ec7f8bb01b7f03` |
 | `reproducibilidad/scripts/01_fetch_biofonia_catalog.py` | `28.5 KB` | `930692ecca9e108ff6453fb304f1650aa835be89c174708a662dfc7fdd7e78d7` |
 | `reproducibilidad/scripts/02_enrich_sbap.py` | `17.7 KB` | `80d0cc86d795593acd1a0d1cc6b69494e5dc5c8f6cb5fb5eedee0615adbe6e81` |
 | `reproducibilidad/scripts/03_build_arcgis_project.py` | `9.6 KB` | `2947ac50caa362e1528370d6f51a4a820e8b5f1f50701e286ece342d9022b96e` |
