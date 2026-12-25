@@ -342,23 +342,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .spec-station.spec-fullscreen .spec-canvas-wrap { flex: 1; min-height: 240px; display: flex; }
 .spec-station.spec-fullscreen #specCanvas { height: 100%; min-height: 260px; }
 
-/* Cabecera editorial y presentacion del visor con fondo fotografico dinamico */
+/* Cabecera editorial y presentacion del visor con fondo fotografico dinamico (100% ancho completo) */
 .visor-hero {
   position: relative;
   overflow: hidden;
-  border-radius: 0.85rem;
-  margin-bottom: 1rem;
-  border: 1px solid #1e293b;
+  background: #0f172a;
+  border-bottom: 2px solid var(--cit-slate-accent);
   color: #f8fafc;
-  min-height: 148px;
+  min-height: 158px;
   display: flex;
   align-items: center;
 }
 .visor-hero-inner {
   position: relative;
   z-index: 2;
+  max-width: 1620px;
+  margin: 0 auto;
   width: 100%;
-  padding: 1.25rem 1.45rem;
+  padding: 1.55rem 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1441,21 +1442,21 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
   <!-- PESTAÑA 2: VISOR NACIONAL Y ESPECTRO (ANCHO COMPLETO 8:4) -->
   <section class="app-view" id="tab-visor" aria-label="Visor cartográfico nacional y espectrograma STFT">
-    <div class="visor-shell">
-      <section class="visor-hero" aria-label="Presentación del Visor Nacional y Espectro STFT">
-        <div class="home-bg-stack" id="visorBgStack" aria-hidden="true"></div>
-        <div class="home-scrim" aria-hidden="true"></div>
-        <div class="visor-hero-inner">
-          <div>
-            <span class="home-kicker" style="margin-bottom:0.2rem;">Cartografía Sonora Nacional · Mapa 8:4 y Espectro STFT</span>
-            <h2>Visor territorial interactivo y análisis espectral sincronizado</h2>
-            <p>
-              Explore las <strong>16 regiones</strong>, <strong>345 comunas</strong> y <strong>246 unidades del SINAP</strong> en paralelo al espectrograma STFT (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
-            </p>
-          </div>
-          <button class="hero-scene-pill no-print" id="visorBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
+    <section class="visor-hero" aria-label="Presentación del Visor Nacional y Espectro STFT">
+      <div class="home-bg-stack" id="visorBgStack" aria-hidden="true"></div>
+      <div class="home-scrim" aria-hidden="true"></div>
+      <div class="visor-hero-inner">
+        <div>
+          <span class="home-kicker" style="margin-bottom:0.2rem;">Cartografía Sonora Nacional · Mapa 8:4 y Espectro STFT</span>
+          <h2>Visor territorial interactivo y análisis espectral sincronizado</h2>
+          <p>
+            Explore las <strong>16 regiones</strong>, <strong>345 comunas</strong> y <strong>246 unidades del SINAP</strong> en paralelo al espectrograma STFT (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
+          </p>
         </div>
-      </section>
+        <button class="hero-scene-pill no-print" id="visorBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
+      </div>
+    </section>
+    <div class="visor-shell">
       <div class="visor-card">
         <section class="carousel-section" aria-label="Recorrido geográfico visual y sonoro" style="margin-top:0; margin-bottom:0.9rem;">
           <div class="carousel-head">

@@ -6,7 +6,7 @@ Monografía científica interactiva, diagnóstico ecoacústico nacional y visor 
 > **Marco teórico vinculado:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) (`doi:10.5281/zenodo.17444604`)
 
 <p align="center">
-  <img src=".github/assets/vista_general_diagnostico.png" alt="Portada editorial y Diagnóstico nacional del Observatorio Bioacústico Territorial de Chile" width="96%" />
+  <img src=".github/assets/portada_inicio.png" alt="Portada visual Inicio con Paisaje sonoro por macrozona activado por defecto, indicadores nacionales y tarjetas de acceso" width="96%" />
 </p>
 
 ---
@@ -47,7 +47,7 @@ flowchart LR
     N["Antropofonía urbana (0 – 2,5 kHz)"] -. "Enmascara B1 y B2<br/>(NDSI < 0)" .-> B2
 ```
 
-En el capítulo inicial del libro digital, la **Lámina 1.1** (ampliable con zoom en el visor) contrasta visualmente un hábitat conservado frente a un entorno intervenido:
+En el capítulo inicial del **Libro Digital**, la **Lámina 1.1** (ampliable con zoom en la modal interactiva) contrasta visualmente un hábitat conservado frente a un entorno intervenido:
 
 <p align="center">
   <img src=".github/assets/lamina_nicho_acustico.png" alt="Lámina 1.1: Partición de nichos acústicos vs enmascaramiento por antropofonía" width="94%" />
@@ -82,7 +82,7 @@ El portal organiza la experiencia sin redundancia mediante una barra superior fi
 2. **Visor y Espectro (`#visor`):** Estación de trabajo de ancho completo con carrusel curado de **51 estaciones con fotografía, audio directo (`static.inaturalist.org`) y espectrograma STFT precalculado (`0–12 kHz`)** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`). En escritorio despliega por filas limpias: **Fila 1 (`8:4` empatada en altura)** con el **Mapa Nacional (`16` regiones, `345` comunas, `246` áreas `SINAP`)** y el **Espectro STFT** (ambos ampliables a pantalla completa con `⛶ Ampliar mapa` y `⛶ Ampliar espectro`), **Fila 2 (`4:4:4`)** con el **reproductor activo**, la **Lectura espectro–territorio** y la **lista filtrada**, y **Fila 3 (`4:4:4`)** con **fotografía, referencia territorial y vista satelital**. El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
 
 <p align="center">
-  <img src=".github/assets/carrusel_y_espectro.png" alt="Carrusel de estaciones ilustradas y Estación de espectro acústico real mostrando Cigarra chilena en 9.844 Hz" width="95%" />
+  <img src=".github/assets/visor_hero_y_carrusel.png" alt="Cabecera dinámica del Visor y Espectro, carrusel de 51 estaciones en las 5 macrozonas y filtros 4x2 nacionales" width="95%" />
 </p>
 
 ### Contrastes medidos entre ecosistemas y gremios (ejemplos reales del repositorio)
@@ -102,13 +102,17 @@ El portal organiza la experiencia sin redundancia mediante una barra superior fi
 
 ## 4. Visor cartográfico nacional (`16` regiones, `345` comunas y `246` áreas `SINAP`)
 
-El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`Eventos`, `SINAP Chile`, `Regiones`, `Comunas 345`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), modo **pantalla completa** y un **selector táctil de puntos múltiples**.
+El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`Eventos`, `SINAP 246`, `Regiones 16`, `Comunas 345`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), ampliación independiente a **pantalla completa** (`⛶ Ampliar mapa` y `⛶ Ampliar espectro`), sincronía temporal **`1:1`** entre el cursor espectral y el audio activo, y un **selector táctil de puntos múltiples**.
 
 <p align="center">
-  <img src=".github/assets/mapa_sonoro_rms.png" alt="Visor cartográfico RMS con áreas protegidas SINAP, filtros combinados y reproductor lateral" width="95%" />
+  <img src=".github/assets/visor_8_4_mapa_espectro.png" alt="Visor nacional 8:4 con Mapa territorial SINAP, Espectro STFT sincronizado 1:1 en vivo, Lectura espectro-territorio y listado filtrado" width="95%" />
 </p>
 
-En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas para pasar del registro exploratorio al monitoreo bioacústico sistemático (criterio de muestreo de Nyquist, resolución $\Delta f$ y $\Delta t$ de la STFT, índices `NDSI`, `ACI`, `BIO` y `ADI`, sustracción espectral de Wiener y modelos jerárquicos de ocupación $\psi_i$ con corrección por esfuerzo $E_{ij}$):
+En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e impresión PDF en papel blanco), la **Sección 4** formula en KaTeX las bases cuantitativas para pasar del registro exploratorio al monitoreo bioacústico sistemático (criterio de muestreo de Nyquist, resolución $\Delta f$ y $\Delta t$ de la STFT, índices `NDSI`, `ACI`, `BIO` y `ADI`, sustracción espectral de Wiener y modelos jerárquicos de ocupación $\psi_i$ con corrección por esfuerzo $E_{ij}$):
+
+<p align="center">
+  <img src=".github/assets/libro_digital_editorial.png" alt="Pestaña Libro Digital con cabecera editorial fotográfica dinámica, índice lateral y Diagnóstico nacional" width="95%" />
+</p>
 
 <p align="center">
   <img src=".github/assets/formulacion_katex.png" alt="Formulación matemática en KaTeX de índices ecoacústicos y evaluación de preprocesamiento digital" width="95%" />

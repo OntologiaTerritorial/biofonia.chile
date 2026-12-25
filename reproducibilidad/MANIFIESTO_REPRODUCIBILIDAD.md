@@ -29,8 +29,8 @@ Los `577` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
 | `CITATION.cff` | `1.0 KB` | `ab369e0bb16d3cdccbb5e38a49027d497549516024c216ea178c7a623f609e61` |
-| `index.html` | `15,554.1 KB` | `77836c365247f703b7bea680546149cd25eef85d40574fe624f906ab08f473c2` |
-| `README.md` | `24.5 KB` | `c69481aa2d298600763b7520a63d0df623fa9e93c41fb0e9651baf365d35b626` |
+| `index.html` | `15,554.1 KB` | `a41c21d71a9ed541b55b1975b95d0576144a25e1775c7a97ad889f77ed73900e` |
+| `README.md` | `25.0 KB` | `42367fd2ee7fd5a1a95e9837e0683c3a507d59e14a32399ac224db1e9a10b58d` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
 | `reproducibilidad/data/especies_col_gbif.csv` | `53.7 KB` | `0bbd20d08e3092091215ee1867cb9f477ed369fa5df550426c16497838531f71` |
@@ -52,4 +52,4 @@ Los `577` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `16.3 KB` | `0559a65cf4f5a771ca3515765e359fa92a98616fee029e940dc5881a8b44531c` |
 | `reproducibilidad/scripts/09_enrich_taxa_geophony.py` | `23.5 KB` | `d3a287b734f2104519382c30df5fa936110157c326b542b53e19c22e14aab5b8` |
 | `reproducibilidad/scripts/10_compute_spectral_profiles.py` | `37.3 KB` | `2799313b201d07c3a3b80fb01d8df885dae818ed263d9487a9fc3272e857ae78` |
-| `reproducibilidad/scripts/book_templates.py` | `303.0 KB` | `eb98ff0ebdabb771dc0bad39a300ed8d27c56a5a150574a10bda5e4b1c8713d3` |
+| `reproducibilidad/scripts/book_templates.py` | `303.0 KB` | `f36f9551425d373cc8b1471f72e18039b9704e420b2f22ca3762602fcaae463f` |
