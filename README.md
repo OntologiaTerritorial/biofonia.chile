@@ -65,9 +65,9 @@ flowchart TD
     S2["iNaturalist (Audio + Fotos + Geofonía)"] --> M
     S3["Xeno-canto (Colección ornitológica y paisajes)"] --> M
     M --> T["Homologación taxonómica<br/>Catalogue of Life (544) + SIB-SBAP (349) + 607 fichas ES"]
-    M --> G["Cruce territorial SIG<br/>16 Regiones · 246 áreas SINAP · Pisos L&amp;P · Ramsar · Biosfera"]
+    M --> G["Cruce territorial SIG<br/>16 Regiones · 345 Comunas · 246 áreas SINAP · Pisos L&amp;P · Ramsar"]
     M --> A["Análisis acústico STFT (0–12 kHz)<br/>576 espectrogramas reales (549 especies) · 4 bandas · NDSI / ACI / BIO / ADI"]
-    T --> V["Documento único autocontenido (index.html · 12,2 MB)"]
+    T --> V["Documento único autocontenido (index.html · 15,9 MB)"]
     G --> V
     A --> V
 ```

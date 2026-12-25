@@ -312,11 +312,11 @@ main.full-book-mode .chap-footer { display: none; }
   justify-content: space-between;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.7rem;
 }
 .quick-search {
-  padding: 0.44rem 0.7rem; border: 1px solid var(--cit-border-strong);
-  border-radius: 0.45rem; font-size: 0.82rem; width: 100%; max-width: 360px; min-width: 0; background: #ffffff;
+  padding: 0.45rem 0.72rem; border: 1px solid var(--cit-border-strong);
+  border-radius: 0.45rem; font-size: 0.82rem; flex: 1 1 320px; width: 100%; min-width: 220px; background: #ffffff;
 }
 .link-quiet {
   background: none;
@@ -332,13 +332,20 @@ main.full-book-mode .chap-footer { display: none; }
 .link-quiet:hover { color: var(--cit-ink); }
 .filter-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem 0.75rem;
+  align-items: end;
 }
-.filter-bar label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.73rem; font-weight: 600; color: var(--cit-secondary); }
+.filter-bar label { display: flex; flex-direction: column; gap: 0.22rem; font-size: 0.72rem; font-weight: 600; color: var(--cit-secondary); min-width: 0; }
 .filter-bar label.region-scope-lbl { color: var(--cit-navy); }
 .filter-bar label.region-scope-lbl select { border-color: var(--cit-navy); background: #f0f9ff; font-weight: 600; }
-.filter-bar select { padding: 0.4rem 0.55rem; border: 1px solid var(--cit-border-strong); border-radius: 0.4rem; font-size: 0.8rem; background: #ffffff; color: var(--cit-ink); }
+.filter-bar select { width: 100%; min-width: 0; padding: 0.4rem 0.5rem; border: 1px solid var(--cit-border-strong); border-radius: 0.4rem; font-size: 0.79rem; background: #ffffff; color: var(--cit-ink); }
+@media (max-width: 980px) {
+  .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .filter-bar { grid-template-columns: minmax(0, 1fr); }
+}
 
 .map-legend {
   display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;
@@ -850,44 +857,46 @@ tr:hover td { background: #f8fafc; }
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem 0.75rem;
+  gap: 0.45rem 0.6rem;
   background: var(--cit-surface-alt);
   border: 1px solid var(--cit-border);
   border-radius: 0.6rem;
-  padding: 0.55rem 0.75rem;
-  margin-bottom: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.7rem;
 }
-.map-quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem; }
+.map-quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.38rem 0.45rem; }
+.map-quick-group:last-child { flex-shrink: 0; }
 .map-quick-group label.base-sel-lbl {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.76rem;
+  gap: 0.3rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--cit-navy);
 }
 .map-quick-group select {
-  padding: 0.3rem 0.5rem;
+  padding: 0.26rem 0.45rem;
   border: 1px solid var(--cit-border-strong);
   border-radius: 0.38rem;
-  font-size: 0.77rem;
+  font-size: 0.75rem;
   background: #ffffff;
   color: var(--cit-ink);
 }
 .layer-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  font-size: 0.74rem;
+  gap: 0.25rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--cit-secondary);
   background: #ffffff;
   border: 1px solid var(--cit-border-strong);
   border-radius: 999px;
-  padding: 0.22rem 0.55rem;
+  padding: 0.2rem 0.48rem;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
+  white-space: nowrap;
 }
 .layer-chip input { margin: 0; accent-color: var(--cit-navy); }
 .map-stage-shell.map-fullscreen {
@@ -1464,7 +1473,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </div>
 
               <div class="filter-bar">
-                <label class="region-scope-lbl">Ámbito territorial / Región
+                <label class="region-scope-lbl">Ámbito / Región
                   <select id="fltRegion" onchange="onRegionScopeChange()">
                     <option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (2.641)</option>
                     <option value="ALL_CHILE">Todo Chile · Nacional (9.478)</option>
@@ -1487,7 +1496,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
                     <option value="mp3">MP3</option>
                   </select>
                 </label>
-                <label>Área protegida SINAP (SBAP)
+                <label>Área protegida SINAP
                   <select id="fltSinap" onchange="applyMapFilters()">
                     <option value="ALL">Todas (dentro y fuera)</option>
                     <option value="ONLY_SINAP">Solo dentro de SINAP</option>
@@ -1536,10 +1545,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
                       <option value="sat">Esri Satélite</option>
                     </select>
                   </label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos sonoros</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP Chile (246)</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP (246)</label>
                   <label class="layer-chip"><input type="checkbox" id="chkLyrRegiones" onchange="toggleMapOverlay('regiones', this.checked)" /> Regiones (16)</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas RMS</label>
+                  <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas (345)</label>
                   <label class="layer-chip"><input type="checkbox" id="chkLyrCerros" checked onchange="toggleMapOverlay('cerros', this.checked)" /> Cerros Isla</label>
                 </div>
                 <div class="map-quick-group">
@@ -2902,7 +2911,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       }
       if (mapOverlays) {
         setOverlayState('regiones', !inRms);
-        setOverlayState('comunas', inRms);
+        setOverlayState('comunas', targetReg !== 'ALL_CHILE');
         setOverlayState('cerros', inRms);
       }
       document.getElementById('fltComponent').value = (inGeo && !inRms) ? 'GEOPHONY_CL' : (inGeo ? 'GEOPHONY_CL' : 'ALL_RMS');
@@ -2992,9 +3001,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const selReg = document.getElementById('fltRegion');
       const regScope = selReg ? selReg.value : 'Metropolitana de Santiago';
       const isRms = regScope === 'Metropolitana de Santiago';
+      const showComunas = !regScope.startsWith('mz:') && regScope !== 'ALL_CHILE' && regScope !== 'Borde costero / Fuera de polígono';
       if (mapOverlays) {
         setOverlayState('regiones', !isRms);
-        setOverlayState('comunas', isRms);
+        setOverlayState('comunas', showComunas);
         setOverlayState('cerros', isRms);
       }
       populateComunasForRegion(regScope);
@@ -3056,9 +3066,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
         maxZoom: 19,
       });
 
-      const comunasLayer = L.geoJSON(D.layers.comunas_rms, {
-        style: { color: '#64748b', weight: 1, fillOpacity: 0 },
-        onEachFeature: (f, l) => l.bindTooltip(f.properties.COMUNA || '', { sticky: true }),
+      const comunasSrc = D.layers.comunas_chile || D.layers.comunas_rms || { type: 'FeatureCollection', features: [] };
+      const comunasLayer = L.geoJSON(comunasSrc, {
+        style: { color: '#64748b', weight: 0.9, fillOpacity: 0 },
+        onEachFeature: (f, l) => l.bindTooltip(`${f.properties.COMUNA || ''}${f.properties.REGION ? ' · ' + f.properties.REGION : ''}`, { sticky: true }),
       }).addTo(map);
 
       const regionesLayer = L.geoJSON(D.layers.regiones_chile || { type: 'FeatureCollection', features: [] }, {
@@ -3128,7 +3139,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
       L.control.layers(
         { 'Esri Gris claro (Libre)': esriGray, 'Esri Calles': esriStreet, 'Esri Topográfico': esriTopo, 'Esri Satélite': esriSat },
-        { 'Eventos Sonoros': clusterGroup, 'SINAP Chile (246)': sinapLayer, 'Regiones de Chile (16)': regionesLayer, 'Comunas RMS': comunasLayer, 'Cerros Isla (RMS)': cerrosLayer },
+        { 'Eventos Sonoros': clusterGroup, 'SINAP Chile (246)': sinapLayer, 'Regiones de Chile (16)': regionesLayer, 'Comunas de Chile (345)': comunasLayer, 'Cerros Isla (RMS)': cerrosLayer },
         { collapsed: true }
       ).addTo(map);
 

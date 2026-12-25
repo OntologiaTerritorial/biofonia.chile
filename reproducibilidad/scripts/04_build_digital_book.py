@@ -17,6 +17,7 @@ from typing import Any
 import geopandas as gpd
 import pandas as pd
 
+import shapely
 from shapely.geometry import MultiPolygon, Polygon
 
 from book_templates import INDEX_HTML, STYLES_CSS
@@ -86,32 +87,39 @@ def clean_val(v: Any) -> Any:
     return v
 
 
-def clean_overview_geom(geom: Any, min_area: float = 0.0008, tol: float = 0.015) -> Any:
-    """Simplifica poligonos complejos removiendo microislotes y huecos residuales."""
+def _only_polys(geom: Any) -> Any:
+    """Extrae solo poligonos/multipoligonos validos descartando lineas o puntos sueltos (dangles)."""
+    if geom is None or geom.is_empty:
+        return None
+    if geom.geom_type in ("Polygon", "MultiPolygon"):
+        return geom
+    if geom.geom_type == "GeometryCollection":
+        polys: list[Polygon] = []
+        for g in geom.geoms:
+            if g.geom_type == "Polygon":
+                polys.append(g)
+            elif g.geom_type == "MultiPolygon":
+                polys.extend(g.geoms)
+        return MultiPolygon(polys) if len(polys) > 1 else (polys[0] if polys else None)
+    return None
+
+
+def _drop_tiny_parts_and_holes(geom: Any, min_hole: float = 1e-4, min_island: float = 1e-3) -> Any:
+    """Elimina slivers internos y micro-islotes residuales sin alterar los bordes principales."""
     if geom is None or geom.is_empty:
         return geom
-    geom = geom.simplify(tol, preserve_topology=True)
 
-    def _clean_poly(p: Polygon) -> Polygon:
-        interiors = [ring for ring in p.interiors if Polygon(ring).area >= min_area]
-        return Polygon(p.exterior, interiors)
+    def _clean_p(p: Polygon) -> Polygon:
+        holes = [r for r in p.interiors if Polygon(r).area >= min_hole]
+        return Polygon(p.exterior, holes)
 
     if geom.geom_type == "Polygon":
-        return _clean_poly(geom)
+        return _clean_p(geom)
     if geom.geom_type == "MultiPolygon":
-        parts = [_clean_poly(p) for p in geom.geoms if p.area >= min_area]
+        parts = [_clean_p(p) for p in geom.geoms if p.area >= min_island]
         if not parts:
-            parts = [_clean_poly(max(geom.geoms, key=lambda p: p.area))]
+            parts = [_clean_p(max(geom.geoms, key=lambda p: p.area))]
         return MultiPolygon(parts) if len(parts) > 1 else parts[0]
-    if geom.geom_type == "GeometryCollection":
-        polys = [g for g in geom.geoms if g.geom_type in ("Polygon", "MultiPolygon")]
-        all_p: list[Polygon] = []
-        for g in polys:
-            if g.geom_type == "Polygon" and g.area >= min_area:
-                all_p.append(_clean_poly(g))
-            elif g.geom_type == "MultiPolygon":
-                all_p.extend(_clean_poly(p) for p in g.geoms if p.area >= min_area)
-        return MultiPolygon(all_p) if len(all_p) > 1 else (all_p[0] if all_p else geom)
     return geom
 
 
@@ -127,16 +135,22 @@ def gdf_to_compact_geojson(
     gdf: gpd.GeoDataFrame,
     cols: list[str],
     simplify_tol: float | None = 0.0008,
-    min_area: float | None = None,
+    min_hole: float | None = None,
+    min_island: float | None = None,
     coord_dec: int | None = None,
 ) -> dict[str, Any]:
-    """Convierte un GeoDataFrame a GeoJSON ligero."""
+    """Convierte un GeoDataFrame a GeoJSON ligero preservando validez topologica."""
     sub = gdf[[c for c in cols if c in gdf.columns] + ["geometry"]].copy()
     if not sub.empty:
-        if min_area is not None and simplify_tol is not None:
-            sub["geometry"] = sub["geometry"].make_valid().apply(lambda g: clean_overview_geom(g, min_area=min_area, tol=simplify_tol))
-        elif simplify_tol is not None:
-            sub["geometry"] = sub["geometry"].simplify(simplify_tol, preserve_topology=True)
+        if min_hole is not None and min_island is not None:
+            sub["geometry"] = (
+                sub["geometry"]
+                .make_valid()
+                .apply(_only_polys)
+                .apply(lambda g: _drop_tiny_parts_and_holes(g, min_hole=min_hole, min_island=min_island))
+            )
+        if simplify_tol is not None:
+            sub["geometry"] = sub["geometry"].simplify(simplify_tol, preserve_topology=True).make_valid().apply(_only_polys)
     gj = json.loads(sub.to_json(drop_id=True))
     if coord_dec is not None:
         for feat in gj.get("features", []):
@@ -512,11 +526,10 @@ def build_book_data() -> dict[str, Any]:
         "incertidumbre_rms_mediana_m": float(df_rms["coord_uncertainty_m"].dropna().median()),
     }
 
-    # 10. Capas vectoriales RMS y nacionales para Leaflet
+    # 10. Capas vectoriales nacionales y RMS para Leaflet (simplificacion topologica de cobertura)
     sinap_rms_gdf = gpd.read_file(gpkg, layer="sinap_rms")
     sinap_chile_gdf = gpd.read_file(gpkg, layer="sinap_chile")
     comunas_chile_gdf = gpd.read_file(gpkg, layer="comunas_chile")
-    comunas_rms_gdf = gpd.read_file(gpkg, layer="comunas_rms")
     cerros_rms_gdf = gpd.read_file(gpkg, layer="rms_cerros_isla")
     rms_lim_gdf = gpd.read_file(gpkg, layer="rms_limite")
 
@@ -528,9 +541,46 @@ def build_book_data() -> dict[str, Any]:
     sinap_chile_gdf["especies_sbap_unicas"] = sinap_chile_gdf["especies_sbap_unicas"].fillna(0).astype(int)
     sinap_chile_gdf["tiene_datos"] = sinap_chile_gdf["audios_total"] > 0
 
-    com_simp = comunas_chile_gdf[["REGION", "CUT_REG", "geometry"]].copy()
-    com_simp["geometry"] = com_simp["geometry"].make_valid().simplify(0.012, preserve_topology=True).make_valid()
-    reg_chile_gdf = com_simp.dissolve(by="REGION", as_index=False)[["REGION", "CUT_REG", "geometry"]].copy()
+    # Comunas de Chile (345) limpias y simplificadas conjuntamente manteniendo fronteras compartidas exactas
+    com_clean = comunas_chile_gdf[["REGION", "CUT_REG", "PROVINCIA", "COMUNA", "geometry"]].copy()
+    com_clean["geometry"] = (
+        com_clean["geometry"]
+        .make_valid()
+        .apply(_only_polys)
+        .apply(lambda g: _drop_tiny_parts_and_holes(g, min_hole=1e-4, min_island=1e-3))
+        .make_valid()
+        .apply(_only_polys)
+    )
+    com_cov_simp = shapely.coverage_simplify(com_clean["geometry"].values, tolerance=0.004, simplify_boundary=True)
+    com_clean["geometry"] = com_cov_simp
+    com_clean["geometry"] = com_clean["geometry"].make_valid().apply(_only_polys)
+
+    # Disolver regiones desde comunas completas, sellando micro-hendiduras internas en CRS metrico UTM 19S (130 m)
+    reg_pre = comunas_chile_gdf[["REGION", "CUT_REG", "geometry"]].copy()
+    reg_pre["geometry"] = (
+        reg_pre["geometry"]
+        .make_valid()
+        .apply(_only_polys)
+        .apply(lambda g: _drop_tiny_parts_and_holes(g, min_hole=1e-4, min_island=1e-3))
+        .make_valid()
+        .apply(_only_polys)
+    )
+    reg_chile_gdf = reg_pre.dissolve(by="REGION", as_index=False)[["REGION", "CUT_REG", "geometry"]].copy()
+    reg_utm = reg_chile_gdf.to_crs(32719)
+    reg_utm["geometry"] = reg_utm["geometry"].buffer(130).buffer(-130)
+    reg_chile_gdf = reg_utm.to_crs(4326)
+    reg_chile_gdf["geometry"] = (
+        reg_chile_gdf["geometry"]
+        .make_valid()
+        .apply(_only_polys)
+        .apply(lambda g: _drop_tiny_parts_and_holes(g, min_hole=5e-4, min_island=1e-3))
+        .make_valid()
+        .apply(_only_polys)
+    )
+    reg_cov_simp = shapely.coverage_simplify(reg_chile_gdf["geometry"].values, tolerance=0.004, simplify_boundary=True)
+    reg_chile_gdf["geometry"] = reg_cov_simp
+    reg_chile_gdf["geometry"] = reg_chile_gdf["geometry"].make_valid().apply(_only_polys)
+
     reg_stats_map = {r["region"]: r for r in regional_cl_full}
     reg_chile_gdf["macrozona"] = reg_chile_gdf["REGION"].map(MACROZONA_BY_REGION)
     for col_k in ("total", "wav", "m4a", "mp3", "sinap", "col_unicos", "sbap_unicos"):
@@ -539,23 +589,28 @@ def build_book_data() -> dict[str, Any]:
     regiones_chile_geo = gdf_to_compact_geojson(
         reg_chile_gdf,
         ["REGION", "macrozona", "total", "wav", "m4a", "mp3", "sinap", "col_unicos", "sbap_unicos"],
-        simplify_tol=0.015,
-        min_area=0.001,
-        coord_dec=3,
+        simplify_tol=None,
+        coord_dec=4,
+    )
+    comunas_chile_geo = gdf_to_compact_geojson(
+        com_clean,
+        ["REGION", "PROVINCIA", "COMUNA"],
+        simplify_tol=None,
+        coord_dec=4,
     )
     sinap_chile_geo = gdf_to_compact_geojson(
         sinap_chile_gdf,
         ["Nombre", "Categoría", "Región", "Sup_Dec_ha", "audios_total", "audios_wav", "especies_sbap_unicas", "tiene_datos"],
-        simplify_tol=0.015,
-        min_area=0.0003,
-        coord_dec=3,
+        simplify_tol=0.002,
+        min_hole=5e-5,
+        min_island=2e-4,
+        coord_dec=4,
     )
     sinap_rms_geo = gdf_to_compact_geojson(
         sinap_rms_gdf,
         ["Nombre", "Categoría", "Codrnap", "Sup_Dec_ha", "audios_total", "audios_wav", "especies_sbap_unicas"],
         simplify_tol=0.0008,
     )
-    comunas_rms_geo = gdf_to_compact_geojson(comunas_rms_gdf, ["COMUNA", "PROVINCIA"], simplify_tol=0.0008)
     cerros_rms_geo = gdf_to_compact_geojson(cerros_rms_gdf, ["nombre", "comunas", "altitud", "cob_arbore"], simplify_tol=None)
     rms_lim_geo = gdf_to_compact_geojson(rms_lim_gdf, ["REGION"], simplify_tol=0.001)
 
@@ -880,7 +935,7 @@ def build_book_data() -> dict[str, Any]:
         "places": wiki_places,
         "layers": {
             "rms_limite": rms_lim_geo,
-            "comunas_rms": comunas_rms_geo,
+            "comunas_chile": comunas_chile_geo,
             "sinap_rms": sinap_rms_geo,
             "sinap_chile": sinap_chile_geo,
             "regiones_chile": regiones_chile_geo,
