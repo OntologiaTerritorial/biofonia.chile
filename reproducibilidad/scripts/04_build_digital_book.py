@@ -37,6 +37,7 @@ MACROZONA_BY_REGION = {
     "Valparaíso": "Zona Central",
     "Metropolitana de Santiago": "Zona Central",
     "Libertador General Bernardo O'Higgins": "Zona Central",
+    "O'Higgins": "Zona Central",
     "Maule": "Zona Central",
     "Ñuble": "Zona Sur",
     "Biobío": "Zona Sur",
@@ -47,7 +48,33 @@ MACROZONA_BY_REGION = {
     "Magallanes y de la Antártica Chilena": "Zona Austral",
 }
 
-REGION_ORDER_NS = list(MACROZONA_BY_REGION.keys())
+REGION_ORDER_NS = [
+    "Arica y Parinacota",
+    "Tarapacá",
+    "Antofagasta",
+    "Atacama",
+    "Coquimbo",
+    "Valparaíso",
+    "Metropolitana de Santiago",
+    "Libertador General Bernardo O'Higgins",
+    "Maule",
+    "Ñuble",
+    "Biobío",
+    "La Araucanía",
+    "Los Ríos",
+    "Los Lagos",
+    "Aysén del General Carlos Ibáñez del Campo",
+    "Magallanes y de la Antártica Chilena",
+]
+
+MACROZONA_DESC = {
+    "Norte Grande": "Arica y Parinacota, Tarapacá, Antofagasta",
+    "Norte Chico": "Atacama, Coquimbo",
+    "Zona Central": "Valparaíso, Metropolitana, O'Higgins, Maule",
+    "Zona Sur": "Ñuble, Biobío, La Araucanía, Los Ríos, Los Lagos",
+    "Zona Austral": "Aysén, Magallanes y Antártica Chilena",
+    BORDER_REGION_LBL: "Litoral costero, islas oceánicas y franja fuera de polígono comunal",
+}
 
 
 def clean_val(v: Any) -> Any:
@@ -713,6 +740,68 @@ def build_book_data() -> dict[str, Any]:
         for row in resumen_sbap.get("sinap_rms_unidades", [])
     ]
 
+    # Tabla nacional de las 246 unidades SINAP y sintesis por macrozona bioclimatica
+    df_br_clean = df_brechas.copy()
+    df_br_clean["macrozona"] = df_br_clean["Región"].map(MACROZONA_BY_REGION).fillna("Sin asignar")
+    sinap_nac_tbl = [
+        {
+            "nombre": str(r.Nombre),
+            "categoria": clean_val(r.Categoría) or "",
+            "region": clean_val(r.Región) or "",
+            "macrozona": str(r.macrozona),
+            "sup_ha": round(float(r.Sup_Dec_ha), 1) if pd.notna(r.Sup_Dec_ha) else 0.0,
+            "audios": int(r.audios_total) if pd.notna(r.audios_total) else 0,
+            "wav": int(r.audios_wav) if pd.notna(r.audios_wav) else 0,
+            "sbap": int(r.especies_sbap_unicas) if pd.notna(r.especies_sbap_unicas) else 0,
+        }
+        for r in df_br_clean.sort_values(["audios_total", "Sup_Dec_ha"], ascending=[False, False]).itertuples(index=False)
+    ]
+
+    df_cl_mz = df_cl.copy()
+    df_cl_mz["mz_lbl"] = df_cl_mz["REGION"].map(MACROZONA_BY_REGION).fillna(BORDER_REGION_LBL)
+    sinap_mz_stats = (
+        df_br_clean.groupby("macrozona")
+        .agg(
+            sinap_total=("Nombre", "count"),
+            sinap_con_audio=("audios_total", lambda s: int((s > 0).sum())),
+        )
+        .to_dict("index")
+    )
+    mz_order = ["Norte Grande", "Norte Chico", "Zona Central", "Zona Sur", "Zona Austral", BORDER_REGION_LBL]
+    mz_grp = (
+        df_cl_mz.groupby("mz_lbl")
+        .agg(
+            total=("event_uid", "count"),
+            wav=("audio_ext", lambda s: int((s == "wav").sum())),
+            en_sinap=("en_sinap", "sum"),
+            col_unicos=("col_id", "nunique"),
+            sbap_unicos=("sbap_id_especie", "nunique"),
+            anfibios=("class_name", lambda s: int((s == "Amphibia").sum())),
+        )
+        .reindex(mz_order)
+    )
+    macrozonas_cl = []
+    for mz_name, row in mz_grp.iterrows():
+        s_st = sinap_mz_stats.get(str(mz_name), {"sinap_total": 0, "sinap_con_audio": 0})
+        tot = int(row["total"])
+        wav = int(row["wav"])
+        macrozonas_cl.append(
+            {
+                "macrozona": str(mz_name),
+                "regiones_txt": MACROZONA_DESC.get(str(mz_name), ""),
+                "total": tot,
+                "pct_pais": round(100.0 * tot / max(len(df_cl), 1), 1),
+                "wav": wav,
+                "pct_wav": round(100.0 * wav / max(tot, 1), 1),
+                "en_sinap": int(row["en_sinap"]),
+                "col_unicos": int(row["col_unicos"]),
+                "sbap_unicos": int(row["sbap_unicos"]),
+                "anfibios": int(row["anfibios"]),
+                "sinap_con_audio": int(s_st["sinap_con_audio"]),
+                "sinap_total": int(s_st["sinap_total"]),
+            }
+        )
+
     return {
         "meta": {
             "titulo": "Observatorio Bioacústico Territorial de Chile y Piloto Región Metropolitana",
@@ -761,8 +850,10 @@ def build_book_data() -> dict[str, Any]:
             "datasets_cl": datasets_cl,
             "licencias_cl": licencias_cl,
             "ecosistemas_rms": ecosistemas_rms_tbl,
+            "macrozonas_cl": macrozonas_cl,
         },
         "sinap_rms_table": sinap_rms_tbl,
+        "sinap_nacional": sinap_nac_tbl,
         "regiones_meta": regiones_meta,
         "species": species_rows,
         "rms_events": rms_events,

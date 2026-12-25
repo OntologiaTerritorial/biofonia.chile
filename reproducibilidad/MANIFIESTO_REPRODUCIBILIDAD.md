@@ -29,8 +29,8 @@ Los `576` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
 | `CITATION.cff` | `1.0 KB` | `868aec20adf9c0e5a67707e22093d18bf7f39895bc08345494d212aa8ca270ff` |
-| `index.html` | `11,855.3 KB` | `bfd0ad8021cd7c4df219c20821937c075ec0553c19f893926dd5377035ae1030` |
-| `README.md` | `22.2 KB` | `fcaa223024ba331cdb2e63ed4c1e0e5698cdc0ea62a6859896522ef7828d93c8` |
+| `index.html` | `11,915.6 KB` | `1245d9878e33702ae145e6dd2d1b36f1e63933867443a322f617b3ae3cf9abed` |
+| `README.md` | `23.0 KB` | `0c0b94164835e64cf808f236503eb5b8573a5df99b5d71975097045c3555b09d` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
 | `reproducibilidad/data/especies_col_gbif.csv` | `53.7 KB` | `0bbd20d08e3092091215ee1867cb9f477ed369fa5df550426c16497838531f71` |
@@ -43,11 +43,11 @@ Los `576` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/scripts/01_fetch_biofonia_catalog.py` | `28.5 KB` | `930692ecca9e108ff6453fb304f1650aa835be89c174708a662dfc7fdd7e78d7` |
 | `reproducibilidad/scripts/02_enrich_sbap.py` | `17.7 KB` | `80d0cc86d795593acd1a0d1cc6b69494e5dc5c8f6cb5fb5eedee0615adbe6e81` |
 | `reproducibilidad/scripts/03_build_arcgis_project.py` | `9.6 KB` | `2947ac50caa362e1528370d6f51a4a820e8b5f1f50701e286ece342d9022b96e` |
-| `reproducibilidad/scripts/04_build_digital_book.py` | `35.5 KB` | `cf44d1d394d07a322c13d877f2342df6ac47837e7bf9ea44f8ee4e6ffe08f656` |
+| `reproducibilidad/scripts/04_build_digital_book.py` | `39.2 KB` | `4913ff96f4ae702d9ae0c08b8b735d23ab527eebc703a91752e604b769cfdd08` |
 | `reproducibilidad/scripts/05_audit_book_bidirectional.py` | `5.4 KB` | `803cc172d47e15760e5e365e34b17e848a8cab4855c840907c027beb6493c09c` |
 | `reproducibilidad/scripts/06_enrich_rms_media_and_places.py` | `7.4 KB` | `270fd282730e4b6f28fe0eb31d9e7a0678183e5de673b925ff9bb0325955a424` |
 | `reproducibilidad/scripts/07_audit_orthogonal_data.py` | `9.3 KB` | `1b82f7c373b2bbdb8196b18db53d2c51b1bac6303f9b5eb84f301810e2ff94b7` |
 | `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `15.8 KB` | `b06964698a7f1ccad9b61d148521bad625f42ae67450202a11dd83aa9bd6ec9b` |
 | `reproducibilidad/scripts/09_enrich_taxa_geophony.py` | `23.5 KB` | `d3a287b734f2104519382c30df5fa936110157c326b542b53e19c22e14aab5b8` |
 | `reproducibilidad/scripts/10_compute_spectral_profiles.py` | `37.0 KB` | `9cee6c59655bd7058e11161cea08e71cfa3a6800b2d5ae65b00dda80a2a02fcd` |
-| `reproducibilidad/scripts/book_templates.py` | `239.5 KB` | `501d07ff7ba6fbd547e76f40a036f980fdaca24607fde1bed3d4820fcd4f5ecf` |
+| `reproducibilidad/scripts/book_templates.py` | `252.9 KB` | `13291de556e5a7574a5cac53f01896c99baed87fc4496d719306c1558d7ba167` |

@@ -1304,8 +1304,72 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </table>
           </div>
           <p style="font-size:0.86rem; color:#475569;">
-            <strong>Despliegue nacional por regiones (Etapa 1):</strong> El selector territorial de la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> ya permite conmutar directamente entre el piloto metropolitano, cualquiera de las 16 regiones, los 264 registros de borde costero o la vista nacional completa (<strong>9.478 audios</strong>) sobre las <strong>246 unidades SINAP</strong>, diferenciando las 91 áreas con registros de las 155 áreas aún en silencio de datos. La auditoría espacial de los 264 puntos sin polígono comunal identificó 252 registros litorales o insulares y <strong>12 registros históricos con anomalía de coordenada en fuente</strong> (11 entradas en Putre con longitud desplazada 4° hacia el este y 1 en Farellones desplazada 2° al norte), preservados con bandera explícita de control de calidad.
+            <strong>Despliegue nacional por regiones:</strong> El selector territorial de la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> ya permite conmutar directamente entre el piloto metropolitano, cualquiera de las 16 regiones, los 264 registros de borde costero o la vista nacional completa (<strong>9.478 audios</strong>) sobre las <strong>246 unidades SINAP</strong>, diferenciando las 91 áreas con registros de las 155 áreas aún en silencio de datos. La auditoría espacial de los 264 puntos sin polígono comunal identificó 252 registros litorales o insulares y <strong>12 registros históricos con anomalía de coordenada en fuente</strong> (11 entradas en Putre con longitud desplazada 4° hacia el este y 1 en Farellones desplazada 2° al norte), preservados con bandera explícita de control de calidad.
           </p>
+
+          <h3>1.6. Síntesis por macrozonas bioclimáticas y brechas nacionales del SINAP (Tablas 1.3 y 1.4)</h3>
+          <p>
+            A lo largo de más de 4.200 km de gradiente latitudinal, agrupar el país en <strong>cinco macrozonas bioclimáticas</strong> (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral, más la franja de borde costero e islas) revela patrones ecológicos imposibles de ver a nivel de región administrativa. La <strong>Zona Central</strong> reúne el 46,6% de todo el país (4.413 registros), mientras el <strong>Norte Chico</strong> presenta la mayor proporción de audio sin pérdida (<strong>37,2% WAV</strong>), aunque con solo 38 registros (5,2%) dentro de unidades del SINAP. Por su parte, la <strong>Zona Sur</strong> concentra el <strong>70,2% de todos los registros de anfibios</strong> de Chile (238 de 339 eventos, reflejo del sotobosque templado lluvioso y humedales de Valdivia, Araucanía y Chiloé), frente a 0 registros de anfibios capturados hasta ahora en el <strong>Norte Grande</strong>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Macrozona bioclimática</th>
+                  <th>Cobertura territorial</th>
+                  <th>Audios</th>
+                  <th>% País</th>
+                  <th>WAV</th>
+                  <th>% WAV</th>
+                  <th>En SINAP</th>
+                  <th>Códigos COL</th>
+                  <th>IDEspecie SBAP</th>
+                  <th>Anfibios</th>
+                  <th>Unidades SINAP (c/datos / tot.)</th>
+                </tr>
+              </thead>
+              <tbody id="tblMacrozonasBody"></tbody>
+            </table>
+          </div>
+
+          <p style="margin-top:0.9rem;">
+            La <strong>Tabla 1.4</strong> abre por primera vez el diagnóstico completo de las <strong>246 unidades oficiales del SINAP</strong> a escala país. Solo cuatro unidades superan los 70 registros (<em>Santuario Yerba Loca</em> con 146, <em>P.N. La Campana</em> con 113, <em>P.N. Lauca</em> con 85 y <em>S.N. Humedal Río Maipo</em> con 75), destacándose el <em>Santuario Humedal de Tunquén</em> por su alta fidelidad (43 de 46 audios en <code>WAV</code>). Al mismo tiempo, <strong>155 áreas protegidas</strong> registran cero grabaciones en repositorios abiertos, constituyendo el mapa prioritario de campañas nacionales.
+          </p>
+          <div style="margin:0.75rem 0; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+            <input id="sinapNacSearch" type="text" placeholder="Buscar unidad SINAP, región o categoría..." oninput="renderSinapNacionalTable()" style="padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.45rem; width:100%; max-width:340px; min-width:0; font-size:0.84rem;" />
+            <select id="sinapNacEstado" onchange="renderSinapNacionalTable()" style="padding:0.45rem 0.65rem; border:1px solid #cbd5e1; border-radius:0.45rem; font-size:0.82rem; background:#ffffff;">
+              <option value="ALL">Todas las unidades SINAP (246)</option>
+              <option value="WITH_DATA">Con registros bioacústicos (91)</option>
+              <option value="SILENT">En silencio de datos (155)</option>
+            </select>
+            <select id="sinapNacMacro" onchange="renderSinapNacionalTable()" style="padding:0.45rem 0.65rem; border:1px solid #cbd5e1; border-radius:0.45rem; font-size:0.82rem; background:#ffffff;">
+              <option value="ALL">Todas las macrozonas</option>
+              <option value="Norte Grande">Norte Grande</option>
+              <option value="Norte Chico">Norte Chico</option>
+              <option value="Zona Central">Zona Central</option>
+              <option value="Zona Sur">Zona Sur</option>
+              <option value="Zona Austral">Zona Austral</option>
+            </select>
+            <span id="sinapNacCountLbl" style="font-size:0.8rem; color:#475569;"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Unidad SINAP (SBAP)</th>
+                  <th>Categoría</th>
+                  <th>Región</th>
+                  <th>Macrozona</th>
+                  <th>Superficie (ha)</th>
+                  <th>Audios</th>
+                  <th>WAV</th>
+                  <th>IDEspecie SBAP</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="sinapNacionalTbody"></tbody>
+            </table>
+          </div>
         </article>
         <div class="chap-footer">
           <span></span>
@@ -1892,15 +1956,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <section class="chapter" id="sec6">
         <article class="card prose">
           <div class="sec-kicker">Sección 6</div>
-          <h2>Protocolo de terreno en la RMS e integración SIG</h2>
+          <h2>Protocolo de monitoreo pasivo nacional, diseño muestral e integración SIG</h2>
           <p>
-            Para superar los sesgos de horario y accesibilidad de los registros ciudadanos, el paso siguiente hacia la investigación aplicada consiste en desplegar campañas de <strong>Monitoreo Acústico Pasivo (MAP)</strong> en sitios contrastantes de la Región Metropolitana. Esto se logra instalando grabadoras autónomas de bajo costo y bajo consumo (<a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>; <a class="cite-link" href="#ref-hill2019" onclick="irARef('ref-hill2019')">Hill et al., 2019</a>) programadas para grabar de manera automática en ciclos intermitentes (por ejemplo, 1 minuto cada 10 minutos durante 24 horas), técnica conocida como <em>duty cycling</em> que permite autonomías de semanas sin saturar baterías ni tarjetas de memoria.
+            Para superar los sesgos de horario y accesibilidad de los registros ciudadanos a lo largo del país, el paso siguiente hacia la investigación aplicada consiste en desplegar campañas de <strong>Monitoreo Acústico Pasivo (MAP)</strong> en gradientes contrastantes desde el Piloto RMS hacia las cinco macrozonas de Chile. Esto se logra instalando grabadoras autónomas de bajo costo y bajo consumo (<a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>; <a class="cite-link" href="#ref-hill2019" onclick="irARef('ref-hill2019')">Hill et al., 2019</a>) programadas para grabar de manera automática en ciclos intermitentes (por ejemplo, 1 minuto cada 10 minutos durante 24 horas), técnica conocida como <em>duty cycling</em> que permite autonomías de semanas sin saturar baterías ni tarjetas de memoria.
           </p>
           <p>
             Cada archivo debe registrarse obligatoriamente en formato <code>WAV</code> sin compresión e incrustar sus coordenadas, fecha exacta, temperatura y ganancia del micrófono dentro del propio encabezado mediante el estándar abierto <strong>GUANO</strong> (<a class="cite-link" href="#ref-guano2017" onclick="irARef('ref-guano2017')">Riggs, 2017</a>). Luego, los cientos de horas recolectadas pueden ser tamizados automáticamente con modelos de aprendizaje profundo como <strong>BirdNET</strong> (<a class="cite-link" href="#ref-kahl2021" onclick="irARef('ref-kahl2021')">Kahl et al., 2021</a>) y resumidos en cápsulas temporales mediante métodos de <em>time-lapse</em> sonoro probados en Chile (<a class="cite-link" href="#ref-otondo2021" onclick="irARef('ref-otondo2021')">Otondo et al., 2021</a>), validando manualmente una submuestra para medir precisión y exhaustividad.
           </p>
 
-          <h3>6.1. Diseño estratificado de sitios de contraste en terreno (Tabla 6.1)</h3>
+          <h3>6.1. Diseño estratificado en el piloto RMS y escalamiento nacional por macrozonas (Tablas 6.1 y 6.2)</h3>
           <p>
             La Tabla 6.1 ordena cuatro estratos territoriales reales en la RMS que permiten someter a prueba tanto hipótesis ecológicas (efecto del ruido urbano y cobertura vegetal) como el llenado de brechas del SBAP.
           </p>
@@ -1943,18 +2007,81 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </table>
           </div>
 
+          <p style="margin-top:0.85rem;">
+            La <strong>Tabla 6.2</strong> proyecta ese protocolo piloto hacia las cinco macrozonas del país y los ecosistemas insulares, focalizando las unidades SINAP con brecha total y los gremios acústicos críticos.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Macrozona nacional</th>
+                  <th>Unidades SINAP prioritarias (en silencio o baja densidad WAV)</th>
+                  <th>Objetivo acústico y geofonía crítica</th>
+                  <th>Ajuste técnico de muestreo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Norte Grande</strong></td>
+                  <td>P.N. Llullaillaco, P.N. Salar del Huasco, R.N. Los Flamencos, R.N. Las Vicuñas</td>
+                  <td>Humedales altoandinos, oasis de niebla y régimen eólico de salares (&lt;1,2 kHz).</td>
+                  <td>Protección antiviento reforzada (<em>windscreen</em> denso); foco crepuscular y salares.</td>
+                </tr>
+                <tr>
+                  <td><strong>Norte Chico</strong></td>
+                  <td>P.N. Pan de Azúcar, P.N. Llanos de Challe, R.N. Pingüino de Humboldt, P.N. Bosque Fray Jorge</td>
+                  <td>Afloramientos costeros, anfibios de quebradas semiáridas y bosque relicto de neblina.</td>
+                  <td>Muestreo estacional de invierno-primavera (desierto florido y quebradas húmedas).</td>
+                </tr>
+                <tr>
+                  <td><strong>Zona Central e Insular</strong></td>
+                  <td>R.N. Lago Peñuelas, P.N. Archipiélago de Juan Fernández, P.N. Rapa Nui, P.N. Radal Siete Tazas</td>
+                  <td>Contraste urbe–bosque esclerófilo, avifauna insular endémica y humedales costeros.</td>
+                  <td>Grillas replicadas urbano–protegido; control de marejada y ruido portuario/aéreo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Zona Sur</strong></td>
+                  <td>P.N. Nahuelbuta, P.N. Tolhuaca, P.N. Villarrica, P.N. Hornopirén, R.N. Futaleufú</td>
+                  <td>Anfibios endémicos de bosque templado, rinocríptidos de sotobosque y precipitación intensa.</td>
+                  <td>Micrófonos hidrofóbicos e inspectores de lluvia intensa en banda &gt;7,5 kHz.</td>
+                </tr>
+                <tr>
+                  <td><strong>Zona Austral</strong></td>
+                  <td>P.N. Laguna San Rafael, P.N. Kawésqar, P.N. Alberto de Agostini, P.N. Yendegaia</td>
+                  <td>Bosques subantárticos, turberas, geofonía glaciar e invasores patagónicos.</td>
+                  <td>Baterías de litio para baja temperatura y ventanas extendidas en canales australes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <div class="callout">
-            <strong>Integración en Sistemas de Información Geográfica (SIG):</strong> La arquitectura espacial y temporal de la Región Metropolitana se encuentra compilada en un modelo cartográfico profesional bajo proyección métrica oficial <strong>WGS 84 / UTM Huso 19 Sur (EPSG:32719)</strong>, articulando cinco capas vectoriales interoperables con atributo temporal estandarizado para análisis dinámico en series de tiempo.
+            <strong>Integración en Sistemas de Información Geográfica (SIG):</strong> La arquitectura espacial y temporal de Chile (16 regiones, 246 áreas SINAP, 126 pisos vegetacionales y sitios Ramsar/Biósfera) junto al detalle metropolitano se encuentra compilada en un modelo cartográfico interoperable bajo proyección geográfica WGS 84 (<code>EPSG:4326</code>) y métrica UTM Huso 19 Sur (<code>EPSG:32719</code>) con atributo temporal estandarizado para análisis en series de tiempo.
           </div>
 
           <details class="pilot-submit-box no-print" id="pilotCitizenDetails" ontoggle="if(this.open) setTimeout(initCitizenPilotOnce, 80)">
-            <summary>6.2. Estación piloto de registro ciudadano georreferenciado (prueba local sin servidor)</summary>
+            <summary>6.2. Estación piloto de registro ciudadano georreferenciado (Todo Chile e Islas · sin servidor)</summary>
             <p style="font-size:0.84rem; color:#334155; margin-top:0.6rem;">
-              Este módulo experimental permite probar en su propio navegador cómo aportar futuras grabaciones de terreno —lluvia intensa, granizada, viento en quebradas, cursos de agua o vocalizaciones— fijando coordenadas exactas en el mapa y generando un paquete georreferenciado listo para validación en el repositorio sin almacenar archivos en servidores externos.
+              Este módulo experimental funciona en las <strong>16 regiones de Chile y territorios insulares</strong> (Rapa Nui, Juan Fernández y Territorio Antártico). Permite marcar coordenadas exactas en el mapa o usar el GPS del dispositivo para aportar grabaciones de terreno —lluvia, granizo, viento en quebradas, ríos o vocalizaciones— visualizando su espectro FFT en vivo y generando una ficha GeoJSON lista para enviar al repositorio sin depender de servidores propios.
             </p>
             <div class="pilot-grid">
               <div>
-                <div id="citizenMap" aria-label="Mapa selector de coordenadas para registro ciudadano piloto"></div>
+                <div style="margin-bottom:0.45rem; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                  <label style="font-size:0.75rem; font-weight:600; color:#334155;">Enfocar mapa en:
+                    <select id="citScopeSelect" onchange="focusCitizenMapScope(this.value)" style="margin-left:0.35rem; padding:0.3rem 0.5rem; border:1px solid #cbd5e1; border-radius:0.35rem; font-size:0.78rem; background:#ffffff;">
+                      <option value="Zona Central / RMS">Zona Central / RMS (Piloto)</option>
+                      <option value="Todo Chile (Vista país)">Todo Chile (Vista país)</option>
+                      <option value="Norte Grande">Norte Grande (Arica · Tarapacá · Antofagasta)</option>
+                      <option value="Norte Chico">Norte Chico (Atacama · Coquimbo)</option>
+                      <option value="Zona Sur">Zona Sur (Ñuble a Los Lagos)</option>
+                      <option value="Zona Austral">Zona Austral (Aysén · Magallanes)</option>
+                      <option value="Rapa Nui / Isla de Pascua">Chile Insular · Rapa Nui</option>
+                      <option value="Archipiélago Juan Fernández">Chile Insular · Juan Fernández</option>
+                      <option value="Territorio Antártico Chileno">Territorio Antártico Chileno</option>
+                    </select>
+                  </label>
+                </div>
+                <div id="citizenMap" aria-label="Mapa selector de coordenadas para registro ciudadano en todo Chile"></div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-top:0.5rem;">
                   <button class="btn" type="button" onclick="useBrowserGeolocation()">Usar mi ubicación GPS</button>
                   <span class="mono" id="citCoordLabel" style="font-size:0.75rem; color:#334155;">Haga clic en el mapa: -33.4489, -70.6693</span>
@@ -1964,14 +2091,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
                 <label>Tipo de fenómeno sonoro
                   <select id="citType">
                     <option value="Geofonía · Precipitación y granizo">Geofonía · Precipitación, lluvia o granizo</option>
-                    <option value="Geofonía · Régimen eólico">Geofonía · Viento en cordillera o follaje</option>
-                    <option value="Geofonía · Hidrología fluvial">Geofonía · Río, estero o quebrada</option>
-                    <option value="Geofonía · Litoral y oleaje">Geofonía · Litoral y oleaje</option>
-                    <option value="Biofonía · Avifauna / anfibios">Biofonía · Vocalización de fauna</option>
+                    <option value="Geofonía · Régimen eólico">Geofonía · Viento en cordillera, salar o follaje</option>
+                    <option value="Geofonía · Hidrología fluvial">Geofonía · Río, estero, glaciar o quebrada</option>
+                    <option value="Geofonía · Litoral y oleaje">Geofonía · Litoral, roquerío y oleaje</option>
+                    <option value="Biofonía · Avifauna / anfibios / mamíferos">Biofonía · Vocalización de fauna</option>
                   </select>
                 </label>
-                <label>Localidad / Comuna / Ambiente
-                  <input id="citPlace" type="text" placeholder="Ej. Quebrada de Macul, Peñalolén — matorral esclerófilo" />
+                <label>Localidad / Comuna / Región o Territorio Insular
+                  <input id="citPlace" type="text" placeholder="Ej. P.N. Conguillío (La Araucanía) o Rapa Nui — bosque / borde costero" />
                 </label>
                 <label>Archivo de audio local de prueba (.wav, .mp3, .m4a)
                   <input id="citAudioFile" type="file" accept="audio/*" onchange="previewCitizenAudio(this)" />
@@ -2507,6 +2634,63 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <td class="mono">${r.sbap_unicos}</td>
         </tr>
       `).join('');
+
+      if (document.getElementById('tblMacrozonasBody') && D.tables.macrozonas_cl) {
+        document.getElementById('tblMacrozonasBody').innerHTML = D.tables.macrozonas_cl.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(r.macrozona)}</strong></td>
+            <td>${escapeHtml(r.regiones_txt)}</td>
+            <td class="mono"><strong>${r.total.toLocaleString('es-CL')}</strong></td>
+            <td class="mono">${r.pct_pais.toFixed(1).replace('.', ',')}%</td>
+            <td class="mono">${r.wav.toLocaleString('es-CL')}</td>
+            <td class="mono">${r.pct_wav.toFixed(1).replace('.', ',')}%</td>
+            <td class="mono">${r.en_sinap.toLocaleString('es-CL')}</td>
+            <td class="mono">${r.col_unicos}</td>
+            <td class="mono">${r.sbap_unicos}</td>
+            <td class="mono">${r.anfibios}</td>
+            <td class="mono">${r.sinap_total ? `${r.sinap_con_audio} / ${r.sinap_total}` : '—'}</td>
+          </tr>
+        `).join('');
+      }
+      renderSinapNacionalTable();
+    }
+
+    function renderSinapNacionalTable() {
+      const tb = document.getElementById('sinapNacionalTbody');
+      if (!tb || !Array.isArray(D.sinap_nacional)) return;
+      const q = (document.getElementById('sinapNacSearch') ? document.getElementById('sinapNacSearch').value : '').trim().toLowerCase();
+      const est = document.getElementById('sinapNacEstado') ? document.getElementById('sinapNacEstado').value : 'ALL';
+      const mz = document.getElementById('sinapNacMacro') ? document.getElementById('sinapNacMacro').value : 'ALL';
+      const rows = D.sinap_nacional.filter(u => {
+        if (est === 'WITH_DATA' && u.audios === 0) return false;
+        if (est === 'SILENT' && u.audios > 0) return false;
+        if (mz !== 'ALL' && u.macrozona !== mz) return false;
+        if (q) {
+          const hay = `${u.nombre} ${u.categoria} ${u.region} ${u.macrozona}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const lbl = document.getElementById('sinapNacCountLbl');
+      if (lbl) lbl.textContent = `${rows.length} de ${D.sinap_nacional.length} unidades SINAP`;
+      tb.innerHTML = rows.map(u => {
+        const estado = u.audios === 0
+          ? '<span style="color:#b91c1c; font-weight:600;">En silencio (0)</span>'
+          : (u.wav >= 10
+            ? '<span style="color:#0f766e; font-weight:600;">Línea base WAV</span>'
+            : 'Cobertura inicial');
+        return `<tr>
+          <td><strong>${escapeHtml(u.nombre)}</strong></td>
+          <td>${escapeHtml(u.categoria)}</td>
+          <td>${escapeHtml(u.region)}</td>
+          <td>${escapeHtml(u.macrozona)}</td>
+          <td class="mono">${Number(u.sup_ha || 0).toLocaleString('es-CL', { maximumFractionDigits: 1 })}</td>
+          <td class="mono"><strong>${u.audios}</strong></td>
+          <td class="mono">${u.wav}</td>
+          <td class="mono">${u.sbap}</td>
+          <td>${estado}</td>
+        </tr>`;
+      }).join('');
     }
 
     function renderSec1Charts() {
@@ -3571,6 +3755,31 @@ INDEX_HTML = r"""<!DOCTYPE html>
       }
     }
 
+    function focusCitizenMapScope(scope) {
+      const views = {
+        'Zona Central / RMS': [-33.4489, -70.6693, 9],
+        'Todo Chile (Vista país)': [-36.5, -71.5, 4],
+        'Norte Grande': [-20.5, -69.5, 6],
+        'Norte Chico': [-29.0, -70.8, 6],
+        'Zona Sur': [-40.0, -72.8, 6],
+        'Zona Austral': [-49.5, -72.0, 5],
+        'Rapa Nui / Isla de Pascua': [-27.1127, -109.3497, 11],
+        'Archipiélago Juan Fernández': [-33.6414, -78.8414, 11],
+        'Territorio Antártico Chileno': [-64.8, -62.8, 5],
+      };
+      const v = views[scope];
+      if (!v) return;
+      citLat = v[0];
+      citLon = v[1];
+      initCitizenPilotOnce();
+      if (citMarker && citMap) {
+        citMarker.setLatLng([citLat, citLon]);
+        citMap.setView([citLat, citLon], v[2]);
+      }
+      const lbl = document.getElementById('citCoordLabel');
+      if (lbl) lbl.textContent = `${scope}: ${citLat}, ${citLon}`;
+    }
+
     function initCitizenPilotOnce() {
       if (citMap) return;
       if (typeof L === 'undefined') {
@@ -3662,10 +3871,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function buildCitizenFeature() {
+      const scopeEl = document.getElementById('citScopeSelect');
       return {
         type: 'Feature',
         geometry: { type: 'Point', coordinates: [citLon, citLat] },
         properties: {
+          macrozona_territorio: scopeEl ? scopeEl.value : 'Chile',
           phenomenon_type: document.getElementById('citType').value,
           locality: (document.getElementById('citPlace').value || '').trim() || 'Sin especificar',
           notes: (document.getElementById('citNotes').value || '').trim(),
@@ -3691,9 +3902,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
     function openCitizenGithubIssue() {
       const feat = buildCitizenFeature();
-      const title = encodeURIComponent(`[Aporte Georreferenciado] ${feat.properties.phenomenon_type} · ${feat.properties.locality}`);
+      const title = encodeURIComponent(`[Aporte Georreferenciado] ${feat.properties.macrozona_territorio} · ${feat.properties.phenomenon_type} · ${feat.properties.locality}`);
       const body = encodeURIComponent(
         `### Registro piloto para validación del Observatorio\n\n` +
+        `- **Ámbito / Macrozona:** ${feat.properties.macrozona_territorio}\n` +
         `- **Latitud / Longitud (WGS84):** \`${citLat}, ${citLon}\`\n` +
         `- **Tipo:** ${feat.properties.phenomenon_type}\n` +
         `- **Localidad / Ambiente:** ${feat.properties.locality}\n` +

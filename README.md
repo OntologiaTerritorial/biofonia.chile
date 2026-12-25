@@ -64,10 +64,10 @@ flowchart TD
     S1["GBIF Occurrence API"] --> M["Depuración y deduplicación<br/>9.478 registros Chile (1987–2026)<br/>2.641 eventos Piloto RMS (1999–2026)"]
     S2["iNaturalist (Audio + Fotos + Geofonía)"] --> M
     S3["Xeno-canto (Colección ornitológica y paisajes)"] --> M
-    M --> T["Homologación taxonómica<br/>Catalogue of Life (544 taxones) + SIB-SBAP IDEspecie (349)"]
-    M --> G["Cruce territorial SIG<br/>SINAP · Luebert & Pliscoff · Ramsar · Biosfera · Cerros Isla"]
-    M --> A["Análisis acústico STFT (0–12 kHz)<br/>236 espectrogramas reales · 4 bandas ecológicas · NDSI / ACI / BIO / ADI"]
-    T --> V["Documento único autocontenido (index.html · 5,1 MB)"]
+    M --> T["Homologación taxonómica<br/>Catalogue of Life (544) + SIB-SBAP (349) + 607 fichas ES"]
+    M --> G["Cruce territorial SIG<br/>16 Regiones · 246 áreas SINAP · Pisos L&amp;P · Ramsar · Biosfera"]
+    M --> A["Análisis acústico STFT (0–12 kHz)<br/>576 espectrogramas reales (549 especies) · 4 bandas · NDSI / ACI / BIO / ADI"]
+    T --> V["Documento único autocontenido (index.html)"]
     G --> V
     A --> V
 ```
@@ -76,10 +76,10 @@ flowchart TD
 
 ## 3. Ejemplos reales del recorrido geográfico y espectral
 
-La **Sección 2** incorpora un carrusel curado de **36 estaciones con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`, precalculados en Python para sortear restricciones CORS en flujos externos; el análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** sobre archivos locales del usuario). Al pulsar **`▶ Escuchar`**, la estación sincroniza la guía temporal móvil con el espectrograma y las 4 bandas descriptivas:
+La **Sección 2** incorpora un carrusel curado de **51 estaciones across las 5 macrozonas de Chile (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral) con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`, precalculados en Python para sortear restricciones CORS en flujos externos; el análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** sobre archivos locales del usuario). Al pulsar **`▶ Escuchar`**, la estación sincroniza la guía temporal móvil con el espectrograma y las 4 bandas descriptivas:
 
 <p align="center">
-  <img src=".github/assets/carrusel_y_espectro.png" alt="Carrusel de 36 estaciones ilustradas y Estación de espectro acústico real mostrando Cigarra chilena en 9.844 Hz" width="95%" />
+  <img src=".github/assets/carrusel_y_espectro.png" alt="Carrusel de estaciones ilustradas y Estación de espectro acústico real mostrando Cigarra chilena en 9.844 Hz" width="95%" />
 </p>
 
 ### Contrastes medidos entre ecosistemas y gremios (ejemplos reales del repositorio)
@@ -95,9 +95,9 @@ La **Sección 2** incorpora un carrusel curado de **36 estaciones con fotografí
 
 ---
 
-## 4. Visor cartográfico RMS y modelamiento matemático
+## 4. Visor cartográfico nacional (16 regiones + Piloto RMS) y modelamiento matemático
 
-El mapa sonoro permite auditar los **`2.641` registros de la Región Metropolitana** y **`180` paisajes geofónicos de Chile**, con cambio de mapa base libre (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), encendido/apagado de capas oficiales (`SINAP`, Comunas RMS, Cerros Isla), modo **pantalla completa** y un **selector táctil de puntos múltiples** cuando coinciden decenas de grabaciones en una misma coordenada (por ejemplo, humedales o cerros isla).
+El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos**, sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`SINAP Chile`, `Regiones`, `Comunas RMS`, `Cerros Isla`), modo **pantalla completa** y un **selector táctil de puntos múltiples**.
 
 <p align="center">
   <img src=".github/assets/mapa_sonoro_rms.png" alt="Visor cartográfico RMS con áreas protegidas SINAP, filtros combinados y reproductor lateral" width="95%" />
@@ -114,7 +114,7 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 ## 5. Ejemplos prácticos de uso según perfil
 
 - **Para ecólogos y biólogos de campo:** filtra en el mapa por `Aves y fauna endémica de Chile (RMS)` o busca por nombre común (*Turca*, *Tapaculo*, *Rana chilena*, *Tricahue*), compara los porcentajes en las 4 bandas espectrales y toca directamente sobre el espectrograma para posicionar el audio en una frecuencia exacta.
-- **Para geógrafos, planificadores y gestión ambiental (`SBAP`):** activa la capa `Áreas SINAP`, filtra `Solo dentro de SINAP (248)` o revisa la Tabla 5.2 de cobertura por unidad protegida y la Tabla 3.3 con códigos `IDEspecie` / `COL` / `GBIF`; cualquiera de los **9 cuadros diagnósticos** se descarga con un clic a **Excel (`.xlsx`)**.
+- **Para geógrafos, planificadores y gestión ambiental (`SBAP`):** activa la capa `SINAP Chile (246)` o revisa en la **Sección 1.6** las tablas nacionales por **macrozona** y el buscador completo de **246 áreas SINAP** (`91` con registros vs. `155` en silencio), además de los códigos `IDEspecie` / `COL` / `GBIF` en la Tabla 3.3; cada cuadro se descarga con un clic a **Excel (`.xlsx`)**.
 - **Para docencia y ciudadanía:** abre el botón **`Abrir Mapa Sonoro y Espectro`** desde la portada, selecciona `Reproducción directa rápida (1.574 · iNaturalist)` para escuchar sin interrupciones desde computador o celular, o explora el **Módulo 6** para conocer el protocolo estándar de grabación pasiva (`WAV`, metadatos `GUANO`).
 
 ---
@@ -127,14 +127,14 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 | **Homologación taxonómica** | **544 taxones** en Catalogue of Life (`97,42 %`) | **349 especies** vinculadas al catálogo SIB-SBAP (`85,16 %`) |
 | **Representación protegida (Chile)** | **1.358 registros** dentro de `SINAP` | `91` de `246` áreas con audio · `1.444` en Reservas de Biosfera · `28` Ramsar · `40` BNP |
 | **Piloto Región Metropolitana (RMS)** | **2.641 eventos** (`1999–2026`) | `1.283` MP3 · `830` WAV · `528` M4A · `248` en `SINAP` · `392` con fotografía de terreno |
-| **Estatus biogeográfico (RMS)** | **210 especies canónicas** (`COL` · `212` perfiles STFT) | `181` registros de fauna endémica · `208` registros de especies introducidas |
-| **Reproducción en navegador (`HTTPS`)** | **1.574 directos** + **1.067 externos** | Streaming directo rápido vía `static.inaturalist.org`; enlace oficial a Xeno-canto/GBIF cuando aplica verificación anti-bot |
-| **Recorrido visual y espectral** | **36 estaciones curadas** con fotografía | **236 espectrogramas STFT precalculados** (`0–12 kHz`) · **180 paisajes geofónicos** (`157` internos del catálogo + `23` curados externos; `48` en RMS) |
+| **Estatus y cobertura espectral nacional** | **607 taxones enriquecidos** | `549` especies nacionales con espectro STFT precalculado (`576` matrices en total) · `181` endémicos y `208` introducidos en RMS |
+| **Reproducción en navegador (`HTTPS`)** | **Streaming directo + respaldo externo** | En RMS: `1.574` directos (`static.inaturalist.org`) + `1.067` externos (Xeno-canto); **51/51** estaciones del carrusel directas |
+| **Recorrido visual y macrozonas** | **51 estaciones curadas** con fotografía | **576 espectrogramas STFT (`0–12 kHz`)** en **5 macrozonas** · **180 paisajes geofónicos** (`157` internos + `23` curados externos; `48` en RMS) |
 
 ### Nota técnica de transparencia sobre audio en línea (`HTTPS`), calibración y reproducibilidad
-1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`. Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 36 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`), mientras los **`1.067` registros de `xeno-canto.org`** ofrecen apertura directa con **`Abrir en Xeno-canto ↗`**.
-2. **Alcance físico del formato `WAV` y modelos propuestos:** En grabaciones ciudadanas, `WAV` garantiza preservación de onda sin recorte psicoacústico (`MP3/M4A`), **pero no garantiza micrófono calibrado, respuesta plana, desactivación de ganancia automática (AGC) ni nivel absoluto ($\text{dB SPL}$)**. Asimismo, el modelo jerárquico de ocupación ($\psi_i$, $p_{ij}$) en la Sección 4 constituye la **formulación propuesta para la fase de monitoreo autónomo (Sección 6)** y no un parámetro estimado sobre los datos oportunistas.
-3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `236` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
+1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`. Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 51 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`), mientras los registros de `xeno-canto.org` ofrecen apertura directa con **`Abrir en Xeno-canto ↗`**.
+2. **Alcance físico del formato `WAV`, control QA y modelos propuestos:** En grabaciones ciudadanas, `WAV` garantiza preservación de onda sin recorte psicoacústico (`MP3/M4A`), **pero no garantiza micrófono calibrado, respuesta plana, desactivación de ganancia automática (AGC) ni nivel absoluto ($\text{dB SPL}$)**. Asimismo, se preservan con bandera explícita **`Control QA`** `12` registros históricos de GBIF con anomalía de coordenada en fuente (Putre y Farellones), y el modelo jerárquico de ocupación ($\psi_i$, $p_{ij}$) de la Sección 4 constituye la **especificación propuesta para monitoreo autónomo (Sección 6)**, no un resultado estimado sobre datos oportunistas.
+3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `576` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
 
 ---
 
@@ -142,12 +142,12 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 
 | Sección | Contenido principal |
 | :--- | :--- |
-| **1. Diagnóstico nacional** | Marco introductorio accesible, Lámina 1.1 interactiva de nicho acústico, KPIs de Chile y brechas temporales y regionales (`1987–2026`). |
-| **2. Mapa sonoro y escucha** | Carrusel de **36 estaciones ilustradas**, **Estación espectral STFT (0–12 kHz)**, mapa Leaflet/Esri RMS + Geofonía con selector táctil co-localizado y vistas satelitales. |
+| **1. Diagnóstico nacional** | Marco introductorio accesible, Lámina 1.1 interactiva, KPIs de Chile, desglose por 16 regiones, síntesis por **5 macrozonas** y buscador de las **246 unidades SINAP**. |
+| **2. Mapa sonoro y escucha** | Carrusel de **51 estaciones** en **5 macrozonas**, **Estación espectral STFT (0–12 kHz)**, selector de las **16 regiones + Todo Chile + SINAP (`246`)** y vistas satelitales. |
 | **3. Calidad y catálogo** | Auditoría de formatos, tabla taxonómica cruzada `SBAP`–`COL`–`GBIF`, licencias de uso y buscador de especies. |
 | **4. Formulación matemática** | Ecuaciones KaTeX de muestreo, `NDSI`, `ACI`, `BIO`, `ADI`, modelos de ocupación y análisis DSP (pasabanda y filtro de Wiener). |
 | **5. Piloto Región Metropolitana** | Patrones estacionales y horarios (`27,8 %` tarde · `26,2 %` amanecer · `12,6 %` noche), sesgo urbano (`37,9 %`), pisos vegetacionales y cobertura `SINAP`. |
-| **6. Protocolo y SIG** | Estándar de terreno para monitoreo acústico pasivo (`WAV`, `GUANO`), flujo `GeoPackage`/ArcGIS y piloto demostrativo de captura. |
+| **6. Protocolo y SIG** | Estándar `WAV + GUANO`, diseño estratificado RMS y nacional por macrozonas, flujo `GeoPackage`/ArcGIS y estación piloto ciudadana para **Todo Chile e Islas**. |
 | **7. Iniciativas en Chile** | Catastro verificado de laboratorios, sonotecas y proyectos bioacústicos nacionales con enlace directo. |
 | **8. Bibliografía (APA 7)** | **33 referencias** científicas, normativas e institucionales trazadas bidireccionalmente y exportables. |
 
@@ -210,8 +210,13 @@ verified_metrics:
   rms_sinap_records: 248
   geophony_records: 180
   geophony_composition: "157 internal Soundscape/Animalia + 23 external iNaturalist climate/hydrology records"
-  curated_carousel_stations: 36
-  embedded_stft_spectrograms_0_12khz: 236
+  curated_carousel_stations: 51
+  national_stft_species_covered: 549
+  embedded_stft_spectrograms_0_12khz: 576
+  enriched_taxa_catalog: 607
+  chile_regions_interactive: 16
+  sinap_units_mapped: 246
+  macrozonas_bioclimaticas: 5
   stft_parameters: { sample_rate_hz: 24000, window: "hann", nperseg: 1024, noverlap: 512, max_sec: 20 }
   verified_apa7_references: 33
 
