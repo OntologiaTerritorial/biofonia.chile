@@ -67,9 +67,16 @@ def main() -> None:
         page.goto(INDEX_URI, wait_until="networkidle", timeout=45000)
         page.wait_for_timeout(1200)
 
-        # 0. Verificar que inicia ordenadamente en sec1 y probar modo Libro completo
+        # 0. Verificar que inicia en Inicio visual y luego pasa a Libro Digital (sec1) y modo Libro completo
+        inicio_active = page.locator("#tab-inicio.app-view.active").count() == 1
+        print(f"[INIT] Inicia en tab-inicio={inicio_active}")
+        if not inicio_active:
+            failures.append("El portal no inicio en la portada visual (#tab-inicio)")
+
+        page.locator("#btnHomeOpenBook").click()
+        page.wait_for_timeout(500)
         sec1_active = page.locator("#sec1.chapter.active").count() == 1
-        print(f"[INIT] Inicia en sec1={sec1_active}")
+        print(f"[INIT LIBRO] sec1 active={sec1_active}")
         if not sec1_active:
             failures.append("El libro no inicio ordenadamente en el Capitulo 1 (sec1)")
 
@@ -115,18 +122,21 @@ def main() -> None:
         page.set_viewport_size({"width": 1440, "height": 900})
         page.wait_for_timeout(300)
 
-        # Volver a modo Por capitulos e ir a sec2
-        page.locator(".toc-aside button[data-mode='chapters']").click()
-        page.locator(".toc-aside button[data-cap='sec2']").click()
+        # Cambiar a Visor y Espectro para auditar Mapa 8:4 + Audio + MiniMapa
+        page.locator('.app-tab-btn[data-vista="visor"]').click()
         page.wait_for_timeout(900)
 
-        # 1. Verificar sec2 (Mapa + Audio + MiniMapa)
+        # 1. Verificar visor (Mapa + Audio + Lista + MiniMapa)
         map_ok = page.locator("#bioMap.leaflet-container").count() == 1
+        page.locator("#btnVisorTabSitio").click()
+        page.wait_for_timeout(250)
         mini_ok = page.locator("#miniSatMap.leaflet-container").count() == 1
+        page.locator("#btnVisorTabLista").click()
+        page.wait_for_timeout(200)
         list_cnt = page.locator("#audioList .audio-list-item").count()
-        print(f"[SEC2] bioMap={map_ok} | miniSatMap={mini_ok} | audioList items={list_cnt}")
+        print(f"[VISOR] bioMap={map_ok} | miniSatMap={mini_ok} | audioList items={list_cnt}")
         if not (map_ok and mini_ok and list_cnt > 0):
-            failures.append("SEC2 no inicializo correctamente mapa o lista de audio")
+            failures.append("Visor no inicializo correctamente mapa o lista de audio")
 
         # 2. Filtrar Batuco mediante los controles limpios (WAV + SINAP + Foto + texto)
         page.select_option("#fltFormat", "wav")
@@ -134,6 +144,7 @@ def main() -> None:
         page.select_option("#fltPhoto", "ONLY_PHOTO")
         page.fill("#fltQuery", "Batuco")
         page.evaluate("() => { if (filteredEvents.length > 0) selectEvent(0, true, false); }")
+        page.locator("#btnVisorTabSitio").click()
         page.wait_for_timeout(1800)
         audio_inat_wav = check_audio_in_browser(page)
         print(f"[AUDIO INAT WAV] {audio_inat_wav}")
@@ -177,8 +188,11 @@ def main() -> None:
                 if not res.get("ok"):
                     failures.append(f"{label} fallo en Chromium: {res}")
 
-        # 4. Navegar por todos los capitulos y verificar tablas, Plotly y KaTeX
-        for cap_id in ["sec1", "sec3", "sec4", "sec5", "sec6", "sec7", "sec8"]:
+        # 4. Volver a Libro Digital, navegar por todos los capitulos y verificar tablas, Plotly y KaTeX
+        page.locator('.app-tab-btn[data-vista="libro"]').click()
+        page.locator(".toc-aside button[data-mode='chapters']").click()
+        page.wait_for_timeout(300)
+        for cap_id in ["sec1", "sec2", "sec3", "sec4", "sec5", "sec6", "sec7", "sec8"]:
             page.locator(f".toc-aside button[data-cap='{cap_id}']").click()
             page.wait_for_timeout(600)
             vis = page.locator(f"#{cap_id}.chapter.active").count() == 1

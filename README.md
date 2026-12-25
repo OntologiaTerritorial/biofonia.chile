@@ -74,9 +74,12 @@ flowchart TD
 
 ---
 
-## 3. Ejemplos reales del recorrido geográfico y espectral
+## 3. Arquitectura de navegación en 3 módulos (`Inicio · Visor 8:4 · Libro Digital`)
 
-La **Sección 2** incorpora un carrusel curado de **51 estaciones a lo largo de las 5 macrozonas de Chile (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral) con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`, precalculados en Python para sortear restricciones CORS en flujos externos; el análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** sobre archivos locales del usuario). Al pulsar **`▶ Escuchar`**, la estación sincroniza la guía temporal móvil con el espectrograma y las 4 bandas descriptivas:
+El portal organiza la experiencia sin redundancia mediante una barra superior fija (`sticky`) con tres vistas especializadas:
+
+1. **Inicio (`#inicio`):** Portada visual y bioacústica con fotografías verificadas de las 5 macrozonas de Chile, estación sonora de portada sin reproducción automática (`▶ Escuchar paisaje` + 4 bandas STFT), 4 indicadores nacionales y accesos directos por macrozona bioclimática.
+2. **Visor y Espectro (`#visor`):** Estación de trabajo de ancho completo con carrusel curado de **51 estaciones con fotografía, audio directo (`static.inaturalist.org`) y espectrograma STFT precalculado (`0–12 kHz`)** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`). En escritorio despliega de forma simultánea el **Mapa Nacional en 8 columnas** (`16 regiones`, `345 comunas`, `246 áreas SINAP`) y el **Espectro STFT + Lectura espectro–territorio en 4 columnas**, ambos con ampliación independiente a pantalla completa (`⛶ Ampliar mapa` y `⛶ Ampliar espectro`), más pestañas de **Análisis territorial**, **Lista** y **Foto y Satélite**. El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
 
 <p align="center">
   <img src=".github/assets/carrusel_y_espectro.png" alt="Carrusel de estaciones ilustradas y Estación de espectro acústico real mostrando Cigarra chilena en 9.844 Hz" width="95%" />
@@ -93,11 +96,13 @@ La **Sección 2** incorpora un carrusel curado de **51 estaciones a lo largo de 
 | **Pidén** (*Pardirallus sanguinolentus*) | Pudahuel · Humedal periurbano | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/134985815/medium.jpeg" width="135" alt="Pidén en Pudahuel" /> | **Banda media: `96,4 %`** (`pico = 4.617 Hz`, formato `MP3`) | Ave palustre con vocalización nítida en banda media-alta y reproducción directa inmediata. |
 | **Cigarra chilena** (*Chilecicada partemporaria*) | Peñalolén · Precordillera RMS | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/13262678/medium.jpg" width="135" alt="Cigarra chilena en Peñalolén" /> | **Alta frecuencia: `99,9 %`** (`pico = 9.844 Hz`, `centroide = 10.065 Hz`) | Caso extremo de partición espectral: estridulación continua por encima de las aves paseriformes. |
 
+3. **Libro Digital (`#libro`):** Monografía metodológica completa en **8 capítulos** (con selector `Por capítulos` o `Libro completo`), donde la **Sección 2** resume los flujos de datos y remite al **Visor y Espectro** evitando duplicación de componentes.
+
 ---
 
-## 4. Visor cartográfico nacional (16 regiones + Piloto RMS) y modelamiento matemático
+## 4. Visor cartográfico nacional (`16` regiones, `345` comunas y `246` áreas `SINAP`)
 
-El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`SINAP Chile`, `Regiones`, `Comunas RMS`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), modo **pantalla completa** y un **selector táctil de puntos múltiples**.
+El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`Eventos`, `SINAP Chile`, `Regiones`, `Comunas 345`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), modo **pantalla completa** y un **selector táctil de puntos múltiples**.
 
 <p align="center">
   <img src=".github/assets/mapa_sonoro_rms.png" alt="Visor cartográfico RMS con áreas protegidas SINAP, filtros combinados y reproductor lateral" width="95%" />
@@ -115,7 +120,7 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 
 - **Para ecólogos y biólogos de campo:** filtra en el mapa por `Aves y fauna endémica de Chile (RMS)` o busca por nombre común (*Turca*, *Tapaculo*, *Rana chilena*, *Tricahue*), compara los porcentajes en las 4 bandas espectrales y toca directamente sobre el espectrograma para posicionar el audio en una frecuencia exacta.
 - **Para geógrafos, planificadores y gestión ambiental (`SBAP`):** activa la capa `SINAP Chile (246)` o revisa en la **Sección 1.6** las tablas nacionales por **macrozona** y el buscador completo de **246 áreas SINAP** (`91` con registros vs. `155` en silencio), además de los códigos `IDEspecie` / `COL` / `GBIF` en la Tabla 3.3; cada cuadro se descarga con un clic a **Excel (`.xlsx`)**.
-- **Para docencia y ciudadanía:** abre el botón **`Abrir Mapa Sonoro y Espectro`** desde la portada, selecciona `Reproducción directa rápida (1.574 · iNaturalist)` para escuchar sin interrupciones desde computador o celular, o explora el **Módulo 6** para conocer el protocolo estándar de grabación pasiva (`WAV`, metadatos `GUANO`).
+- **Para docencia y ciudadanía:** abre el botón **`Explorar Visor y Espectro`** desde la portada o las tarjetas por **macrozona**, selecciona `Reproducción directa rápida (iNaturalist)` para escuchar sin interrupciones desde computador o celular, o explora el **Módulo 6** para conocer el protocolo estándar de grabación pasiva (`WAV`, metadatos `GUANO`).
 
 ---
 
@@ -143,7 +148,7 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 | Sección | Contenido principal |
 | :--- | :--- |
 | **1. Diagnóstico nacional** | Marco introductorio accesible, Lámina 1.1 interactiva, KPIs de Chile, desglose por 16 regiones, síntesis por **5 macrozonas** y buscador de las **246 unidades SINAP**. |
-| **2. Mapa sonoro y escucha** | Carrusel de **51 estaciones** en **5 macrozonas**, **Estación espectral STFT (0–12 kHz)**, selector de las **16 regiones + Todo Chile + SINAP (`246`)** y vistas satelitales. |
+| **2. Arquitectura del Visor** | Síntesis metodológica del visor interactivo `8:4` (carrusel en 5 macrozonas, espectro STFT `0–12 kHz`, capas nacionales) con acceso directo a la pestaña **Visor y Espectro**. |
 | **3. Calidad y catálogo** | Auditoría de formatos, tabla taxonómica cruzada `SBAP`–`COL`–`GBIF`, licencias de uso y buscador de especies. |
 | **4. Formulación matemática** | Ecuaciones KaTeX de muestreo, `NDSI`, `ACI`, `BIO`, `ADI`, modelos de ocupación y análisis DSP (pasabanda y filtro de Wiener). |
 | **5. Piloto Región Metropolitana** | Patrones estacionales y horarios (`27,8 %` tarde · `26,2 %` amanecer · `12,6 %` noche), sesgo urbano (`37,9 %`), pisos vegetacionales y cobertura `SINAP`. |

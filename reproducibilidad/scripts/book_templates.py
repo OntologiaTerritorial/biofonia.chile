@@ -65,37 +65,275 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* Encabezado institucional sobrio */
+/* Encabezado institucional sobrio siempre fijo */
 .ide-header {
   background: #000000;
   color: #ffffff;
   border-bottom: 2px solid var(--cit-slate-accent);
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 2100;
 }
 .ide-header-inner {
   max-width: 1620px;
   width: 100%;
   margin: 0 auto;
   padding: 0 1.5rem;
-  min-height: 68px;
+  min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 .ide-brand { display: flex; align-items: center; gap: 0.9rem; min-width: 0; max-width: 100%; flex: 1 1 auto; }
 .ide-wordmark {
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   letter-spacing: 0.06em;
   white-space: nowrap;
   flex-shrink: 0;
 }
-.ide-brand-divider { width: 1px; height: 24px; background: #334155; flex-shrink: 0; }
-.ide-brand-title { font-size: 0.9rem; font-weight: 500; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.ide-brand-divider { width: 1px; height: 22px; background: #334155; flex-shrink: 0; }
+.ide-brand-title { font-size: 0.86rem; font-weight: 500; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+.app-tabs { display: flex; align-items: stretch; gap: 0.35rem; flex-shrink: 0; }
+.app-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: var(--cit-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 0.92rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.app-tab-btn:hover { background: rgba(255, 255, 255, 0.09); color: #ffffff; }
+.app-tab-btn.active { background: var(--cit-navy); color: #ffffff; border-color: var(--cit-slate-accent); }
+
+.app-view { display: none; }
+.app-view.active { display: block; }
+
+/* Pestaña 1: Portada Inicio visual y bioacústica */
+.home-hero {
+  position: relative;
+  min-height: clamp(470px, 64vh, 620px);
+  display: flex;
+  align-items: stretch;
+  background: #0f172a;
+  color: #f8fafc;
+  overflow: hidden;
+  border-bottom: 2px solid var(--cit-slate-accent);
+}
+.home-bg-stack { position: absolute; inset: 0; z-index: 0; background: #0f172a; }
+.home-bg-img,
+.home-bg-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  filter: saturate(1.06) contrast(1.04);
+}
+.home-bg-img.active,
+.home-bg-slide.active { opacity: 1; }
+.home-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, rgba(10, 22, 40, 0.84) 0%, rgba(0, 45, 82, 0.42) 55%, rgba(10, 22, 40, 0.62) 100%);
+}
+.home-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.2rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 7.2fr) minmax(320px, 4.8fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+.home-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 0.5rem;
+}
+.home-hero h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.16;
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 24ch;
+}
+.home-lead {
+  margin: 0.85rem 0 0 0;
+  font-size: 1rem;
+  color: #e2e8f0;
+  max-width: 62ch;
+  line-height: 1.62;
+}
+.home-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem; align-items: center; }
+.home-cta-primary {
+  background: #ffffff;
+  color: var(--cit-ink);
+  border: 1px solid #ffffff;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.home-cta-primary:hover { background: #e2e8f0; }
+.home-cta-secondary {
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+  border: 1px solid rgba(203, 213, 225, 0.55);
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.home-cta-secondary:hover { background: rgba(30, 41, 59, 0.85); border-color: #ffffff; }
+
+.home-sound-dock {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 0.85rem;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.4);
+}
+.home-dock-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; font-weight: 700; }
+.home-dock-title { font-size: 1.02rem; font-weight: 700; color: #ffffff; line-height: 1.3; }
+.home-dock-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 0.2rem; }
+.home-mz-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.75rem 0; }
+.home-mz-pill {
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 0.24rem 0.62rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.home-mz-pill.active { background: var(--cit-navy); border-color: #93c5fd; color: #ffffff; }
+.home-dock-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem 0.75rem; margin-top: 0.7rem; font-size: 0.7rem; }
+.home-dock-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.85rem; }
+
+.home-body { max-width: 1620px; margin: 0 auto; padding: 1.5rem; }
+.home-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+.home-entry-card {
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-top: 3px solid var(--cit-navy);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.home-entry-card h3 { margin: 0; font-size: 1.05rem; color: var(--cit-ink); }
+.home-entry-card p { margin: 0; font-size: 0.86rem; color: var(--cit-muted); line-height: 1.55; }
+.home-mz-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* Pestaña 2: Visor 8:4 en escritorio + ampliacion independiente */
+.visor-shell { max-width: 1620px; width: 100%; margin: 0 auto; padding: 1.15rem 1.5rem 2rem 1.5rem; }
+.visor-card {
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-radius: 0.85rem;
+  padding: 1.1rem 1.25rem 1.35rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+.visor-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(350px, 4fr);
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+}
+.visor-map-col, .visor-spec-col { min-width: 0; max-width: 100%; }
+.visor-map-box { position: relative; }
+.visor-spec-col { display: flex; flex-direction: column; gap: 0.75rem; }
+.visor-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  background: #f1f5f9;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.5rem;
+  padding: 0.2rem;
+}
+.visor-subtab-btn {
+  border: none;
+  background: transparent;
+  color: var(--cit-muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.38rem 0.4rem;
+  border-radius: 0.38rem;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.visor-subtab-btn.active { background: var(--cit-navy); color: #ffffff; }
+.visor-subpanel { display: none; }
+.visor-subpanel.active { display: block; }
+.insight-card {
+  background: #ffffff;
+  border: 1px solid var(--cit-border);
+  border-left: 3px solid var(--cit-navy);
+  border-radius: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--cit-secondary);
+}
+.insight-card h4 { margin: 0 0 0.45rem 0; font-size: 0.84rem; color: var(--cit-navy); }
+.insight-row { margin-bottom: 0.42rem; }
+.insight-actions { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.55rem; }
+
+.spec-station.spec-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  margin: 0;
+  border-radius: 0;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+.spec-station.spec-fullscreen .spec-grid-outer { flex: 1; min-height: 260px; }
+.spec-station.spec-fullscreen .spec-canvas-col { display: flex; flex-direction: column; }
+.spec-station.spec-fullscreen .spec-canvas-wrap { flex: 1; min-height: 240px; display: flex; }
+.spec-station.spec-fullscreen #specCanvas { height: 100%; min-height: 260px; }
 
 /* Cabecera editorial */
 .editorial-hero {
@@ -353,20 +591,17 @@ main.full-book-mode .chap-footer { display: none; }
 }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; }
 
-.map-workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr); gap: 1rem; align-items: stretch; width: 100%; max-width: 100%; }
-.map-workspace > *, .chart-grid > *, .place-visual-grid > *, .guide-grid > *, .kpi-grid > * { min-width: 0; max-width: 100%; }
-#bioMap { width: 100%; max-width: 100%; min-height: 530px; height: 100%; border-radius: 0.75rem; border: 1px solid var(--cit-border-strong); background: #e2e8f0; }
+.map-workspace > *, .chart-grid > *, .place-visual-grid > *, .guide-grid > *, .kpi-grid > *, .home-cards-grid > *, .visor-stage-grid > * { min-width: 0; max-width: 100%; }
+#bioMap { width: 100%; max-width: 100%; height: 635px; min-height: 500px; border-radius: 0.75rem; border: 1px solid var(--cit-border-strong); background: #e2e8f0; }
 
 .audio-panel {
   border: 1px solid var(--cit-border);
-  border-radius: 0.75rem;
+  border-radius: 0.65rem;
   background: var(--cit-surface-alt);
-  padding: 0.95rem;
+  padding: 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  min-height: 560px;
-  max-height: 670px;
+  gap: 0.6rem;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
@@ -377,7 +612,7 @@ main.full-book-mode .chap-footer { display: none; }
 .fmt-tag { font-family: var(--cit-font-mono); font-size: 0.71rem; font-weight: 700; color: var(--cit-muted); flex-shrink: 0; }
 
 .audio-list-wrap { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1; }
-.audio-list { overflow-y: auto; flex: 1; min-height: 120px; min-width: 0; border: 1px solid var(--cit-border); border-radius: 0.5rem; background: #ffffff; }
+.audio-list { overflow-y: auto; flex: 1; min-height: 120px; max-height: 315px; min-width: 0; border: 1px solid var(--cit-border); border-radius: 0.5rem; background: #ffffff; }
 .audio-list-item {
   width: 100%; min-width: 0; max-width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--cit-border);
   background: #ffffff; padding: 0.48rem 0.65rem; cursor: pointer;
@@ -543,33 +778,44 @@ tr:hover td { background: #f8fafc; }
 .ide-footer a { color: #f8fafc; text-decoration: underline; text-underline-offset: 2px; }
 .ide-footer-inner { max-width: 1620px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
+@media (max-width: 1120px) {
+  .visor-stage-grid { grid-template-columns: minmax(0, 1fr); }
+  #bioMap { height: 430px; min-height: 340px; }
+}
 @media (max-width: 1024px) {
-  .ide-header-inner { padding: 0.65rem 1rem; gap: 0.65rem; }
+  .ide-header-inner { padding: 0.6rem 1rem; gap: 0.5rem 0.75rem; }
+  .home-hero-inner { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1rem; }
+  .home-cards-grid { grid-template-columns: minmax(0, 1fr); }
+  .visor-shell { padding: 0.85rem 0.85rem 1.5rem 0.85rem; }
   .book-shell { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1rem; }
   .toc-aside { display: none; }
   .mobile-toc { display: block; background: #ffffff; border: 1px solid var(--cit-border); border-radius: 0.75rem; padding: 0.8rem 1rem; }
   .card { padding: 1.2rem 1.25rem; }
-  .map-workspace { grid-template-columns: minmax(0, 1fr); }
-  #bioMap { height: 410px; }
   .audio-panel { height: auto; max-height: none; }
-  .audio-list { max-height: 210px; }
+  .audio-list { max-height: 220px; }
 }
 @media (max-width: 640px) {
   .ide-brand { flex-wrap: wrap; gap: 0.25rem 0.6rem; }
   .ide-brand-divider { display: none; }
-  .ide-brand-title { white-space: normal; font-size: 0.86rem; line-height: 1.25; flex: 1 1 100%; }
+  .ide-brand-title { white-space: normal; font-size: 0.84rem; line-height: 1.25; flex: 1 1 100%; }
+  .app-tabs { width: 100%; justify-content: space-between; }
+  .app-tab-btn { flex: 1; text-align: center; padding: 0.42rem 0.45rem; font-size: 0.76rem; }
   .editorial-hero { padding: 1rem 0.85rem; }
+  .home-body { padding: 0.9rem; }
+  .visor-shell { padding: 0.65rem; }
+  .visor-card { padding: 0.75rem; }
   .book-shell { padding: 0.7rem; }
   .card { padding: 0.95rem 0.85rem; border-radius: 0.65rem; }
   .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
   .place-visual-grid { grid-template-columns: minmax(0, 1fr); }
-  #bioMap { height: 340px; }
+  #bioMap { height: 340px; min-height: 280px; }
   .chart-box { min-height: 295px; }
   .table-wrap { max-height: 340px; }
   .hero-actions { width: 100%; }
 }
 @media print {
-  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer { display: none !important; }
+  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer, #tab-inicio, #tab-visor { display: none !important; }
+  #tab-libro { display: block !important; }
   .chapter { display: block !important; page-break-after: always; }
   .table-wrap { max-height: none !important; overflow: visible !important; }
   body { background: #ffffff; }
@@ -910,13 +1156,20 @@ tr:hover td { background: #f8fafc; }
   gap: 0.55rem;
   overflow: hidden;
 }
-.map-stage-shell.map-fullscreen .map-workspace {
+.map-stage-shell.map-fullscreen .visor-stage-grid {
   flex: 1;
   min-height: 0;
-  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
 }
-.map-stage-shell.map-fullscreen #bioMap { height: 100%; min-height: 0; }
-.map-stage-shell.map-fullscreen .audio-panel { height: 100%; max-height: none; }
+.map-stage-shell.map-fullscreen .visor-spec-col { display: none; }
+.map-stage-shell.map-fullscreen .visor-map-col,
+.map-stage-shell.map-fullscreen .visor-map-box {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.map-stage-shell.map-fullscreen #bioMap { flex: 1; height: auto; min-height: 0; }
 .fs-mini-bar { display: none; }
 .map-stage-shell.map-fullscreen .fs-mini-bar {
   display: flex;
@@ -929,10 +1182,6 @@ tr:hover td { background: #f8fafc; }
   border-radius: 0.55rem;
   padding: 0.45rem 0.75rem;
   font-size: 0.78rem;
-}
-@media (max-width: 900px) {
-  .map-stage-shell.map-fullscreen .map-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto; }
-  .map-stage-shell.map-fullscreen .audio-panel { max-height: 36vh; }
 }
 .colocated-bar {
   display: none;
@@ -1008,7 +1257,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <body>
   <a class="sr-only" href="#main-content">Ir al contenido principal</a>
 
-  <!-- Encabezado editorial -->
+  <!-- Encabezado institucional fijo con navegación de 3 pestañas -->
   <header class="ide-header" role="banner">
     <div class="ide-header-inner">
       <div class="ide-brand">
@@ -1016,66 +1265,427 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <span class="ide-brand-divider" aria-hidden="true"></span>
         <span class="ide-brand-title">Investigación Territorial Aplicada</span>
       </div>
+      <nav class="app-tabs no-print" aria-label="Navegación principal del observatorio">
+        <button class="app-tab-btn active" data-vista="inicio" onclick="irAVista('inicio')" type="button">Inicio</button>
+        <button class="app-tab-btn" data-vista="visor" onclick="irAVista('visor')" type="button">Visor y Espectro</button>
+        <button class="app-tab-btn" data-vista="libro" onclick="irAVista('libro')" type="button">Libro Digital</button>
+      </nav>
     </div>
   </header>
 
-  <!-- Cabecera editorial -->
-  <section class="editorial-hero">
-    <div class="editorial-hero-inner">
-      <div>
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
-          <span>Investigación Territorial Aplicada</span><span>/</span>
-          <strong>Observatorio Bioacústico de Chile (1987–2026)</strong>
-        </nav>
-        <h1>Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo</h1>
-        <p>
-          Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago (2.641 eventos).
-        </p>
-        <div class="author-line">
-          <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+  <!-- PESTAÑA 1: INICIO VISUAL Y BIOACUSTICO -->
+  <section class="app-view active" id="tab-inicio" aria-label="Portada del Observatorio Bioacústico">
+    <div class="home-hero">
+      <div class="home-bg-stack" id="homeBgStack" aria-hidden="true"></div>
+      <div class="home-scrim" aria-hidden="true"></div>
+      <div class="home-hero-inner">
+        <div>
+          <span class="home-kicker">Cartografía Sonora y Ecología Acústica · 1987–2026</span>
+          <h1>Escuchar el territorio de Chile desde sus ecosistemas y áreas protegidas</h1>
+          <p class="home-lead">
+            Plataforma científica abierta que integra <strong>9.478 grabaciones georreferenciadas</strong> a lo largo de las <strong>16 regiones</strong> y <strong>345 comunas</strong> del país, homologadas con Catalogue of Life y SIB-SBAP, junto a <strong>576 espectrogramas STFT reales</strong> y la evaluación acústica de las <strong>246 unidades del SINAP</strong>.
+          </p>
+          <div class="home-cta-row no-print">
+            <button class="home-cta-primary" id="btnHomeOpenVisor" type="button" onclick="irAVista('visor')">Explorar Visor y Espectro →</button>
+            <button class="home-cta-secondary" id="btnHomeOpenBook" type="button" onclick="irAVista('libro')">Leer Libro Digital (8 secciones)</button>
+          </div>
         </div>
+
+        <aside class="home-sound-dock no-print" aria-label="Estación sonora destacada de portada">
+          <div class="home-dock-head">
+            <span>Paisaje sonoro por macrozona</span>
+            <span id="homeSceneCoords" class="mono">—</span>
+          </div>
+          <div class="home-dock-title" id="homeSceneTitle">Cargando estación sonora...</div>
+          <div class="home-dock-sub" id="homeSceneSub">—</div>
+          <div class="home-mz-pills" id="homeScenePills"></div>
+          <audio id="homeAudioPlayer" preload="metadata" style="width:100%; height:34px; margin-top:0.35rem;"></audio>
+          <div class="home-dock-bars" id="homeSceneBands"></div>
+          <div class="home-dock-actions">
+            <button class="btn btn-navy" id="homePlayBtn" type="button" onclick="toggleHomeAudio()">▶ Escuchar paisaje</button>
+            <button class="btn" type="button" onclick="openHomeSceneInVisor()">⌖ Ver en el Visor</button>
+          </div>
+        </aside>
       </div>
-      <div class="hero-actions no-print">
-        <button class="btn btn-dark" id="btnOpenMapQuick" type="button" onclick="abrirMapaDesdeInicio()">Abrir Mapa Sonoro y Espectro</button>
-        <button class="btn" id="btnCopyApa" type="button" onclick="copiarApa()">Copiar cita (APA 7)</button>
-        <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
-        <button class="btn" id="btnDownloadJson" type="button" onclick="descargarJson()">Descargar JSON</button>
+    </div>
+
+    <div class="home-body">
+      <div class="kpi-grid" id="homeKpiGrid"></div>
+
+      <div class="home-cards-grid">
+        <article class="home-entry-card">
+          <div>
+            <h3>1. Visor Nacional 8:4 y Espectro STFT</h3>
+            <p>
+              Explore en paralelo el mapa interactivo nacional (16 regiones, 345 comunas y 246 áreas SINAP con brechas de silencio) junto al espectrograma de 0–12 kHz, su análisis territorial por piso vegetacional y la ampliación independiente de ambos paneles.
+            </p>
+          </div>
+          <div>
+            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor y Espectro →</button>
+          </div>
+        </article>
+
+        <article class="home-entry-card">
+          <div>
+            <h3>2. Acceso rápido por Macrozona Bioclimática</h3>
+            <p>
+              Salte directamente al visor filtrado sobre cualquiera de las cinco macrozonas del país para comparar firmas acústicas desde el Altiplano hasta la Patagonia.
+            </p>
+          </div>
+          <div class="home-mz-links no-print">
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Norte Grande')">Norte Grande (426)</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Norte Chico')">Norte Chico (729)</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Central')">Zona Central (4.413)</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Sur')">Zona Sur (3.054)</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Austral')">Zona Austral (592)</button>
+          </div>
+        </article>
+
+        <article class="home-entry-card">
+          <div>
+            <h3>3. Libro Digital y Metodología Aplicada</h3>
+            <p>
+              Consulte la monografía completa en 8 capítulos (modo por secciones o libro completo): diagnóstico nacional, auditoría de calidad, formulación matemática en KaTeX, protocolo de monitoreo pasivo y 13 cuadros descargables a Excel.
+            </p>
+          </div>
+          <div>
+            <button class="btn" type="button" onclick="irAVista('libro')">Abrir Libro Digital →</button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Cuerpo editorial en 2 columnas -->
-  <div class="book-shell" id="main-content" tabindex="-1">
-    <aside class="toc-aside" aria-label="Índice de capítulos">
-      <h2>Contenido</h2>
-      <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1')" type="button">1. Diagnóstico nacional</button>
-      <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2')" type="button">2. Mapa sonoro y escucha</button>
-      <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3')" type="button">3. Calidad y catálogo</button>
-      <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4')" type="button">4. Formulación matemática</button>
-      <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5')" type="button">5. Piloto Región Metropolitana</button>
-      <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6')" type="button">6. Protocolo y SIG</button>
-      <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Iniciativas en Chile</button>
-      <button class="toc-btn" data-cap="sec8" onclick="irACapitulo('sec8')" type="button">8. Bibliografía (APA 7)</button>
+  <!-- PESTAÑA 2: VISOR NACIONAL Y ESPECTRO (ANCHO COMPLETO 8:4) -->
+  <section class="app-view" id="tab-visor" aria-label="Visor cartográfico nacional y espectrograma STFT">
+    <div class="visor-shell">
+      <div class="visor-card">
+        <section class="carousel-section" aria-label="Recorrido geográfico visual y sonoro" style="margin-top:0; margin-bottom:0.9rem;">
+          <div class="carousel-head">
+            <div>
+              <div style="font-size:0.86rem; font-weight:700; color:#003865;">Recorrido geográfico · Biofonía y geofonía por ecosistemas</div>
+              <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT precalculado (0–12 kHz) y audio directo.</div>
+            </div>
+            <div class="carousel-nav no-print">
+              <select id="carouselMacroFilter" onchange="renderGeoCarousel()" aria-label="Filtrar carrusel por macrozona" style="padding:0.25rem 0.5rem; border:1px solid #cbd5e1; border-radius:0.4rem; font-size:0.75rem; background:#ffffff; color:#0f172a;">
+                <option value="ALL">Todas las macrozonas</option>
+                <option value="Norte Grande">Norte Grande</option>
+                <option value="Norte Chico">Norte Chico</option>
+                <option value="Zona Central">Zona Central</option>
+                <option value="Zona Sur">Zona Sur</option>
+                <option value="Zona Austral">Zona Austral</option>
+              </select>
+              <button type="button" onclick="scrollCarousel(-1)" aria-label="Tarjeta anterior">‹</button>
+              <button type="button" onclick="scrollCarousel(1)" aria-label="Tarjeta siguiente">›</button>
+            </div>
+          </div>
+          <div class="carousel-track" id="geoCarouselTrack"></div>
+        </section>
 
-      <div class="toc-meta">
-        <div class="mode-switch full-width" role="group" aria-label="Modo de lectura">
-          <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
-          <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
-        </div>
-        <div>Corte empírico: 12 de diciembre de 2026</div>
+        <section id="mapWorkspaceBlock" aria-label="Visor territorial georreferenciado y espectro acústico">
+          <div class="map-toolbar">
+            <div class="map-toolbar-top">
+              <input class="quick-search" id="fltQuery" type="text" placeholder="Buscar especie (científico o común), geofonía, localidad, comuna o IDEspecie..." oninput="applyMapFilters()" aria-label="Buscar en mapa sonoro" />
+              <button class="link-quiet no-print" type="button" onclick="resetMapFilters()">Restablecer filtros</button>
+            </div>
+
+            <div class="filter-bar">
+              <label class="region-scope-lbl">Ámbito / Región
+                <select id="fltRegion" onchange="onRegionScopeChange()">
+                  <option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (2.641)</option>
+                  <option value="ALL_CHILE">Todo Chile · Nacional (9.478)</option>
+                </select>
+              </label>
+              <label>Capa / Componente
+                <select id="fltComponent" onchange="applyMapFilters()">
+                  <option value="ALL_RMS">Todos los registros del ámbito</option>
+                  <option value="BIO_RMS">Solo biofonía faunística</option>
+                  <option value="GEOPHONY_CL">Geofonía y paisajes sonoros (180)</option>
+                  <option value="ENDEMIC_RMS">Especies endémicas de Chile</option>
+                  <option value="INTRODUCED_RMS">Especies introducidas / invasoras</option>
+                </select>
+              </label>
+              <label>Formato de audio
+                <select id="fltFormat" onchange="applyMapFilters()">
+                  <option value="ALL">Todos los formatos</option>
+                  <option value="wav">WAV sin pérdida</option>
+                  <option value="m4a">M4A / MP4</option>
+                  <option value="mp3">MP3</option>
+                </select>
+              </label>
+              <label>Área protegida SINAP
+                <select id="fltSinap" onchange="applyMapFilters()">
+                  <option value="ALL">Todas (dentro y fuera)</option>
+                  <option value="ONLY_SINAP">Solo dentro de SINAP</option>
+                  <option value="OUT_SINAP">Fuera de SINAP</option>
+                </select>
+              </label>
+              <label>Comuna del ámbito
+                <select id="fltComuna" onchange="applyMapFilters()">
+                  <option value="ALL">Todas las comunas</option>
+                </select>
+              </label>
+              <label>Cobertura fotográfica
+                <select id="fltPhoto" onchange="applyMapFilters()">
+                  <option value="ALL">Con y sin foto</option>
+                  <option value="ONLY_PHOTO">Solo foto de campo</option>
+                  <option value="HAS_ANY_IMG">Con foto de campo o referencial</option>
+                </select>
+              </label>
+              <label>Año mínimo
+                <select id="fltYearMin" onchange="applyMapFilters()">
+                  <option value="1987" selected>Desde 1987 (Histórico)</option>
+                  <option value="1999">Desde 1999</option>
+                  <option value="2018">Desde 2018</option>
+                  <option value="2022">Desde 2022</option>
+                  <option value="2025">2025–2026</option>
+                </select>
+              </label>
+              <label>Disponibilidad de audio
+                <select id="fltAudioHost" onchange="applyMapFilters()">
+                  <option value="ALL">Todas las fuentes</option>
+                  <option value="DIRECT">Reproducción directa rápida (iNaturalist)</option>
+                  <option value="XC_EXT">Solo Xeno-canto (enlace externo ↗)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="map-stage-shell" id="mapStageShell">
+            <div class="map-quick-bar no-print" id="mapQuickControls" aria-label="Controles de mapa base, coberturas y pantalla completa">
+              <div class="map-quick-group">
+                <label class="base-sel-lbl">Mapa base
+                  <select id="mapBasemapSelect" onchange="setMapBasemap(this.value)" aria-label="Seleccionar mapa base">
+                    <option value="gray">Esri Gris claro</option>
+                    <option value="street">Esri Calles</option>
+                    <option value="topo">Esri Topográfico</option>
+                    <option value="sat">Esri Satélite</option>
+                  </select>
+                </label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP (246)</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrRegiones" onchange="toggleMapOverlay('regiones', this.checked)" /> Regiones (16)</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas (345)</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrCerros" checked onchange="toggleMapOverlay('cerros', this.checked)" /> Cerros Isla</label>
+              </div>
+              <div class="map-quick-group">
+                <button class="btn" id="btnToggleLegend" type="button" onclick="toggleMapLegend()">Ocultar simbología</button>
+                <button class="btn btn-dark" id="btnMapFullscreen" type="button" onclick="toggleMapFullscreen()">⛶ Ampliar mapa</button>
+              </div>
+            </div>
+
+            <div class="fs-mini-bar no-print" id="fsMiniAudioBar">
+              <div>
+                <strong id="fsMiniTitle">Seleccione un punto en el mapa</strong>
+                <span id="fsMiniSub" style="color:#475569; margin-left:0.4rem;"></span>
+              </div>
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                <button class="btn" id="fsPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
+                <button class="btn" type="button" onclick="playNextFiltered()">Siguiente ▶</button>
+                <button class="btn btn-dark" type="button" onclick="toggleMapFullscreen()">✕ Salir pantalla completa</button>
+              </div>
+            </div>
+
+            <!-- Grilla simultanea 8:4 en escritorio -->
+            <div class="visor-stage-grid">
+              <div class="visor-map-col">
+                <div class="visor-map-box">
+                  <div id="bioMap" aria-label="Mapa interactivo de eventos sonoros de Chile"></div>
+                </div>
+                <div class="map-legend" id="mapLegendBox" aria-label="Leyenda del mapa">
+                  <span><span class="dot" style="background:#0f766e;"></span>WAV</span>
+                  <span><span class="dot" style="background:#003865;"></span>M4A</span>
+                  <span><span class="dot" style="background:#d97706;"></span>MP3</span>
+                  <span><span class="dot" style="background:#1d4ed8;"></span>Geofonía / Lluvia / Viento</span>
+                  <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>SINAP con audio (91)</span>
+                  <span><span class="dot" style="background:#ef4444; border:1px dashed #b91c1c; border-radius:2px;"></span>SINAP en silencio (155)</span>
+                  <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla (RMS)</span>
+                  <span><span class="dot" style="background:#e0f2fe; border:2px solid #0284c7;"></span>Punto múltiple (toca para ver lista)</span>
+                </div>
+              </div>
+
+              <aside class="visor-spec-col" aria-label="Espectro acústico y análisis contextual">
+                <div class="spec-station" id="specStationWrap" aria-label="Estación de espectro acústico real" style="margin-top:0;">
+                  <div class="spec-header">
+                    <div>
+                      <strong style="color:#f8fafc;">Espectro STFT (0–12 kHz)</strong>
+                      <span id="specActiveRecordLbl" style="margin-left:0.35rem; font-size:0.71rem; color:#e2e8f0; font-weight:600;">—</span>
+                      <div id="specProvenanceBadge" style="font-size:0.67rem; color:#93c5fd; margin-top:0.12rem;">—</div>
+                    </div>
+                    <div class="spec-mode-group no-print" style="flex-wrap:wrap;">
+                      <button class="spec-mode-btn" id="specQuickPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
+                      <button class="spec-mode-btn" type="button" onclick="playNextFiltered()">Sig. ▶</button>
+                      <button class="spec-mode-btn active" type="button" data-specmode="bandas" onclick="setSpecMode('bandas')">Nicho</button>
+                      <button class="spec-mode-btn" type="button" data-specmode="db" onclick="setSpecMode('db')">dB</button>
+                      <button class="spec-mode-btn" id="btnExpandSpec" type="button" onclick="toggleSpecFullscreen()">⛶ Ampliar espectro</button>
+                    </div>
+                  </div>
+                  <div class="spec-grid-outer">
+                    <div class="spec-y-axis" aria-hidden="true">
+                      <span class="spec-y-tick" style="top:4%;">12 kHz</span>
+                      <span class="spec-y-tick" style="top:37.5%;">7,5 kHz</span>
+                      <span class="spec-y-tick" style="top:79.2%;">2,5 kHz</span>
+                      <span class="spec-y-tick" style="top:90%;">1,2 kHz</span>
+                      <span class="spec-y-tick" style="top:97%;">0 kHz</span>
+                    </div>
+                    <div class="spec-canvas-col">
+                      <div class="spec-canvas-wrap">
+                        <canvas id="specCanvas" width="720" height="192"></canvas>
+                      </div>
+                      <div class="spec-time-axis" id="specTimeAxis">
+                        <span>0 s</span>
+                        <span>Mitad de ventana</span>
+                        <span>20 s</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="spec-hover-readout">
+                    <span id="specHoverText">Toque o deslice sobre el espectro para leer tiempo y kHz.</span>
+                    <span id="specMetricsText">Pico: — Hz · Centroide: — Hz</span>
+                  </div>
+                  <div class="spec-bands" id="specBandsContainer"></div>
+                </div>
+
+                <div class="audio-panel" aria-label="Estación de escucha y contexto">
+                  <div class="audio-card" id="audioDetailCard">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                      <div id="selTitle" style="font-size:1rem; font-weight:700; color:#0f172a;">Seleccione un punto del mapa</div>
+                      <span id="selOriginBadge"></span>
+                    </div>
+                    <div id="selSciSubtitle" style="font-size:0.76rem; color:#334155; font-style:italic; margin-top:0.1rem;"></div>
+                    <div id="selCodes" class="meta-codes"></div>
+                    <div id="selMeta" style="font-size:0.75rem; color:#475569; line-height:1.4;"></div>
+
+                    <div class="colocated-bar" id="colocatedBar">
+                      <div id="colocatedCountLabel" style="font-weight:700;"></div>
+                      <div class="colocated-controls">
+                        <button class="btn" type="button" onclick="cycleColocated(-1)" aria-label="Sonido anterior en este punto">‹</button>
+                        <select id="colocatedSelect" onchange="selectEvent(parseInt(this.value, 10), false, true)" aria-label="Elegir grabación en este punto"></select>
+                        <button class="btn" type="button" onclick="cycleColocated(1)" aria-label="Sonido siguiente en este punto">›</button>
+                      </div>
+                    </div>
+
+                    <div style="margin-top:0.5rem;">
+                      <audio id="audioPlayer" controls preload="auto" style="width:100%; height:36px;"></audio>
+                    </div>
+                    <div id="audioStatus" style="font-size:0.71rem; color:#475569; margin-top:0.2rem; font-weight:500;">
+                      Listo para reproducción.
+                    </div>
+                    <div style="margin-top:0.45rem; display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+                      <button class="btn" type="button" onclick="playNextFiltered()">Siguiente registro</button>
+                      <a class="link-quiet" id="audioDirectLink" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
+                      <a class="link-quiet" id="selSourceLink" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
+                    </div>
+                  </div>
+
+                  <div class="visor-subtabs no-print" role="tablist" aria-label="Detalle del punto seleccionado">
+                    <button class="visor-subtab-btn active" id="btnVisorTabContexto" type="button" onclick="setVisorSubTab('contexto')">Análisis territorial</button>
+                    <button class="visor-subtab-btn" id="btnVisorTabLista" type="button" onclick="setVisorSubTab('lista')">Lista (<span id="filteredCount">0</span>)</button>
+                    <button class="visor-subtab-btn" id="btnVisorTabSitio" type="button" onclick="setVisorSubTab('sitio')">Foto y Satélite</button>
+                  </div>
+
+                  <div class="visor-subpanel active" id="visorSubContexto">
+                    <div class="insight-card" id="territorialInsightBox">
+                      <h4>Contexto espectro–paisaje</h4>
+                      <div style="color:#475569;">Seleccione un punto del mapa o del carrusel para interpretar su firma espectral en relación con el piso vegetacional, SINAP y formato de captura.</div>
+                    </div>
+                  </div>
+
+                  <div class="visor-subpanel" id="visorSubLista">
+                    <div class="audio-list-wrap">
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem; font-size:0.74rem; color:#334155;">
+                        <strong>Registros filtrados</strong>
+                        <span id="filteredSubsetNote"></span>
+                      </div>
+                      <div class="audio-list" id="audioList"></div>
+                    </div>
+                  </div>
+
+                  <div class="visor-subpanel" id="visorSubSitio">
+                    <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                      <div class="visual-card">
+                        <h4>A. Fotografía de la observación / hábitat</h4>
+                        <div id="obsPhotoWrap" style="font-size:0.8rem; color:#475569;">Selecciona un registro para ver su fotografía asociada.</div>
+                      </div>
+                      <div class="visual-card">
+                        <h4>B. Referencia del lugar (SINAP / Localidad)</h4>
+                        <div id="placeRefWrap" style="font-size:0.8rem; color:#475569;">Selecciona un registro para ver la referencia territorial.</div>
+                      </div>
+                      <div class="visual-card">
+                        <h4>C. Vista satelital exacta (zoom 16)</h4>
+                        <div id="miniSatMap" aria-label="Vista satelital Esri en coordenadas exactas"></div>
+                        <div id="satActions" style="margin-top:0.5rem; display:flex; gap:0.45rem; flex-wrap:wrap;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
       </div>
-    </aside>
+    </div>
+  </section>
 
-    <main id="bookMain">
-      <details class="mobile-toc" id="mobileToc">
-        <summary style="font-weight:700; cursor:pointer;">Contenido (8 secciones)</summary>
-        <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.35rem;">
-          <div class="mode-switch full-width" role="group" aria-label="Modo de lectura móvil">
+  <!-- PESTAÑA 3: LIBRO DIGITAL METODOLOGICO -->
+  <section class="app-view" id="tab-libro" aria-label="Monografía metodológica y datos">
+    <!-- Cabecera editorial del libro -->
+    <section class="editorial-hero">
+      <div class="editorial-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <span>Investigación Territorial Aplicada</span><span>/</span>
+            <strong>Observatorio Bioacústico de Chile (1987–2026)</strong>
+          </nav>
+          <h1>Observatorio bioacústico territorial, diagnóstico nacional y libro digital</h1>
+          <p>
+            Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago (2.641 eventos).
+          </p>
+          <div class="author-line">
+            <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+          </div>
+        </div>
+        <div class="hero-actions no-print">
+          <button class="btn btn-dark" id="btnOpenMapQuick" type="button" onclick="abrirMapaDesdeInicio()">Abrir Visor y Espectro</button>
+          <button class="btn" id="btnCopyApa" type="button" onclick="copiarApa()">Copiar cita (APA 7)</button>
+          <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+          <button class="btn" id="btnDownloadJson" type="button" onclick="descargarJson()">Descargar JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuerpo editorial en 2 columnas -->
+    <div class="book-shell" id="main-content" tabindex="-1">
+      <aside class="toc-aside" aria-label="Índice de capítulos">
+        <h2>Contenido</h2>
+        <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1')" type="button">1. Diagnóstico nacional</button>
+        <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2')" type="button">2. Arquitectura del Visor</button>
+        <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3')" type="button">3. Calidad y catálogo</button>
+        <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4')" type="button">4. Formulación matemática</button>
+        <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5')" type="button">5. Piloto Región Metropolitana</button>
+        <button class="toc-btn" data-cap="sec6" onclick="irACapitulo('sec6')" type="button">6. Protocolo y SIG</button>
+        <button class="toc-btn" data-cap="sec7" onclick="irACapitulo('sec7')" type="button">7. Iniciativas en Chile</button>
+        <button class="toc-btn" data-cap="sec8" onclick="irACapitulo('sec8')" type="button">8. Bibliografía (APA 7)</button>
+
+        <div class="toc-meta">
+          <div class="mode-switch full-width" role="group" aria-label="Modo de lectura">
             <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
             <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
           </div>
-          <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1'); document.getElementById('mobileToc').open=false;" type="button">1. Diagnóstico nacional</button>
-          <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2'); document.getElementById('mobileToc').open=false;" type="button">2. Mapa sonoro y escucha</button>
+          <div>Corte empírico: 12 de diciembre de 2026</div>
+        </div>
+      </aside>
+
+      <main id="bookMain">
+        <details class="mobile-toc" id="mobileToc">
+          <summary style="font-weight:700; cursor:pointer;">Contenido (8 secciones)</summary>
+          <div style="margin-top:0.6rem; display:flex; flex-direction:column; gap:0.35rem;">
+            <div class="mode-switch full-width" role="group" aria-label="Modo de lectura móvil">
+              <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
+              <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
+            </div>
+            <button class="toc-btn active" data-cap="sec1" onclick="irACapitulo('sec1'); document.getElementById('mobileToc').open=false;" type="button">1. Diagnóstico nacional</button>
+            <button class="toc-btn" data-cap="sec2" onclick="irACapitulo('sec2'); document.getElementById('mobileToc').open=false;" type="button">2. Arquitectura del Visor</button>
           <button class="toc-btn" data-cap="sec3" onclick="irACapitulo('sec3'); document.getElementById('mobileToc').open=false;" type="button">3. Calidad y catálogo</button>
           <button class="toc-btn" data-cap="sec4" onclick="irACapitulo('sec4'); document.getElementById('mobileToc').open=false;" type="button">4. Formulación matemática</button>
           <button class="toc-btn" data-cap="sec5" onclick="irACapitulo('sec5'); document.getElementById('mobileToc').open=false;" type="button">5. Piloto Región Metropolitana</button>
@@ -1386,268 +1996,27 @@ INDEX_HTML = r"""<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- CAPITULO 2: MAPA Y AUDIO -->
+      <!-- CAPITULO 2: ARQUITECTURA METODOLOGICA DEL VISOR (SIN DUPLICIDAD DE MAPA) -->
       <section class="chapter" id="sec2">
-        <article class="card">
+        <article class="card prose">
           <div class="sec-kicker">Sección 2</div>
-          <h2>Mapa sonoro interactivo y estación de escucha (16 regiones y Piloto RMS)</h2>
-          <div class="prose">
-            <p>
-              Este módulo cartográfico inicia enfocado en el piloto de la Región Metropolitana de Santiago (<strong>2.641 registros</strong> con límites comunales y los 26 <strong>Cerros Isla</strong>) para garantizar una respuesta ágil, y permite conmutar en tiempo real a cualquiera de las <strong>16 regiones de Chile</strong>, al <strong>borde costero</strong> o a la vista nacional completa (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>), distinguiendo gráficamente las 91 unidades con evidencia acústica (verde) de las 155 áreas en silencio de datos (rojo punteado). Utilice el carrusel territorial de <strong>5 macrozonas</strong> (con filtro regional) o seleccione cualquier punto en el mapa para escuchar el audio, inspeccionar su espectro STFT y contrastar fotografía y vista satelital.
-            </p>
-          </div>
+          <h2>Arquitectura cartográfica y espectral del Visor Nacional</h2>
+          <p>
+            Para ofrecer una experiencia de análisis simultáneo sin comprimir el mapa junto al índice editorial, el visor interactivo completo (<strong>mapa territorial en 8 columnas + estación espectral STFT en 4 columnas</strong>) opera directamente en la pestaña superior <strong>Visor y Espectro</strong>. Desde allí es posible conmutar entre el piloto metropolitano (<strong>2.641 registros</strong> y 26 <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>16 regiones</strong>, las <strong>345 comunas</strong> o el inventario completo de Chile (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>).
+          </p>
+          <p class="no-print" style="margin:0.85rem 0 1.1rem 0;">
+            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor Nacional y Espectro (8:4) →</button>
+          </p>
 
-          <section class="carousel-section" aria-label="Recorrido geográfico visual y sonoro">
-            <div class="carousel-head">
-              <div>
-                <div style="font-size:0.86rem; font-weight:700; color:#003865;">Recorrido geográfico · Biofonía y geofonía por ecosistemas</div>
-                <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT precalculado (0–12 kHz) y audio directo.</div>
-              </div>
-              <div class="carousel-nav no-print">
-                <select id="carouselMacroFilter" onchange="renderGeoCarousel()" aria-label="Filtrar carrusel por macrozona" style="padding:0.25rem 0.5rem; border:1px solid #cbd5e1; border-radius:0.4rem; font-size:0.75rem; background:#ffffff; color:#0f172a;">
-                  <option value="ALL">Todas las macrozonas</option>
-                  <option value="Norte Grande">Norte Grande</option>
-                  <option value="Norte Chico">Norte Chico</option>
-                  <option value="Zona Central">Zona Central</option>
-                  <option value="Zona Sur">Zona Sur</option>
-                  <option value="Zona Austral">Zona Austral</option>
-                </select>
-                <button type="button" onclick="scrollCarousel(-1)" aria-label="Tarjeta anterior">‹</button>
-                <button type="button" onclick="scrollCarousel(1)" aria-label="Tarjeta siguiente">›</button>
-              </div>
-            </div>
-            <div class="carousel-track" id="geoCarouselTrack"></div>
-          </section>
+          <h3>2.1. Capas geoespaciales, simplificación topológica y diferenciación SINAP</h3>
+          <p>
+            Toda la cartografía nacional y metropolitana está compilada bajo sistema geodésico WGS 84 (<code>EPSG:4326</code>) y procesada métricamente en UTM Huso 19 Sur (<code>EPSG:32719</code>). Las geometrías oficiales de las <strong>16 regiones</strong> y <strong>345 comunas</strong> fueron depuradas mediante cierre topológico intra-regional y simplificación de cobertura compartida (<em>coverage simplification</em> a cuatro decimales), evitando brechas entre límites administrativos. Las <strong>246 unidades del SINAP</strong> se diferencian en verde (<strong>91 áreas</strong> con evidencia bioacústica) y rojo punteado (<strong>155 áreas</strong> en silencio de datos).
+          </p>
 
-          <div class="spec-station" id="specStationWrap" aria-label="Estación de espectro acústico real">
-            <div class="spec-header">
-              <div>
-                <strong style="color:#f8fafc;">Estación de espectro acústico STFT (0–12 kHz · precalculado)</strong>
-                <span id="specActiveRecordLbl" style="margin-left:0.45rem; font-size:0.72rem; color:#e2e8f0; font-weight:600;">—</span>
-                <span id="specProvenanceBadge" style="margin-left:0.45rem; font-size:0.68rem; color:#93c5fd;">—</span>
-                <div style="font-size:0.69rem; color:#cbd5e1; margin-top:0.15rem;">Matrices STFT reales calculadas fuera de línea (24 kHz, ventana Hann 1.024, solapamiento 50%, ≤ 20 s) para evitar bloqueos CORS sobre flujos externos; para análisis FFT en vivo de audio propio utilice la Sección 6.2.</div>
-              </div>
-              <div class="spec-mode-group no-print">
-                <button class="spec-mode-btn" id="specQuickPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
-                <button class="spec-mode-btn" type="button" onclick="playNextFiltered()">Siguiente ▶</button>
-                <button class="spec-mode-btn active" type="button" data-specmode="bandas" onclick="setSpecMode('bandas')">Colores por nicho</button>
-                <button class="spec-mode-btn" type="button" data-specmode="db" onclick="setSpecMode('db')">Mapa espectral (dB)</button>
-              </div>
-            </div>
-            <div class="spec-grid-outer">
-              <div class="spec-y-axis" aria-hidden="true">
-                <span class="spec-y-tick" style="top:4%;">12 kHz</span>
-                <span class="spec-y-tick" style="top:37.5%;">7,5 kHz</span>
-                <span class="spec-y-tick" style="top:79.2%;">2,5 kHz</span>
-                <span class="spec-y-tick" style="top:90%;">1,2 kHz</span>
-                <span class="spec-y-tick" style="top:97%;">0 kHz</span>
-              </div>
-              <div class="spec-canvas-col">
-                <div class="spec-canvas-wrap">
-                  <canvas id="specCanvas" width="720" height="192"></canvas>
-                </div>
-                <div class="spec-time-axis" id="specTimeAxis">
-                  <span>0 s</span>
-                  <span>Mitad de ventana</span>
-                  <span>20 s</span>
-                </div>
-              </div>
-            </div>
-            <div class="spec-hover-readout">
-              <span id="specHoverText">Toque o deslice sobre el espectrograma para leer tiempo, frecuencia y banda ecológica.</span>
-              <span id="specMetricsText">Pico: — Hz · Centroide: — Hz</span>
-            </div>
-            <div class="spec-bands" id="specBandsContainer"></div>
-          </div>
-
-          <section class="map-section-block" id="mapWorkspaceBlock" aria-label="Mapa georreferenciado de la Región Metropolitana y Chile">
-            <div class="map-section-head">
-              <h3>Mapa territorial georreferenciado, filtros y listado de registros</h3>
-              <span style="font-size:0.76rem; color:#475569;">Filtre por componente, formato, SINAP o comuna y seleccione cualquier marcador para escuchar y actualizar el espectro.</span>
-            </div>
-
-            <div class="map-toolbar">
-              <div class="map-toolbar-top">
-                <input class="quick-search" id="fltQuery" type="text" placeholder="Buscar especie (científico o común), geofonía, localidad, comuna o IDEspecie..." oninput="applyMapFilters()" aria-label="Buscar en mapa sonoro" />
-                <button class="link-quiet no-print" type="button" onclick="resetMapFilters()">Restablecer filtros</button>
-              </div>
-
-              <div class="filter-bar">
-                <label class="region-scope-lbl">Ámbito / Región
-                  <select id="fltRegion" onchange="onRegionScopeChange()">
-                    <option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (2.641)</option>
-                    <option value="ALL_CHILE">Todo Chile · Nacional (9.478)</option>
-                  </select>
-                </label>
-                <label>Capa / Componente
-                  <select id="fltComponent" onchange="applyMapFilters()">
-                    <option value="ALL_RMS">Todos los registros del ámbito</option>
-                    <option value="BIO_RMS">Solo biofonía faunística</option>
-                    <option value="GEOPHONY_CL">Geofonía y paisajes sonoros (180)</option>
-                    <option value="ENDEMIC_RMS">Especies endémicas de Chile</option>
-                    <option value="INTRODUCED_RMS">Especies introducidas / invasoras</option>
-                  </select>
-                </label>
-                <label>Formato de audio
-                  <select id="fltFormat" onchange="applyMapFilters()">
-                    <option value="ALL">Todos los formatos</option>
-                    <option value="wav">WAV sin pérdida</option>
-                    <option value="m4a">M4A / MP4</option>
-                    <option value="mp3">MP3</option>
-                  </select>
-                </label>
-                <label>Área protegida SINAP
-                  <select id="fltSinap" onchange="applyMapFilters()">
-                    <option value="ALL">Todas (dentro y fuera)</option>
-                    <option value="ONLY_SINAP">Solo dentro de SINAP</option>
-                    <option value="OUT_SINAP">Fuera de SINAP</option>
-                  </select>
-                </label>
-                <label>Comuna del ámbito
-                  <select id="fltComuna" onchange="applyMapFilters()">
-                    <option value="ALL">Todas las comunas</option>
-                  </select>
-                </label>
-                <label>Cobertura fotográfica
-                  <select id="fltPhoto" onchange="applyMapFilters()">
-                    <option value="ALL">Con y sin foto</option>
-                    <option value="ONLY_PHOTO">Solo foto de campo</option>
-                    <option value="HAS_ANY_IMG">Con foto de campo o referencial</option>
-                  </select>
-                </label>
-                <label>Año mínimo
-                  <select id="fltYearMin" onchange="applyMapFilters()">
-                    <option value="1987" selected>Desde 1987 (Histórico)</option>
-                    <option value="1999">Desde 1999</option>
-                    <option value="2018">Desde 2018</option>
-                    <option value="2022">Desde 2022</option>
-                    <option value="2025">2025–2026</option>
-                  </select>
-                </label>
-                <label>Disponibilidad de audio
-                  <select id="fltAudioHost" onchange="applyMapFilters()">
-                    <option value="ALL">Todas las fuentes</option>
-                    <option value="DIRECT">Reproducción directa rápida (iNaturalist)</option>
-                    <option value="XC_EXT">Solo Xeno-canto (enlace externo ↗)</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <div class="map-stage-shell" id="mapStageShell">
-              <div class="map-quick-bar no-print" id="mapQuickControls" aria-label="Controles de mapa base, coberturas y pantalla completa">
-                <div class="map-quick-group">
-                  <label class="base-sel-lbl">Mapa base
-                    <select id="mapBasemapSelect" onchange="setMapBasemap(this.value)" aria-label="Seleccionar mapa base">
-                      <option value="gray">Esri Gris claro</option>
-                      <option value="street">Esri Calles</option>
-                      <option value="topo">Esri Topográfico</option>
-                      <option value="sat">Esri Satélite</option>
-                    </select>
-                  </label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP (246)</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrRegiones" onchange="toggleMapOverlay('regiones', this.checked)" /> Regiones (16)</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas (345)</label>
-                  <label class="layer-chip"><input type="checkbox" id="chkLyrCerros" checked onchange="toggleMapOverlay('cerros', this.checked)" /> Cerros Isla</label>
-                </div>
-                <div class="map-quick-group">
-                  <button class="btn" id="btnToggleLegend" type="button" onclick="toggleMapLegend()">Ocultar simbología</button>
-                  <button class="btn btn-dark" id="btnMapFullscreen" type="button" onclick="toggleMapFullscreen()">⛶ Ampliar mapa</button>
-                </div>
-              </div>
-
-              <div class="fs-mini-bar no-print" id="fsMiniAudioBar">
-                <div>
-                  <strong id="fsMiniTitle">Seleccione un punto en el mapa</strong>
-                  <span id="fsMiniSub" style="color:#475569; margin-left:0.4rem;"></span>
-                </div>
-                <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
-                  <button class="btn" id="fsPlayBtn" type="button" onclick="toggleAudioFromSpec()">▶ Reproducir</button>
-                  <button class="btn" type="button" onclick="playNextFiltered()">Siguiente ▶</button>
-                  <button class="btn btn-dark" type="button" onclick="toggleMapFullscreen()">✕ Salir pantalla completa</button>
-                </div>
-              </div>
-
-              <div class="map-workspace">
-                <div id="bioMap" aria-label="Mapa interactivo de eventos sonoros de Chile"></div>
-
-                <aside class="audio-panel" aria-label="Estación de escucha bioacústica">
-                  <div class="audio-card" id="audioDetailCard">
-                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-                      <div id="selTitle" style="font-size:1.03rem; font-weight:700; color:#0f172a;">Seleccione un punto del mapa</div>
-                      <span id="selOriginBadge"></span>
-                    </div>
-                    <div id="selSciSubtitle" style="font-size:0.78rem; color:#334155; font-style:italic; margin-top:0.12rem;"></div>
-                    <div id="selCodes" class="meta-codes"></div>
-                    <div id="selMeta" style="font-size:0.77rem; color:#475569; line-height:1.42;"></div>
-
-                    <div class="colocated-bar" id="colocatedBar">
-                      <div id="colocatedCountLabel" style="font-weight:700;"></div>
-                      <div class="colocated-controls">
-                        <button class="btn" type="button" onclick="cycleColocated(-1)" aria-label="Sonido anterior en este punto">‹</button>
-                        <select id="colocatedSelect" onchange="selectEvent(parseInt(this.value, 10), false, true)" aria-label="Elegir grabación en este punto"></select>
-                        <button class="btn" type="button" onclick="cycleColocated(1)" aria-label="Sonido siguiente en este punto">›</button>
-                      </div>
-                    </div>
-
-                    <div style="margin-top:0.6rem;">
-                      <audio id="audioPlayer" controls preload="auto" style="width:100%; height:38px;"></audio>
-                    </div>
-                    <div id="audioStatus" style="font-size:0.72rem; color:#475569; margin-top:0.25rem; font-weight:500;">
-                      Listo para reproducción.
-                    </div>
-                    <div style="margin-top:0.55rem; display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
-                      <button class="btn" type="button" onclick="playNextFiltered()">Siguiente registro</button>
-                      <a class="link-quiet" id="audioDirectLink" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
-                      <a class="link-quiet" id="selSourceLink" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
-                    </div>
-                  </div>
-
-                  <div class="audio-list-wrap">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem; font-size:0.75rem; color:#334155;">
-                      <strong>Registros filtrados (<span id="filteredCount">0</span>)</strong>
-                      <span id="filteredSubsetNote"></span>
-                    </div>
-                    <div class="audio-list" id="audioList"></div>
-                  </div>
-                </aside>
-              </div>
-
-              <div class="map-legend" id="mapLegendBox" aria-label="Leyenda del mapa">
-                <span><span class="dot" style="background:#0f766e;"></span>WAV</span>
-                <span><span class="dot" style="background:#003865;"></span>M4A</span>
-                <span><span class="dot" style="background:#d97706;"></span>MP3</span>
-                <span><span class="dot" style="background:#1d4ed8;"></span>Geofonía / Lluvia / Viento</span>
-                <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>SINAP con audio (91)</span>
-                <span><span class="dot" style="background:#ef4444; border:1px dashed #b91c1c; border-radius:2px;"></span>SINAP en silencio (155)</span>
-                <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla (RMS)</span>
-                <span><span class="dot" style="background:#e0f2fe; border:2px solid #0284c7;"></span>Punto múltiple (toca para ver lista)</span>
-              </div>
-            </div>
-          </section>
-
-          <div class="place-visual-section">
-            <h3 style="margin-top:0;">Contexto de terreno y emplazamiento</h3>
-            <p style="font-size:0.86rem; color:#475569; max-width:78ch;">
-              Evidencia visual del registro seleccionado, referencia territorial del sitio y vista satelital exacta.
-            </p>
-            <div class="place-visual-grid">
-              <div class="visual-card">
-                <h4>A. Fotografía de la observación / hábitat</h4>
-                <div id="obsPhotoWrap" style="font-size:0.82rem; color:#475569;">Selecciona un registro para ver su fotografía asociada.</div>
-              </div>
-              <div class="visual-card">
-                <h4>B. Referencia del lugar (Área SINAP / Cerro Isla)</h4>
-                <div id="placeRefWrap" style="font-size:0.82rem; color:#475569;">Selecciona un registro para ver la referencia territorial del sitio.</div>
-              </div>
-              <div class="visual-card">
-                <h4>C. Vista satelital exacta (zoom 16)</h4>
-                <div id="miniSatMap" aria-label="Vista satelital Esri en coordenadas exactas"></div>
-                <div id="satActions" style="margin-top:0.55rem; display:flex; gap:0.45rem; flex-wrap:wrap;"></div>
-              </div>
-            </div>
-          </div>
+          <h3>2.2. Estación STFT precalculada, lectura espectro–paisaje y flujos de audio</h3>
+          <p>
+            El visor integra <strong>51 estaciones curadas</strong> distribuidas en las 5 macrozonas y <strong>576 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) calculados fuera de línea para sortear restricciones CORS en servidores externos. Al seleccionar cualquier registro en el visor, la columna espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 del carrusel) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o servidores HTTP heredados disponen de enlace directo a su ficha oficial.
+          </p>
         </article>
         <div class="chap-footer">
           <button class="btn" onclick="irACapitulo('sec1')" type="button">Anterior: 1. Diagnóstico nacional</button>
@@ -2322,6 +2691,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       </section>
     </main>
   </div>
+  </section>
 
   <footer class="ide-footer">
     <div class="ide-footer-inner">
@@ -2364,6 +2734,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <script>
     const D = window.BIOFONIA_BOOK_DATA;
     const CHAPTER_ORDER = ['sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7', 'sec8'];
+    let activeVista = 'inicio'; // 'inicio' | 'visor' | 'libro'
     let viewMode = 'chapters'; // 'chapters' | 'full'
     let map = null;
     let miniMap = null;
@@ -2373,15 +2744,125 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let mapOverlays = null;
     let colocatedIndices = [];
     let isMapFullscreen = false;
+    let isSpecFullscreen = false;
+    let activeVisorSubTab = 'contexto';
     let filteredEvents = [];
     let allNationalCache = null;
     let selectedEventIdx = -1;
+    let homeScenes = [];
+    let homeSceneIdx = 0;
+    let homeCarouselTimer = null;
+
+    const HOME_SCENE_SPECS = [
+      {
+        id: 'gbif:4507690272:0',
+        mz: 'Norte Grande',
+        title: 'Salar y bofedal altoandino · Norte Grande',
+        sub: 'Biofonía en puna desértica · Registro georreferenciado WAV',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/172451445/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/869200.wav?1704145338',
+        scope: 'mz:Norte Grande',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:6273612696:0',
+        mz: 'Norte Chico',
+        title: 'Matorral semiárido costero · Norte Chico',
+        sub: 'Gradiente xérico Coquimbo–Atacama · Registro WAV',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/653944122/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1927643.wav?1777942674',
+        scope: 'mz:Norte Chico',
+        isGeo: false,
+      },
+      {
+        id: 'INAT-GEO-419866451',
+        mz: 'Zona Central',
+        title: 'Lluvia, estero y matorral mediterráneo · Zona Central',
+        sub: 'Geofonía y paisaje sonoro en la cuenca central · M4A directo',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/773940377/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/2259226.m4a?1797110884',
+        scope: 'mz:Zona Central',
+        isGeo: true,
+      },
+      {
+        id: 'inat:413780334:0',
+        mz: 'Zona Sur',
+        title: 'Bosque templado lluvioso · Zona Sur',
+        sub: 'Ecosistemas valdivianos y humedales · Registro WAV',
+        bg: 'https://static.inaturalist.org/photos/285165353/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/2224131.wav?1794228040',
+        scope: 'mz:Zona Sur',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:6178305440:0',
+        mz: 'Zona Austral',
+        title: 'Estepa, viento y fiordos · Zona Austral',
+        sub: 'Bosque subantártico de Aysén y Magallanes · Registro WAV',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/48405/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1798531.wav?1773069080',
+        scope: 'mz:Zona Austral',
+        isGeo: false,
+      },
+    ];
 
     function getAllNationalEvents() {
       if (!allNationalCache) {
         allNationalCache = [...D.rms_events, ...(D.national_events || [])];
       }
       return allNationalCache;
+    }
+
+    function resolveEventById(evId) {
+      if (!evId) return null;
+      const hitNat = getAllNationalEvents().find(e => e.id === evId);
+      if (hitNat) return hitNat;
+      return (D.geophony && D.geophony.events) ? D.geophony.events.find(e => e.id === evId) || null : null;
+    }
+
+    function resolveSpecForEvent(ev) {
+      if (!ev || !D.spectral) return { spec: null, provText: 'Sin espectrograma disponible' };
+      const profiles = D.spectral.profiles_by_id || {};
+      const bySp = D.spectral.profiles_by_species || {};
+      const byGeo = D.spectral.profiles_by_geophony_subtype || {};
+      if (profiles[ev.id]) {
+        const spec = profiles[ev.id];
+        return { spec, provText: `Cálculo STFT exacto sobre esta grabación (${spec.dur} s analizados)` };
+      }
+      if (ev.sp && bySp[ev.sp] && profiles[bySp[ev.sp]]) {
+        const spec = profiles[bySp[ev.sp]];
+        return { spec, provText: `Espectrograma STFT real de la especie (${ev.sp}, ${spec.dur} s)` };
+      }
+      if (ev.geo_sub && byGeo[ev.geo_sub] && profiles[byGeo[ev.geo_sub]]) {
+        const spec = profiles[byGeo[ev.geo_sub]];
+        return { spec, provText: `Espectrograma STFT representativo de ${ev.geo_sub} (${spec.dur} s)` };
+      }
+      if (ev.spec_id && profiles[ev.spec_id]) {
+        const spec = profiles[ev.spec_id];
+        return { spec, provText: `Perfil acústico STFT (${spec.dur} s)` };
+      }
+      if (D.spectral.default_bio_id && profiles[D.spectral.default_bio_id]) {
+        const spec = profiles[D.spectral.default_bio_id];
+        return { spec, provText: `Perfil espectral referencial (${spec.dur} s)` };
+      }
+      return { spec: null, provText: 'Sin espectrograma disponible' };
+    }
+
+    function buildSpecBandsHtml(spec) {
+      if (!spec || !spec.bands) return '';
+      const b = spec.bands;
+      const rows = [
+        { lbl: 'Geofonía / base (<1,2 kHz)', pct: b.geofonia, col: '#94a3b8' },
+        { lbl: 'Anfibios / aves graves (1,2–2,5 kHz)', pct: b.graves, col: '#38bdf8' },
+        { lbl: 'Aves paseriformes (2,5–7,5 kHz)', pct: b.paseriformes, col: '#34d399' },
+        { lbl: 'Ortópteros / lluvia fina (>7,5 kHz)', pct: b.alta, col: '#c084fc' },
+      ];
+      return rows.map(r => `
+        <div>
+          <div class="band-row-top"><span>${r.lbl}</span><strong class="mono">${r.pct}%</strong></div>
+          <div class="band-bar-bg"><div class="band-bar-fill" style="width:${Math.min(100, r.pct)}%; background:${r.col};"></div></div>
+        </div>
+      `).join('');
     }
     let markerById = {};
     let chartsInitialized = { sec1: false, sec5: false };
@@ -2399,15 +2880,265 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let citAnalyser = null;
     let citLiveRafId = null;
 
-    function abrirMapaDesdeInicio() {
-      irACapitulo('sec2');
-      setTimeout(() => {
+    function irAVista(vistaId, shouldScroll = true) {
+      const valid = ['inicio', 'visor', 'libro'].includes(vistaId) ? vistaId : 'inicio';
+      if (valid !== 'visor') {
+        if (isMapFullscreen) toggleMapFullscreen();
+        if (isSpecFullscreen) toggleSpecFullscreen();
+      }
+      activeVista = valid;
+      document.querySelectorAll('.app-view').forEach(el => {
+        el.classList.toggle('active', el.id === `tab-${valid}`);
+      });
+      document.querySelectorAll('.app-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.vista === valid);
+      });
+      if (window.history && window.history.replaceState) {
+        const targetHash = valid === 'inicio' ? '#inicio' : `#${valid}`;
+        try { window.history.replaceState(null, '', targetHash); } catch (_e) {}
+      }
+      if (valid === 'visor') {
         initMapOnce();
-        if (map) map.invalidateSize();
-        renderSpecCanvas(null);
-        const target = document.getElementById('sec2');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 90);
+        setTimeout(() => {
+          if (map) map.invalidateSize();
+          if (miniMap && activeVisorSubTab === 'sitio') miniMap.invalidateSize();
+          renderSpecCanvas(null);
+        }, 70);
+      } else if (valid === 'libro') {
+        if (viewMode === 'full') {
+          setTimeout(() => {
+            renderSec1Charts();
+            renderSec5Charts();
+            if (citMap) citMap.invalidateSize();
+          }, 90);
+        } else {
+          const curBtn = document.querySelector('.toc-aside .toc-btn.active');
+          ensureSectionAssets(curBtn ? curBtn.dataset.cap : 'sec1');
+        }
+      }
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initHomeShowcase() {
+      const stack = document.getElementById('homeBgStack');
+      const pills = document.getElementById('homeScenePills');
+      if (!stack || !pills) return;
+
+      homeScenes = HOME_SCENE_SPECS.map(s => {
+        const ev = resolveEventById(s.id);
+        const { spec } = resolveSpecForEvent(ev);
+        const rawName = ev
+          ? ((ev.sp_es && ev.cls !== 'Geofonía') ? `${ev.sp_es} (${ev.sp})` : ev.sp)
+          : s.title;
+        const displayName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : rawName;
+        return {
+          ...s,
+          ev,
+          spec,
+          title: ev ? `${displayName} · ${s.mz}` : s.title,
+          sub: ev ? `${ev.eco || ev.loc || 'Chile'} · ${(ev.ext || 'WAV').toUpperCase()} (${ev.yr || 2025})` : s.sub,
+          coords: ev ? `${Number(ev.lat).toFixed(2)}, ${Number(ev.lon).toFixed(2)}` : 'Chile',
+          audio: (ev && ev.url) ? ev.url : s.audio,
+        };
+      });
+
+      stack.innerHTML = homeScenes.map((s, idx) =>
+        `<div class="home-bg-slide ${idx === 0 ? 'active' : ''}" data-bg-idx="${idx}" style="background-image:url('${s.bg}');"></div>`
+      ).join('');
+      pills.innerHTML = homeScenes.map((s, idx) =>
+        `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, false)">${s.mz}</button>`
+      ).join('');
+
+      selectHomeScene(0, false);
+
+      if (homeCarouselTimer) clearInterval(homeCarouselTimer);
+      homeCarouselTimer = setInterval(() => {
+        const p = document.getElementById('homeAudioPlayer');
+        if (activeVista === 'inicio' && (!p || p.paused)) {
+          selectHomeScene((homeSceneIdx + 1) % homeScenes.length, false);
+        }
+      }, 9000);
+    }
+
+    function selectHomeScene(idx, shouldPlay = false) {
+      if (!homeScenes.length) return;
+      homeSceneIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
+      const sc = homeScenes[homeSceneIdx];
+      document.querySelectorAll('.home-bg-slide').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
+      document.querySelectorAll('.home-mz-pill').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
+
+      const coordsEl = document.getElementById('homeSceneCoords');
+      const titleEl = document.getElementById('homeSceneTitle');
+      const subEl = document.getElementById('homeSceneSub');
+      const bandsEl = document.getElementById('homeSceneBands');
+      const player = document.getElementById('homeAudioPlayer');
+
+      if (coordsEl) coordsEl.textContent = sc.coords;
+      if (titleEl) titleEl.textContent = sc.title;
+      if (subEl) subEl.textContent = sc.sub;
+      if (bandsEl) bandsEl.innerHTML = buildSpecBandsHtml(sc.spec);
+      if (player && sc.audio && player.getAttribute('data-loaded-id') !== sc.id) {
+        player.pause();
+        player.src = sc.audio;
+        player.setAttribute('data-loaded-id', sc.id);
+        player.load();
+      }
+      if (shouldPlay && player) {
+        const visPlayer = document.getElementById('audioPlayer');
+        if (visPlayer && !visPlayer.paused) visPlayer.pause();
+        const pr = player.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(() => showToast('Pulse ▶ en el reproductor de portada para iniciar.'));
+      }
+    }
+
+    function toggleHomeAudio() {
+      const player = document.getElementById('homeAudioPlayer');
+      if (!player) return;
+      if (player.paused) {
+        const visPlayer = document.getElementById('audioPlayer');
+        if (visPlayer && !visPlayer.paused) visPlayer.pause();
+        const pr = player.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(() => showToast('Audio listo; pulse ▶ para escuchar.'));
+      } else {
+        player.pause();
+      }
+    }
+
+    function openHomeSceneInVisor() {
+      const sc = homeScenes[homeSceneIdx];
+      irAVista('visor');
+      const regSel = document.getElementById('fltRegion');
+      const compSel = document.getElementById('fltComponent');
+      if (!sc) return;
+      if (compSel) compSel.value = sc.isGeo ? 'GEOPHONY_CL' : 'ALL_RMS';
+      if (regSel) regSel.value = sc.scope || 'ALL_CHILE';
+      onRegionScopeChange();
+      let idx = filteredEvents.findIndex(e => e.id === sc.id);
+      if (idx < 0 && regSel) {
+        regSel.value = 'ALL_CHILE';
+        onRegionScopeChange();
+        idx = filteredEvents.findIndex(e => e.id === sc.id);
+      }
+      if (idx >= 0) {
+        setTimeout(() => selectEvent(idx, true, false), 140);
+      }
+    }
+
+    function jumpToVisorMacro(macroVal) {
+      irAVista('visor');
+      const regSel = document.getElementById('fltRegion');
+      const compSel = document.getElementById('fltComponent');
+      if (compSel) compSel.value = 'ALL_RMS';
+      if (regSel) {
+        regSel.value = macroVal;
+        onRegionScopeChange();
+      }
+      setTimeout(() => {
+        if (map && filteredEvents.length > 0) {
+          const b = L.latLngBounds(filteredEvents.slice(0, 600).map(e => [e.lat, e.lon]));
+          map.fitBounds(b, { padding: [24, 24], maxZoom: 9 });
+        }
+      }, 150);
+    }
+
+    function toggleSpecFullscreen() {
+      const el = document.getElementById('specStationWrap');
+      const btn = document.getElementById('btnExpandSpec');
+      if (!el) return;
+      if (!isSpecFullscreen && isMapFullscreen) toggleMapFullscreen();
+      isSpecFullscreen = !isSpecFullscreen;
+      el.classList.toggle('spec-fullscreen', isSpecFullscreen);
+      document.body.style.overflow = isSpecFullscreen ? 'hidden' : '';
+      if (btn) btn.textContent = isSpecFullscreen ? '✕ Salir' : '⛶ Ampliar espectro';
+      setTimeout(() => renderSpecCanvas(null), 70);
+    }
+
+    function setVisorSubTab(tabKey) {
+      const valid = ['contexto', 'lista', 'sitio'].includes(tabKey) ? tabKey : 'contexto';
+      activeVisorSubTab = valid;
+      const mapBtns = {
+        contexto: 'btnVisorTabContexto',
+        lista: 'btnVisorTabLista',
+        sitio: 'btnVisorTabSitio',
+      };
+      const mapPanels = {
+        contexto: 'visorSubContexto',
+        lista: 'visorSubLista',
+        sitio: 'visorSubSitio',
+      };
+      Object.keys(mapBtns).forEach(k => {
+        const b = document.getElementById(mapBtns[k]);
+        const p = document.getElementById(mapPanels[k]);
+        if (b) b.classList.toggle('active', k === valid);
+        if (p) p.classList.toggle('active', k === valid);
+      });
+      if (valid === 'sitio') {
+        setTimeout(() => { if (miniMap) miniMap.invalidateSize(); }, 70);
+      }
+    }
+
+    function filterByCurrentSpecies() {
+      if (selectedEventIdx < 0 || !filteredEvents[selectedEventIdx]) return;
+      const ev = filteredEvents[selectedEventIdx];
+      const regSel = document.getElementById('fltRegion');
+      const compSel = document.getElementById('fltComponent');
+      const qEl = document.getElementById('fltQuery');
+      if (compSel) compSel.value = ev.is_sc ? 'GEOPHONY_CL' : 'ALL_RMS';
+      if (regSel && regSel.value !== 'ALL_CHILE') {
+        regSel.value = 'ALL_CHILE';
+        populateComunaFilter('ALL_CHILE');
+      }
+      if (qEl) qEl.value = ev.sp || '';
+      applyMapFilters();
+      setVisorSubTab('lista');
+      if (map && filteredEvents.length > 0) {
+        map.fitBounds(L.latLngBounds(filteredEvents.map(x => [x.lat, x.lon])), { padding: [26, 26], maxZoom: 10 });
+      }
+    }
+
+    function filterSinapInScope() {
+      const sinSel = document.getElementById('fltSinap');
+      if (!sinSel) return;
+      sinSel.value = sinSel.value === 'ONLY_SINAP' ? 'ALL' : 'ONLY_SINAP';
+      applyMapFilters();
+    }
+
+    function renderTerritorialInsight(ev, spec) {
+      const box = document.getElementById('territorialInsightBox');
+      if (!box || !ev) return;
+      let nicheSummary = 'Sin matriz STFT precalculada para este registro.';
+      if (spec && spec.bands) {
+        const b = spec.bands;
+        const ranked = [
+          { lbl: 'banda de base / geofonía (<1,2 kHz)', v: b.geofonia },
+          { lbl: 'franja de anfibios y aves graves (1,2–2,5 kHz)', v: b.graves },
+          { lbl: 'nicho de paseriformes y voces medias (2,5–7,5 kHz)', v: b.paseriformes },
+          { lbl: 'alta frecuencia (>7,5 kHz, ortópteros o precipitación)', v: b.alta },
+        ].sort((a, b) => b.v - a.v);
+        nicheSummary = `La energía se concentra en la <strong>${ranked[0].lbl}</strong> (${ranked[0].v}%), con pico en <strong>${spec.peak_hz.toLocaleString('es-CL')} Hz</strong> y centroide espectral en <strong>${spec.centroid_hz.toLocaleString('es-CL')} Hz</strong>.`;
+      }
+      const sinapNote = ev.sinap
+        ? `Dentro de unidad SINAP <strong>${escapeHtml(ev.sinap)}</strong>.`
+        : 'Fuera de áreas protegidas SINAP (brecha o matriz periurbana/rural).';
+      const fmtNote = ev.ext === 'wav'
+        ? 'Formato <strong>WAV sin compresión</strong> (conserva armónicos agudos para análisis bioacústico; la amplitud absoluta depende de la ganancia del sensor).'
+        : `Formato perceptualmente comprimido (<strong>${escapeHtml((ev.ext || '').toUpperCase())}</strong>); apto para identificación taxonómica y patrón temporal.`;
+      const sinActive = document.getElementById('fltSinap') && document.getElementById('fltSinap').value === 'ONLY_SINAP';
+
+      box.innerHTML = `
+        <h4>Lectura espectro–territorio</h4>
+        <div class="insight-row"><strong>Nicho acústico:</strong> ${nicheSummary}</div>
+        <div class="insight-row"><strong>Territorio y cobertura:</strong> ${escapeHtml(ev.eco || 'Matriz urbana / sin piso vegetacional remanente')}. ${sinapNote}${ev.cerro ? ` Cerro Isla: <strong>${escapeHtml(ev.cerro)}</strong>.` : ''}</div>
+        <div class="insight-row"><strong>Calidad de señal:</strong> ${fmtNote}</div>
+        <div class="insight-actions no-print">
+          <button class="btn" type="button" onclick="filterByCurrentSpecies()">Distribución nacional de «${escapeHtml(ev.sp_es || ev.sp)}»</button>
+          <button class="btn" type="button" onclick="filterSinapInScope()">${sinActive ? 'Ver dentro y fuera de SINAP' : 'Filtrar solo en SINAP'}</button>
+        </div>
+      `;
+    }
+
+    function abrirMapaDesdeInicio() {
+      irAVista('visor');
     }
 
     function showToast(msg) {
@@ -2468,18 +3199,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function ensureSectionAssets(capId) {
-      if (capId === 'sec2') {
-        setTimeout(() => {
-          initMapOnce();
-          if (map) map.invalidateSize();
-          if (miniMap) miniMap.invalidateSize();
-          if (citMap) citMap.invalidateSize();
-          renderSpecCanvas(null);
-        }, 80);
-      } else if (capId === 'sec1' && !chartsInitialized.sec1) {
+      if (capId === 'sec1' && !chartsInitialized.sec1) {
         setTimeout(renderSec1Charts, 80);
       } else if (capId === 'sec5' && !chartsInitialized.sec5) {
         setTimeout(renderSec5Charts, 80);
+      } else if (capId === 'sec6') {
+        setTimeout(() => {
+          if (citMap) citMap.invalidateSize();
+        }, 80);
       }
     }
 
@@ -2492,11 +3219,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         setTimeout(() => {
           renderSec1Charts();
           renderSec5Charts();
-          initMapOnce();
-          if (map) map.invalidateSize();
-          if (miniMap) miniMap.invalidateSize();
           if (citMap) citMap.invalidateSize();
-          renderSpecCanvas(null);
         }, 120);
       } else {
         mainEl.classList.remove('full-book-mode');
@@ -2507,6 +3230,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function irACapitulo(capId) {
+      if (activeVista !== 'libro') irAVista('libro', false);
       if (viewMode === 'full') {
         setActiveNavHighlight(capId);
         const el = document.getElementById(capId);
@@ -2540,8 +3264,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
       ensureSectionAssets(capId);
     }
 
+    function renderKpiCardsHtml(cards) {
+      return cards.map(c => `
+        <div class="kpi">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-val">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
     function renderKpis() {
       const k = D.kpis;
+      const nSpec = D.spectral && D.spectral.profiles_by_id ? Object.keys(D.spectral.profiles_by_id).length : 0;
       const cards = [
         { label: 'Audios Chile (dedup.)', val: k.total_chile.toLocaleString('es-CL'), sub: `${k.year_min_chile}–${k.year_max_chile} · GBIF + iNaturalist` },
         { label: 'WAV sin pérdida (CL)', val: (k.by_format_chile.wav || 0).toLocaleString('es-CL'), sub: `MP3: ${(k.by_format_chile.mp3 || 0).toLocaleString('es-CL')} · M4A: ${(k.by_format_chile.m4a || 0).toLocaleString('es-CL')}` },
@@ -2550,13 +3285,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
         { label: 'Cobertura SINAP Chile', val: `${k.sinap_con_audio} / ${k.sinap_total}`, sub: `${k.en_sinap_chile.toLocaleString('es-CL')} audios dentro de SINAP` },
         { label: 'Piloto RMS', val: k.total_rms.toLocaleString('es-CL'), sub: `${k.by_format_rms.wav || 0} WAV · ${k.en_sinap_rms} en SINAP` },
       ];
-      document.getElementById('kpiGridSec1').innerHTML = cards.map(c => `
-        <div class="kpi">
-          <div class="kpi-label">${c.label}</div>
-          <div class="kpi-val">${c.val}</div>
-          <div class="kpi-sub">${c.sub}</div>
-        </div>
-      `).join('');
+      const homeCards = [
+        { label: 'Registros sonoros Chile', val: k.total_chile.toLocaleString('es-CL'), sub: `16 regiones · 345 comunas · ${k.year_min_chile}–${k.year_max_chile}` },
+        { label: 'Espectrogramas STFT reales', val: nSpec.toLocaleString('es-CL'), sub: `24 kHz · Hann 1024 · ${(D.geophony ? D.geophony.total_cl : 180)} eventos geofonía` },
+        { label: 'Áreas SINAP con registro', val: `${k.sinap_con_audio} / ${k.sinap_total}`, sub: `${k.en_sinap_chile.toLocaleString('es-CL')} grabaciones dentro de áreas protegidas` },
+        { label: 'WAV sin pérdida (CL)', val: (k.by_format_chile.wav || 0).toLocaleString('es-CL'), sub: `Cobertura taxonómica COL ${k.col_pct}% · SBAP ${k.sbap_pct}%` },
+      ];
+      const sec1El = document.getElementById('kpiGridSec1');
+      const homeEl = document.getElementById('homeKpiGrid');
+      if (sec1El) sec1El.innerHTML = renderKpiCardsHtml(cards);
+      if (homeEl) homeEl.innerHTML = renderKpiCardsHtml(homeCards);
     }
 
     function fmtDatasetLabel(name) {
@@ -3477,28 +4215,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (lbl) {
         lbl.textContent = (ev.sp_es && ev.cls !== 'Geofonía') ? `${ev.sp_es} (${ev.sp})` : ev.sp;
       }
-      const profiles = D.spectral ? (D.spectral.profiles_by_id || {}) : {};
-      const bySp = D.spectral ? (D.spectral.profiles_by_species || {}) : {};
-      const byGeo = D.spectral ? (D.spectral.profiles_by_geophony_subtype || {}) : {};
-      let spec = null;
-      let provText = '';
-
-      if (profiles[ev.id]) {
-        spec = profiles[ev.id];
-        provText = `Cálculo STFT exacto sobre esta grabación (${spec.dur} s analizados)`;
-      } else if (ev.sp && bySp[ev.sp] && profiles[bySp[ev.sp]]) {
-        spec = profiles[bySp[ev.sp]];
-        provText = `Espectrograma STFT real de la especie (${ev.sp}, ${spec.dur} s)`;
-      } else if (ev.geo_sub && byGeo[ev.geo_sub] && profiles[byGeo[ev.geo_sub]]) {
-        spec = profiles[byGeo[ev.geo_sub]];
-        provText = `Espectrograma STFT representativo de ${ev.geo_sub} (${spec.dur} s)`;
-      } else if (ev.spec_id && profiles[ev.spec_id]) {
-        spec = profiles[ev.spec_id];
-        provText = `Perfil acústico STFT (${spec.dur} s)`;
-      } else if (D.spectral && D.spectral.default_bio_id && profiles[D.spectral.default_bio_id]) {
-        spec = profiles[D.spectral.default_bio_id];
-        provText = `Perfil espectral referencial (${spec.dur} s)`;
-      }
+      const { spec, provText } = resolveSpecForEvent(ev);
 
       if (!spec) {
         currentSpecProfile = null;
@@ -3509,6 +4226,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         if (tAxis) tAxis.innerHTML = '<span>0 s</span><span>—</span><span>—</span>';
         bars.innerHTML = '';
         renderSpecCanvas(null);
+        renderTerritorialInsight(ev, null);
         return;
       }
 
@@ -3523,20 +4241,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
         tAxis.innerHTML = `<span>0 s</span><span>${mid} s</span><span>${end} s</span>`;
       }
 
-      const b = spec.bands;
-      const rows = [
-        { lbl: 'Geofonía / base (<1,2 kHz)', pct: b.geofonia, col: '#94a3b8' },
-        { lbl: 'Anfibios / aves graves (1,2–2,5 kHz)', pct: b.graves, col: '#38bdf8' },
-        { lbl: 'Aves paseriformes (2,5–7,5 kHz)', pct: b.paseriformes, col: '#34d399' },
-        { lbl: 'Ortópteros / lluvia fina (>7,5 kHz)', pct: b.alta, col: '#c084fc' },
-      ];
-      bars.innerHTML = rows.map(r => `
-        <div>
-          <div class="band-row-top"><span>${r.lbl}</span><strong class="mono">${r.pct}%</strong></div>
-          <div class="band-bar-bg"><div class="band-bar-fill" style="width:${Math.min(100, r.pct)}%; background:${r.col};"></div></div>
-        </div>
-      `).join('');
+      bars.innerHTML = buildSpecBandsHtml(spec);
       renderSpecCanvas(null);
+      renderTerritorialInsight(ev, spec);
     }
 
     function stopSpecPlayhead() {
@@ -3741,6 +4448,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const shell = document.getElementById('mapStageShell');
       const btn = document.getElementById('btnMapFullscreen');
       if (!shell) return;
+      if (!isMapFullscreen && isSpecFullscreen) toggleSpecFullscreen();
       isMapFullscreen = !isMapFullscreen;
       shell.classList.toggle('map-fullscreen', isMapFullscreen);
       document.body.style.overflow = isMapFullscreen ? 'hidden' : '';
@@ -4062,6 +4770,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
         }
       });
       player.addEventListener('playing', () => {
+        const hp = document.getElementById('homeAudioPlayer');
+        if (hp && !hp.paused) hp.pause();
         const d = fmtDur(player.duration);
         status.textContent = d ? `Reproduciendo grabación (${d})...` : 'Reproduciendo grabación de campo...';
         const qbtn = document.getElementById('specQuickPlayBtn');
@@ -4131,7 +4841,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
         });
       }
 
+      const homePlayer = document.getElementById('homeAudioPlayer');
+      const homePlayBtn = document.getElementById('homePlayBtn');
+      if (homePlayer && homePlayBtn) {
+        homePlayer.addEventListener('playing', () => { homePlayBtn.textContent = '⏸ Pausar paisaje'; });
+        homePlayer.addEventListener('pause', () => { homePlayBtn.textContent = '▶ Escuchar paisaje'; });
+        homePlayer.addEventListener('ended', () => { homePlayBtn.textContent = '▶ Escuchar paisaje'; });
+      }
+
       renderKpis();
+      initHomeShowcase();
       populateDiagnosticTables();
       populateSinapRmsTable();
       renderSpeciesTable();
@@ -4150,8 +4869,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
           }
         });
       }
-      // Inicia ordenadamente en la Seccion 1 sin forzar desplazamiento
       cambiarCapitulo('sec1', false);
+      const initHash = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (initHash === 'visor') {
+        irAVista('visor', false);
+      } else if (initHash === 'libro') {
+        irAVista('libro', false);
+      } else if (/^sec[1-8]$/.test(initHash)) {
+        irACapitulo(initHash);
+      } else {
+        irAVista('inicio', false);
+      }
 
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
@@ -4192,6 +4920,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         if (ev.key === 'Escape') {
           closePlateModal();
           if (isMapFullscreen) toggleMapFullscreen();
+          if (isSpecFullscreen) toggleSpecFullscreen();
         }
       });
 

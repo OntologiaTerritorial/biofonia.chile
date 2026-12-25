@@ -29,8 +29,8 @@ Los `576` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
 | `CITATION.cff` | `1.0 KB` | `ab369e0bb16d3cdccbb5e38a49027d497549516024c216ea178c7a623f609e61` |
-| `index.html` | `15,503.1 KB` | `bc8c48efd132142435710b9deae0e1e9e51b3bca898059274bb438eba8ea8f6c` |
-| `README.md` | `23.6 KB` | `5e50664fa4259a9f5c5d21d88747b3cb6b5a9e178b2d7337927b2171b1035a0c` |
+| `index.html` | `15,536.1 KB` | `7456e9eafcf776e0cef0e9a40b5f57d8e4018a69235ff7cec0aede82098ed4a3` |
+| `README.md` | `24.4 KB` | `989194c8c65e2dd69c7561c8502c0360c1d46d3fba287747a681a34673bf621d` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
 | `reproducibilidad/data/especies_col_gbif.csv` | `53.7 KB` | `0bbd20d08e3092091215ee1867cb9f477ed369fa5df550426c16497838531f71` |
@@ -49,7 +49,7 @@ Los `576` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/scripts/05_audit_book_bidirectional.py` | `5.4 KB` | `803cc172d47e15760e5e365e34b17e848a8cab4855c840907c027beb6493c09c` |
 | `reproducibilidad/scripts/06_enrich_rms_media_and_places.py` | `7.4 KB` | `270fd282730e4b6f28fe0eb31d9e7a0678183e5de673b925ff9bb0325955a424` |
 | `reproducibilidad/scripts/07_audit_orthogonal_data.py` | `9.3 KB` | `1b82f7c373b2bbdb8196b18db53d2c51b1bac6303f9b5eb84f301810e2ff94b7` |
-| `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `15.8 KB` | `b06964698a7f1ccad9b61d148521bad625f42ae67450202a11dd83aa9bd6ec9b` |
+| `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `16.5 KB` | `87700c34dc46b1b9d9efb6c52d9997a139ee2115bdc8f83553e00a23e3f2b391` |
 | `reproducibilidad/scripts/09_enrich_taxa_geophony.py` | `23.5 KB` | `d3a287b734f2104519382c30df5fa936110157c326b542b53e19c22e14aab5b8` |
 | `reproducibilidad/scripts/10_compute_spectral_profiles.py` | `37.3 KB` | `2799313b201d07c3a3b80fb01d8df885dae818ed263d9487a9fc3272e857ae78` |
-| `reproducibilidad/scripts/book_templates.py` | `256.7 KB` | `441151a0d19aebe8990d888ffdca0eff7e34ff2e7a5e72db29493c0210cf2f5c` |
+| `reproducibilidad/scripts/book_templates.py` | `289.7 KB` | `2ed3a9b955860d8e4a5316b327f85935feeb19f85ca2ee4567a40455cce56ff2` |
