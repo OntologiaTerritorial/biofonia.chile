@@ -67,7 +67,9 @@ def decode_pcm_24k(path: Path, max_sec: float = 20.0) -> tuple[np.ndarray, float
         return None
 
 
-def compute_stft_profile(y: np.ndarray, dur: float) -> dict[str, Any]:
+def compute_stft_profile(y: np.ndarray, dur: float) -> dict[str, Any] | None:
+    if len(y) == 0 or float(np.max(np.abs(y))) < 1e-5:
+        return None
     f, _t, Zxx = stft(y, fs=SR, nperseg=1024, noverlap=512, window="hann", padded=True)
     power = np.abs(Zxx) ** 2
 
@@ -75,7 +77,10 @@ def compute_stft_profile(y: np.ndarray, dur: float) -> dict[str, Any]:
     b_low = float(power[(f >= 1200) & (f < 2500)].sum())
     b_mid = float(power[(f >= 2500) & (f < 7500)].sum())
     b_hi = float(power[(f >= 7500) & (f <= 12000)].sum())
-    tot = max(b_geo + b_low + b_mid + b_hi, 1e-12)
+    raw_tot = b_geo + b_low + b_mid + b_hi
+    if raw_tot <= 1e-9:
+        return None
+    tot = raw_tot
 
     avg_spec = power.mean(axis=1)
     valid_mask = f >= 80
@@ -136,11 +141,18 @@ def process_one(task: tuple[str, str, str, str | None]) -> tuple[str, str | None
 def main() -> None:
     out_path = DATA_DIR / "spectral_profiles.json"
     existing = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
-    profiles_by_id: dict[str, Any] = dict(existing.get("profiles_by_id", {}))
-    profiles_by_species: dict[str, str] = dict(existing.get("profiles_by_species", {}))
+    profiles_by_id: dict[str, Any] = {
+        k: v for k, v in dict(existing.get("profiles_by_id", {})).items()
+        if isinstance(v, dict) and 99.4 <= sum(v.get("bands", {}).values()) <= 100.6
+    }
+    profiles_by_species: dict[str, str] = {
+        sp: uid for sp, uid in dict(existing.get("profiles_by_species", {})).items()
+        if uid in profiles_by_id
+    }
     carousel_cards: list[dict[str, Any]] = list(existing.get("carousel", []))
 
     df_rms = pd.read_csv(DATA_DIR / "biofonia_sbap_rms_eventos.csv", low_memory=False)
+    df_cl = pd.read_csv(DATA_DIR / "biofonia_sbap_chile_eventos.csv", low_memory=False)
     geo = json.loads((DATA_DIR / "inat_geofonia_chile.json").read_text(encoding="utf-8"))
     taxa_path = DATA_DIR / "taxa_es_enrichment.json"
     taxa_by_name: dict[str, Any] = (
@@ -148,14 +160,34 @@ def main() -> None:
         if taxa_path.exists() else {}
     )
 
-    df_rms["sp_canon"] = (
-        df_rms["col_canonical_name"]
-        .fillna(df_rms["species"])
-        .fillna(df_rms["scientific_name"])
-        .fillna("Sin determinar")
-        .astype(str)
-    )
-    rms_by_id: dict[str, dict[str, Any]] = df_rms.set_index("event_uid", drop=False).to_dict("index")
+    MACROZONA_BY_REGION = {
+        "Arica y Parinacota": "Norte Grande",
+        "Tarapacá": "Norte Grande",
+        "Antofagasta": "Norte Grande",
+        "Atacama": "Norte Chico",
+        "Coquimbo": "Norte Chico",
+        "Valparaíso": "Zona Central",
+        "Metropolitana de Santiago": "Zona Central",
+        "Libertador General Bernardo O'Higgins": "Zona Central",
+        "Maule": "Zona Central",
+        "Ñuble": "Zona Sur",
+        "Biobío": "Zona Sur",
+        "La Araucanía": "Zona Sur",
+        "Los Ríos": "Zona Sur",
+        "Los Lagos": "Zona Sur",
+        "Aysén del General Carlos Ibáñez del Campo": "Zona Austral",
+        "Magallanes y de la Antártica Chilena": "Zona Austral",
+    }
+
+    for df_tmp in (df_rms, df_cl):
+        df_tmp["sp_canon"] = (
+            df_tmp["col_canonical_name"]
+            .fillna(df_tmp["species"])
+            .fillna(df_tmp["scientific_name"])
+            .fillna("Sin determinar")
+            .astype(str)
+        )
+    rms_by_id: dict[str, dict[str, Any]] = df_cl.set_index("event_uid", drop=False).to_dict("index")
 
     # Verified static.inaturalist.org replacements for legacy Xeno-canto carousel entries
     # (prevents cross-origin Anubis PoW / ORB failures in HTTP/HTTPS browsers)
@@ -426,7 +458,173 @@ def main() -> None:
             "photo_src": "REF",
             "desc": "Vocalización grave de Ardea cocoi en humedal de la zona norte de la Región Metropolitana.",
         },
+        # --- Estaciones emblemáticas por Macrozonas Nacionales (Etapa 2) ---
+        {
+            "id": "gbif:4507690272:0",
+            "kind": "biofonia",
+            "category": "norte",
+            "title": "Parque Nacional Lauca · Zorro culpeo (Putre, Arica y Parinacota)",
+            "subtitle": "Norte Grande · Altiplano SINAP · Mamífero nativo",
+            "photo_src": "OBS",
+            "desc": "Vocalización de Lycalopex culpaeus en estepa altoandina del Parque Nacional Lauca.",
+        },
+        {
+            "id": "inat:321386244:0",
+            "kind": "biofonia",
+            "category": "norte",
+            "title": "Pampa del Tamarugal · Comesebo de los tamarugales (Tarapacá)",
+            "subtitle": "Norte Grande · Reserva Nacional SINAP · Especialista del desierto",
+            "photo_src": "OBS",
+            "desc": "Registro de Conirostrum tamarugense en bosque relicto de tamarugos de la Reserva Nacional Pampa del Tamarugal.",
+        },
+        {
+            "id": "gbif:4525087960:0",
+            "kind": "biofonia",
+            "category": "norte",
+            "title": "Pampa desértica · Murciélago de Atacama (María Elena, Antofagasta)",
+            "subtitle": "Norte Grande · Quiróptero nativo árido",
+            "photo_src": "OBS",
+            "desc": "Registro de Myotis atacamensis en ambiente hiperárido del norte de Chile.",
+        },
+        {
+            "id": "gbif:6273612696:0",
+            "kind": "biofonia",
+            "category": "norte",
+            "title": "Matorral semiárido · Cururo (Ovalle, Coquimbo)",
+            "subtitle": "Norte Chico · Roedor fosorial endémico de Chile",
+            "photo_src": "OBS",
+            "desc": "Vocalización de alarma de colonia de Spalacopus cyanus en suelo semiárido de la Región de Coquimbo.",
+        },
+        {
+            "id": "gbif:6869295049:0",
+            "kind": "biofonia",
+            "category": "norte",
+            "title": "Quebrada semiárida · Sapo de Atacama (Ovalle, Coquimbo)",
+            "subtitle": "Norte Chico · Anfibio endémico de Chile",
+            "photo_src": "OBS",
+            "desc": "Coro reproductivo nocturno de Rhinella atacamensis asociado a afloramiento hídrico semiárido.",
+        },
+        {
+            "id": "gbif:6320978052:0",
+            "kind": "biofonia",
+            "category": "norte",
+            "title": "Barranca semiárida · Loro tricahue (Coquimbo)",
+            "subtitle": "Norte Chico · Psitácido nativo",
+            "photo_src": "OBS",
+            "desc": "Llamados de bandada de Cyanoliseus patagonus en la Región de Coquimbo.",
+        },
+        {
+            "id": "gbif:6886133437:0",
+            "kind": "biofonia",
+            "category": "esclerofilo",
+            "title": "Costa central · Hued-hued castaño (Navidad, O'Higgins)",
+            "subtitle": "Zona Central · Rinocríptido endémico de Chile",
+            "photo_src": "OBS",
+            "desc": "Vocalización territorial de Pteroptochos castaneus en quebrada costera de la Región de O'Higgins.",
+        },
+        {
+            "id": "inat:413780334:0",
+            "kind": "biofonia",
+            "category": "bosque_sur",
+            "title": "Bosque costero · Chucao (Coronel, Biobío)",
+            "subtitle": "Zona Sur · Sotobosque templado nativo",
+            "photo_src": "OBS",
+            "desc": "Vocalización característica de Scelorchilus rubecula en sotobosque denso de la Región del Biobío.",
+        },
+        {
+            "id": "gbif:5140077913:0",
+            "kind": "biofonia",
+            "category": "bosque_sur",
+            "title": "Bosque valdiviano · Huet-huet (Panguipulli, Los Ríos)",
+            "subtitle": "Zona Sur · Ave indicadora de bosque maduro",
+            "photo_src": "OBS",
+            "desc": "Canto grave resonante de Pteroptochos tarnii en la banda de bajas frecuencias del bosque templado.",
+        },
+        {
+            "id": "gbif:5932212425:0",
+            "kind": "biofonia",
+            "category": "bosque_sur",
+            "title": "Sotobosque chilote · Churrín de la Mocha (Chonchi, Los Lagos)",
+            "subtitle": "Zona Sur · Endémica de bosques templados",
+            "photo_src": "OBS",
+            "desc": "Serie rítmica de Eugralla paradoxa en quilantales húmedos de Chiloé.",
+        },
+        {
+            "id": "gbif:5932386902:0",
+            "kind": "biofonia",
+            "category": "bosque_sur",
+            "title": "Parque Nacional Chiloé · Colilarga (Los Lagos)",
+            "subtitle": "Zona Sur · SINAP bosque siempreverde",
+            "photo_src": "OBS",
+            "desc": "Vocalización de Sylviorthorhynchus desmursii en el interior del Parque Nacional Chiloé.",
+        },
+        {
+            "id": "inat:146423700:0",
+            "kind": "biofonia",
+            "category": "bosque_sur",
+            "title": "Reserva Llanquihue · Rana esmeralda (Puerto Montt, Los Lagos)",
+            "subtitle": "Zona Sur · Anfibio endémico de bosque lluvioso",
+            "photo_src": "OBS",
+            "desc": "Llamado aflautado nocturno de Hylorina sylvatica en humedal boscoso de la Reserva Nacional Llanquihue.",
+        },
+        {
+            "id": "gbif:4528059902:0",
+            "kind": "biofonia",
+            "category": "bosque_sur",
+            "title": "PN Alerce Andino · Ranita moteada (Los Lagos)",
+            "subtitle": "Zona Sur · SINAP anfibio de bosque templado",
+            "photo_src": "OBS",
+            "desc": "Canto territorial de Batrachyla leptopus en sotobosque húmedo del Parque Nacional Alerce Andino.",
+        },
+        {
+            "id": "gbif:6178305440:0",
+            "kind": "biofonia",
+            "category": "austral",
+            "title": "Parque Nacional Patagonia · Carpintero negro (Aysén)",
+            "subtitle": "Zona Austral · SINAP bosque de Nothofagus",
+            "photo_src": "OBS",
+            "desc": "Tamborileo y llamado nasal de Campephilus magellanicus en Chile Chico, Parque Nacional Patagonia.",
+        },
+        {
+            "id": "inat:230018164:0",
+            "kind": "biofonia",
+            "category": "austral",
+            "title": "PN Torres del Paine · Zorro chilla (Magallanes)",
+            "subtitle": "Zona Austral · Estepa y matorral patagónico SINAP",
+            "photo_src": "OBS",
+            "desc": "Registro acústico de Lycalopex griseus en estepa subantártica del Parque Nacional Torres del Paine.",
+        },
     ]
+
+    # Pre-fetch observation photos for curated cards missing in inat_media cache
+    missing_media_ids = []
+    for spec_item in curated_additions:
+        row_c = rms_by_id.get(spec_item["id"])
+        if row_c and pd.notna(row_c.get("inat_obs_id")):
+            oid_s = str(int(float(row_c["inat_obs_id"])))
+            if oid_s not in inat_media:
+                missing_media_ids.append(oid_s)
+    if missing_media_ids:
+        try:
+            u_obs = f"https://api.inaturalist.org/v1/observations?id={','.join(missing_media_ids)}&per_page=50"
+            req_obs = urllib.request.Request(u_obs, headers=HEADERS)
+            with urllib.request.urlopen(req_obs, timeout=20, context=CTX) as resp:
+                obs_res = json.loads(resp.read().decode("utf-8"))
+            for obs in obs_res.get("results", []):
+                oid_s = str(obs.get("id"))
+                photos = obs.get("photos") or []
+                ph_u = photos[0]["url"].replace("square.", "medium.") if photos and photos[0].get("url") else None
+                inat_media[oid_s] = {
+                    "photo_url": ph_u,
+                    "photo_attr": photos[0].get("attribution") if photos else None,
+                    "place_guess": obs.get("place_guess"),
+                    "obs_desc": (obs.get("description") or "").strip() or None,
+                }
+            media_data["inat_media"] = inat_media
+            media_path.write_text(json.dumps(media_data, ensure_ascii=False), encoding="utf-8")
+            print(f"Actualizado inat_media con {len(missing_media_ids)} fichas curadas nacionales.", flush=True)
+        except Exception as exc:
+            print(f"[WARN] No se pudieron consultar fotos iNat curadas: {exc}", flush=True)
 
     existing_card_ids = {str(c.get("id", "")) for c in carousel_cards}
     for spec_item in curated_additions:
@@ -463,10 +661,14 @@ def main() -> None:
             or (str(loc_raw) if pd.notna(loc_raw) and str(loc_raw).strip() else None)
             or (f"{sinap_nm} · {com_str}" if sinap_nm else com_str)
         )
+        reg_val = str(row.get("REGION")) if pd.notna(row.get("REGION")) else None
+        mz_val = MACROZONA_BY_REGION.get(reg_val or "", "Nacional")
         carousel_cards.append({
             "id": uid,
             "kind": spec_item["kind"],
             "category": spec_item["category"],
+            "macrozona": mz_val,
+            "region": reg_val,
             "habitat": sinap_nm if sinap_nm else eco_str,
             "title": spec_item["title"],
             "subtitle": spec_item["subtitle"],
@@ -476,7 +678,7 @@ def main() -> None:
             "eco_piso": eco_str,
             "lat": round(float(row["lat"]), 4),
             "lon": round(float(row["lon"]), 4),
-            "es_rms": bool(row.get("es_rms", True)),
+            "es_rms": bool(row.get("es_rms", False)),
             "ext": str(row.get("audio_ext") or "m4a"),
             "photo_url": ph,
             "photo_is_ref": not bool(obs_img and ph == obs_img),
@@ -490,16 +692,27 @@ def main() -> None:
         })
         existing_card_ids.add(uid)
 
-    # Collect one best candidate recording per unique sp_canonical in RMS not yet in profiles_by_species
+    # Stamp macrozona on all cards (existing and newly curated)
+    for card in carousel_cards:
+        if not card.get("macrozona"):
+            r_row = rms_by_id.get(str(card.get("id", "")), {})
+            r_reg = str(r_row.get("REGION")) if pd.notna(r_row.get("REGION")) else card.get("region")
+            card["macrozona"] = MACROZONA_BY_REGION.get(r_reg or "", "Zona Central" if card.get("es_rms") else "Chile")
+
+    # Collect one best candidate recording per unique sp_canon ACROSS ALL CHILE not yet in profiles_by_species
     missing_species = [
-        sp for sp in sorted(df_rms["sp_canon"].unique())
+        sp for sp in sorted(df_cl["sp_canon"].unique())
         if sp not in profiles_by_species and sp not in ("Animalia", "Sin determinar")
     ]
     tasks: list[tuple[str, str, str, str | None]] = []
     queued_uids: set[str] = set()
     for sp in missing_species:
-        sub = df_rms[df_rms["sp_canon"] == sp].copy()
-        sub["score"] = (sub["audio_ext"] == "wav").astype(int) * 4 + sub["en_sinap"].fillna(0).astype(int) * 2
+        sub = df_cl[df_cl["sp_canon"] == sp].copy()
+        sub["score"] = (
+            sub["audio_url"].fillna("").str.contains("static.inaturalist.org").astype(int) * 10
+            + (sub["audio_ext"] == "wav").astype(int) * 4
+            + sub["en_sinap"].fillna(0).astype(int) * 2
+        )
         best = sub.sort_values("score", ascending=False).iloc[0]
         uid = str(best["event_uid"])
         url = str(best["audio_url"]) if pd.notna(best["audio_url"]) else ""
@@ -594,7 +807,7 @@ def main() -> None:
     out_path.write_text(json.dumps(out_payload, ensure_ascii=False), encoding="utf-8")
     print(
         f"\n-> Guardado {out_path.name}: {len(profiles_by_id)} espectrogramas | "
-        f"{len(profiles_by_species)} especies RMS | {len(geo_by_subtype)} subtipos geofónicos ({out_path.stat().st_size} bytes).",
+        f"{len(profiles_by_species)} especies nacionales | {len(geo_by_subtype)} subtipos geofónicos ({out_path.stat().st_size} bytes).",
         flush=True,
     )
 

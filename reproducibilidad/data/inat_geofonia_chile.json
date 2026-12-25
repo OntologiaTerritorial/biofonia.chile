@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:35:07",
+  "generated_at": "2026-12-25T13:58:17",
   "total_geophony_cl": 180,
   "total_geophony_rms": 48,
   "by_subtype": {
@@ -13960,8 +13960,8 @@
       "subtype": "Régimen eólico (viento y follaje)",
       "lat": -32.94934,
       "lon": -71.08964,
-      "region": null,
-      "comuna": null,
+      "region": "Valparaíso",
+      "comuna": "Hijuelas",
       "sinap": "Parque Nacional La Campana",
       "eco_piso": null,
       "es_rms": false,

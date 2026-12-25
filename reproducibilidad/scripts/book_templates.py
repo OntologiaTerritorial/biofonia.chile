@@ -648,6 +648,9 @@ tr:hover td { background: #f8fafc; }
 .carousel-card[data-eco="viento"] { --eco-color: #475569; }
 .carousel-card[data-eco="litoral"] { --eco-color: #0369a1; }
 .carousel-card[data-eco="urbano"] { --eco-color: #b45309; }
+.carousel-card[data-eco="norte"] { --eco-color: #c2410c; }
+.carousel-card[data-eco="bosque_sur"] { --eco-color: #047857; }
+.carousel-card[data-eco="austral"] { --eco-color: #0284c7; }
 .carousel-thumb {
   width: 100%;
   height: 118px;
@@ -1317,7 +1320,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <h2>Mapa sonoro interactivo y estación de escucha (16 regiones y Piloto RMS)</h2>
           <div class="prose">
             <p>
-              Este módulo cartográfico inicia enfocado en el piloto de la Región Metropolitana de Santiago (<strong>2.641 registros</strong> con límites comunales y los 26 <strong>Cerros Isla</strong>) para garantizar una respuesta ágil, y permite conmutar en tiempo real a cualquiera de las <strong>16 regiones de Chile</strong>, al <strong>borde costero</strong> o a la vista nacional completa (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>), distinguiendo gráficamente las 91 unidades con evidencia acústica (verde) de las 155 áreas en silencio de datos (rojo punteado). Utilice el carrusel territorial o seleccione cualquier punto en el mapa para escuchar el audio, inspeccionar su espectro y contrastar fotografía y vista satelital.
+              Este módulo cartográfico inicia enfocado en el piloto de la Región Metropolitana de Santiago (<strong>2.641 registros</strong> con límites comunales y los 26 <strong>Cerros Isla</strong>) para garantizar una respuesta ágil, y permite conmutar en tiempo real a cualquiera de las <strong>16 regiones de Chile</strong>, al <strong>borde costero</strong> o a la vista nacional completa (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>), distinguiendo gráficamente las 91 unidades con evidencia acústica (verde) de las 155 áreas en silencio de datos (rojo punteado). Utilice el carrusel territorial de <strong>5 macrozonas</strong> (con filtro regional) o seleccione cualquier punto en el mapa para escuchar el audio, inspeccionar su espectro STFT y contrastar fotografía y vista satelital.
             </p>
           </div>
 
@@ -1328,6 +1331,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
                 <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT precalculado (0–12 kHz) y audio directo.</div>
               </div>
               <div class="carousel-nav no-print">
+                <select id="carouselMacroFilter" onchange="renderGeoCarousel()" aria-label="Filtrar carrusel por macrozona" style="padding:0.25rem 0.5rem; border:1px solid #cbd5e1; border-radius:0.4rem; font-size:0.75rem; background:#ffffff; color:#0f172a;">
+                  <option value="ALL">Todas las macrozonas</option>
+                  <option value="Norte Grande">Norte Grande</option>
+                  <option value="Norte Chico">Norte Chico</option>
+                  <option value="Zona Central">Zona Central</option>
+                  <option value="Zona Sur">Zona Sur</option>
+                  <option value="Zona Austral">Zona Austral</option>
+                </select>
                 <button type="button" onclick="scrollCarousel(-1)" aria-label="Tarjeta anterior">‹</button>
                 <button type="button" onclick="scrollCarousel(1)" aria-label="Tarjeta siguiente">›</button>
               </div>
@@ -2652,10 +2663,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
     function renderGeoCarousel() {
       const track = document.getElementById('geoCarouselTrack');
       if (!track || !D.spectral || !D.spectral.carousel) return;
-      const items = D.spectral.carousel;
+      const mzSel = document.getElementById('carouselMacroFilter');
+      const mzFlt = mzSel ? mzSel.value : 'ALL';
+      const allItems = D.spectral.carousel;
+      const items = mzFlt === 'ALL' ? allItems : allItems.filter(c => (c.macrozona || '') === mzFlt);
       const cnote = document.getElementById('carouselCountNote');
       if (cnote) {
-        cnote.textContent = `${items.length} estaciones curadas con fotografía, espectrograma STFT real (0–12 kHz) y audio directo en línea.`;
+        cnote.textContent = `${items.length} estaciones curadas${mzFlt !== 'ALL' ? ' en ' + mzFlt : ' (5 macrozonas de Chile)'} con fotografía, espectrograma STFT real (0–12 kHz) y audio directo en línea.`;
       }
       track.innerHTML = items.map(c => {
         const imgHtml = c.photo_url
@@ -2663,10 +2677,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
           : `<div class="carousel-thumb-empty"><div><strong>${escapeHtml(c.habitat || 'Paisaje sonoro')}</strong><br/><span>Solo audio de terreno</span></div></div>`;
         const ecoKey = escapeHtml(c.category || (c.kind === 'geofonia' ? 'hidrologia' : 'esclerofilo'));
         const kindLbl = c.kind === 'geofonia' ? 'Geofonía' : 'Biofonía';
+        const mzLbl = c.macrozona ? ` · ${escapeHtml(c.macrozona)}` : '';
         return `<article class="carousel-card ${c.id === activeCarouselId ? 'active-card' : ''}" data-eco="${ecoKey}" data-cid="${escapeHtml(c.id)}">
           ${imgHtml}
           <div class="carousel-body">
-            <div class="carousel-eyebrow">${kindLbl} · ${escapeHtml(c.com || 'Chile')}</div>
+            <div class="carousel-eyebrow">${kindLbl}${mzLbl} · ${escapeHtml(c.com || 'Chile')}</div>
             <div class="carousel-title">${escapeHtml(c.title)}</div>
             <div class="carousel-sub">${escapeHtml(c.subtitle || c.habitat || '')}</div>
             <div class="carousel-metrics">Pico ${c.peak_hz} Hz · Aves ${c.bands.paseriformes}% · Geof. ${c.bands.geofonia}%</div>
@@ -2690,12 +2705,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
         el.classList.toggle('active-card', el.dataset.cid === cardId);
       });
       initMapOnce();
+      const cardObj = (D.spectral && D.spectral.carousel || []).find(c => c.id === cardId);
       const inGeo = (D.geophony && D.geophony.events || []).some(e => e.id === cardId);
       const inRms = D.rms_events.some(e => e.id === cardId);
+      const targetReg = inRms ? 'Metropolitana de Santiago' : ((cardObj && cardObj.region) ? cardObj.region : 'ALL_CHILE');
       const fltReg = document.getElementById('fltRegion');
       if (fltReg) {
-        fltReg.value = inRms ? 'Metropolitana de Santiago' : 'ALL_CHILE';
+        fltReg.value = targetReg;
         populateComunasForRegion(fltReg.value);
+      }
+      if (mapOverlays) {
+        setOverlayState('regiones', !inRms);
+        setOverlayState('comunas', inRms);
+        setOverlayState('cerros', inRms);
       }
       document.getElementById('fltComponent').value = (inGeo && !inRms) ? 'GEOPHONY_CL' : (inGeo ? 'GEOPHONY_CL' : 'ALL_RMS');
       document.getElementById('fltFormat').value = 'ALL';

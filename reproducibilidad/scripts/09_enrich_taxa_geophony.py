@@ -9,6 +9,7 @@ Genera archivos auxiliares limpios en data/ sin alterar los CSV base auditados:
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import ssl
@@ -97,6 +98,10 @@ def extract_taxon_entry(tx: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Enriquecimiento taxonómico nacional y geofonía Chile")
+    parser.add_argument("--refresh-geo", action="store_true", help="Reconsultar iNaturalist para ampliar eventos de geofonía posteriores al corte")
+    args = parser.parse_args()
+
     df_cl = pd.read_csv(DATA_DIR / "biofonia_sbap_chile_eventos.csv", low_memory=False)
     df_rms = pd.read_csv(DATA_DIR / "biofonia_sbap_rms_eventos.csv", low_memory=False)
     df_sp = pd.read_csv(DATA_DIR / "especies_sbap_col_gbif.csv", low_memory=False)
@@ -106,58 +111,69 @@ def main() -> None:
     if taxa_cache_path.exists():
         taxa_by_name = json.loads(taxa_cache_path.read_text(encoding="utf-8")).get("taxa_by_name", {})
 
-    # 1. Batch lookup all unique inat_obs_id in df_cl (extracts BOTH taxon metadata AND descriptions!)
+    geo_path = DATA_DIR / "inat_geofonia_chile.json"
+    existing_geo = json.loads(geo_path.read_text(encoding="utf-8")) if geo_path.exists() else {}
+
+    # 1. Batch lookup all unique inat_obs_id in df_cl if obs_descriptions not cached or --refresh-geo
     inat_ids = sorted({str(int(float(x))) for x in df_cl["inat_obs_id"].dropna()})
-    print(f"[1/4] Consultando {len(inat_ids)} observaciones iNaturalist en lotes de 200...", flush=True)
+    obs_descriptions: dict[str, dict[str, Any]] = dict(existing_geo.get("obs_descriptions") or {})
+    if args.refresh_geo or not obs_descriptions:
+        print(f"[1/4] Consultando {len(inat_ids)} observaciones iNaturalist en lotes de 200...", flush=True)
+        obs_descriptions = {}
+        batch_size = 200
+        for i in range(0, len(inat_ids), batch_size):
+            chunk = inat_ids[i : i + batch_size]
+            u = f"https://api.inaturalist.org/v1/observations?id={','.join(chunk)}&per_page={batch_size}&locale=es&preferred_place_id=7182"
+            res = fetch_json(u)
+            for obs in res.get("results", []):
+                oid = str(obs.get("id"))
+                tx = obs.get("taxon") or {}
+                tname = tx.get("name")
+                if tname:
+                    entry = extract_taxon_entry(tx)
+                    prev = taxa_by_name.get(tname, {})
+                    for k, v in entry.items():
+                        if v is not None or k not in prev:
+                            if prev.get(k) is None or (k == "name_es" and v):
+                                prev[k] = v
+                    taxa_by_name[tname] = prev
+                desc = (obs.get("description") or "").strip()
+                place_g = (obs.get("place_guess") or "").strip()
+                tags = obs.get("tags") or []
+                if desc or tags:
+                    obs_descriptions[oid] = {
+                        "desc": desc,
+                        "place_guess": place_g,
+                        "tags": tags,
+                    }
+            print(f"  Lote {i // batch_size + 1}/{(len(inat_ids) + batch_size - 1) // batch_size} · taxones={len(taxa_by_name)}", flush=True)
+            time.sleep(0.35)
+    else:
+        print(f"[1/4] Reutilizando {len(obs_descriptions)} descripciones cacheadas (corte 2026-12-12).", flush=True)
 
-    obs_descriptions: dict[str, dict[str, Any]] = {}
-    batch_size = 200
-    for i in range(0, len(inat_ids), batch_size):
-        chunk = inat_ids[i : i + batch_size]
-        u = f"https://api.inaturalist.org/v1/observations?id={','.join(chunk)}&per_page={batch_size}&locale=es&preferred_place_id=7182"
-        res = fetch_json(u)
-        for obs in res.get("results", []):
-            oid = str(obs.get("id"))
-            tx = obs.get("taxon") or {}
-            tname = tx.get("name")
-            if tname:
-                entry = extract_taxon_entry(tx)
-                prev = taxa_by_name.get(tname, {})
-                for k, v in entry.items():
-                    if v is not None or k not in prev:
-                        if prev.get(k) is None or (k == "name_es" and v):
-                            prev[k] = v
-                taxa_by_name[tname] = prev
-            desc = (obs.get("description") or "").strip()
-            place_g = (obs.get("place_guess") or "").strip()
-            tags = obs.get("tags") or []
-            if desc or tags:
-                obs_descriptions[oid] = {
-                    "desc": desc,
-                    "place_guess": place_g,
-                    "tags": tags,
-                }
-        print(f"  Lote {i // batch_size + 1}/{(len(inat_ids) + batch_size - 1) // batch_size} · taxones={len(taxa_by_name)}", flush=True)
-        time.sleep(0.35)
-
-    # 2. Enrich any remaining canonical species from RMS + top 120 national species via /v1/taxa
+    # 2. Enrich ALL canonical species nationwide (553 sp_canon + RMS + SBAP/COL) via /v1/taxa
     rms_names = {
         str(x).strip()
         for x in pd.concat([df_rms["col_canonical_name"], df_rms["species"], df_rms["scientific_name"]]).dropna()
         if str(x).strip() and str(x).strip() != "Animalia"
     }
-    cl_top_names = {
+    cl_canon_series = (
+        df_cl["col_canonical_name"]
+        .fillna(df_cl["species"])
+        .fillna(df_cl["scientific_name"])
+    )
+    all_cl_names = {
         str(x).strip()
-        for x in df_sp.sort_values("total_cl", ascending=False)["col_canonical_name"].dropna().head(120)
+        for x in pd.concat([cl_canon_series, df_sp["col_canonical_name"], df_sp["sbap_scientific_name"]]).dropna()
         if str(x).strip() and str(x).strip() != "Animalia"
     }
-    needed = sorted((rms_names | cl_top_names) - set(taxa_by_name.keys()))
-    incomplete_rms = sorted(
-        nm for nm in rms_names
+    needed = sorted(all_cl_names - set(taxa_by_name.keys()))
+    incomplete_cl = sorted(
+        nm for nm in all_cl_names
         if nm in taxa_by_name and (not taxa_by_name[nm].get("name_es") or not taxa_by_name[nm].get("ref_photo_url"))
     )
-    to_query = sorted(set(needed) | set(incomplete_rms))
-    print(f"[2/4] Completando {len(to_query)} taxones faltantes/incompletos vía /v1/taxa...", flush=True)
+    to_query = sorted(set(needed) | set(incomplete_cl))
+    print(f"[2/4] Completando {len(to_query)} taxones nacionales faltantes/incompletos vía /v1/taxa...", flush=True)
 
     for idx, sp_name in enumerate(to_query, 1):
         try:
@@ -207,10 +223,42 @@ def main() -> None:
         "count": len(taxa_by_name),
         "rms_covered": sum(1 for nm in rms_names if nm in taxa_by_name and taxa_by_name[nm].get("ref_photo_url")),
         "rms_total": len(rms_names),
+        "cl_covered": sum(1 for nm in all_cl_names if nm in taxa_by_name and taxa_by_name[nm].get("ref_photo_url")),
+        "cl_total": len(all_cl_names),
         "taxa_by_name": taxa_by_name,
     }
     taxa_cache_path.write_text(json.dumps(taxa_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"  -> Guardado {taxa_cache_path.name}: {len(taxa_by_name)} taxones ({taxa_payload['rms_covered']}/{len(rms_names)} RMS con foto referencial).")
+    print(f"  -> Guardado {taxa_cache_path.name}: {len(taxa_by_name)} taxones ({taxa_payload['cl_covered']}/{len(all_cl_names)} nacionales con foto referencial).", flush=True)
+
+    # 3. Geophony corpus: si ya existe el corte validado (180 registros) y no se pide --refresh-geo, solo enriquecer regiones/SINAP faltantes
+    if existing_geo and existing_geo.get("records") and not args.refresh_geo:
+        geophony_records = list(existing_geo["records"])
+        missing_reg = [g for g in geophony_records if not g.get("region") and g.get("lat") is not None]
+        if missing_reg:
+            gpkg = DATA_DIR / "biofonia_sbap_chile.gpkg"
+            comunas_cl = gpd.read_file(gpkg, layer="comunas_chile")[["REGION", "COMUNA", "geometry"]].to_crs(4326)
+            sinap_cl = gpd.read_file(gpkg, layer="sinap_chile")[["Nombre", "geometry"]].to_crs(4326)
+            gdf_m = gpd.GeoDataFrame(
+                [{"idx": i} for i in range(len(missing_reg))],
+                geometry=gpd.points_from_xy([g["lon"] for g in missing_reg], [g["lat"] for g in missing_reg]),
+                crs="EPSG:4326",
+            )
+            jc = gpd.sjoin(gdf_m, comunas_cl, how="left", predicate="within")
+            jc = jc[~jc.index.duplicated(keep="first")]
+            js = gpd.sjoin(gdf_m, sinap_cl, how="left", predicate="within")
+            js = js[~js.index.duplicated(keep="first")]
+            for i, g in enumerate(missing_reg):
+                if i in jc.index and pd.notna(jc.loc[i, "REGION"]):
+                    g["region"] = str(jc.loc[i, "REGION"])
+                if i in jc.index and not g.get("comuna") and pd.notna(jc.loc[i, "COMUNA"]):
+                    g["comuna"] = str(jc.loc[i, "COMUNA"])
+                if i in js.index and not g.get("sinap") and pd.notna(js.loc[i, "Nombre"]):
+                    g["sinap"] = str(js.loc[i, "Nombre"])
+        existing_geo["generated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        existing_geo["records"] = geophony_records
+        geo_path.write_text(json.dumps(existing_geo, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[3-4/4] Geofonía conservada ({len(geophony_records)} registros) y enriquecida con regiones nacionales.", flush=True)
+        return
 
     # 3. Geophony mining:
     # A) Existing 157 Soundscapes / Animalia in local dataset
