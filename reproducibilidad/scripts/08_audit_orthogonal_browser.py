@@ -126,13 +126,9 @@ def main() -> None:
         page.locator('.app-tab-btn[data-vista="visor"]').click()
         page.wait_for_timeout(900)
 
-        # 1. Verificar visor (Mapa + Audio + Lista + MiniMapa)
+        # 1. Verificar visor (Mapa + Espectro + Lista + MiniMapa)
         map_ok = page.locator("#bioMap.leaflet-container").count() == 1
-        page.locator("#btnVisorTabSitio").click()
-        page.wait_for_timeout(250)
         mini_ok = page.locator("#miniSatMap.leaflet-container").count() == 1
-        page.locator("#btnVisorTabLista").click()
-        page.wait_for_timeout(200)
         list_cnt = page.locator("#audioList .audio-list-item").count()
         print(f"[VISOR] bioMap={map_ok} | miniSatMap={mini_ok} | audioList items={list_cnt}")
         if not (map_ok and mini_ok and list_cnt > 0):
@@ -144,7 +140,6 @@ def main() -> None:
         page.select_option("#fltPhoto", "ONLY_PHOTO")
         page.fill("#fltQuery", "Batuco")
         page.evaluate("() => { if (filteredEvents.length > 0) selectEvent(0, true, false); }")
-        page.locator("#btnVisorTabSitio").click()
         page.wait_for_timeout(1800)
         audio_inat_wav = check_audio_in_browser(page)
         print(f"[AUDIO INAT WAV] {audio_inat_wav}")
