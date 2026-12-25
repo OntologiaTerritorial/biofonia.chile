@@ -1297,7 +1297,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="home-kicker">Cartografía Sonora y Ecología Acústica · 1987–2026</span>
           <h1>Escuchar el territorio de Chile desde sus ecosistemas y áreas protegidas</h1>
           <p class="home-lead">
-            Plataforma científica abierta que integra <strong>9.478 grabaciones georreferenciadas</strong> a lo largo de las <strong>16 regiones</strong> y <strong>345 comunas</strong> del país, homologadas con Catalogue of Life y SIB-SBAP, junto a <strong>576 espectrogramas STFT reales</strong> y la evaluación acústica de las <strong>246 unidades del SINAP</strong>.
+            Plataforma científica abierta que integra <strong>9.478 grabaciones georreferenciadas</strong> a lo largo de las <strong>16 regiones</strong> y <strong>345 comunas</strong> del país, homologadas con Catalogue of Life y SIB-SBAP, junto a <strong>577 espectrogramas STFT reales</strong> y la evaluación acústica de las <strong>246 unidades del SINAP</strong>.
           </p>
           <div class="home-cta-row no-print">
             <button class="home-cta-primary" id="btnHomeOpenVisor" type="button" onclick="irAVista('visor')">Explorar Visor y Espectro →</button>
@@ -1313,10 +1313,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="home-dock-title" id="homeSceneTitle">Cargando estación sonora...</div>
           <div class="home-dock-sub" id="homeSceneSub">—</div>
           <div class="home-mz-pills" id="homeScenePills"></div>
-          <audio id="homeAudioPlayer" preload="metadata" style="width:100%; height:34px; margin-top:0.35rem;"></audio>
+          <audio id="homeAudioPlayer" preload="auto"></audio>
           <div class="home-dock-bars" id="homeSceneBands"></div>
+          <div id="homeAudioStatus" style="font-size:0.71rem; color:#93c5fd; margin-top:0.55rem; min-height:1.1em;">🔊 Paisaje sonoro activado por defecto · Conectando audio...</div>
           <div class="home-dock-actions">
-            <button class="btn btn-navy" id="homePlayBtn" type="button" onclick="toggleHomeAudio()">▶ Escuchar paisaje</button>
+            <button class="btn btn-navy" id="homePlayBtn" type="button" onclick="toggleHomeAudio()">⏸ Pausar paisaje</button>
             <button class="btn" type="button" onclick="openHomeSceneInVisor()">⌖ Ver en el Visor</button>
           </div>
         </aside>
@@ -1531,6 +1532,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
                       <button class="spec-mode-btn" type="button" onclick="playNextFiltered()">Sig. ▶</button>
                       <button class="spec-mode-btn active" type="button" data-specmode="bandas" onclick="setSpecMode('bandas')">Nicho</button>
                       <button class="spec-mode-btn" type="button" data-specmode="db" onclick="setSpecMode('db')">dB</button>
+                      <button class="spec-mode-btn" id="btnJumpExactSpec" type="button" onclick="jumpToExactSpecEvent()" style="display:none;" title="Ir a la grabación exacta sincronizada 1:1 con este espectro">⌖ Audio 1:1</button>
                       <button class="spec-mode-btn" id="btnExpandSpec" type="button" onclick="toggleSpecFullscreen()">⛶ Ampliar espectro</button>
                     </div>
                   </div>
@@ -2021,7 +2023,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>2.2. Estación STFT precalculada, lectura espectro–paisaje y flujos de audio</h3>
           <p>
-            El visor integra <strong>51 estaciones curadas</strong> distribuidas en las 5 macrozonas y <strong>576 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) calculados fuera de línea para sortear restricciones CORS en servidores externos. Al seleccionar cualquier registro en el visor, la columna espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 del carrusel) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o servidores HTTP heredados disponen de enlace directo a su ficha oficial.
+            El visor integra <strong>51 estaciones curadas</strong> distribuidas en las 5 macrozonas y <strong>577 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) calculados fuera de línea para sortear restricciones CORS en servidores externos. Al seleccionar cualquier registro en el visor, la columna espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 del carrusel) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o servidores HTTP heredados disponen de enlace directo a su ficha oficial.
           </p>
         </article>
         <div class="chap-footer">
@@ -2751,7 +2753,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let colocatedIndices = [];
     let isMapFullscreen = false;
     let isSpecFullscreen = false;
-    let activeVisorSubTab = 'contexto';
+    let currentSpecIsExact = false;
+    let currentSpecExactId = null;
+    let homeSoundEnabled = true;
+    let homeAutoplayBlocked = false;
     let filteredEvents = [];
     let allNationalCache = null;
     let selectedEventIdx = -1;
@@ -2761,52 +2766,52 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
     const HOME_SCENE_SPECS = [
       {
-        id: 'gbif:4507690272:0',
+        id: 'gbif:3994180391:0',
         mz: 'Norte Grande',
-        title: 'Salar y bofedal altoandino · Norte Grande',
-        sub: 'Biofonía en puna desértica · Registro georreferenciado WAV',
-        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/172451445/large.jpeg',
-        audio: 'https://static.inaturalist.org/sounds/869200.wav?1704145338',
+        title: 'Gaviota garuma · Norte Grande',
+        sub: 'Iquique, Tarapacá · Litoral y desierto costero · M4A directo',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/4901146/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/315208.m4a?1633949455',
         scope: 'mz:Norte Grande',
         isGeo: false,
       },
       {
-        id: 'gbif:6273612696:0',
+        id: 'inat:344048991:0',
         mz: 'Norte Chico',
-        title: 'Matorral semiárido costero · Norte Chico',
-        sub: 'Gradiente xérico Coquimbo–Atacama · Registro WAV',
-        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/653944122/large.jpg',
-        audio: 'https://static.inaturalist.org/sounds/1927643.wav?1777942674',
+        title: 'Tapaculo · Norte Chico',
+        sub: 'Ovalle, Coquimbo · Matorral semiárido endémico · WAV directo',
+        bg: 'https://static.inaturalist.org/photos/462939818/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/1814827.wav?1774039162',
         scope: 'mz:Norte Chico',
         isGeo: false,
       },
       {
-        id: 'INAT-GEO-419866451',
+        id: 'gbif:3302396144:0',
         mz: 'Zona Central',
-        title: 'Lluvia, estero y matorral mediterráneo · Zona Central',
-        sub: 'Geofonía y paisaje sonoro en la cuenca central · M4A directo',
-        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/773940377/large.jpg',
-        audio: 'https://static.inaturalist.org/sounds/2259226.m4a?1797110884',
+        title: 'Pidén en humedal · Zona Central',
+        sub: 'Pudahuel, Región Metropolitana · MP3 directo nítido',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/134985815/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/248875.mp3?1623213471',
         scope: 'mz:Zona Central',
-        isGeo: true,
+        isGeo: false,
       },
       {
-        id: 'inat:413780334:0',
+        id: 'inat:333552080:0',
         mz: 'Zona Sur',
-        title: 'Bosque templado lluvioso · Zona Sur',
-        sub: 'Ecosistemas valdivianos y humedales · Registro WAV',
-        bg: 'https://static.inaturalist.org/photos/285165353/large.jpeg',
-        audio: 'https://static.inaturalist.org/sounds/2224131.wav?1794228040',
+        title: 'Zorro chilote · Zona Sur',
+        sub: 'Chonchi, Chiloé · Bosque templado lluvioso · MP3 directo',
+        bg: 'https://static.inaturalist.org/photos/10121921/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1733131.mp3?1767596893',
         scope: 'mz:Zona Sur',
         isGeo: false,
       },
       {
-        id: 'gbif:6178305440:0',
+        id: 'inat:202169416:0',
         mz: 'Zona Austral',
-        title: 'Estepa, viento y fiordos · Zona Austral',
-        sub: 'Bosque subantártico de Aysén y Magallanes · Registro WAV',
-        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/48405/large.jpg',
-        audio: 'https://static.inaturalist.org/sounds/1798531.wav?1773069080',
+        title: 'Gaviotín sudamericano · Zona Austral',
+        sub: 'Punta Arenas, Magallanes · Litoral subantártico · MP3 directo',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/473986084/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/926238.mp3?1710258783',
         scope: 'mz:Zona Austral',
         isGeo: false,
       },
@@ -2827,31 +2832,33 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function resolveSpecForEvent(ev) {
-      if (!ev || !D.spectral) return { spec: null, provText: 'Sin espectrograma disponible' };
+      if (!ev || !D.spectral) return { spec: null, provText: 'Sin espectrograma disponible', isExact: false, exactId: null };
       const profiles = D.spectral.profiles_by_id || {};
       const bySp = D.spectral.profiles_by_species || {};
       const byGeo = D.spectral.profiles_by_geophony_subtype || {};
       if (profiles[ev.id]) {
         const spec = profiles[ev.id];
-        return { spec, provText: `Cálculo STFT exacto sobre esta grabación (${spec.dur} s analizados)` };
+        return { spec, provText: `Cálculo STFT 1:1 sobre esta grabación (${spec.dur} s analizados)`, isExact: true, exactId: ev.id };
       }
       if (ev.sp && bySp[ev.sp] && profiles[bySp[ev.sp]]) {
-        const spec = profiles[bySp[ev.sp]];
-        return { spec, provText: `Espectrograma STFT real de la especie (${ev.sp}, ${spec.dur} s)` };
+        const refId = bySp[ev.sp];
+        const spec = profiles[refId];
+        return { spec, provText: `Perfil STFT referencial de la especie (${ev.sp}, ${spec.dur} s · sin sincronía 1:1 con este audio)`, isExact: false, exactId: refId };
       }
       if (ev.geo_sub && byGeo[ev.geo_sub] && profiles[byGeo[ev.geo_sub]]) {
-        const spec = profiles[byGeo[ev.geo_sub]];
-        return { spec, provText: `Espectrograma STFT representativo de ${ev.geo_sub} (${spec.dur} s)` };
+        const refId = byGeo[ev.geo_sub];
+        const spec = profiles[refId];
+        return { spec, provText: `Perfil STFT referencial de ${ev.geo_sub} (${spec.dur} s · sin sincronía 1:1 con este audio)`, isExact: false, exactId: refId };
       }
       if (ev.spec_id && profiles[ev.spec_id]) {
         const spec = profiles[ev.spec_id];
-        return { spec, provText: `Perfil acústico STFT (${spec.dur} s)` };
+        return { spec, provText: `Perfil acústico STFT referencial (${spec.dur} s)`, isExact: false, exactId: ev.spec_id };
       }
       if (D.spectral.default_bio_id && profiles[D.spectral.default_bio_id]) {
         const spec = profiles[D.spectral.default_bio_id];
-        return { spec, provText: `Perfil espectral referencial (${spec.dur} s)` };
+        return { spec, provText: `Perfil espectral referencial (${spec.dur} s)`, isExact: false, exactId: D.spectral.default_bio_id };
       }
-      return { spec: null, provText: 'Sin espectrograma disponible' };
+      return { spec: null, provText: 'Sin espectrograma disponible', isExact: false, exactId: null };
     }
 
     function buildSpecBandsHtml(spec) {
@@ -2892,6 +2899,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
         if (isMapFullscreen) toggleMapFullscreen();
         if (isSpecFullscreen) toggleSpecFullscreen();
       }
+      if (valid !== 'inicio') {
+        const hp = document.getElementById('homeAudioPlayer');
+        if (hp && !hp.paused) hp.pause();
+      }
       activeVista = valid;
       document.querySelectorAll('.app-view').forEach(el => {
         el.classList.toggle('active', el.id === `tab-${valid}`);
@@ -2908,8 +2919,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
         setTimeout(() => {
           if (map) map.invalidateSize();
           if (miniMap) miniMap.invalidateSize();
-          renderSpecCanvas(null);
+          syncSpecPlayhead();
         }, 70);
+      } else if (valid === 'inicio' && homeSoundEnabled) {
+        attemptHomeAudioPlay();
       } else if (valid === 'libro') {
         if (viewMode === 'full') {
           setTimeout(() => {
@@ -2923,6 +2936,44 @@ INDEX_HTML = r"""<!DOCTYPE html>
         }
       }
       if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncHomeAudioUi() {
+      const btn = document.getElementById('homePlayBtn');
+      const st = document.getElementById('homeAudioStatus');
+      const player = document.getElementById('homeAudioPlayer');
+      if (!btn || !st || !player) return;
+      if (!homeSoundEnabled) {
+        btn.textContent = '▶ Activar sonido';
+        st.textContent = '🔇 Paisaje en pausa · Pulse «▶ Activar sonido» para reanudar.';
+      } else if (!player.paused) {
+        btn.textContent = '⏸ Pausar paisaje';
+        const d = fmtDur(player.duration);
+        st.textContent = d ? `🔊 Reproduciendo paisaje sonoro continuo (${d})` : '🔊 Reproduciendo paisaje sonoro...';
+      } else if (homeAutoplayBlocked) {
+        btn.textContent = '🔊 Iniciar paisaje sonoro';
+        st.textContent = '🔊 Sonido activo por defecto · Toque en cualquier lugar o elija una macrozona para reproducir.';
+      } else {
+        btn.textContent = '⏸ Pausar paisaje';
+        st.textContent = '🔊 Sonido activo · Preparando flujo de audio...';
+      }
+    }
+
+    function attemptHomeAudioPlay() {
+      const player = document.getElementById('homeAudioPlayer');
+      if (!player || !homeSoundEnabled || activeVista !== 'inicio') return;
+      const visPlayer = document.getElementById('audioPlayer');
+      if (visPlayer && !visPlayer.paused) visPlayer.pause();
+      const pr = player.play();
+      if (pr && typeof pr.then === 'function') {
+        pr.then(() => {
+          homeAutoplayBlocked = false;
+          syncHomeAudioUi();
+        }).catch(() => {
+          homeAutoplayBlocked = true;
+          syncHomeAudioUi();
+        });
+      }
     }
 
     function initHomeShowcase() {
@@ -2952,21 +3003,41 @@ INDEX_HTML = r"""<!DOCTYPE html>
         `<div class="home-bg-slide ${idx === 0 ? 'active' : ''}" data-bg-idx="${idx}" style="background-image:url('${s.bg}');"></div>`
       ).join('');
       pills.innerHTML = homeScenes.map((s, idx) =>
-        `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, false)">${s.mz}</button>`
+        `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, homeSoundEnabled)">${s.mz}</button>`
       ).join('');
 
       selectHomeScene(0, false);
 
+      // Precarga en segundo plano de las fotos y flujos de las 5 macrozonas para transiciones instantáneas
+      setTimeout(() => {
+        homeScenes.forEach((sc, i) => {
+          if (i === 0) return;
+          const img = new Image();
+          img.src = sc.bg;
+          if (sc.audio) fetch(sc.audio, { mode: 'no-cors' }).catch(() => {});
+        });
+      }, 900);
+
+      // Desbloqueo en primer gesto si el navegador bloqueó el autoplay con audio al entrar
+      const unlockOnFirstGesture = (ev) => {
+        if (activeVista !== 'inicio' || !homeSoundEnabled) return;
+        const hp = document.getElementById('homeAudioPlayer');
+        if (ev.target && ev.target.closest && ev.target.closest('#homePlayBtn, .app-tabs, #btnHomeOpenVisor, #btnHomeOpenBook')) return;
+        if (hp && hp.paused) attemptHomeAudioPlay();
+      };
+      document.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
+      document.addEventListener('keydown', unlockOnFirstGesture, { passive: true });
+
       if (homeCarouselTimer) clearInterval(homeCarouselTimer);
       homeCarouselTimer = setInterval(() => {
         const p = document.getElementById('homeAudioPlayer');
-        if (activeVista === 'inicio' && (!p || p.paused)) {
+        if (activeVista === 'inicio' && (!p || p.paused) && !homeSoundEnabled) {
           selectHomeScene((homeSceneIdx + 1) % homeScenes.length, false);
         }
       }, 9000);
     }
 
-    function selectHomeScene(idx, shouldPlay = false) {
+    function selectHomeScene(idx, shouldPlay = homeSoundEnabled) {
       if (!homeScenes.length) return;
       homeSceneIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
       const sc = homeScenes[homeSceneIdx];
@@ -2990,10 +3061,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
         player.load();
       }
       if (shouldPlay && player) {
-        const visPlayer = document.getElementById('audioPlayer');
-        if (visPlayer && !visPlayer.paused) visPlayer.pause();
-        const pr = player.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(() => showToast('Pulse ▶ en el reproductor de portada para iniciar.'));
+        attemptHomeAudioPlay();
+      } else {
+        syncHomeAudioUi();
       }
     }
 
@@ -3001,12 +3071,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const player = document.getElementById('homeAudioPlayer');
       if (!player) return;
       if (player.paused) {
-        const visPlayer = document.getElementById('audioPlayer');
-        if (visPlayer && !visPlayer.paused) visPlayer.pause();
-        const pr = player.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(() => showToast('Audio listo; pulse ▶ para escuchar.'));
+        homeSoundEnabled = true;
+        attemptHomeAudioPlay();
       } else {
+        homeSoundEnabled = false;
         player.pause();
+        syncHomeAudioUi();
       }
     }
 
@@ -3056,7 +3126,32 @@ INDEX_HTML = r"""<!DOCTYPE html>
       el.classList.toggle('spec-fullscreen', isSpecFullscreen);
       document.body.style.overflow = isSpecFullscreen ? 'hidden' : '';
       if (btn) btn.textContent = isSpecFullscreen ? '✕ Salir' : '⛶ Ampliar espectro';
-      setTimeout(() => renderSpecCanvas(null), 70);
+      setTimeout(() => syncSpecPlayhead(), 70);
+    }
+
+    function jumpToExactSpecEvent() {
+      if (!currentSpecExactId) return;
+      const compSel = document.getElementById('fltComponent');
+      const regSel = document.getElementById('fltRegion');
+      const idx = filteredEvents.findIndex(e => e.id === currentSpecExactId);
+      if (idx >= 0) {
+        selectEvent(idx, true, true);
+        return;
+      }
+      const ev = resolveEventById(currentSpecExactId);
+      if (!ev) return;
+      if (compSel) compSel.value = ev.is_sc ? 'GEOPHONY_CL' : 'ALL_RMS';
+      if (regSel && regSel.value !== 'ALL_CHILE') {
+        regSel.value = 'ALL_CHILE';
+        populateComunaFilter('ALL_CHILE');
+      }
+      applyMapFilters();
+      const idxAll = filteredEvents.findIndex(e => e.id === currentSpecExactId);
+      if (idxAll >= 0) {
+        selectEvent(idxAll, true, true);
+      } else {
+        showToast('No fue posible ubicar la grabación exacta en los filtros actuales.');
+      }
     }
 
     function filterByCurrentSpecies() {
@@ -4129,10 +4224,32 @@ INDEX_HTML = r"""<!DOCTYPE html>
       specMode = mode;
       document.querySelectorAll('.spec-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.specmode === mode));
       buildSpecBitmap();
-      renderSpecCanvas(null);
+      syncSpecPlayhead();
     }
 
-    function renderSpecCanvas(playProgress) {
+    function getInstantSpecInfoAtProgress(prog) {
+      if (!currentSpecProfile || !currentSpecBytes) return null;
+      const sw = currentSpecProfile.w;
+      const sh = currentSpecProfile.h;
+      const col = Math.min(sw - 1, Math.max(0, Math.floor(prog * sw)));
+      let bestRow = sh - 1;
+      let bestVal = -1;
+      for (let r = 0; r < sh; r++) {
+        const val = currentSpecBytes[r * sw + col];
+        if (val > bestVal) {
+          bestVal = val;
+          bestRow = r;
+        }
+      }
+      const khz = 12.0 * (1 - (bestRow + 0.5) / sh);
+      let band = 'Geofonía / base (<1,2 kHz)';
+      if (khz >= 7.5) band = 'Ortópteros / lluvia fina (>7,5 kHz)';
+      else if (khz >= 2.5) band = 'Aves paseriformes (2,5–7,5 kHz)';
+      else if (khz >= 1.2) band = 'Anfibios / aves graves (1,2–2,5 kHz)';
+      return { khz, band };
+    }
+
+    function renderSpecCanvas(playProgress, timeLabel = null, clamped = false) {
       const canvas = document.getElementById('specCanvas');
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -4179,13 +4296,64 @@ INDEX_HTML = r"""<!DOCTYPE html>
       ctx.restore();
 
       if (playProgress !== null && isFinite(playProgress) && playProgress >= 0 && playProgress <= 1) {
-        const px = Math.round(playProgress * W);
-        ctx.strokeStyle = '#fef08a';
+        const px = Math.min(W - Math.max(2, dpr), Math.max(Math.max(1, dpr), Math.round(playProgress * W)));
+        ctx.strokeStyle = clamped ? 'rgba(254, 240, 138, 0.65)' : '#fef08a';
         ctx.lineWidth = Math.max(2, 2 * dpr);
         ctx.beginPath();
         ctx.moveTo(px, 0);
         ctx.lineTo(px, H);
         ctx.stroke();
+        if (timeLabel) {
+          ctx.font = `700 ${Math.round(10 * dpr)}px "JetBrains Mono", monospace`;
+          const tw = ctx.measureText(timeLabel).width + 10 * dpr;
+          const bx = Math.min(W - tw - 2 * dpr, Math.max(2 * dpr, px - tw / 2));
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+          ctx.fillRect(bx, 3 * dpr, tw, 15 * dpr);
+          ctx.fillStyle = '#fef08a';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(timeLabel, bx + 5 * dpr, 10.5 * dpr);
+        }
+      }
+    }
+
+    function syncSpecPlayhead() {
+      const player = document.getElementById('audioPlayer');
+      const hoverEl = document.getElementById('specHoverText');
+      if (!currentSpecProfile || !player) {
+        renderSpecCanvas(null);
+        return;
+      }
+      const winDur = Math.max(0.1, Number(currentSpecProfile.dur) || 20);
+      const ct = Number(player.currentTime) || 0;
+      const hasStarted = ct > 0.02 || (!player.paused && !player.ended);
+
+      if (!currentSpecIsExact) {
+        renderSpecCanvas(null);
+        if (hoverEl && hasStarted) {
+          const totalTxt = isFinite(player.duration) && player.duration > 0 ? ` / ${fmtDur(player.duration)}` : '';
+          hoverEl.textContent = `▶ Audio: ${fmtDur(ct) || '0:00'}${totalTxt} · Gráfica referencial (${winDur.toFixed(1).replace('.', ',')} s). Use «⌖ Audio 1:1» para sincronía exacta.`;
+        }
+        return;
+      }
+
+      if (!hasStarted) {
+        renderSpecCanvas(null);
+        return;
+      }
+
+      if (ct <= winDur + 0.05) {
+        const prog = Math.max(0, Math.min(1, ct / winDur));
+        const info = getInstantSpecInfoAtProgress(prog);
+        renderSpecCanvas(prog, `${ct.toFixed(1).replace('.', ',')} s`, false);
+        if (hoverEl && info) {
+          hoverEl.textContent = `▶ t = ${ct.toFixed(1).replace('.', ',')} / ${winDur.toFixed(1).replace('.', ',')} s · Pico instante: ${info.khz.toFixed(2).replace('.', ',')} kHz (${info.band})`;
+        }
+      } else {
+        renderSpecCanvas(1.0, `>${winDur.toFixed(0)} s`, true);
+        if (hoverEl) {
+          hoverEl.textContent = `▶ t = ${ct.toFixed(1).replace('.', ',')} s (audio continúa fuera de ventana STFT 0–${winDur.toFixed(1).replace('.', ',')} s · clic en gráfica vuelve a 0–${winDur.toFixed(1).replace('.', ',')} s)`;
+        }
       }
     }
 
@@ -4195,10 +4363,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const met = document.getElementById('specMetricsText');
       const bars = document.getElementById('specBandsContainer');
       const tAxis = document.getElementById('specTimeAxis');
+      const jumpBtn = document.getElementById('btnJumpExactSpec');
+      const hoverEl = document.getElementById('specHoverText');
       if (lbl) {
         lbl.textContent = (ev.sp_es && ev.cls !== 'Geofonía') ? `${ev.sp_es} (${ev.sp})` : ev.sp;
       }
-      const { spec, provText } = resolveSpecForEvent(ev);
+      const { spec, provText, isExact, exactId } = resolveSpecForEvent(ev);
+      currentSpecIsExact = Boolean(isExact);
+      currentSpecExactId = exactId || null;
+      if (jumpBtn) {
+        jumpBtn.style.display = (!isExact && exactId) ? 'inline-flex' : 'none';
+      }
 
       if (!spec) {
         currentSpecProfile = null;
@@ -4221,7 +4396,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (tAxis) {
         const mid = (spec.dur / 2).toFixed(1).replace('.', ',');
         const end = Number(spec.dur).toFixed(1).replace('.', ',');
-        tAxis.innerHTML = `<span>0 s</span><span>${mid} s</span><span>${end} s</span>`;
+        tAxis.innerHTML = isExact
+          ? `<span>0 s</span><span>${mid} s</span><span>${end} s (STFT 1:1)</span>`
+          : `<span>0 s</span><span>${mid} s</span><span>${end} s (referencia)</span>`;
+      }
+      if (hoverEl) {
+        hoverEl.textContent = isExact
+          ? 'Sincronizado 1:1 con el audio · Toque el espectro o pulse ▶ para seguir en vivo.'
+          : 'Perfil espectral de referencia · Pulse «⌖ Audio 1:1» para oír la grabación sincronizada.';
       }
 
       bars.innerHTML = buildSpecBandsHtml(spec);
@@ -4242,11 +4424,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const tick = () => {
         if (!player || player.paused || player.ended) {
           stopSpecPlayhead();
+          syncSpecPlayhead();
           return;
         }
-        const winDur = currentSpecProfile ? currentSpecProfile.dur : (player.duration || 20);
-        const prog = winDur > 0 ? Math.min(1, (player.currentTime % Math.max(winDur, 1)) / Math.max(winDur, 1)) : 0;
-        renderSpecCanvas(prog);
+        syncSpecPlayhead();
         specRafId = requestAnimationFrame(tick);
       };
       specRafId = requestAnimationFrame(tick);
@@ -4765,11 +4946,18 @@ INDEX_HTML = r"""<!DOCTYPE html>
       });
       player.addEventListener('pause', () => {
         stopSpecPlayhead();
+        syncSpecPlayhead();
         const qbtn = document.getElementById('specQuickPlayBtn');
         const fsbtn = document.getElementById('fsPlayBtn');
         if (qbtn) qbtn.textContent = '▶ Reproducir';
         if (fsbtn) fsbtn.textContent = '▶ Reproducir';
         if (!player.ended && player.currentTime > 0) status.textContent = 'Reproducción en pausa.';
+      });
+      player.addEventListener('timeupdate', () => {
+        if (player.paused) syncSpecPlayhead();
+      });
+      player.addEventListener('seeked', () => {
+        syncSpecPlayhead();
       });
       player.addEventListener('ended', () => {
         stopSpecPlayhead();
@@ -4791,6 +4979,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
       const specCanvas = document.getElementById('specCanvas');
       if (specCanvas) {
+        let isSpecScrubbing = false;
         const readSpecPointer = (clientX, clientY, seekAudio) => {
           const rect = specCanvas.getBoundingClientRect();
           const xr = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(rect.width, 1)));
@@ -4803,15 +4992,33 @@ INDEX_HTML = r"""<!DOCTYPE html>
           else if (khz >= 2.5) band = 'Aves paseriformes (2,5–7,5 kHz)';
           else if (khz >= 1.2) band = 'Anfibios / aves graves (1,2–2,5 kHz)';
           const hoverEl = document.getElementById('specHoverText');
-          if (hoverEl) hoverEl.textContent = `t = ${sec.toFixed(1)} s · f = ${khz.toFixed(2)} kHz · ${band}`;
-          if (seekAudio && player && isFinite(player.duration) && player.duration > 0) {
-            const targetSec = Math.min(player.duration, Math.max(0, xr * Math.min(winDur, player.duration)));
-            player.currentTime = targetSec;
-            renderSpecCanvas(xr);
+          if (seekAudio && player) {
+            if (!currentSpecIsExact) {
+              if (currentSpecExactId) {
+                showToast('Esta gráfica es referencial; use «⌖ Audio 1:1» para escuchar el espectro exacto.');
+              }
+              return;
+            }
+            if (isFinite(player.duration) && player.duration > 0) {
+              const targetSec = Math.min(Math.max(0, player.duration - 0.05), Math.max(0, sec));
+              player.currentTime = targetSec;
+              syncSpecPlayhead();
+            } else {
+              renderSpecCanvas(xr, `${sec.toFixed(1).replace('.', ',')} s`, false);
+            }
+          }
+          if (hoverEl && (player.paused || !currentSpecIsExact)) {
+            hoverEl.textContent = `t = ${sec.toFixed(1).replace('.', ',')} s · f = ${khz.toFixed(2).replace('.', ',')} kHz · ${band}`;
           }
         };
-        specCanvas.addEventListener('pointerdown', (ev) => readSpecPointer(ev.clientX, ev.clientY, true));
-        specCanvas.addEventListener('pointermove', (ev) => readSpecPointer(ev.clientX, ev.clientY, false));
+        specCanvas.addEventListener('pointerdown', (ev) => {
+          isSpecScrubbing = true;
+          readSpecPointer(ev.clientX, ev.clientY, true);
+        });
+        specCanvas.addEventListener('pointermove', (ev) => {
+          readSpecPointer(ev.clientX, ev.clientY, isSpecScrubbing && ev.buttons === 1);
+        });
+        window.addEventListener('pointerup', () => { isSpecScrubbing = false; });
         specCanvas.addEventListener('touchstart', (ev) => {
           if (ev.touches && ev.touches[0]) readSpecPointer(ev.touches[0].clientX, ev.touches[0].clientY, false);
         }, { passive: true });
@@ -4819,17 +5026,23 @@ INDEX_HTML = r"""<!DOCTYPE html>
           if (ev.touches && ev.touches[0]) readSpecPointer(ev.touches[0].clientX, ev.touches[0].clientY, false);
         }, { passive: true });
         specCanvas.addEventListener('mouseleave', () => {
-          const hoverEl = document.getElementById('specHoverText');
-          if (hoverEl) hoverEl.textContent = 'Toque o deslice sobre el espectrograma para leer tiempo, frecuencia y banda ecológica.';
+          isSpecScrubbing = false;
+          syncSpecPlayhead();
         });
       }
 
       const homePlayer = document.getElementById('homeAudioPlayer');
-      const homePlayBtn = document.getElementById('homePlayBtn');
-      if (homePlayer && homePlayBtn) {
-        homePlayer.addEventListener('playing', () => { homePlayBtn.textContent = '⏸ Pausar paisaje'; });
-        homePlayer.addEventListener('pause', () => { homePlayBtn.textContent = '▶ Escuchar paisaje'; });
-        homePlayer.addEventListener('ended', () => { homePlayBtn.textContent = '▶ Escuchar paisaje'; });
+      if (homePlayer) {
+        homePlayer.addEventListener('playing', syncHomeAudioUi);
+        homePlayer.addEventListener('canplay', syncHomeAudioUi);
+        homePlayer.addEventListener('pause', syncHomeAudioUi);
+        homePlayer.addEventListener('ended', () => {
+          if (homeSoundEnabled && activeVista === 'inicio') {
+            setTimeout(() => selectHomeScene((homeSceneIdx + 1) % homeScenes.length, true), 450);
+          } else {
+            syncHomeAudioUi();
+          }
+        });
       }
 
       renderKpis();
@@ -4896,7 +5109,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           if (map) map.invalidateSize();
           if (miniMap) miniMap.invalidateSize();
           if (citMap) citMap.invalidateSize();
-          renderSpecCanvas(null);
+          syncSpecPlayhead();
         }, 120);
       });
       document.addEventListener('keydown', (ev) => {

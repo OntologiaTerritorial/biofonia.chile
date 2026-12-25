@@ -66,7 +66,7 @@ flowchart TD
     S3["Xeno-canto (Colección ornitológica y paisajes)"] --> M
     M --> T["Homologación taxonómica<br/>Catalogue of Life (544) + SIB-SBAP (349) + 607 fichas ES"]
     M --> G["Cruce territorial SIG<br/>16 Regiones · 345 Comunas · 246 áreas SINAP · Pisos L&amp;P · Ramsar"]
-    M --> A["Análisis acústico STFT (0–12 kHz)<br/>576 espectrogramas reales (549 especies) · 4 bandas · NDSI / ACI / BIO / ADI"]
+    M --> A["Análisis acústico STFT (0–12 kHz)<br/>577 espectrogramas reales (549 especies) · 4 bandas · NDSI / ACI / BIO / ADI"]
     T --> V["Documento único autocontenido (index.html · 15,9 MB)"]
     G --> V
     A --> V
@@ -132,14 +132,14 @@ En la **Sección 4**, la monografía formula en KaTeX las bases cuantitativas pa
 | **Homologación taxonómica** | **544 taxones** en Catalogue of Life (`97,42 %`) | **349 especies** vinculadas al catálogo SIB-SBAP (`85,16 %`) |
 | **Representación protegida (Chile)** | **1.358 registros** dentro de `SINAP` | `91` de `246` áreas con audio · `1.444` en Reservas de Biosfera · `28` Ramsar · `40` BNP |
 | **Piloto Región Metropolitana (RMS)** | **2.641 eventos** (`1999–2026`) | `1.283` MP3 · `830` WAV · `528` M4A · `248` en `SINAP` · `392` con fotografía de terreno |
-| **Estatus y cobertura espectral nacional** | **607 taxones enriquecidos** | `549` especies nacionales con espectro STFT precalculado (`576` matrices en total) · `181` endémicos y `208` introducidos en RMS |
+| **Estatus y cobertura espectral nacional** | **607 taxones enriquecidos** | `549` especies nacionales con espectro STFT precalculado (`577` matrices en total) · `181` endémicos y `208` introducidos en RMS |
 | **Reproducción en navegador (`HTTPS`)** | **Streaming directo + respaldo externo** | En RMS: `1.574` directos (`static.inaturalist.org`) + `1.067` externos (Xeno-canto); **51/51** estaciones del carrusel directas |
-| **Recorrido visual y macrozonas** | **51 estaciones curadas** con fotografía | **576 espectrogramas STFT (`0–12 kHz`)** en **5 macrozonas** · **180 paisajes geofónicos** (`157` internos + `23` curados externos; `48` en RMS) |
+| **Recorrido visual y macrozonas** | **51 estaciones curadas** con fotografía | **577 espectrogramas STFT (`0–12 kHz`)** en **5 macrozonas** · **180 paisajes geofónicos** (`157` internos + `23` curados externos; `48` en RMS) |
 
 ### Nota técnica de transparencia sobre audio en línea (`HTTPS`), calibración y reproducibilidad
 1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`, y restringen `38` grabaciones históricas alojadas en servidores HTTP heredados (Borror Lab / `osuc.osu.edu`). Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 51 tarjetas del carrusel**) se reproducen directamente dentro del visor (`~200–750 ms`), mientras los registros externos muestran aviso transparente y apertura directa con **`Audio original ↗`** o **`Abrir en Xeno-canto ↗`**.
 2. **Alcance físico del formato `WAV`, control QA y modelos propuestos:** En grabaciones ciudadanas, `WAV` garantiza preservación de onda sin recorte psicoacústico (`MP3/M4A`), **pero no garantiza micrófono calibrado, respuesta plana, desactivación de ganancia automática (AGC) ni nivel absoluto ($\text{dB SPL}$)**. Asimismo, se preservan con bandera explícita **`Control QA`** `12` registros históricos de GBIF con anomalía de coordenada en fuente (Putre y Farellones), y el modelo jerárquico de ocupación ($\psi_i$, $p_{ij}$) de la Sección 4 constituye la **especificación propuesta para monitoreo autónomo (Sección 6)**, no un resultado estimado sobre datos oportunistas.
-3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `607` taxones enriquecidos (`taxa_es_enrichment.json`), la geofonía clasificada (`inat_geofonia_chile.json`), los `576` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
+3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `607` taxones enriquecidos (`taxa_es_enrichment.json`), la geofonía clasificada (`inat_geofonia_chile.json`), los `577` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
 
 ---
 
@@ -218,7 +218,7 @@ verified_metrics:
   geophony_composition: "157 internal Soundscape/Animalia + 23 external iNaturalist climate/hydrology records"
   curated_carousel_stations: 51
   national_stft_species_covered: 549
-  embedded_stft_spectrograms_0_12khz: 576
+  embedded_stft_spectrograms_0_12khz: 577
   enriched_taxa_catalog: 607
   chile_regions_interactive: 16
   sinap_units_mapped: 246
