@@ -679,26 +679,30 @@ def build_book_data() -> dict[str, Any]:
         )
 
     # Eventos de geofonía y paisajes sonoros (Chile + RMS)
-    rms_by_uid = {e["id"]: e for e in rms_events}
+    ev_base_by_uid = {e["id"]: e for e in all_ev_combined}
     geophony_events = []
     for g in geo_data.get("records", []):
         uid = str(g["id"])
-        rms_match = rms_by_uid.get(uid)
+        base_match = ev_base_by_uid.get(uid)
         tx_info = taxa_by_name.get(str(g.get("taxon_context") or ""), {})
-        ph_url = g.get("photo_url") or (rms_match.get("img") if rms_match else None)
-        ref_ph = tx_info.get("ref_photo_url")
-        if isinstance(ph_url, str) and ph_url.startswith("http://"):
-            ph_url = "https://" + ph_url[7:]
-        if isinstance(ref_ph, str) and ref_ph.startswith("http://"):
-            ref_ph = "https://" + ref_ph[7:]
+        ph_url = _https_url(g.get("photo_url") or (base_match.get("img") if base_match else None))
+        ref_ph = _https_url(tx_info.get("ref_photo_url"))
+        reg_val = g.get("region") or (base_match.get("reg") if base_match else None) or ("Metropolitana de Santiago" if g.get("es_rms") else BORDER_REGION_LBL)
+        reg_adj_val = base_match.get("reg_adj") if base_match else None
+        mz_val = (
+            (base_match.get("mz") if base_match else None)
+            or MACROZONA_BY_REGION.get(str(reg_val or ""))
+            or (MACROZONA_BY_REGION.get(str(reg_adj_val or "")) if reg_adj_val else None)
+            or "Zona Central"
+        )
         geophony_events.append(
             {
                 "id": uid,
                 "src": g.get("source"),
                 "ds": g.get("dataset"),
-                "sbap": rms_match.get("sbap") if rms_match else None,
-                "col": rms_match.get("col") if rms_match else None,
-                "gbif": rms_match.get("gbif") if rms_match else None,
+                "sbap": base_match.get("sbap") if base_match else None,
+                "col": base_match.get("col") if base_match else None,
+                "gbif": base_match.get("gbif") if base_match else None,
                 "sp": g.get("subtype") or "Geofonía / Paisaje sonoro",
                 "sp_es": g.get("taxon_context") or "Ambiente natural",
                 "sp_org": "Geofonía",
@@ -709,15 +713,17 @@ def build_book_data() -> dict[str, Any]:
                 "yr": g.get("year"),
                 "lat": g.get("lat"),
                 "lon": g.get("lon"),
-                "reg": g.get("region") or ("Metropolitana de Santiago" if g.get("es_rms") else None),
-                "com": g.get("comuna") or g.get("region") or "Chile",
-                "sinap": g.get("sinap"),
-                "eco": g.get("eco_piso") or "Ambiente regional / cuenca",
+                "reg": reg_val,
+                "reg_adj": reg_adj_val,
+                "mz": mz_val,
+                "com": g.get("comuna") or (base_match.get("com") if base_match else None) or reg_val or "Chile",
+                "sinap": g.get("sinap") or (base_match.get("sinap") if base_match else None),
+                "eco": g.get("eco_piso") or (base_match.get("eco") if base_match else None) or "Ambiente regional / cuenca",
                 "loc": g.get("loc"),
-                "cerro": rms_match.get("cerro") if rms_match else None,
-                "pref": rms_match.get("pref") if rms_match else None,
+                "cerro": base_match.get("cerro") if base_match else None,
+                "pref": base_match.get("pref") if base_match else None,
                 "img": ph_url,
-                "img_attr": rms_match.get("img_attr") if rms_match else None,
+                "img_attr": base_match.get("img_attr") if base_match else None,
                 "ref_img": ref_ph,
                 "ref_attr": tx_info.get("ref_photo_attr"),
                 "desc": g.get("desc"),

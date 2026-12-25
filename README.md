@@ -67,7 +67,7 @@ flowchart TD
     M --> T["Homologación taxonómica<br/>Catalogue of Life (544) + SIB-SBAP (349) + 607 fichas ES"]
     M --> G["Cruce territorial SIG<br/>16 Regiones · 246 áreas SINAP · Pisos L&amp;P · Ramsar · Biosfera"]
     M --> A["Análisis acústico STFT (0–12 kHz)<br/>576 espectrogramas reales (549 especies) · 4 bandas · NDSI / ACI / BIO / ADI"]
-    T --> V["Documento único autocontenido (index.html)"]
+    T --> V["Documento único autocontenido (index.html · 12,2 MB)"]
     G --> V
     A --> V
 ```
@@ -76,7 +76,7 @@ flowchart TD
 
 ## 3. Ejemplos reales del recorrido geográfico y espectral
 
-La **Sección 2** incorpora un carrusel curado de **51 estaciones across las 5 macrozonas de Chile (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral) con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`, precalculados en Python para sortear restricciones CORS en flujos externos; el análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** sobre archivos locales del usuario). Al pulsar **`▶ Escuchar`**, la estación sincroniza la guía temporal móvil con el espectrograma y las 4 bandas descriptivas:
+La **Sección 2** incorpora un carrusel curado de **51 estaciones a lo largo de las 5 macrozonas de Chile (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral) con fotografía verificada, audio directo en línea (`static.inaturalist.org`) y espectrograma STFT precalculado** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`, precalculados en Python para sortear restricciones CORS en flujos externos; el análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** sobre archivos locales del usuario). Al pulsar **`▶ Escuchar`**, la estación sincroniza la guía temporal móvil con el espectrograma y las 4 bandas descriptivas:
 
 <p align="center">
   <img src=".github/assets/carrusel_y_espectro.png" alt="Carrusel de estaciones ilustradas y Estación de espectro acústico real mostrando Cigarra chilena en 9.844 Hz" width="95%" />

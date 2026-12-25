@@ -1088,7 +1088,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
             Para quienes se aproximan por primera vez a esta disciplina, la presente monografía reúne de manera accesible la primera línea base nacional de <strong>biofonía georreferenciada</strong> de Chile. El inventario consolida <strong>9.478 grabaciones de campo</strong> capturadas entre 1987 y 2026 en repositorios científicos y de ciencia ciudadana (GBIF e iNaturalist), depuradas para eliminar duplicados y enlazadas especie por especie con el estándar taxonómico internacional Catalogue of Life y el identificador oficial IDEspecie del Servicio de Biodiversidad y Áreas Protegidas (SBAP). De ese total, <strong>2.641 grabaciones</strong> se ubican en la Región Metropolitana de Santiago, territorio escogido como laboratorio piloto por su marcado contraste en pocos kilómetros entre matriz urbana, humedales, cordillera y áreas protegidas.
           </p>
           <p>
-            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos esenciales y las cifras del país; en la <a href="#sec2" onclick="event.preventDefault(); abrirMapaDesdeInicio()">Sección 2 (acceso directo al mapa)</a> es posible explorar la Región Metropolitana y los paisajes geofónicos de Chile, escuchar directamente la grabación y examinar su espectrograma real junto a la fotografía y vista satelital; la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
+            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos esenciales y las cifras del país; en la <a href="#sec2" onclick="event.preventDefault(); abrirMapaDesdeInicio()">Sección 2 (acceso directo al mapa)</a> es posible explorar cualquiera de las 16 regiones de Chile y sus paisajes geofónicos, escuchar directamente la grabación y examinar su espectrograma real junto a la fotografía y vista satelital; la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
           </p>
           <p class="no-print" style="margin-top:0.5rem;">
             <button class="btn btn-dark" type="button" onclick="abrirMapaDesdeInicio()">Explorar Mapa Sonoro, Carrusel y Espectro (Sección 2) →</button>
@@ -1333,7 +1333,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <p style="margin-top:0.9rem;">
-            La <strong>Tabla 1.4</strong> abre por primera vez el diagnóstico completo de las <strong>246 unidades oficiales del SINAP</strong> a escala país. Solo cuatro unidades superan los 70 registros (<em>Santuario Yerba Loca</em> con 146, <em>P.N. La Campana</em> con 113, <em>P.N. Lauca</em> con 85 y <em>S.N. Humedal Río Maipo</em> con 75), destacándose el <em>Santuario Humedal de Tunquén</em> por su alta fidelidad (43 de 46 audios en <code>WAV</code>). Al mismo tiempo, <strong>155 áreas protegidas</strong> registran cero grabaciones en repositorios abiertos, constituyendo el mapa prioritario de campañas nacionales.
+            La <strong>Tabla 1.4</strong> abre por primera vez el diagnóstico completo de las <strong>246 unidades oficiales del SINAP</strong> a escala país (asignadas a su región administrativa de origen en SIB-SBAP; tres unidades bi-regionales que comparten límite con la RMS se contabilizan además en el desglose geométrico metropolitano de la Tabla 5.2). Solo cuatro unidades superan los 70 registros (<em>Santuario Yerba Loca</em> con 146, <em>P.N. La Campana</em> con 113, <em>P.N. Lauca</em> con 85 y <em>S.N. Humedal Río Maipo</em> con 75), destacándose el <em>Santuario Humedal de Tunquén</em> por su alta fidelidad (43 de 46 audios en <code>WAV</code>). Al mismo tiempo, <strong>155 áreas protegidas</strong> registran cero grabaciones en repositorios abiertos, constituyendo el mapa prioritario de campañas nacionales.
           </p>
           <div style="margin:0.75rem 0; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
             <input id="sinapNacSearch" type="text" placeholder="Buscar unidad SINAP, región o categoría..." oninput="renderSinapNacionalTable()" style="padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.45rem; width:100%; max-width:340px; min-width:0; font-size:0.84rem;" />
@@ -1561,7 +1561,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </div>
 
               <div class="map-workspace">
-                <div id="bioMap" aria-label="Mapa interactivo de eventos sonoros en la Región Metropolitana"></div>
+                <div id="bioMap" aria-label="Mapa interactivo de eventos sonoros de Chile"></div>
 
                 <aside class="audio-panel" aria-label="Estación de escucha bioacústica">
                   <div class="audio-card" id="audioDetailCard">
@@ -1590,8 +1590,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
                     </div>
                     <div style="margin-top:0.55rem; display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
                       <button class="btn" type="button" onclick="playNextFiltered()">Siguiente registro</button>
-                      <a class="link-quiet" id="audioDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
-                      <a class="link-quiet" id="selSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
+                      <a class="link-quiet" id="audioDirectLink" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
+                      <a class="link-quiet" id="selSourceLink" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
                     </div>
                   </div>
 
@@ -2825,7 +2825,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
           String(s.fam || '').toLowerCase().includes(q)
         );
       });
-      document.getElementById('spCountLabel').textContent = `${rows.length} taxones coinciden (mostrando primeros 100)`;
+      document.getElementById('spCountLabel').textContent = rows.length > 100
+        ? `${rows.length} taxones coinciden (mostrando primeros 100; Excel exporta ${rows.length})`
+        : `${rows.length} taxones coinciden`;
       document.getElementById('speciesTbody').innerHTML = rows.slice(0, 100).map(s => `
         <tr>
           <td class="mono"><strong>${s.sbap || '—'}</strong></td>
@@ -2929,21 +2931,44 @@ INDEX_HTML = r"""<!DOCTYPE html>
       return '#94a3b8';
     }
 
+    let listLimit = 80;
+
     function populateRegionSelector() {
       const selReg = document.getElementById('fltRegion');
       if (!selReg || !Array.isArray(D.regiones_meta)) return;
       const rmsMeta = D.regiones_meta.find(r => r.region === 'Metropolitana de Santiago');
       const totalCl = (D.kpis && D.kpis.total_chile) || getAllNationalEvents().length;
-      const opts = [
+      const parts = [
         `<option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (${(rmsMeta ? rmsMeta.total : D.rms_events.length).toLocaleString('es-CL')})</option>`,
         `<option value="ALL_CHILE">Todo Chile · Vista Nacional (${totalCl.toLocaleString('es-CL')})</option>`,
       ];
-      D.regiones_meta.forEach(m => {
-        if (m.region === 'Metropolitana de Santiago') return;
-        opts.push(`<option value="${escapeHtml(m.region)}">${escapeHtml(m.region)} (${m.total.toLocaleString('es-CL')})</option>`);
-      });
-      selReg.innerHTML = opts.join('');
+      if (D.tables && Array.isArray(D.tables.macrozonas_cl)) {
+        const mzOpts = D.tables.macrozonas_cl
+          .filter(m => m.macrozona !== 'Borde costero / Fuera de polígono')
+          .map(m => `<option value="mz:${escapeHtml(m.macrozona)}">Macrozona ${escapeHtml(m.macrozona)} (${m.total.toLocaleString('es-CL')})</option>`)
+          .join('');
+        parts.push(`<optgroup label="Por Macrozona Bioclimática">${mzOpts}</optgroup>`);
+      }
+      const regOpts = D.regiones_meta
+        .filter(m => m.region !== 'Metropolitana de Santiago')
+        .map(m => `<option value="${escapeHtml(m.region)}">${escapeHtml(m.region)} (${m.total.toLocaleString('es-CL')})</option>`)
+        .join('');
+      parts.push(`<optgroup label="Por Región / Borde costero">${regOpts}</optgroup>`);
+      selReg.innerHTML = parts.join('');
       selReg.value = 'Metropolitana de Santiago';
+    }
+
+    function matchRegionScope(e, regScope, isGeo) {
+      if (regScope === 'ALL_CHILE') return true;
+      if (regScope.startsWith('mz:')) {
+        const mzTarget = regScope.slice(3);
+        return (e.mz || '') === mzTarget && e.reg !== 'Borde costero / Fuera de polígono';
+      }
+      if (isGeo) {
+        if (regScope === 'Metropolitana de Santiago') return Boolean(e.es_rms || e.reg === 'Metropolitana de Santiago');
+        return (e.reg || e.reg_adj || e.com) === regScope;
+      }
+      return (e.reg || 'Metropolitana de Santiago') === regScope;
     }
 
     function populateComunasForRegion(regScope) {
@@ -2951,7 +2976,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (!selCom) return;
       const pool = regScope === 'ALL_CHILE'
         ? getAllNationalEvents()
-        : getAllNationalEvents().filter(e => (e.reg || 'Metropolitana de Santiago') === regScope);
+        : getAllNationalEvents().filter(e => matchRegionScope(e, regScope, false));
       const comSet = Array.from(new Set(pool.map(e => e.com).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'es'));
       selCom.innerHTML = '<option value="ALL">Todas las comunas</option>' + comSet.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
     }
@@ -2981,6 +3006,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
           map.setView([-36.5, -71.5], 4);
         } else if (isRms) {
           map.setView([-33.48, -70.66], 9);
+        } else if (regScope.startsWith('mz:') && Array.isArray(D.regiones_meta)) {
+          const mzTarget = regScope.slice(3);
+          const mzs = D.regiones_meta.filter(m => m.macrozona === mzTarget && m.bbox);
+          if (mzs.length) {
+            const sLat = Math.min(...mzs.map(m => m.bbox[0][0]));
+            const sLon = Math.min(...mzs.map(m => m.bbox[0][1]));
+            const nLat = Math.max(...mzs.map(m => m.bbox[1][0]));
+            const nLon = Math.max(...mzs.map(m => m.bbox[1][1]));
+            map.fitBounds([[sLat, sLon], [nLat, nLon]], { padding: [20, 20], maxZoom: 9 });
+          }
         } else if (Array.isArray(D.regiones_meta)) {
           const meta = D.regiones_meta.find(m => m.region === regScope);
           if (meta && meta.bbox) {
@@ -3172,7 +3207,41 @@ INDEX_HTML = r"""<!DOCTYPE html>
       return '#d97706';
     }
 
+    function renderAudioList() {
+      const listEl = document.getElementById('audioList');
+      const subsetNote = document.getElementById('filteredSubsetNote');
+      if (!listEl) return;
+      const shown = Math.min(filteredEvents.length, listLimit);
+      if (subsetNote) {
+        subsetNote.textContent = filteredEvents.length > shown ? `Mostrando ${shown.toLocaleString('es-CL')} de ${filteredEvents.length.toLocaleString('es-CL')}` : '';
+      }
+      const subset = filteredEvents.slice(0, shown);
+      let htmlList = subset.map((ev, idx) => {
+        const displayTitle = ev.sp_es && ev.cls !== 'Geofonía' ? `${ev.sp_es} (<em>${ev.sp}</em>)` : escapeHtml(ev.sp);
+        const placeLbl = ev.com || ev.reg_adj || ev.reg || 'Chile';
+        const isHttp = Boolean(ev.url && String(ev.url).startsWith('http://'));
+        const badgeExt = `${(ev.ext || '?').toUpperCase()}${ev.direct && !isHttp ? '' : ' · ↗'}`;
+        return `<button class="audio-list-item ${idx === selectedEventIdx ? 'selected' : ''}" type="button" onclick="selectEvent(${idx}, true)">
+          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            <strong>${displayTitle}</strong> · ${escapeHtml(placeLbl)} (${ev.yr || '?'})
+          </span>
+          <span class="fmt-tag" title="${ev.direct && !isHttp ? 'Reproducción directa en visor (iNaturalist)' : 'Fuente externa (apertura directa disponible)'}">${badgeExt}</span>
+        </button>`;
+      }).join('');
+      if (filteredEvents.length > shown) {
+        const rem = filteredEvents.length - shown;
+        htmlList += `<button class="btn" type="button" onclick="loadMoreAudioList()" style="margin-top:0.35rem; width:100%; font-size:0.75rem;">Cargar más (+${Math.min(80, rem)} · quedan ${rem.toLocaleString('es-CL')})</button>`;
+      }
+      listEl.innerHTML = htmlList;
+    }
+
+    function loadMoreAudioList() {
+      listLimit += 80;
+      renderAudioList();
+    }
+
     function applyMapFilters() {
+      listLimit = 80;
       const regScope = document.getElementById('fltRegion') ? document.getElementById('fltRegion').value : 'Metropolitana de Santiago';
       const comp = document.getElementById('fltComponent') ? document.getElementById('fltComponent').value : 'ALL_RMS';
       const fmt = document.getElementById('fltFormat').value;
@@ -3185,14 +3254,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
       let baseList;
       if (comp === 'GEOPHONY_CL' && D.geophony && D.geophony.events) {
-        baseList = (regScope === 'Metropolitana de Santiago' || regScope === 'ALL_CHILE')
-          ? D.geophony.events
-          : D.geophony.events.filter(e => (e.es_rms ? 'Metropolitana de Santiago' : (e.reg || e.com)) === regScope);
+        baseList = D.geophony.events.filter(e => matchRegionScope(e, regScope, true));
       } else {
-        const natAll = getAllNationalEvents();
-        baseList = (regScope === 'ALL_CHILE')
-          ? natAll
-          : natAll.filter(e => (e.reg || 'Metropolitana de Santiago') === regScope);
+        baseList = getAllNationalEvents().filter(e => matchRegionScope(e, regScope, false));
       }
 
       filteredEvents = baseList.filter(e => {
@@ -3218,10 +3282,6 @@ INDEX_HTML = r"""<!DOCTYPE html>
       filteredEvents.sort((a, b) => (b.direct ? 1 : 0) - (a.direct ? 1 : 0));
 
       document.getElementById('filteredCount').textContent = filteredEvents.length.toLocaleString('es-CL');
-      const subsetNote = document.getElementById('filteredSubsetNote');
-      if (subsetNote) {
-        subsetNote.textContent = filteredEvents.length > 80 ? 'Mostrando 80 primeros' : '';
-      }
 
       if (clusterGroup) {
         clusterGroup.clearLayers();
@@ -3247,18 +3307,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         }
       }
 
-      const listEl = document.getElementById('audioList');
-      const subset = filteredEvents.slice(0, 80);
-      listEl.innerHTML = subset.map((ev, idx) => {
-        const displayTitle = ev.sp_es && ev.cls !== 'Geofonía' ? `${ev.sp_es} (<em>${ev.sp}</em>)` : escapeHtml(ev.sp);
-        const placeLbl = ev.com || ev.reg_adj || ev.reg || 'Chile';
-        return `<button class="audio-list-item ${idx === selectedEventIdx ? 'selected' : ''}" type="button" onclick="selectEvent(${idx}, true)">
-          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-            <strong>${displayTitle}</strong> · ${escapeHtml(placeLbl)} (${ev.yr || '?'})
-          </span>
-          <span class="fmt-tag" title="${ev.direct ? 'Reproducción directa en visor (iNaturalist)' : 'Fuente externa Xeno-canto (enlace oficial)'}">${(ev.ext || '?').toUpperCase()}${ev.direct ? '' : ' · ↗'}</span>
-        </button>`;
-      }).join('');
+      renderAudioList();
 
       if (filteredEvents.length > 0 && (selectedEventIdx < 0 || selectedEventIdx >= filteredEvents.length)) {
         const firstDirectSpec = filteredEvents.findIndex(e => e.direct && e.spec_exact);
@@ -3522,12 +3571,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
       `;
 
       const isXeno = Boolean(ev.url && !ev.direct && String(ev.url).includes('xeno-canto.org'));
+      const isMixedHttp = Boolean(ev.url && String(ev.url).startsWith('http://') && window.location.protocol === 'https:');
       const link = document.getElementById('selSourceLink');
       if (ev.page) {
         link.href = ev.page;
         link.textContent = isXeno ? 'Abrir en Xeno-canto ↗' : 'Ficha origen ↗';
         link.style.display = 'inline-flex';
       } else {
+        link.removeAttribute('href');
         link.style.display = 'none';
       }
 
@@ -3537,6 +3588,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         directLink.textContent = 'Audio original ↗';
         directLink.style.display = 'inline-flex';
       } else {
+        directLink.removeAttribute('href');
         directLink.style.display = 'none';
       }
 
@@ -3544,20 +3596,25 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const status = document.getElementById('audioStatus');
       stopSpecPlayhead();
       player.dataset.isXeno = isXeno ? '1' : '0';
+      player.dataset.isMixedHttp = isMixedHttp ? '1' : '0';
       player.preload = 'auto';
       if (ev.url) {
         player.pause();
         player.innerHTML = '';
         player.src = ev.url;
         player.load();
-        status.textContent = isXeno
-          ? 'Conectando archivo externo (Xeno-canto)...'
-          : (autoplay ? 'Conectando flujo directo de audio...' : 'Precargando audio directo...');
+        status.textContent = isMixedHttp
+          ? 'Archivo histórico en servidor HTTP externo (Borror Lab); si HTTPS lo bloquea, ábralo con «Audio original ↗».'
+          : (isXeno
+            ? 'Conectando archivo externo (Xeno-canto)...'
+            : (autoplay ? 'Conectando flujo directo de audio...' : 'Precargando audio directo...'));
         if (autoplay) {
           const playPromise = player.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {
-              if (player.dataset.isXeno === '1') {
+              if (player.dataset.isMixedHttp === '1') {
+                status.textContent = 'Servidor histórico HTTP externo (Borror Lab): ábralo en pestaña directa con «Audio original ↗».';
+              } else if (player.dataset.isXeno === '1') {
                 status.textContent = 'Xeno-canto exige verificación anti-bot en audio incrustado; ábralo con «Abrir en Xeno-canto ↗» o filtre por «Reproducción directa rápida».';
               } else {
                 status.textContent = 'Audio listo; pulse ▶ en el reproductor para iniciar.';
@@ -3617,7 +3674,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       } else {
         placeWrap.innerHTML = `
           <div style="padding:0.75rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:0.45rem;">
-            <strong>Localidad:</strong> ${escapeHtml(ev.loc || ev.com || 'Región Metropolitana')}<br/>
+            <strong>Localidad:</strong> ${escapeHtml(ev.loc || ev.com || ev.reg || 'Chile')}<br/>
             <strong>Piso vegetacional:</strong> ${escapeHtml(ev.eco || 'Matriz urbana / periurbana')}<br/>
             <span style="font-size:0.76rem; color:#64748b;">Coordenadas: ${ev.lat}, ${ev.lon}.</span>
           </div>

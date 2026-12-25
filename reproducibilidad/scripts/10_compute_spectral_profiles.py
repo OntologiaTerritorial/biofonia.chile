@@ -694,9 +694,14 @@ def main() -> None:
 
     # Stamp macrozona on all cards (existing and newly curated)
     for card in carousel_cards:
-        if not card.get("macrozona"):
+        if str(card.get("id", "")) == "INAT-GEO-419866451":
+            card["region"] = "Valparaíso"
+            card["macrozona"] = "Zona Central"
+        elif not card.get("macrozona") or card.get("macrozona") == "Chile":
             r_row = rms_by_id.get(str(card.get("id", "")), {})
             r_reg = str(r_row.get("REGION")) if pd.notna(r_row.get("REGION")) else card.get("region")
+            if r_reg:
+                card["region"] = r_reg
             card["macrozona"] = MACROZONA_BY_REGION.get(r_reg or "", "Zona Central" if card.get("es_rms") else "Chile")
 
     # Collect one best candidate recording per unique sp_canon ACROSS ALL CHILE not yet in profiles_by_species
