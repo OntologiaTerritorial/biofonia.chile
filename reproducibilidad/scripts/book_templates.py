@@ -223,25 +223,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .home-dock-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #93c5fd; font-weight: 700; }
 .home-dock-title { font-size: 1.02rem; font-weight: 700; color: #ffffff; line-height: 1.3; }
 .home-dock-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 0.2rem; }
-.home-mz-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.75rem 0; }
+.home-mz-pills { display: flex; flex-wrap: wrap; gap: 0.42rem; margin: 0.78rem 0; }
 .home-mz-pill {
-  border: 1px solid rgba(148, 163, 184, 0.4);
-  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(30, 41, 59, 0.74);
   color: #e2e8f0;
   border-radius: 999px;
-  padding: 0.24rem 0.62rem;
-  font-size: 0.72rem;
+  min-height: 32px;
+  padding: 0.3rem 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
 }
-.home-mz-pill.active { background: var(--cit-navy); border-color: #93c5fd; color: #ffffff; }
+.home-mz-pill:hover { background: rgba(51, 65, 85, 0.9); border-color: #93c5fd; color: #ffffff; }
+.home-mz-pill:active { transform: scale(0.98); }
+.home-mz-pill.active { background: var(--cit-navy); border-color: #93c5fd; color: #ffffff; box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.35); }
 .home-dock-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem 0.75rem; margin-top: 0.7rem; font-size: 0.7rem; }
 .home-dock-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.85rem; }
 
 .home-body { max-width: 1620px; margin: 0 auto; padding: 1.5rem; }
 .home-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
   margin-top: 1.25rem;
 }
@@ -285,45 +290,83 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .visor-spec-col .spec-canvas-wrap { flex: 1; min-height: 175px; display: flex; }
 .visor-spec-col #specCanvas { height: 100%; min-height: 175px; }
 
+.visor-detail-band {
+  margin-top: 1.15rem;
+  padding: 1rem 1.05rem;
+  background: #e3ecf7;
+  border: 1px solid #c3d3e8;
+  border-radius: 0.82rem;
+  width: 100%;
+}
+.band-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cit-navy);
+  margin: 0 0 0.65rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
 .visor-secondary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--cit-border);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
   align-items: stretch;
   width: 100%;
 }
 .visor-secondary-grid > * { min-width: 0; max-width: 100%; }
+.visor-detail-band .audio-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #003865;
+  border-radius: 0.68rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.audio-player-well {
+  margin-top: auto;
+  padding: 0.65rem 0.72rem;
+  background: #f1f5f9;
+  border: 1px solid #dbe4f0;
+  border-radius: 0.55rem;
+}
 .visor-list-panel {
-  border: 1px solid var(--cit-border);
-  border-radius: 0.65rem;
-  background: var(--cit-surface-alt);
-  padding: 0.85rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #334155;
+  border-radius: 0.68rem;
+  background: #f5f8fc;
+  padding: 0.88rem 0.95rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   min-width: 0;
   max-width: 100%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 .visor-list-panel .audio-list { max-height: 290px; }
 .insight-card {
-  background: #ffffff;
-  border: 1px solid var(--cit-border);
-  border-left: 3px solid var(--cit-navy);
-  border-radius: 0.65rem;
-  padding: 0.85rem 0.95rem;
+  background: #fdfaf2;
+  border: 1px solid #e6dec8;
+  border-top: 4px solid #0f766e;
+  border-radius: 0.68rem;
+  padding: 0.88rem 0.98rem;
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--cit-secondary);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
-.insight-card h4 { margin: 0 0 0.45rem 0; font-size: 0.88rem; color: var(--cit-navy); }
+.insight-card h4 { margin: 0 0 0.45rem 0; font-size: 0.9rem; color: #0f766e; }
 .insight-row { margin-bottom: 0.45rem; }
-.insight-actions { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: auto; padding-top: 0.55rem; }
+.insight-actions { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: auto; padding-top: 0.6rem; }
 
 .spec-station.spec-fullscreen {
   position: fixed;
@@ -642,7 +685,8 @@ main.full-book-mode .chap-footer { display: none; }
   .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .filter-bar { grid-template-columns: minmax(0, 1fr); }
+  .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.55rem; }
+  .filter-bar select { font-size: 0.74rem; padding: 0.36rem 0.4rem; }
 }
 
 .map-legend {
@@ -682,21 +726,33 @@ main.full-book-mode .chap-footer { display: none; }
 .audio-list-item:hover { background: #f1f5f9; }
 .audio-list-item.selected { background: #eff6ff; border-left: 3px solid var(--cit-navy); }
 
-.place-visual-section { margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--cit-border); width: 100%; }
+.place-visual-section {
+  margin-top: 1.1rem;
+  padding: 1rem 1.05rem;
+  background: #eae5db;
+  border: 1px solid #d4cec3;
+  border-radius: 0.82rem;
+  width: 100%;
+}
 .place-visual-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
-  margin-top: 0.75rem;
+  margin-top: 0;
   width: 100%;
 }
 .visual-card {
-  background: var(--cit-surface-alt);
-  border: 1px solid var(--cit-border);
-  border-radius: 0.75rem;
-  padding: 0.9rem 1rem;
+  background: #ffffff;
+  border: 1px solid #d4cec3;
+  border-top: 4px solid #475569;
+  border-radius: 0.68rem;
+  padding: 0.92rem 1rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
 }
-.visual-card h4 { margin: 0 0 0.5rem 0; font-size: 0.82rem; color: var(--cit-navy); text-transform: uppercase; letter-spacing: 0.03em; }
+.visual-card.visual-card-photo { border-top-color: #0284c7; }
+.visual-card.visual-card-place { border-top-color: #15803d; }
+.visual-card.visual-card-sat { border-top-color: #475569; }
+.visual-card h4 { margin: 0 0 0.55rem 0; font-size: 0.82rem; color: var(--cit-navy); text-transform: uppercase; letter-spacing: 0.03em; }
 .place-thumb { width: 100%; height: 205px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--cit-border); display: block; }
 #miniSatMap { width: 100%; height: 205px; border-radius: 0.5rem; border: 1px solid var(--cit-border-strong); background: #cbd5e1; }
 
@@ -859,8 +915,8 @@ tr:hover td { background: #f8fafc; }
   .ide-brand { flex-wrap: wrap; gap: 0.25rem 0.6rem; }
   .ide-brand-divider { display: none; }
   .ide-brand-title { white-space: normal; font-size: 0.84rem; line-height: 1.25; flex: 1 1 100%; }
-  .app-tabs { width: 100%; justify-content: space-between; }
-  .app-tab-btn { flex: 1; text-align: center; padding: 0.42rem 0.45rem; font-size: 0.76rem; }
+  .app-tabs { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+  .app-tab-btn { text-align: center; padding: 0.45rem 0.42rem; font-size: 0.76rem; min-height: 36px; }
   .editorial-hero { padding: 1.1rem 0.9rem; }
   .visor-hero-inner { padding: 1rem; }
   .home-body { padding: 0.9rem; }
@@ -876,7 +932,7 @@ tr:hover td { background: #f8fafc; }
   .hero-actions { width: 100%; }
 }
 @media print {
-  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer, #tab-inicio, #tab-visor, .home-bg-stack, .home-scrim { display: none !important; }
+  .ide-header, .toc-aside, .mobile-toc, .no-print, .chap-footer, #tab-inicio, #tab-visor, #tab-galeria, .home-bg-stack, .home-scrim { display: none !important; }
   #tab-libro { display: block !important; }
   .editorial-hero { background: #ffffff !important; color: #0f172a !important; border-bottom: 1px solid #cbd5e1 !important; }
   .editorial-hero h1, .editorial-hero strong, .editorial-hero p, .author-line, .author-line a, .breadcrumb, .breadcrumb strong { color: #0f172a !important; }
@@ -957,7 +1013,107 @@ tr:hover td { background: #f8fafc; }
   justify-content: space-between;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.carousel-card.active-card { box-shadow: 0 0 0 2px rgba(0, 56, 101, 0.22); border-color: var(--cit-navy); }
+.carousel-track.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  overflow-x: visible;
+  padding-bottom: 0;
+}
+.carousel-track.gallery-grid .carousel-card {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+}
+.gal-control-dock {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 0.82rem;
+  padding: 0.95rem 1.05rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.gal-filter-rows {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 0.85rem;
+}
+.gal-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  align-items: center;
+}
+.gal-pill {
+  border: 1px solid #475569;
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  border-radius: 999px;
+  min-height: 33px;
+  padding: 0.32rem 0.76rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.gal-pill:hover { background: #334155; border-color: #93c5fd; color: #ffffff; }
+.gal-pill.active { background: #0284c7; border-color: #7dd3fc; color: #ffffff; font-weight: 700; }
+.gal-player-bar {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 0.72rem;
+  padding: 0.82rem 0.95rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.3fr) minmax(240px, 1fr) auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+.gal-player-thumb {
+  width: 68px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 0.45rem;
+  border: 1px solid #475569;
+  background: #1e293b;
+}
+.gal-player-bands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.28rem 0.65rem;
+  margin-top: 0.42rem;
+  font-size: 0.68rem;
+}
+.gal-player-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.gal-player-bar .btn { min-height: 34px; }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
+@media (max-width: 640px) {
+  #galBarTitle { white-space: normal !important; }
+}
+.gal-grid-band {
+  background: #e3ecf7;
+  border: 1px solid #c3d3e8;
+  border-radius: 0.85rem;
+  padding: 1rem 1.05rem;
+}
+.carousel-card.active-card {
+  box-shadow: 0 0 0 2px #0284c7, 0 8px 20px rgba(0, 56, 101, 0.14);
+  border-color: #0284c7;
+}
+.carousel-card .btn { min-height: 34px; }
+@media (max-width: 1080px) {
+  .carousel-track.gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gal-player-bar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .carousel-track.gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .gal-player-thumb { display: none; }
+}
 .carousel-card[data-eco="cordillera"] { --eco-color: #1e3a5f; }
 .carousel-card[data-eco="esclerofilo"] { --eco-color: #15803d; }
 .carousel-card[data-eco="humedal"], .carousel-card[data-eco="hidrologia"] { --eco-color: #0f766e; }
@@ -1200,19 +1356,23 @@ tr:hover td { background: #f8fafc; }
 .layer-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.28rem;
+  min-height: 32px;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--cit-secondary);
   background: #ffffff;
   border: 1px solid var(--cit-border-strong);
   border-radius: 999px;
-  padding: 0.2rem 0.48rem;
+  padding: 0.22rem 0.56rem;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
   white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
+.layer-chip:hover { background: #f1f5f9; border-color: #94a3b8; }
+.layer-chip:has(input:checked) { background: #eff6ff; border-color: #0284c7; color: var(--cit-navy); }
 .layer-chip input { margin: 0; accent-color: var(--cit-navy); }
 .map-stage-shell.map-fullscreen {
   position: fixed;
@@ -1399,7 +1559,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 <body>
   <a class="sr-only" href="#main-content">Ir al contenido principal</a>
 
-  <!-- Encabezado institucional fijo con navegación de 3 pestañas -->
+  <!-- Encabezado institucional fijo con navegación de 4 pestañas -->
   <header class="ide-header" role="banner">
     <div class="ide-header-inner">
       <div class="ide-brand">
@@ -1410,6 +1570,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <nav class="app-tabs no-print" aria-label="Navegación principal del observatorio">
         <button class="app-tab-btn active" data-vista="inicio" onclick="irAVista('inicio')" type="button">Inicio</button>
         <button class="app-tab-btn" data-vista="visor" onclick="irAVista('visor')" type="button">Visor y Espectro</button>
+        <button class="app-tab-btn" data-vista="galeria" onclick="irAVista('galeria')" type="button">Galería Sonora</button>
         <button class="app-tab-btn" data-vista="libro" onclick="irAVista('libro')" type="button">Libro Digital</button>
       </nav>
     </div>
@@ -1470,7 +1631,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
         <article class="home-entry-card">
           <div>
-            <h3>2. Acceso rápido por Macrozona Bioclimática</h3>
+            <h3>2. Galería Sonora por Ecosistemas (51 estaciones)</h3>
+            <p>
+              Recorra de forma ágil 51 grabaciones curadas con fotografía de terreno, bandas espectrales por nicho ecológico y reproducción instantánea ordenada por macrozona sin depender del mapa.
+            </p>
+          </div>
+          <div>
+            <button class="btn btn-dark" id="btnHomeOpenGaleria" type="button" onclick="irAVista('galeria')">Explorar Galería Sonora →</button>
+          </div>
+        </article>
+
+        <article class="home-entry-card">
+          <div>
+            <h3>3. Acceso rápido por Macrozona Bioclimática</h3>
             <p>
               Salte directamente al visor filtrado sobre cualquiera de las cinco macrozonas del país para comparar firmas acústicas desde el Altiplano hasta la Patagonia.
             </p>
@@ -1486,7 +1659,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
         <article class="home-entry-card">
           <div>
-            <h3>3. Libro Digital y Metodología Aplicada</h3>
+            <h3>4. Libro Digital y Metodología Aplicada</h3>
             <p>
               Consulte la monografía completa en 8 capítulos (modo por secciones o libro completo): diagnóstico nacional, auditoría de calidad, formulación matemática, protocolo de monitoreo acústico pasivo y 13 cuadros descargables a Excel.
             </p>
@@ -1517,28 +1690,6 @@ INDEX_HTML = r"""<!DOCTYPE html>
     </section>
     <div class="visor-shell">
       <div class="visor-card">
-        <section class="carousel-section" aria-label="Recorrido geográfico visual y sonoro" style="margin-top:0; margin-bottom:0.9rem;">
-          <div class="carousel-head">
-            <div>
-              <div style="font-size:0.86rem; font-weight:700; color:#003865;">Recorrido geográfico · Biofonía y geofonía por ecosistemas</div>
-              <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma real (0–12 kHz) y audio directo.</div>
-            </div>
-            <div class="carousel-nav no-print">
-              <select id="carouselMacroFilter" onchange="renderGeoCarousel()" aria-label="Filtrar carrusel por macrozona" style="padding:0.25rem 0.5rem; border:1px solid #cbd5e1; border-radius:0.4rem; font-size:0.75rem; background:#ffffff; color:#0f172a;">
-                <option value="ALL">Todas las macrozonas</option>
-                <option value="Norte Grande">Norte Grande</option>
-                <option value="Norte Chico">Norte Chico</option>
-                <option value="Zona Central">Zona Central</option>
-                <option value="Zona Sur">Zona Sur</option>
-                <option value="Zona Austral">Zona Austral</option>
-              </select>
-              <button type="button" onclick="scrollCarousel(-1)" aria-label="Tarjeta anterior">‹</button>
-              <button type="button" onclick="scrollCarousel(1)" aria-label="Tarjeta siguiente">›</button>
-            </div>
-          </div>
-          <div class="carousel-track" id="geoCarouselTrack"></div>
-        </section>
-
         <section id="mapWorkspaceBlock" aria-label="Visor territorial georreferenciado y espectro acústico">
           <div class="map-toolbar">
             <div class="map-toolbar-top">
@@ -1710,69 +1861,77 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </aside>
             </div>
 
-            <!-- Fila 2: Escucha activa | Análisis espectro-territorio | Listado filtrado (4:4:4) -->
-            <div class="visor-secondary-grid" id="visorDetailRow">
-              <div class="audio-card" id="audioDetailCard" style="display:flex; flex-direction:column;">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
-                  <div id="selTitle" style="font-size:1rem; font-weight:700; color:#0f172a;">Seleccione un punto del mapa</div>
-                  <span id="selOriginBadge"></span>
-                </div>
-                <div id="selSciSubtitle" style="font-size:0.76rem; color:#334155; font-style:italic; margin-top:0.1rem;"></div>
-                <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
-                  <div id="selCodes" class="meta-codes"></div>
-                  <button class="info-help-btn no-print" id="btnInfoCodigos" type="button" onclick="openInfoPopup('codigos')" aria-label="Significado de códigos y formatos" title="Qué significan SBAP, COL, GBIF y WAV">ⓘ</button>
-                </div>
-                <div id="selMeta" style="font-size:0.76rem; color:#475569; line-height:1.45;"></div>
-
-                <div class="colocated-bar" id="colocatedBar">
-                  <div id="colocatedCountLabel" style="font-weight:700;"></div>
-                  <div class="colocated-controls">
-                    <button class="btn" type="button" onclick="cycleColocated(-1)" aria-label="Sonido anterior en este punto">‹</button>
-                    <select id="colocatedSelect" onchange="selectEvent(parseInt(this.value, 10), false, true)" aria-label="Elegir grabación en este punto"></select>
-                    <button class="btn" type="button" onclick="cycleColocated(1)" aria-label="Sonido siguiente en este punto">›</button>
-                  </div>
-                </div>
-
-                <div style="margin-top:auto; padding-top:0.65rem;">
-                  <audio id="audioPlayer" controls preload="auto" style="width:100%; height:36px;"></audio>
-                  <div id="audioStatus" style="font-size:0.72rem; color:#475569; margin-top:0.22rem; font-weight:500;">
-                    Listo para reproducción.
-                  </div>
-                  <div style="margin-top:0.5rem; display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
-                    <button class="btn" type="button" onclick="playNextFiltered()">Siguiente registro</button>
-                    <a class="link-quiet" id="audioDirectLink" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
-                    <a class="link-quiet" id="selSourceLink" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
-                  </div>
-                </div>
+            <!-- Fila 2: Escucha activa | Análisis espectro-territorio | Listado filtrado -->
+            <div class="visor-detail-band" id="visorDetailBand">
+              <div class="band-section-label">
+                <span>Registro seleccionado, análisis ecológico y listado de eventos</span>
               </div>
+              <div class="visor-secondary-grid" id="visorDetailRow">
+                <div class="audio-card" id="audioDetailCard" style="display:flex; flex-direction:column;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+                    <div id="selTitle" style="font-size:1rem; font-weight:700; color:#0f172a;">Seleccione un punto del mapa</div>
+                    <span id="selOriginBadge"></span>
+                  </div>
+                  <div id="selSciSubtitle" style="font-size:0.76rem; color:#334155; font-style:italic; margin-top:0.1rem;"></div>
+                  <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                    <div id="selCodes" class="meta-codes"></div>
+                    <button class="info-help-btn no-print" id="btnInfoCodigos" type="button" onclick="openInfoPopup('codigos')" aria-label="Significado de códigos y formatos" title="Qué significan SBAP, COL, GBIF y WAV">ⓘ</button>
+                  </div>
+                  <div id="selMeta" style="font-size:0.76rem; color:#475569; line-height:1.45;"></div>
 
-              <div class="insight-card" id="territorialInsightBox">
-                <h4>Lectura espectro–territorio</h4>
-                <div style="color:#475569;">Seleccione un punto del mapa o del carrusel para interpretar su firma espectral en relación con el piso vegetacional, SINAP y formato de captura.</div>
-              </div>
+                  <div class="colocated-bar" id="colocatedBar">
+                    <div id="colocatedCountLabel" style="font-weight:700;"></div>
+                    <div class="colocated-controls">
+                      <button class="btn" type="button" onclick="cycleColocated(-1)" aria-label="Sonido anterior en este punto">‹</button>
+                      <select id="colocatedSelect" onchange="selectEvent(parseInt(this.value, 10), false, true)" aria-label="Elegir grabación en este punto"></select>
+                      <button class="btn" type="button" onclick="cycleColocated(1)" aria-label="Sonido siguiente en este punto">›</button>
+                    </div>
+                  </div>
 
-              <div class="visor-list-panel" id="visorListPanel">
-                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#0f172a;">
-                  <strong>Registros filtrados (<span id="filteredCount">0</span>)</strong>
-                  <span id="filteredSubsetNote" style="font-size:0.71rem; color:#475569;"></span>
+                  <div class="audio-player-well">
+                    <audio id="audioPlayer" controls preload="auto" style="width:100%; height:36px;"></audio>
+                    <div id="audioStatus" style="font-size:0.72rem; color:#475569; margin-top:0.28rem; font-weight:500;">
+                      Listo para reproducción.
+                    </div>
+                    <div style="margin-top:0.5rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+                      <button class="btn btn-navy" type="button" onclick="playNextFiltered()">Siguiente registro ▶</button>
+                      <a class="link-quiet" id="audioDirectLink" target="_blank" rel="noopener noreferrer" style="display:none;">Audio original ↗</a>
+                      <a class="link-quiet" id="selSourceLink" target="_blank" rel="noopener noreferrer" style="display:none;">Ficha origen ↗</a>
+                    </div>
+                  </div>
                 </div>
-                <div class="audio-list" id="audioList"></div>
+
+                <div class="insight-card" id="territorialInsightBox">
+                  <h4>Lectura espectro–territorio</h4>
+                  <div style="color:#475569;">Seleccione un punto del mapa o del listado para interpretar su firma espectral en relación con el piso vegetacional, SINAP y formato de captura.</div>
+                </div>
+
+                <div class="visor-list-panel" id="visorListPanel">
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#0f172a;">
+                    <strong>Registros filtrados (<span id="filteredCount">0</span>)</strong>
+                    <span id="filteredSubsetNote" style="font-size:0.71rem; color:#475569;"></span>
+                  </div>
+                  <div class="audio-list" id="audioList"></div>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Fila 3: Fotografía, referencia territorial y vista satelital -->
-          <div class="place-visual-section" id="visorVisualRow" style="margin-top:1.1rem; padding-top:1rem;">
-            <div class="place-visual-grid" style="margin-top:0;">
-              <div class="visual-card">
+          <div class="place-visual-section" id="visorVisualRow">
+            <div class="band-section-label">
+              <span>Evidencia visual de la observación, contexto del lugar y entorno satelital</span>
+            </div>
+            <div class="place-visual-grid">
+              <div class="visual-card visual-card-photo">
                 <h4>A. Fotografía de la observación / hábitat</h4>
                 <div id="obsPhotoWrap" style="font-size:0.8rem; color:#475569;">Selecciona un registro para ver su fotografía asociada.</div>
               </div>
-              <div class="visual-card">
+              <div class="visual-card visual-card-place">
                 <h4>B. Referencia del lugar (SINAP / Localidad)</h4>
                 <div id="placeRefWrap" style="font-size:0.8rem; color:#475569;">Selecciona un registro para ver la referencia territorial.</div>
               </div>
-              <div class="visual-card">
+              <div class="visual-card visual-card-sat">
                 <h4>C. Vista satelital exacta (zoom 16)</h4>
                 <div id="miniSatMap" aria-label="Vista satelital Esri en coordenadas exactas"></div>
                 <div id="satActions" style="margin-top:0.5rem; display:flex; gap:0.45rem; flex-wrap:wrap;"></div>
@@ -1780,6 +1939,66 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </div>
           </div>
         </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 3: GALERÍA SONORA DEDICADA POR MACROZONAS Y ECOSISTEMAS -->
+  <section class="app-view" id="tab-galeria" aria-label="Galería sonora de ecosistemas de Chile">
+    <section class="visor-hero" aria-label="Presentación de la Galería Sonora por ecosistemas">
+      <div class="home-bg-stack" id="galeriaBgStack" aria-hidden="true"></div>
+      <div class="home-scrim" aria-hidden="true"></div>
+      <div class="visor-hero-inner">
+        <div>
+          <span class="home-kicker" style="margin-bottom:0.2rem;">Recorrido Geográfico · Colección Curada</span>
+          <h2>Biofonía y geofonía por ecosistemas de Chile</h2>
+          <p>
+            Explore <strong>51 estaciones curadas</strong> a lo largo de las <strong>5 macrozonas bioclimáticas</strong> con fotografía de campo, perfil espectral por nicho ecológico y reproducción directa en la misma vista.
+          </p>
+        </div>
+        <button class="hero-scene-pill no-print" id="galeriaBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
+      </div>
+    </section>
+
+    <div class="visor-shell">
+      <div class="visor-card">
+        <div class="gal-control-dock">
+          <div class="gal-filter-rows">
+            <div class="gal-pill-row" id="galMacroPills" role="group" aria-label="Filtrar estaciones por macrozona"></div>
+            <div class="gal-pill-row" id="galKindPills" role="group" aria-label="Filtrar por biofonía o geofonía">
+              <button class="gal-pill active" data-galkind="ALL" onclick="setGalleryKind('ALL')" type="button">Biofonía + Geofonía</button>
+              <button class="gal-pill" data-galkind="biofonia" onclick="setGalleryKind('biofonia')" type="button">Solo Biofonía</button>
+              <button class="gal-pill" data-galkind="geofonia" onclick="setGalleryKind('geofonia')" type="button">Solo Geofonía</button>
+            </div>
+          </div>
+          <div id="carouselCountNote" style="font-size:0.75rem; color:#cbd5e1;">51 estaciones curadas (5 macrozonas de Chile) con fotografía y reproducción directa.</div>
+
+          <div class="gal-player-bar" id="galleryPlayerBar">
+            <img class="gal-player-thumb" id="galBarThumb" src="" alt="Miniatura de estación sonora activa" style="visibility:hidden;" />
+            <div style="min-width:0;">
+              <div id="galBarEyebrow" style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:#93c5fd; font-weight:700;">Reproductor de galería</div>
+              <div id="galBarTitle" style="font-size:0.95rem; font-weight:700; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Seleccione «▶ Escuchar» en cualquier tarjeta</div>
+              <div id="galBarSub" style="font-size:0.73rem; color:#cbd5e1;">Reproducción directa en esta pestaña sin recargar el mapa.</div>
+              <div class="gal-player-bands" id="galleryPlayerBands"></div>
+            </div>
+            <div>
+              <audio id="galleryAudioPlayer" controls preload="auto" style="width:100%; height:36px;"></audio>
+              <div id="galAudioStatus" style="font-size:0.7rem; color:#93c5fd; margin-top:0.22rem;">Listo para escuchar cualquier estación.</div>
+            </div>
+            <div class="gal-player-controls no-print">
+              <button class="btn" type="button" onclick="stepGalleryTrack(-1)" aria-label="Estación anterior">‹ Ant.</button>
+              <button class="btn" type="button" onclick="stepGalleryTrack(1)" aria-label="Estación siguiente">Sig. ›</button>
+              <button class="btn btn-navy" id="galOpenInVisorBtn" type="button" onclick="openCurrentGalleryInVisor()" disabled>⌖ Ver en mapa</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gal-grid-band">
+          <div class="band-section-label">
+            <span>Estaciones curadas por ecosistema y macrozona</span>
+          </div>
+          <div class="carousel-track gallery-grid" id="geoCarouselTrack"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3054,6 +3273,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let specOffscreen = null;
     let specRafId = null;
     let activeCarouselId = null;
+    let galleryMacro = 'ALL';
+    let galleryKind = 'ALL';
+    let galleryVisibleItems = [];
     let citMap = null;
     let citMarker = null;
     let citLat = -33.4489;
@@ -3062,8 +3284,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let citAnalyser = null;
     let citLiveRafId = null;
 
+    function pauseOtherAudioPlayers(keepId) {
+      ['homeAudioPlayer', 'audioPlayer', 'galleryAudioPlayer'].forEach(pid => {
+        if (pid === keepId) return;
+        const p = document.getElementById(pid);
+        if (p && !p.paused) p.pause();
+      });
+    }
+
     function irAVista(vistaId, shouldScroll = true) {
-      const valid = ['inicio', 'visor', 'libro'].includes(vistaId) ? vistaId : 'inicio';
+      const valid = ['inicio', 'visor', 'galeria', 'libro'].includes(vistaId) ? vistaId : 'inicio';
       if (valid !== 'visor') {
         if (isMapFullscreen) toggleMapFullscreen();
         if (isSpecFullscreen) toggleSpecFullscreen();
@@ -3071,6 +3301,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (valid !== 'inicio') {
         const hp = document.getElementById('homeAudioPlayer');
         if (hp && !hp.paused) hp.pause();
+      }
+      if (valid !== 'galeria') {
+        const gp = document.getElementById('galleryAudioPlayer');
+        if (gp && !gp.paused) gp.pause();
+      }
+      if (valid !== 'visor') {
+        const vp = document.getElementById('audioPlayer');
+        if (vp && !vp.paused) vp.pause();
       }
       activeVista = valid;
       document.querySelectorAll('.app-view').forEach(el => {
@@ -3090,6 +3328,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
           if (miniMap) miniMap.invalidateSize();
           syncSpecPlayhead();
         }, 70);
+      } else if (valid === 'galeria') {
+        renderGeoCarousel();
       } else if (valid === 'inicio' && homeSoundEnabled) {
         attemptHomeAudioPlay();
       } else if (valid === 'libro') {
@@ -3131,14 +3371,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
     function attemptHomeAudioPlay() {
       const player = document.getElementById('homeAudioPlayer');
       if (!player || !homeSoundEnabled || activeVista !== 'inicio') return;
-      const visPlayer = document.getElementById('audioPlayer');
-      if (visPlayer && !visPlayer.paused) visPlayer.pause();
+      pauseOtherAudioPlayers('homeAudioPlayer');
       const pr = player.play();
       if (pr && typeof pr.then === 'function') {
         pr.then(() => {
           homeAutoplayBlocked = false;
           syncHomeAudioUi();
-        }).catch(() => {
+        }).catch((err) => {
+          if (err && err.name === 'AbortError') return;
           homeAutoplayBlocked = true;
           syncHomeAudioUi();
         });
@@ -3156,14 +3396,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
     function applyGalleryBackdrop(idx) {
       if (!homeScenes.length) return;
       galleryBgIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
-      ['visorBgStack', 'libroBgStack'].forEach(id => {
+      ['visorBgStack', 'galeriaBgStack', 'libroBgStack'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.querySelectorAll('.home-bg-slide').forEach((s, i) => s.classList.toggle('active', i === galleryBgIdx));
       });
       const sc = homeScenes[galleryBgIdx];
       const cap = sc ? `${sc.mz} · ${sc.title.split('·')[0].trim()}` : 'Paisaje chileno';
-      ['visorBgCaption', 'libroBgCaption'].forEach(id => {
+      ['visorBgCaption', 'galeriaBgCaption', 'libroBgCaption'].forEach(id => {
         const btn = document.getElementById(id);
         if (btn) btn.textContent = cap;
       });
@@ -3198,14 +3438,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
       renderBgStackInto('homeBgStack', homeScenes, 0);
       renderBgStackInto('visorBgStack', homeScenes, galleryBgIdx % homeScenes.length);
+      renderBgStackInto('galeriaBgStack', homeScenes, (galleryBgIdx + 2) % homeScenes.length);
       renderBgStackInto('libroBgStack', homeScenes, (galleryBgIdx + 1) % homeScenes.length);
       applyGalleryBackdrop(galleryBgIdx);
 
       pills.innerHTML = homeScenes.map((s, idx) =>
-        `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, homeSoundEnabled)">${s.mz}</button>`
+        `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, true, true)">${s.mz}</button>`
       ).join('');
 
-      selectHomeScene(0, false);
+      selectHomeScene(0, false, false);
 
       // Precarga en segundo plano de las fotos y flujos de las 5 macrozonas para transiciones instantáneas
       setTimeout(() => {
@@ -3217,11 +3458,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
         });
       }, 900);
 
-      // Desbloqueo en primer gesto si el navegador bloqueó el autoplay con audio al entrar
+      // Desbloqueo en primer gesto sin interferir con botones de macrozona ni acciones directas
       const unlockOnFirstGesture = (ev) => {
         if (activeVista !== 'inicio' || !homeSoundEnabled) return;
         const hp = document.getElementById('homeAudioPlayer');
-        if (ev.target && ev.target.closest && ev.target.closest('#homePlayBtn, .app-tabs, #btnHomeOpenVisor, #btnHomeOpenBook')) return;
+        if (ev.target && ev.target.closest && ev.target.closest('.home-mz-pill, #homePlayBtn, .app-tabs, #btnHomeOpenVisor, #btnHomeOpenGaleria, #btnHomeOpenBook, .home-mz-links, .hero-scene-pill, button, a')) return;
         if (hp && hp.paused) attemptHomeAudioPlay();
       };
       document.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
@@ -3231,20 +3472,24 @@ INDEX_HTML = r"""<!DOCTYPE html>
       homeCarouselTimer = setInterval(() => {
         const p = document.getElementById('homeAudioPlayer');
         if (activeVista === 'inicio' && (!p || p.paused) && !homeSoundEnabled) {
-          selectHomeScene((homeSceneIdx + 1) % homeScenes.length, false);
+          selectHomeScene((homeSceneIdx + 1) % homeScenes.length, false, false);
         }
       }, 9000);
 
       if (galleryBgTimer) clearInterval(galleryBgTimer);
       galleryBgTimer = setInterval(() => {
-        if (activeVista === 'visor' || activeVista === 'libro') {
+        if (activeVista === 'visor' || activeVista === 'galeria' || activeVista === 'libro') {
           stepGalleryBackdrop();
         }
       }, 8500);
     }
 
-    function selectHomeScene(idx, shouldPlay = homeSoundEnabled) {
+    function selectHomeScene(idx, shouldPlay = homeSoundEnabled, explicitTap = false) {
       if (!homeScenes.length) return;
+      if (explicitTap) {
+        homeSoundEnabled = true;
+        shouldPlay = true;
+      }
       homeSceneIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
       const sc = homeScenes[homeSceneIdx];
       document.querySelectorAll('#homeBgStack .home-bg-slide').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
@@ -3260,11 +3505,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (titleEl) titleEl.textContent = sc.title;
       if (subEl) subEl.textContent = sc.sub;
       if (bandsEl) bandsEl.innerHTML = buildSpecBandsHtml(sc.spec);
-      if (player && sc.audio && player.getAttribute('data-loaded-id') !== sc.id) {
-        player.pause();
-        player.src = sc.audio;
-        player.setAttribute('data-loaded-id', sc.id);
-        player.load();
+      if (player && sc.audio) {
+        const needNewSrc = player.getAttribute('data-loaded-id') !== sc.id;
+        if (needNewSrc) {
+          player.pause();
+          player.src = sc.audio;
+          player.setAttribute('data-loaded-id', sc.id);
+          player.load();
+        }
       }
       if (shouldPlay && player) {
         attemptHomeAudioPlay();
@@ -3316,6 +3564,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
         onRegionScopeChange();
       }
       setTimeout(() => {
+        if (filteredEvents.length > 0) {
+          const bestIdx = filteredEvents.findIndex(e => e.direct && e.spec_exact);
+          const pick = bestIdx >= 0 ? bestIdx : 0;
+          selectEvent(pick, false, false);
+        }
         if (map && filteredEvents.length > 0) {
           const b = L.latLngBounds(filteredEvents.slice(0, 600).map(e => [e.lat, e.lon]));
           map.fitBounds(b, { padding: [24, 24], maxZoom: 9 });
@@ -3349,7 +3602,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (compSel) compSel.value = ev.is_sc ? 'GEOPHONY_CL' : 'ALL_RMS';
       if (regSel && regSel.value !== 'ALL_CHILE') {
         regSel.value = 'ALL_CHILE';
-        populateComunaFilter('ALL_CHILE');
+        populateComunasForRegion('ALL_CHILE');
       }
       applyMapFilters();
       const idxAll = filteredEvents.findIndex(e => e.id === currentSpecExactId);
@@ -3369,7 +3622,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (compSel) compSel.value = ev.is_sc ? 'GEOPHONY_CL' : 'ALL_RMS';
       if (regSel && regSel.value !== 'ALL_CHILE') {
         regSel.value = 'ALL_CHILE';
-        populateComunaFilter('ALL_CHILE');
+        populateComunasForRegion('ALL_CHILE');
       }
       if (qEl) qEl.value = ev.sp || '';
       applyMapFilters();
@@ -3877,17 +4130,127 @@ INDEX_HTML = r"""<!DOCTYPE html>
       `).join('');
     }
 
+    function renderGalleryMacroPills() {
+      const box = document.getElementById('galMacroPills');
+      if (!box || !D.spectral || !D.spectral.carousel) return;
+      const allItems = D.spectral.carousel;
+      const mzs = ['ALL', 'Norte Grande', 'Norte Chico', 'Zona Central', 'Zona Sur', 'Zona Austral'];
+      box.innerHTML = mzs.map(mz => {
+        const cnt = mz === 'ALL' ? allItems.length : allItems.filter(c => (c.macrozona || '') === mz).length;
+        const lbl = mz === 'ALL' ? `Todas (${cnt})` : `${mz} (${cnt})`;
+        return `<button class="gal-pill ${galleryMacro === mz ? 'active' : ''}" data-galmz="${escapeHtml(mz)}" type="button" onclick="setGalleryMacro('${escapeHtml(mz)}')">${lbl}</button>`;
+      }).join('');
+    }
+
+    function setGalleryMacro(mz) {
+      galleryMacro = mz || 'ALL';
+      renderGeoCarousel();
+    }
+
+    function setGalleryKind(kind) {
+      galleryKind = kind || 'ALL';
+      document.querySelectorAll('#galKindPills .gal-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.galkind === galleryKind);
+      });
+      renderGeoCarousel();
+    }
+
+    function updateGalleryPlayerBar(cardObj, isPlaying = false) {
+      const thumbEl = document.getElementById('galBarThumb');
+      const eyeEl = document.getElementById('galBarEyebrow');
+      const titleEl = document.getElementById('galBarTitle');
+      const subEl = document.getElementById('galBarSub');
+      const bandsEl = document.getElementById('galleryPlayerBands');
+      const visorBtn = document.getElementById('galOpenInVisorBtn');
+      if (!cardObj) return;
+      if (thumbEl) {
+        if (cardObj.photo_url) {
+          thumbEl.src = cardObj.photo_url;
+          thumbEl.style.visibility = 'visible';
+        } else {
+          thumbEl.style.visibility = 'hidden';
+        }
+      }
+      const kindLbl = cardObj.kind === 'geofonia' ? 'Geofonía' : 'Biofonía';
+      if (eyeEl) eyeEl.textContent = `${kindLbl} · ${cardObj.macrozona || 'Chile'} · ${cardObj.com || 'Territorio'}`;
+      if (titleEl) titleEl.textContent = cardObj.title || cardObj.sp || 'Estación sonora';
+      if (subEl) subEl.textContent = `${cardObj.subtitle || cardObj.habitat || ''} · Pico ${cardObj.peak_hz} Hz`;
+      if (bandsEl && cardObj.bands) bandsEl.innerHTML = buildSpecBandsHtml({ bands: cardObj.bands });
+      if (visorBtn) visorBtn.disabled = false;
+      document.querySelectorAll('#geoCarouselTrack .carousel-card').forEach(el => {
+        const isAct = el.dataset.cid === cardObj.id;
+        el.classList.toggle('active-card', isAct);
+        const btn = el.querySelector('.gal-play-btn');
+        if (btn) btn.textContent = (isAct && isPlaying) ? '⏸ Pausar' : '▶ Escuchar';
+      });
+    }
+
+    function playGalleryStation(cardId, toggleIfActive = true) {
+      const allItems = (D.spectral && D.spectral.carousel) || [];
+      const cardObj = allItems.find(c => c.id === cardId);
+      const gp = document.getElementById('galleryAudioPlayer');
+      const gst = document.getElementById('galAudioStatus');
+      if (!cardObj || !gp) return;
+
+      const isSame = activeCarouselId === cardId && gp.getAttribute('data-loaded-id') === cardId;
+      activeCarouselId = cardId;
+      updateGalleryPlayerBar(cardObj, !isSame || gp.paused);
+
+      if (isSame && toggleIfActive && !gp.paused) {
+        gp.pause();
+        updateGalleryPlayerBar(cardObj, false);
+        return;
+      }
+
+      pauseOtherAudioPlayers('galleryAudioPlayer');
+      if (!isSame || !gp.src) {
+        gp.pause();
+        gp.src = cardObj.url;
+        gp.setAttribute('data-loaded-id', cardId);
+        gp.load();
+      }
+      if (gst) gst.textContent = 'Conectando audio de la estación...';
+      const pr = gp.play();
+      if (pr && typeof pr.then === 'function') {
+        pr.then(() => updateGalleryPlayerBar(cardObj, true)).catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          if (gst) gst.textContent = 'Pulse ▶ en el reproductor superior para iniciar.';
+          updateGalleryPlayerBar(cardObj, false);
+        });
+      }
+    }
+
+    function stepGalleryTrack(delta) {
+      const pool = galleryVisibleItems.length ? galleryVisibleItems : ((D.spectral && D.spectral.carousel) || []);
+      if (!pool.length) return;
+      const curIdx = pool.findIndex(c => c.id === activeCarouselId);
+      const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + pool.length) % pool.length;
+      playGalleryStation(pool[nextIdx].id, false);
+    }
+
+    function openCurrentGalleryInVisor() {
+      if (activeCarouselId) focusCarouselItem(activeCarouselId, false);
+    }
+
     function renderGeoCarousel() {
+      renderGalleryMacroPills();
       const track = document.getElementById('geoCarouselTrack');
       if (!track || !D.spectral || !D.spectral.carousel) return;
-      const mzSel = document.getElementById('carouselMacroFilter');
-      const mzFlt = mzSel ? mzSel.value : 'ALL';
       const allItems = D.spectral.carousel;
-      const items = mzFlt === 'ALL' ? allItems : allItems.filter(c => (c.macrozona || '') === mzFlt);
+      const items = allItems.filter(c => {
+        if (galleryMacro !== 'ALL' && (c.macrozona || '') !== galleryMacro) return false;
+        if (galleryKind !== 'ALL' && (c.kind || '') !== galleryKind) return false;
+        return true;
+      });
+      galleryVisibleItems = items;
       const cnote = document.getElementById('carouselCountNote');
       if (cnote) {
-        cnote.textContent = `${items.length} estaciones curadas${mzFlt !== 'ALL' ? ' en ' + mzFlt : ' (5 macrozonas de Chile)'} con fotografía, espectrograma STFT real (0–12 kHz) y audio directo en línea.`;
+        const mzTxt = galleryMacro !== 'ALL' ? ` en ${galleryMacro}` : ' en las 5 macrozonas de Chile';
+        const kindTxt = galleryKind === 'biofonia' ? ' · Biofonía' : (galleryKind === 'geofonia' ? ' · Geofonía' : '');
+        cnote.textContent = `${items.length} estaciones curadas${mzTxt}${kindTxt} con fotografía y reproducción directa.`;
       }
+      const gp = document.getElementById('galleryAudioPlayer');
+      const isPlayingNow = Boolean(gp && !gp.paused);
       track.innerHTML = items.map(c => {
         const imgHtml = c.photo_url
           ? `<img class="carousel-thumb" src="${c.photo_url}" alt="${escapeHtml(c.title)}" loading="eager" onerror="this.style.display='none'" />`
@@ -3895,7 +4258,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
         const ecoKey = escapeHtml(c.category || (c.kind === 'geofonia' ? 'hidrologia' : 'esclerofilo'));
         const kindLbl = c.kind === 'geofonia' ? 'Geofonía' : 'Biofonía';
         const mzLbl = c.macrozona ? ` · ${escapeHtml(c.macrozona)}` : '';
-        return `<article class="carousel-card ${c.id === activeCarouselId ? 'active-card' : ''}" data-eco="${ecoKey}" data-cid="${escapeHtml(c.id)}">
+        const isAct = c.id === activeCarouselId;
+        return `<article class="carousel-card ${isAct ? 'active-card' : ''}" data-eco="${ecoKey}" data-cid="${escapeHtml(c.id)}">
           ${imgHtml}
           <div class="carousel-body">
             <div class="carousel-eyebrow">${kindLbl}${mzLbl} · ${escapeHtml(c.com || 'Chile')}</div>
@@ -3904,11 +4268,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
             <div class="carousel-metrics">Pico ${c.peak_hz} Hz · Aves ${c.bands.paseriformes}% · Geof. ${c.bands.geofonia}%</div>
           </div>
           <div class="carousel-actions no-print">
-            <button class="btn" type="button" onclick="focusCarouselItem('${escapeHtml(c.id)}', true)">▶ Escuchar</button>
-            <button class="link-quiet" type="button" onclick="focusCarouselItem('${escapeHtml(c.id)}', false)">⌖ Mapa</button>
+            <button class="btn btn-navy gal-play-btn" type="button" onclick="playGalleryStation('${escapeHtml(c.id)}', true)">${(isAct && isPlayingNow) ? '⏸ Pausar' : '▶ Escuchar'}</button>
+            <button class="btn" type="button" onclick="focusCarouselItem('${escapeHtml(c.id)}', false)">⌖ Ver en mapa</button>
           </div>
         </article>`;
       }).join('');
+      if (!activeCarouselId && items.length) {
+        activeCarouselId = items[0].id;
+        updateGalleryPlayerBar(items[0], false);
+        if (gp && items[0].url && gp.getAttribute('data-loaded-id') !== items[0].id) {
+          gp.src = items[0].url;
+          gp.setAttribute('data-loaded-id', items[0].id);
+        }
+      }
     }
 
     function scrollCarousel(dir) {
@@ -3916,24 +4288,25 @@ INDEX_HTML = r"""<!DOCTYPE html>
       if (track) track.scrollBy({ left: dir * 280, behavior: 'smooth' });
     }
 
-    function focusCarouselItem(cardId, autoplay) {
+    function focusCarouselItem(cardId, autoplay = false) {
       activeCarouselId = cardId;
-      document.querySelectorAll('.carousel-card').forEach(el => {
-        el.classList.toggle('active-card', el.dataset.cid === cardId);
-      });
-      initMapOnce();
       const cardObj = (D.spectral && D.spectral.carousel || []).find(c => c.id === cardId);
       const inGeo = (D.geophony && D.geophony.events || []).some(e => e.id === cardId);
       const inRms = D.rms_events.some(e => e.id === cardId);
-      const targetReg = inRms ? 'Metropolitana de Santiago' : ((cardObj && cardObj.region) ? cardObj.region : 'ALL_CHILE');
+      const targetReg = inRms
+        ? 'Metropolitana de Santiago'
+        : ((cardObj && cardObj.region) ? cardObj.region : ((cardObj && cardObj.macrozona) ? `mz:${cardObj.macrozona}` : 'ALL_CHILE'));
+      irAVista('visor', false);
+      initMapOnce();
       const fltReg = document.getElementById('fltRegion');
       if (fltReg) {
         fltReg.value = targetReg;
         populateComunasForRegion(fltReg.value);
       }
       if (mapOverlays) {
+        const showCom = !targetReg.startsWith('mz:') && targetReg !== 'ALL_CHILE';
         setOverlayState('regiones', !inRms);
-        setOverlayState('comunas', targetReg !== 'ALL_CHILE');
+        setOverlayState('comunas', showCom);
         setOverlayState('cerros', inRms);
       }
       document.getElementById('fltComponent').value = (inGeo && !inRms) ? 'GEOPHONY_CL' : (inGeo ? 'GEOPHONY_CL' : 'ALL_RMS');
@@ -3947,11 +4320,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
       document.getElementById('fltQuery').value = '';
       selectedEventIdx = -1;
       applyMapFilters();
-      const idx = filteredEvents.findIndex(e => e.id === cardId);
+      let idx = filteredEvents.findIndex(e => e.id === cardId);
+      if (idx < 0 && fltReg && fltReg.value !== 'ALL_CHILE') {
+        fltReg.value = 'ALL_CHILE';
+        populateComunasForRegion('ALL_CHILE');
+        applyMapFilters();
+        idx = filteredEvents.findIndex(e => e.id === cardId);
+      }
       if (idx >= 0) {
         selectEvent(idx, true, autoplay);
       }
-      const scrollEl = document.getElementById(autoplay ? 'specStationWrap' : 'mapWorkspaceBlock');
+      const scrollEl = document.getElementById('mapStageShell');
       if (scrollEl) scrollEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -5075,16 +5454,33 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
     function playNextFiltered() {
       if (!filteredEvents.length) return;
-      const next = (selectedEventIdx + 1) % filteredEvents.length;
+      const n = filteredEvents.length;
+      let next = (selectedEventIdx + 1) % n;
+      for (let step = 0; step < Math.min(n, 8); step++) {
+        const cand = filteredEvents[(selectedEventIdx + 1 + step) % n];
+        if (cand && cand.url && (!cand.direct || !String(cand.url).startsWith('http://'))) {
+          next = (selectedEventIdx + 1 + step) % n;
+          break;
+        }
+      }
       selectEvent(next, true, true);
     }
 
     function toggleAudioFromSpec() {
       const p = document.getElementById('audioPlayer');
       if (!p) return;
+      if ((selectedEventIdx < 0 || !p.src) && filteredEvents.length > 0) {
+        pauseOtherAudioPlayers('audioPlayer');
+        selectEvent(0, false, true);
+        return;
+      }
       if (p.paused) {
+        pauseOtherAudioPlayers('audioPlayer');
         const pr = p.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(() => showToast('Use el reproductor inferior para iniciar el audio.'));
+        if (pr && typeof pr.catch === 'function') pr.catch((err) => {
+          if (err && err.name === 'AbortError') return;
+          showToast('Use el reproductor inferior para iniciar el audio.');
+        });
       } else {
         p.pause();
       }
@@ -5207,8 +5603,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         startSpecPlayhead();
       });
       player.addEventListener('playing', () => {
-        const hp = document.getElementById('homeAudioPlayer');
-        if (hp && !hp.paused) hp.pause();
+        pauseOtherAudioPlayers('audioPlayer');
         const d = fmtDur(player.duration);
         status.textContent = d ? `Reproduciendo grabación (${d})...` : 'Reproduciendo grabación de campo...';
         const qbtn = document.getElementById('specQuickPlayBtn');
@@ -5313,10 +5708,37 @@ INDEX_HTML = r"""<!DOCTYPE html>
         homePlayer.addEventListener('pause', syncHomeAudioUi);
         homePlayer.addEventListener('ended', () => {
           if (homeSoundEnabled && activeVista === 'inicio') {
-            setTimeout(() => selectHomeScene((homeSceneIdx + 1) % homeScenes.length, true), 450);
+            setTimeout(() => selectHomeScene((homeSceneIdx + 1) % homeScenes.length, true, false), 450);
           } else {
             syncHomeAudioUi();
           }
+        });
+      }
+
+      const galPlayer = document.getElementById('galleryAudioPlayer');
+      const galStatus = document.getElementById('galAudioStatus');
+      if (galPlayer) {
+        const syncGalCard = (playing) => {
+          const cur = (D.spectral && D.spectral.carousel || []).find(c => c.id === activeCarouselId);
+          if (cur) updateGalleryPlayerBar(cur, playing);
+        };
+        galPlayer.addEventListener('playing', () => {
+          pauseOtherAudioPlayers('galleryAudioPlayer');
+          const d = fmtDur(galPlayer.duration);
+          if (galStatus) galStatus.textContent = d ? `🔊 Reproduciendo estación (${d})` : '🔊 Reproduciendo estación...';
+          syncGalCard(true);
+        });
+        galPlayer.addEventListener('pause', () => {
+          if (galStatus && !galPlayer.ended && galPlayer.currentTime > 0) galStatus.textContent = 'En pausa.';
+          syncGalCard(false);
+        });
+        galPlayer.addEventListener('ended', () => {
+          if (galStatus) galStatus.textContent = 'Reproducción finalizada.';
+          syncGalCard(false);
+        });
+        galPlayer.addEventListener('error', () => {
+          if (galStatus) galStatus.textContent = 'No se pudo cargar este flujo en línea; pruebe la siguiente estación.';
+          syncGalCard(false);
         });
       }
 
@@ -5344,6 +5766,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const initHash = (window.location.hash || '').replace('#', '').toLowerCase();
       if (initHash === 'visor') {
         irAVista('visor', false);
+      } else if (initHash === 'galeria') {
+        irAVista('galeria', false);
       } else if (initHash === 'libro') {
         irAVista('libro', false);
       } else if (/^sec[1-8]$/.test(initHash)) {

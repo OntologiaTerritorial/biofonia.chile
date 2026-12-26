@@ -74,15 +74,16 @@ flowchart TD
 
 ---
 
-## 3. Arquitectura de navegación en 3 módulos (`Inicio · Visor y Espectro · Libro Digital`)
+## 3. Arquitectura de navegación en 4 módulos (`Inicio · Visor y Espectro · Galería Sonora · Libro Digital`)
 
-El portal organiza la experiencia sin redundancia mediante una barra superior fija (`sticky`) con tres vistas especializadas:
+El portal organiza la experiencia sin redundancia ni sobrecarga visual en dispositivos móviles mediante una barra superior fija (`sticky`) con cuatro vistas especializadas:
 
-1. **Inicio (`#inicio`):** Portada visual y bioacústica con fotografías verificadas de las 5 macrozonas de Chile, estación sonora de portada (`▶ Escuchar paisaje` + 4 bandas espectrales), 4 indicadores nacionales y accesos directos por macrozona bioclimática.
-2. **Visor y Espectro (`#visor`):** Estación de trabajo de pantalla completa con carrusel curado de **51 estaciones con fotografía, audio directo (`static.inaturalist.org`) y espectrograma real (`0–12 kHz`)** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`). Despliega en paralelo el **Mapa Nacional (`16` regiones, `345` comunas, `246` áreas `SINAP`)** y el **Analizador de Espectro** (ambos ampliables a pantalla completa con `⛶ Ampliar mapa` y `⛶ Ampliar espectro`), seguidos por el **reproductor activo**, la **Lectura espectro–territorio**, la **lista filtrada**, **fotografía, referencia territorial y vista satelital**, más popups informativos (`ⓘ`) para guiar a cualquier usuario. El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
+1. **Inicio (`#inicio`):** Portada visual y bioacústica con fotografías verificadas de las 5 macrozonas de Chile, estación sonora interactiva de portada (`▶ Escuchar paisaje` + 5 botones de macrozona + 4 bandas espectrales), 4 indicadores nacionales y accesos directos por macrozona bioclimática.
+2. **Visor y Espectro (`#visor`):** Estación analítica dedicada directamente al **Mapa Nacional (`16` regiones, `345` comunas, `246` áreas `SINAP`)** y al **Analizador de Espectro (`0–12 kHz`, ampliable a pantalla completa con `⛶`)**, seguida en filas cromáticamente diferenciadas por el **reproductor activo**, la **Lectura espectro–territorio**, la **lista filtrada** y la banda de **fotografía, referencia territorial y vista satelital**, más popups informativos (`ⓘ`). El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
+3. **Galería Sonora (`#galeria`):** Pestaña dedicada al recorrido geográfico por ecosistemas, con botones táctiles para las **5 macrozonas** y conmutador `Biofonía / Geofonía`, reproductor integrado instantáneo en la misma vista y grilla responsiva de **51 estaciones curadas con fotografía, firma espectral (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, primeros `20 s`) y enlace directo opcional al mapa**.
 
 <p align="center">
-  <img src=".github/assets/visor_hero_y_carrusel.png" alt="Cabecera dinámica del Visor y Espectro, carrusel de 51 estaciones en las 5 macrozonas y filtros 4x2 nacionales" width="95%" />
+  <img src=".github/assets/visor_hero_y_carrusel.png" alt="Pestaña Galería Sonora con cabecera fotográfica, filtros táctiles por macrozona, reproductor integrado y grilla de 51 estaciones" width="95%" />
 </p>
 
 ### Contrastes medidos entre ecosistemas y gremios (ejemplos reales del repositorio)
@@ -96,7 +97,7 @@ El portal organiza la experiencia sin redundancia mediante una barra superior fi
 | **Pidén** (*Pardirallus sanguinolentus*) | Pudahuel · Humedal periurbano | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/134985815/medium.jpeg" width="135" alt="Pidén en Pudahuel" /> | **Banda media: `96,4 %`** (`pico = 4.617 Hz`, formato `MP3`) | Ave palustre con vocalización nítida en banda media-alta y reproducción directa inmediata. |
 | **Cigarra chilena** (*Chilecicada partemporaria*) | Peñalolén · Precordillera RMS | <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/13262678/medium.jpg" width="135" alt="Cigarra chilena en Peñalolén" /> | **Alta frecuencia: `99,9 %`** (`pico = 9.844 Hz`, `centroide = 10.065 Hz`) | Caso extremo de partición espectral: estridulación continua por encima de las aves paseriformes. |
 
-3. **Libro Digital (`#libro`):** Monografía metodológica completa en **8 capítulos** (con selector `Por capítulos` o `Libro completo`), donde la **Sección 2** resume los flujos de datos y remite al **Visor y Espectro** evitando duplicación de componentes.
+4. **Libro Digital (`#libro`):** Monografía metodológica completa en **8 capítulos** (con selector `Por capítulos` o `Libro completo`), donde la **Sección 2** resume los flujos de datos y remite al **Visor y Espectro** evitando duplicación de componentes.
 
 ---
 
