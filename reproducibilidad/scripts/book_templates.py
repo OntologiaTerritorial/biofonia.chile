@@ -2086,10 +2086,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
             Para quienes se aproximan por primera vez a esta disciplina, la presente monografía reúne de manera accesible la primera línea base nacional de <strong>biofonía georreferenciada</strong> de Chile. El inventario consolida <strong>9.478 grabaciones de campo</strong> capturadas entre 1987 y 2026 en repositorios científicos y de ciencia ciudadana (GBIF e iNaturalist), depuradas para eliminar duplicados y enlazadas especie por especie con el estándar taxonómico internacional Catalogue of Life y el identificador oficial IDEspecie del Servicio de Biodiversidad y Áreas Protegidas (SBAP). De ese total, <strong>2.641 grabaciones</strong> se ubican en la Región Metropolitana de Santiago, territorio escogido como laboratorio piloto por su marcado contraste en pocos kilómetros entre matriz urbana, humedales, cordillera y áreas protegidas.
           </p>
           <p>
-            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos esenciales y las cifras del país; en la <a href="#sec2" onclick="event.preventDefault(); abrirMapaDesdeInicio()">Sección 2 (acceso directo al mapa)</a> es posible explorar cualquiera de las 16 regiones de Chile y sus paisajes geofónicos, escuchar directamente la grabación y examinar su espectrograma real junto a la fotografía y vista satelital; la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
+            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos esenciales y las cifras del país; la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> explica la arquitectura técnica del <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (donde se exploran las 16 regiones, paisajes geofónicos, espectrogramas reales, fotografías y vista satelital) y de la <a href="#galeria" onclick="event.preventDefault(); irAVista('galeria')"><strong>Galería Sonora</strong></a> (recorrido curado de 51 estaciones por macrozonas); la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
           </p>
-          <p class="no-print" style="margin-top:0.5rem;">
-            <button class="btn btn-dark" type="button" onclick="abrirMapaDesdeInicio()">Explorar Mapa Sonoro, Carrusel y Espectro (Sección 2) →</button>
+          <p class="no-print" style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor y Espectro →</button>
+            <button class="btn" type="button" onclick="irAVista('galeria')">Abrir Galería Sonora (51 estaciones) →</button>
           </p>
 
           <div class="callout">
@@ -2302,7 +2303,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </table>
           </div>
           <p style="font-size:0.86rem; color:#475569;">
-            <strong>Despliegue nacional por regiones:</strong> El selector territorial de la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> ya permite conmutar directamente entre el piloto metropolitano, cualquiera de las 16 regiones, los 264 registros de borde costero o la vista nacional completa (<strong>9.478 audios</strong>) sobre las <strong>246 unidades SINAP</strong>, diferenciando las 91 áreas con registros de las 155 áreas aún en silencio de datos. La auditoría espacial de los 264 puntos sin polígono comunal identificó 252 registros litorales o insulares y <strong>12 registros históricos con anomalía de coordenada en fuente</strong> (11 entradas en Putre con longitud desplazada 4° hacia el este y 1 en Farellones desplazada 2° al norte), preservados con bandera explícita de control de calidad.
+            <strong>Despliegue nacional por regiones:</strong> El selector territorial de la pestaña <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (cuya arquitectura se detalla en la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a>) permite conmutar directamente entre el piloto metropolitano, cualquiera de las 16 regiones, los 264 registros de borde costero o la vista nacional completa (<strong>9.478 audios</strong>) sobre las <strong>246 unidades SINAP</strong>, diferenciando las 91 áreas con registros de las 155 áreas aún en silencio de datos. La auditoría espacial de los 264 puntos sin polígono comunal identificó 252 registros litorales o insulares y <strong>12 registros históricos con anomalía de coordenada en fuente</strong> (11 entradas en Putre con longitud desplazada 4° hacia el este y 1 en Farellones desplazada 2° al norte), preservados con bandera explícita de control de calidad.
           </p>
 
           <h3>1.6. Síntesis por macrozonas bioclimáticas y brechas nacionales del SINAP (Tablas 1.3 y 1.4)</h3>
@@ -2371,7 +2372,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         </article>
         <div class="chap-footer">
           <span></span>
-          <button class="btn" onclick="irACapitulo('sec2')" type="button">Siguiente: 2. Mapa interactivo y escucha</button>
+          <button class="btn" onclick="irACapitulo('sec2')" type="button">Siguiente: 2. Arquitectura del Visor</button>
         </div>
       </section>
 
@@ -2379,12 +2380,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <section class="chapter" id="sec2">
         <article class="card prose">
           <div class="sec-kicker">Sección 2</div>
-          <h2>Arquitectura cartográfica y espectral del Visor Nacional</h2>
+          <h2>Arquitectura cartográfica, galería y analizador del Visor Nacional</h2>
           <p>
-            Para facilitar una exploración simultánea sin comprimir el mapa junto al índice editorial, el visor interactivo completo (que integra en paralelo el <strong>mapa territorial interactivo</strong> y el <strong>analizador de espectro sonoro</strong>) opera directamente en la pestaña superior <strong>Visor y Espectro</strong>. Desde allí es posible conmutar entre el piloto metropolitano (<strong>2.641 registros</strong> y 26 <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>16 regiones</strong>, las <strong>345 comunas</strong> o el inventario completo de Chile (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>).
+            Para facilitar una exploración simultánea sin comprimir el mapa ni interrumpir la lectura editorial, el mapa interactivo completo y su analizador espectral operan en la pestaña superior <strong>Visor y Espectro</strong>, mientras el recorrido visual de 51 estaciones curadas por ecosistema dispone de su propia vista dedicada en <strong>Galería Sonora</strong>. Desde el visor es posible conmutar entre el piloto metropolitano (<strong>2.641 registros</strong> y 26 <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>16 regiones</strong>, las <strong>345 comunas</strong> o el inventario completo de Chile (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>).
           </p>
-          <p class="no-print" style="margin:0.85rem 0 1.1rem 0;">
-            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor Nacional y Espectro →</button>
+          <p class="no-print" style="margin:0.85rem 0 1.1rem 0; display:flex; flex-wrap:wrap; gap:0.55rem;">
+            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor y Espectro →</button>
+            <button class="btn" type="button" onclick="irAVista('galeria')">Abrir Galería Sonora →</button>
           </p>
 
           <h3>2.1. Capas geoespaciales, continuidad de límites y diferenciación SINAP</h3>
@@ -2394,7 +2396,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>2.2. Analizador espectral, lectura ecológica y reproducción de audio</h3>
           <p>
-            El visor integra <strong>51 estaciones curadas</strong> distribuidas en las 5 macrozonas y <strong>577 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) procesados previamente de forma reproducible para asegurar una visualización fluida en cualquier navegador sin depender de descargas masivas en tiempo real. Al seleccionar cualquier registro en el visor, el panel espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 del carrusel) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o repositorios externos heredados disponen de enlace directo a su ficha oficial.
+            La colección curada integra <strong>51 estaciones</strong> distribuidas en las 5 macrozonas (explorables de forma directa en <strong>Galería Sonora</strong> y enlazadas al mapa) junto a <strong>577 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) procesados previamente de forma reproducible para asegurar una visualización fluida en cualquier navegador sin depender de descargas masivas en tiempo real. Al seleccionar cualquier registro en el <strong>Visor y Espectro</strong>, el panel espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 de la galería) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o repositorios externos heredados disponen de enlace directo a su ficha oficial.
           </p>
         </article>
         <div class="chap-footer">
@@ -2497,7 +2499,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
         </article>
         <div class="chap-footer">
-          <button class="btn" onclick="irACapitulo('sec2')" type="button">Anterior: 2. Mapa y escucha</button>
+          <button class="btn" onclick="irACapitulo('sec2')" type="button">Anterior: 2. Arquitectura del Visor</button>
           <button class="btn" onclick="irACapitulo('sec4')" type="button">Siguiente: 4. Formulación matemática</button>
         </div>
       </section>
@@ -2513,7 +2515,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <div class="eq-box">
             <div class="eq-title">1. Criterio de Nyquist, transformada de Fourier de tiempo corto (STFT) y parámetros del visor</div>
-            <p class="eq-plain">Para reconstruir fielmente una señal acústica de frecuencia máxima $f_{\max}$ sin solapamiento espectral (<em>aliasing</em>), la frecuencia de muestreo debe satisfacer $f_s \ge 2 f_{\max}$. En la estación precalculada de este observatorio se remuestrea cada audio a $f_s = 24\text{ kHz}$ ($f_{\max} = 12\text{ kHz}$), aplicando ventana de Hann de longitud $N_{\text{FFT}} = 1024$ muestras con salto $H = 512$ ($50\%$ de solapamiento, $\le 20\text{ s}$), lo que entrega resolución espectral $\Delta f = 23{,}44\text{ Hz}$ y temporal $\Delta t = 21{,}33\text{ ms}$:</p>
+            <p class="eq-plain">Para reconstruir fielmente una señal acústica de frecuencia máxima $f_{\max}$ sin solapamiento espectral (<em>aliasing</em>), la frecuencia de muestreo debe satisfacer $f_s \ge 2 f_{\max}$. En el analizador espectral de este observatorio se remuestrea cada audio a $f_s = 24\text{ kHz}$ ($f_{\max} = 12\text{ kHz}$), aplicando ventana de Hann de longitud $N_{\text{FFT}} = 1024$ muestras con salto $H = 512$ ($50\%$ de solapamiento, $\le 20\text{ s}$), lo que entrega resolución espectral $\Delta f = 23{,}44\text{ Hz}$ y temporal $\Delta t = 21{,}33\text{ ms}$:</p>
             $$f_s \ge 2\,f_{\max}, \qquad X(m, k) = \sum_{n=0}^{N_{\text{FFT}}-1} x[n + mH]\,w[n]\,e^{-j\frac{2\pi k n}{N_{\text{FFT}}}}, \qquad \Delta f = \frac{f_s}{N_{\text{FFT}}}, \quad \Delta t = \frac{H}{f_s}$$
             <p style="font-size:0.83rem; color:#475569; margin:0.35rem 0 0 0;">Para aves, anfibios e insectos audibles en Chile bastan $f_s \in [24, 48]\text{ kHz}$; el monitoreo de ecolocalización ultrasónica de quirópteros exige $f_s \ge 192\text{ kHz}$ (<a class="cite-link" href="#ref-villanueva2011" onclick="irARef('ref-villanueva2011')">Villanueva-Rivera et al., 2011</a>; <a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).</p>
           </div>
@@ -2548,7 +2550,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>4.1. Matriz maestra de bandas espectrales, convenciones e índices (Tabla 4.1)</h3>
           <p>
-            Para eliminar toda ambigüedad entre la lectura visual de los espectrogramas de la Sección 2, la Lámina 1.1 y las fórmulas ecoacústicas anteriores, la Tabla 4.1 fija qué intervalos frecuenciales operan únicamente como partición descriptiva y cuáles intervienen en los índices matemáticos. <strong>Advertencia de no exclusividad ecológica:</strong> estas bandas constituyen referencias heurísticas; en terreno existen armónicos, variaciones por edad o distancia y superposiciones entre gremios, de modo que un pico espectral en una banda nunca acredita por sí solo la presencia de un taxón sin validación de la señal o del contexto biogeográfico.
+            Para eliminar toda ambigüedad entre la lectura visual de los espectrogramas del <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (Sección 2), la Lámina 1.1 y las fórmulas ecoacústicas anteriores, la Tabla 4.1 fija qué intervalos frecuenciales operan únicamente como partición descriptiva y cuáles intervienen en los índices matemáticos. <strong>Advertencia de no exclusividad ecológica:</strong> estas bandas constituyen referencias heurísticas; en terreno existen armónicos, variaciones por edad o distancia y superposiciones entre gremios, de modo que un pico espectral en una banda nunca acredita por sí solo la presencia de un taxón sin validación de la señal o del contexto biogeográfico.
           </p>
           <div class="table-wrap">
             <table>
