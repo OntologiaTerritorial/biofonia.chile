@@ -74,12 +74,12 @@ flowchart TD
 
 ---
 
-## 3. Arquitectura de navegación en 3 módulos (`Inicio · Visor 8:4 · Libro Digital`)
+## 3. Arquitectura de navegación en 3 módulos (`Inicio · Visor y Espectro · Libro Digital`)
 
 El portal organiza la experiencia sin redundancia mediante una barra superior fija (`sticky`) con tres vistas especializadas:
 
-1. **Inicio (`#inicio`):** Portada visual y bioacústica con fotografías verificadas de las 5 macrozonas de Chile, estación sonora de portada sin reproducción automática (`▶ Escuchar paisaje` + 4 bandas STFT), 4 indicadores nacionales y accesos directos por macrozona bioclimática.
-2. **Visor y Espectro (`#visor`):** Estación de trabajo de ancho completo con carrusel curado de **51 estaciones con fotografía, audio directo (`static.inaturalist.org`) y espectrograma STFT precalculado (`0–12 kHz`)** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`). En escritorio despliega por filas limpias: **Fila 1 (`8:4` empatada en altura)** con el **Mapa Nacional (`16` regiones, `345` comunas, `246` áreas `SINAP`)** y el **Espectro STFT** (ambos ampliables a pantalla completa con `⛶ Ampliar mapa` y `⛶ Ampliar espectro`), **Fila 2 (`4:4:4`)** con el **reproductor activo**, la **Lectura espectro–territorio** y la **lista filtrada**, y **Fila 3 (`4:4:4`)** con **fotografía, referencia territorial y vista satelital**. El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
+1. **Inicio (`#inicio`):** Portada visual y bioacústica con fotografías verificadas de las 5 macrozonas de Chile, estación sonora de portada (`▶ Escuchar paisaje` + 4 bandas espectrales), 4 indicadores nacionales y accesos directos por macrozona bioclimática.
+2. **Visor y Espectro (`#visor`):** Estación de trabajo de pantalla completa con carrusel curado de **51 estaciones con fotografía, audio directo (`static.inaturalist.org`) y espectrograma real (`0–12 kHz`)** (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, resolución `23,4 Hz`, primeros `20 s`). Despliega en paralelo el **Mapa Nacional (`16` regiones, `345` comunas, `246` áreas `SINAP`)** y el **Analizador de Espectro** (ambos ampliables a pantalla completa con `⛶ Ampliar mapa` y `⛶ Ampliar espectro`), seguidos por el **reproductor activo**, la **Lectura espectro–territorio**, la **lista filtrada**, **fotografía, referencia territorial y vista satelital**, más popups informativos (`ⓘ`) para guiar a cualquier usuario. El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
 
 <p align="center">
   <img src=".github/assets/visor_hero_y_carrusel.png" alt="Cabecera dinámica del Visor y Espectro, carrusel de 51 estaciones en las 5 macrozonas y filtros 4x2 nacionales" width="95%" />
@@ -102,10 +102,10 @@ El portal organiza la experiencia sin redundancia mediante una barra superior fi
 
 ## 4. Visor cartográfico nacional (`16` regiones, `345` comunas y `246` áreas `SINAP`)
 
-El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`Eventos`, `SINAP 246`, `Regiones 16`, `Comunas 345`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), ampliación independiente a **pantalla completa** (`⛶ Ampliar mapa` y `⛶ Ampliar espectro`), sincronía temporal **`1:1`** entre el cursor espectral y el audio activo, y un **selector táctil de puntos múltiples**.
+El mapa sonoro inicia enfocado en los **`2.641` registros del Piloto Región Metropolitana** y conmuta en tiempo real a cualquiera de las **5 macrozonas bioclimáticas**, a cualquiera de las **16 regiones de Chile**, al bloque **`Borde costero / Fuera de polígono` (`264`)** o a la vista nacional completa (**`9.478` eventos**) junto con los **`180` paisajes geofónicos** (`48` en RMS), sobre las **246 áreas oficiales del SINAP** (`91` con evidencia en verde y `155` en silencio de datos en rojo punteado). Incluye mapa base libre seleccionable (Esri Gris claro, Callejero, Topográfico e Imágenes satelitales), control de capas (`Eventos`, `SINAP 246`, `Regiones 16`, `Comunas 345`, `Cerros Isla`), expansión progresiva de la lista lateral (`Cargar más`), ampliación independiente a **pantalla completa** (`⛶ Ampliar mapa` y `⛶ Ampliar espectro`), avance temporal en vivo sobre el espectrograma (línea amarilla sólida para medición exacta y línea celeste discontinua en perfiles referenciales) y un **selector táctil de puntos múltiples**.
 
 <p align="center">
-  <img src=".github/assets/visor_8_4_mapa_espectro.png" alt="Visor nacional 8:4 con Mapa territorial SINAP, Espectro STFT sincronizado 1:1 en vivo, Lectura espectro-territorio y listado filtrado" width="95%" />
+  <img src=".github/assets/visor_8_4_mapa_espectro.png" alt="Visor nacional con Mapa territorial SINAP, Espectro sonoro en vivo, Lectura espectro-territorio y listado filtrado" width="95%" />
 </p>
 
 En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e impresión PDF en papel blanco), la **Sección 4** formula en KaTeX las bases cuantitativas para pasar del registro exploratorio al monitoreo bioacústico sistemático (criterio de muestreo de Nyquist, resolución $\Delta f$ y $\Delta t$ de la STFT, índices `NDSI`, `ACI`, `BIO` y `ADI`, sustracción espectral de Wiener y modelos jerárquicos de ocupación $\psi_i$ con corrección por esfuerzo $E_{ij}$):
@@ -152,7 +152,7 @@ En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e 
 | Sección | Contenido principal |
 | :--- | :--- |
 | **1. Diagnóstico nacional** | Marco introductorio accesible, Lámina 1.1 interactiva, KPIs de Chile, desglose por 16 regiones, síntesis por **5 macrozonas** y buscador de las **246 unidades SINAP**. |
-| **2. Arquitectura del Visor** | Síntesis metodológica del visor interactivo `8:4` (carrusel en 5 macrozonas, espectro STFT `0–12 kHz`, capas nacionales) con acceso directo a la pestaña **Visor y Espectro**. |
+| **2. Arquitectura del Visor** | Síntesis metodológica del visor territorial y analizador de frecuencias (carrusel en 5 macrozonas, espectro `0–12 kHz`, capas nacionales) con acceso directo a la pestaña **Visor y Espectro**. |
 | **3. Calidad y catálogo** | Auditoría de formatos, tabla taxonómica cruzada `SBAP`–`COL`–`GBIF`, licencias de uso y buscador de especies. |
 | **4. Formulación matemática** | Ecuaciones KaTeX de muestreo, `NDSI`, `ACI`, `BIO`, `ADI`, modelos de ocupación y análisis DSP (pasabanda y filtro de Wiener). |
 | **5. Piloto Región Metropolitana** | Patrones estacionales y horarios (`27,8 %` tarde · `26,2 %` amanecer · `12,6 %` noche), sesgo urbano (`37,9 %`), pisos vegetacionales y cobertura `SINAP`. |

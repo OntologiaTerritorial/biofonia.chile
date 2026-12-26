@@ -1302,6 +1302,78 @@ tr:hover td { background: #f8fafc; }
   touch-action: manipulation;
 }
 .map-legend.collapsed { display: none; }
+.info-help-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.42rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #003865;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  vertical-align: middle;
+  touch-action: manipulation;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.info-help-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+.info-help-btn-dark {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: #475569;
+  color: #bae6fd;
+}
+.info-help-btn-dark:hover { background: #1e293b; border-color: #38bdf8; color: #ffffff; }
+.info-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(3px);
+}
+.info-modal.open { display: flex; }
+.info-modal-card {
+  width: min(540px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--cit-border-strong);
+  border-radius: 0.85rem;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+  padding: 1.15rem 1.25rem;
+}
+.info-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--cit-border);
+  margin-bottom: 0.75rem;
+}
+.info-modal-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--cit-navy);
+  font-family: var(--cit-font-serif);
+}
+.info-modal-body {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #1e293b;
+}
+.info-modal-body p { margin: 0 0 0.65rem 0; }
+.info-modal-body ul { margin: 0.35rem 0 0.65rem 1.15rem; padding: 0; }
+.info-modal-body li { margin-bottom: 0.35rem; }
 """
 
 
@@ -1353,7 +1425,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="home-kicker">Cartografía Sonora y Ecología Acústica · 1987–2026</span>
           <h1>Escuchar el territorio de Chile desde sus ecosistemas y áreas protegidas</h1>
           <p class="home-lead">
-            Plataforma científica abierta que integra <strong>9.478 grabaciones georreferenciadas</strong> a lo largo de las <strong>16 regiones</strong> y <strong>345 comunas</strong> del país, homologadas con Catalogue of Life y SIB-SBAP, junto a <strong>577 espectrogramas STFT reales</strong> y la evaluación acústica de las <strong>246 unidades del SINAP</strong>.
+            Plataforma científica abierta que integra <strong>9.478 grabaciones georreferenciadas</strong> a lo largo de las <strong>16 regiones</strong> y <strong>345 comunas</strong> del país, homologadas con catálogos taxonómicos oficiales y nacionales, junto a <strong>577 espectrogramas acústicos reales</strong> y la evaluación de las <strong>246 unidades del SINAP</strong>.
           </p>
           <div class="home-cta-row no-print">
             <button class="home-cta-primary" id="btnHomeOpenVisor" type="button" onclick="irAVista('visor')">Explorar Visor y Espectro →</button>
@@ -1386,9 +1458,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="home-cards-grid">
         <article class="home-entry-card">
           <div>
-            <h3>1. Visor Nacional 8:4 y Espectro STFT</h3>
+            <h3>1. Mapa Territorial y Analizador Espectral</h3>
             <p>
-              Explore en paralelo el mapa interactivo nacional (16 regiones, 345 comunas y 246 áreas SINAP con brechas de silencio) junto al espectrograma de 0–12 kHz, su análisis territorial por piso vegetacional y la ampliación independiente de ambos paneles.
+              Explore en paralelo el mapa interactivo nacional (16 regiones, 345 comunas y 246 áreas protegidas con brechas de información) junto al analizador de frecuencias (0–12 kHz), su lectura ecológica por vegetación y la ampliación independiente de ambos paneles.
             </p>
           </div>
           <div>
@@ -1416,7 +1488,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div>
             <h3>3. Libro Digital y Metodología Aplicada</h3>
             <p>
-              Consulte la monografía completa en 8 capítulos (modo por secciones o libro completo): diagnóstico nacional, auditoría de calidad, formulación matemática en KaTeX, protocolo de monitoreo pasivo y 13 cuadros descargables a Excel.
+              Consulte la monografía completa en 8 capítulos (modo por secciones o libro completo): diagnóstico nacional, auditoría de calidad, formulación matemática, protocolo de monitoreo acústico pasivo y 13 cuadros descargables a Excel.
             </p>
           </div>
           <div>
@@ -1427,17 +1499,17 @@ INDEX_HTML = r"""<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- PESTAÑA 2: VISOR NACIONAL Y ESPECTRO (ANCHO COMPLETO 8:4) -->
-  <section class="app-view" id="tab-visor" aria-label="Visor cartográfico nacional y espectrograma STFT">
-    <section class="visor-hero" aria-label="Presentación del Visor Nacional y Espectro STFT">
+  <!-- PESTAÑA 2: VISOR NACIONAL Y ESPECTRO -->
+  <section class="app-view" id="tab-visor" aria-label="Visor cartográfico nacional y espectrograma">
+    <section class="visor-hero" aria-label="Presentación del Visor Nacional y Espectro">
       <div class="home-bg-stack" id="visorBgStack" aria-hidden="true"></div>
       <div class="home-scrim" aria-hidden="true"></div>
       <div class="visor-hero-inner">
         <div>
-          <span class="home-kicker" style="margin-bottom:0.2rem;">Cartografía Sonora Nacional · Mapa 8:4 y Espectro STFT</span>
+          <span class="home-kicker" style="margin-bottom:0.2rem;">Cartografía Sonora Nacional · Mapa y Analizador de Frecuencias</span>
           <h2>Visor territorial interactivo y análisis espectral sincronizado</h2>
           <p>
-            Explore las <strong>16 regiones</strong>, <strong>345 comunas</strong> y <strong>246 unidades del SINAP</strong> en paralelo al espectrograma STFT (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
+            Explore las <strong>16 regiones</strong>, <strong>345 comunas</strong> y <strong>246 unidades del SINAP</strong> junto al analizador de frecuencias sonoras (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
           </p>
         </div>
         <button class="hero-scene-pill no-print" id="visorBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
@@ -1449,7 +1521,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="carousel-head">
             <div>
               <div style="font-size:0.86rem; font-weight:700; color:#003865;">Recorrido geográfico · Biofonía y geofonía por ecosistemas</div>
-              <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma STFT precalculado (0–12 kHz) y audio directo.</div>
+              <div id="carouselCountNote" style="font-size:0.74rem; color:#475569;">Estaciones curadas con fotografía, espectrograma real (0–12 kHz) y audio directo.</div>
             </div>
             <div class="carousel-nav no-print">
               <select id="carouselMacroFilter" onchange="renderGeoCarousel()" aria-label="Filtrar carrusel por macrozona" style="padding:0.25rem 0.5rem; border:1px solid #cbd5e1; border-radius:0.4rem; font-size:0.75rem; background:#ffffff; color:#0f172a;">
@@ -1571,7 +1643,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </div>
             </div>
 
-            <!-- Fila 1: Mapa (8 cols) y Espectro STFT (4 cols) empatados en la misma fila -->
+            <!-- Fila 1: Mapa y Espectro alineados en paralelo -->
             <div class="visor-stage-grid">
               <div class="visor-map-col">
                 <div class="visor-map-box">
@@ -1586,15 +1658,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   <span><span class="dot" style="background:#ef4444; border:1px dashed #b91c1c; border-radius:2px;"></span>SINAP en silencio (155)</span>
                   <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla (RMS)</span>
                   <span><span class="dot" style="background:#e0f2fe; border:2px solid #0284c7;"></span>Punto múltiple (toca para ver lista)</span>
+                  <button class="info-help-btn no-print" id="btnInfoCapas" type="button" onclick="openInfoPopup('capas')" aria-label="Ayuda sobre capas y formatos del mapa" title="Explicación de formatos de audio y capas del mapa">ⓘ Ayuda</button>
                 </div>
               </div>
 
-              <aside class="visor-spec-col" aria-label="Estación de espectro acústico STFT">
+              <aside class="visor-spec-col" aria-label="Estación de espectro acústico">
                 <div class="spec-station" id="specStationWrap" aria-label="Estación de espectro acústico real">
                   <div class="spec-header">
                     <div>
-                      <strong style="color:#f8fafc;">Espectro STFT (0–12 kHz)</strong>
-                      <span id="specActiveRecordLbl" style="margin-left:0.35rem; font-size:0.71rem; color:#e2e8f0; font-weight:600;">—</span>
+                      <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                        <strong style="color:#f8fafc;">Espectro sonoro (0–12 kHz)</strong>
+                        <button class="info-help-btn info-help-btn-dark no-print" id="btnInfoEspectro" type="button" onclick="openInfoPopup('espectro')" aria-label="Cómo interpretar el espectro sonoro" title="Cómo leer esta gráfica de frecuencias">ⓘ</button>
+                        <span id="specActiveRecordLbl" style="font-size:0.71rem; color:#e2e8f0; font-weight:600;">—</span>
+                      </div>
                       <div id="specProvenanceBadge" style="font-size:0.67rem; color:#93c5fd; margin-top:0.12rem;">—</div>
                     </div>
                     <div class="spec-mode-group no-print" style="flex-wrap:wrap;">
@@ -1602,7 +1678,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
                       <button class="spec-mode-btn" type="button" onclick="playNextFiltered()">Sig. ▶</button>
                       <button class="spec-mode-btn active" type="button" data-specmode="bandas" onclick="setSpecMode('bandas')">Nicho</button>
                       <button class="spec-mode-btn" type="button" data-specmode="db" onclick="setSpecMode('db')">dB</button>
-                      <button class="spec-mode-btn" id="btnJumpExactSpec" type="button" onclick="jumpToExactSpecEvent()" style="display:none;" title="Ir a la grabación exacta sincronizada 1:1 con este espectro">⌖ Audio 1:1</button>
+                      <button class="spec-mode-btn" id="btnJumpExactSpec" type="button" onclick="jumpToExactSpecEvent()" style="display:none;" title="Ir a una grabación de esta especie cuyo espectro fue medido directamente en ese audio">⌖ Audio exacto</button>
                       <button class="spec-mode-btn" id="btnExpandSpec" type="button" onclick="toggleSpecFullscreen()">⛶ Ampliar espectro</button>
                     </div>
                   </div>
@@ -1642,7 +1718,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   <span id="selOriginBadge"></span>
                 </div>
                 <div id="selSciSubtitle" style="font-size:0.76rem; color:#334155; font-style:italic; margin-top:0.1rem;"></div>
-                <div id="selCodes" class="meta-codes"></div>
+                <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                  <div id="selCodes" class="meta-codes"></div>
+                  <button class="info-help-btn no-print" id="btnInfoCodigos" type="button" onclick="openInfoPopup('codigos')" aria-label="Significado de códigos y formatos" title="Qué significan SBAP, COL, GBIF y WAV">ⓘ</button>
+                </div>
                 <div id="selMeta" style="font-size:0.76rem; color:#475569; line-height:1.45;"></div>
 
                 <div class="colocated-bar" id="colocatedBar">
@@ -1729,7 +1808,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <button class="btn btn-dark" id="btnOpenMapQuick" type="button" onclick="abrirMapaDesdeInicio()">Abrir Visor y Espectro</button>
           <button class="btn" id="btnCopyApa" type="button" onclick="copiarApa()">Copiar cita (APA 7)</button>
           <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
-          <button class="btn" id="btnDownloadJson" type="button" onclick="descargarJson()">Descargar JSON</button>
+          <button class="btn" id="btnDownloadJson" type="button" onclick="descargarJson()" title="Descargar síntesis estadística y metadatos estructurados en archivo abierto">Descargar datos (.json)</button>
           <button class="hero-scene-pill" id="libroBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar fotografía de ecosistema">Paisaje · Cargando...</button>
         </div>
       </div>
@@ -2083,20 +2162,20 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="sec-kicker">Sección 2</div>
           <h2>Arquitectura cartográfica y espectral del Visor Nacional</h2>
           <p>
-            Para ofrecer una experiencia de análisis simultáneo sin comprimir el mapa junto al índice editorial, el visor interactivo completo (<strong>mapa territorial en 8 columnas + estación espectral STFT en 4 columnas</strong>) opera directamente en la pestaña superior <strong>Visor y Espectro</strong>. Desde allí es posible conmutar entre el piloto metropolitano (<strong>2.641 registros</strong> y 26 <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>16 regiones</strong>, las <strong>345 comunas</strong> o el inventario completo de Chile (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>).
+            Para facilitar una exploración simultánea sin comprimir el mapa junto al índice editorial, el visor interactivo completo (que integra en paralelo el <strong>mapa territorial interactivo</strong> y el <strong>analizador de espectro sonoro</strong>) opera directamente en la pestaña superior <strong>Visor y Espectro</strong>. Desde allí es posible conmutar entre el piloto metropolitano (<strong>2.641 registros</strong> y 26 <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>16 regiones</strong>, las <strong>345 comunas</strong> o el inventario completo de Chile (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>).
           </p>
           <p class="no-print" style="margin:0.85rem 0 1.1rem 0;">
-            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor Nacional y Espectro (8:4) →</button>
+            <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor Nacional y Espectro →</button>
           </p>
 
-          <h3>2.1. Capas geoespaciales, simplificación topológica y diferenciación SINAP</h3>
+          <h3>2.1. Capas geoespaciales, continuidad de límites y diferenciación SINAP</h3>
           <p>
-            Toda la cartografía nacional y metropolitana está compilada bajo sistema geodésico WGS 84 (<code>EPSG:4326</code>) y procesada métricamente en UTM Huso 19 Sur (<code>EPSG:32719</code>). Las geometrías oficiales de las <strong>16 regiones</strong> y <strong>345 comunas</strong> fueron depuradas mediante cierre topológico intra-regional y simplificación de cobertura compartida (<em>coverage simplification</em> a cuatro decimales), evitando brechas entre límites administrativos. Las <strong>246 unidades del SINAP</strong> se diferencian en verde (<strong>91 áreas</strong> con evidencia bioacústica) y rojo punteado (<strong>155 áreas</strong> en silencio de datos).
+            Toda la cartografía nacional y metropolitana está compilada bajo sistema geodésico WGS 84 (<code>EPSG:4326</code>) y procesada métricamente en UTM Huso 19 Sur (<code>EPSG:32719</code>). Las geometrías oficiales de las <strong>16 regiones</strong> y <strong>345 comunas</strong> fueron depuradas manteniendo la continuidad topológica de sus deslindes compartidos a escala web, evitando brechas o superposiciones entre límites administrativos. Las <strong>246 unidades del SINAP</strong> se diferencian en verde (<strong>91 áreas</strong> con evidencia bioacústica) y rojo punteado (<strong>155 áreas</strong> en silencio de datos).
           </p>
 
-          <h3>2.2. Estación STFT precalculada, lectura espectro–paisaje y flujos de audio</h3>
+          <h3>2.2. Analizador espectral, lectura ecológica y reproducción de audio</h3>
           <p>
-            El visor integra <strong>51 estaciones curadas</strong> distribuidas en las 5 macrozonas y <strong>577 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) calculados fuera de línea para sortear restricciones CORS en servidores externos. Al seleccionar cualquier registro en el visor, la columna espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 del carrusel) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o servidores HTTP heredados disponen de enlace directo a su ficha oficial.
+            El visor integra <strong>51 estaciones curadas</strong> distribuidas en las 5 macrozonas y <strong>577 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) procesados previamente de forma reproducible para asegurar una visualización fluida en cualquier navegador sin depender de descargas masivas en tiempo real. Al seleccionar cualquier registro en el visor, el panel espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 del carrusel) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o repositorios externos heredados disponen de enlace directo a su ficha oficial.
           </p>
         </article>
         <div class="chap-footer">
@@ -2325,7 +2404,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <div class="callout">
-            <strong>Regla de bifurcación señal–audición y señales ultrasónicas:</strong> Todo análisis cuantitativo o entrenamiento acústico (como BirdNET) debe ejecutarse sobre el archivo WAV original sin filtrar. Para audición humana focalizada, la modulación —ya sea un filtro pasa-banda en tiempo real o la expansión temporal $M\times$ ($f'_s = f_s / M$) necesaria para bajar señales ultrasónicas de quirópteros ($&gt; 20\text{ kHz}$) al rango audible— debe ejecutarse únicamente sobre una copia efímera o capa de escucha reversible, nunca sobrescribiendo la fuente ni forzando intercepciones Web Audio bloqueadas por políticas de origen cruzado (CORS) en reproductores web sin servidor proxy.
+            <strong>Regla de bifurcación señal–audición y señales ultrasónicas:</strong> Todo análisis cuantitativo o entrenamiento acústico (como BirdNET) debe ejecutarse sobre el archivo WAV original sin filtrar. Para audición humana focalizada, la modulación —ya sea un filtro pasa-banda en tiempo real o la expansión temporal $M\times$ ($f'_s = f_s / M$) necesaria para bajar señales ultrasónicas de quirópteros ($&gt; 20\text{ kHz}$) al rango audible— debe ejecutarse únicamente sobre una copia efímera o capa de escucha reversible, nunca sobrescribiendo ni alterando la integridad de los archivos originales alojados en repositorios externos.
           </div>
         </article>
         <div class="chap-footer">
@@ -2521,7 +2600,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <details class="pilot-submit-box no-print" id="pilotCitizenDetails" ontoggle="if(this.open) setTimeout(initCitizenPilotOnce, 80)">
             <summary>6.2. Estación piloto de registro ciudadano georreferenciado (Todo Chile e Islas · sin servidor)</summary>
             <p style="font-size:0.84rem; color:#334155; margin-top:0.6rem;">
-              Este módulo experimental funciona en las <strong>16 regiones de Chile y territorios insulares</strong> (Rapa Nui, Juan Fernández y Territorio Antártico). Permite marcar coordenadas exactas en el mapa o usar el GPS del dispositivo para aportar grabaciones de terreno —lluvia, granizo, viento en quebradas, ríos o vocalizaciones— visualizando su espectro FFT en vivo y generando una ficha GeoJSON lista para enviar al repositorio sin depender de servidores propios.
+              Este módulo experimental funciona en las <strong>16 regiones de Chile y territorios insulares</strong> (Rapa Nui, Juan Fernández y Territorio Antártico). Permite marcar coordenadas exactas en el mapa o usar el GPS del dispositivo para aportar grabaciones de terreno —lluvia, granizo, viento en quebradas, ríos o vocalizaciones— visualizando sus frecuencias en tiempo real y generando una ficha geográfica interoperable lista para compartir sin depender de servidores propios.
             </p>
             <div class="pilot-grid">
               <div>
@@ -2569,7 +2648,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   <textarea id="citNotes" rows="2" placeholder="Condición climática, hora aproximada, especie o intensidad del fenómeno..."></textarea>
                 </label>
                 <div style="margin-top:0.65rem; display:flex; gap:0.55rem; flex-wrap:wrap;">
-                  <button class="btn btn-dark" type="button" onclick="downloadCitizenGeoJSON()">Descargar ficha GeoJSON</button>
+                  <button class="btn btn-dark" type="button" onclick="downloadCitizenGeoJSON()" title="Descarga la ubicación y metadatos del registro en formato geográfico abierto GeoJSON">Descargar punto geográfico</button>
                   <button class="btn" type="button" onclick="openCitizenGithubIssue()">Preparar aporte en GitHub ↗</button>
                 </div>
               </div>
@@ -2809,6 +2888,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  <div class="info-modal no-print" id="helpInfoModal" role="dialog" aria-modal="true" aria-labelledby="helpInfoTitle" onclick="if (event.target === this) closeInfoPopup()">
+    <div class="info-modal-card">
+      <div class="info-modal-head">
+        <h3 id="helpInfoTitle">Guía rápida de lectura</h3>
+        <button class="btn btn-dark" type="button" onclick="closeInfoPopup()" aria-label="Cerrar ventana informativa">Cerrar</button>
+      </div>
+      <div class="info-modal-body" id="helpInfoBody"></div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -2918,21 +3007,21 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const byGeo = D.spectral.profiles_by_geophony_subtype || {};
       if (profiles[ev.id]) {
         const spec = profiles[ev.id];
-        return { spec, provText: `Cálculo STFT 1:1 sobre esta grabación (${spec.dur} s analizados)`, isExact: true, exactId: ev.id };
+        return { spec, provText: `Espectro medido directamente en este audio (${spec.dur} s analizados)`, isExact: true, exactId: ev.id };
       }
       if (ev.sp && bySp[ev.sp] && profiles[bySp[ev.sp]]) {
         const refId = bySp[ev.sp];
         const spec = profiles[refId];
-        return { spec, provText: `Perfil STFT referencial de la especie (${ev.sp}, ${spec.dur} s · sin sincronía 1:1 con este audio)`, isExact: false, exactId: refId };
+        return { spec, provText: `Perfil espectral referencial de la especie (${ev.sp}, ${spec.dur} s · guía visual)`, isExact: false, exactId: refId };
       }
       if (ev.geo_sub && byGeo[ev.geo_sub] && profiles[byGeo[ev.geo_sub]]) {
         const refId = byGeo[ev.geo_sub];
         const spec = profiles[refId];
-        return { spec, provText: `Perfil STFT referencial de ${ev.geo_sub} (${spec.dur} s · sin sincronía 1:1 con este audio)`, isExact: false, exactId: refId };
+        return { spec, provText: `Perfil espectral referencial de ${ev.geo_sub} (${spec.dur} s · guía visual)`, isExact: false, exactId: refId };
       }
       if (ev.spec_id && profiles[ev.spec_id]) {
         const spec = profiles[ev.spec_id];
-        return { spec, provText: `Perfil acústico STFT referencial (${spec.dur} s)`, isExact: false, exactId: ev.spec_id };
+        return { spec, provText: `Perfil acústico referencial (${spec.dur} s)`, isExact: false, exactId: ev.spec_id };
       }
       if (D.spectral.default_bio_id && profiles[D.spectral.default_bio_id]) {
         const spec = profiles[D.spectral.default_bio_id];
@@ -3301,7 +3390,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     function renderTerritorialInsight(ev, spec) {
       const box = document.getElementById('territorialInsightBox');
       if (!box || !ev) return;
-      let nicheSummary = 'Sin matriz STFT precalculada para este registro.';
+      let nicheSummary = 'Sin perfil de frecuencias disponible para este registro.';
       if (spec && spec.bands) {
         const b = spec.bands;
         const ranked = [
@@ -3482,7 +3571,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       ];
       const homeCards = [
         { label: 'Registros sonoros Chile', val: k.total_chile.toLocaleString('es-CL'), sub: `16 regiones · 345 comunas · ${k.year_min_chile}–${k.year_max_chile}` },
-        { label: 'Espectrogramas STFT reales', val: nSpec.toLocaleString('es-CL'), sub: `24 kHz · Hann 1024 · ${(D.geophony ? D.geophony.total_cl : 180)} eventos geofonía` },
+        { label: 'Espectrogramas reales', val: nSpec.toLocaleString('es-CL'), sub: `0–12 kHz · ${(D.geophony ? D.geophony.total_cl : 180)} eventos de geofonía` },
         { label: 'Áreas SINAP con registro', val: `${k.sinap_con_audio} / ${k.sinap_total}`, sub: `${k.en_sinap_chile.toLocaleString('es-CL')} grabaciones dentro de áreas protegidas` },
         { label: 'WAV sin pérdida (CL)', val: (k.by_format_chile.wav || 0).toLocaleString('es-CL'), sub: `Cobertura taxonómica COL ${k.col_pct}% · SBAP ${k.sbap_pct}%` },
       ];
@@ -4460,7 +4549,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         renderSpecCanvas(prog, lbl, false, true);
         if (hoverEl) {
           const totalTxt = isFinite(player.duration) && player.duration > 0 ? ` / ${fmtDur(player.duration)}` : '';
-          hoverEl.textContent = `▶ Audio: ${fmtDur(ct) || '0:00'}${totalTxt} · Avance temporal sobre gráfica referencial (use «⌖ Audio 1:1» para sincronía STFT exacta).`;
+          hoverEl.textContent = `▶ Audio: ${fmtDur(ct) || '0:00'}${totalTxt} · Avance temporal sobre perfil referencial (use «⌖ Audio exacto» para oír el audio medido).`;
         }
         return;
       }
@@ -4525,13 +4614,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
         const mid = (spec.dur / 2).toFixed(1).replace('.', ',');
         const end = Number(spec.dur).toFixed(1).replace('.', ',');
         tAxis.innerHTML = isExact
-          ? `<span>0 s</span><span>${mid} s</span><span>${end} s (STFT 1:1)</span>`
+          ? `<span>0 s</span><span>${mid} s</span><span>${end} s (medición exacta)</span>`
           : `<span>0 s</span><span>${mid} s</span><span>${end} s (referencia)</span>`;
       }
       if (hoverEl) {
         hoverEl.textContent = isExact
-          ? 'Sincronizado 1:1 con el audio · Toque el espectro o pulse ▶ para seguir en vivo.'
-          : 'Perfil espectral de referencia · Pulse «⌖ Audio 1:1» para oír la grabación sincronizada.';
+          ? 'Sincronizado con este audio · Toque la gráfica o pulse ▶ para explorar cada segundo.'
+          : 'Perfil espectral de referencia · Pulse ▶ para escuchar o «⌖ Audio exacto» para ir al audio analizado.';
       }
 
       bars.innerHTML = buildSpecBandsHtml(spec);
@@ -5038,6 +5127,59 @@ INDEX_HTML = r"""<!DOCTYPE html>
       setPlateZoom(plateZoom + delta);
     }
 
+    const HELP_INFO_TOPICS = {
+      espectro: {
+        title: 'Cómo leer el espectro sonoro (0–12 kHz)',
+        html: `
+          <p>El espectrograma muestra cómo se distribuye la energía de un sonido a lo largo del tiempo (eje horizontal, en segundos) y según su altura o tono (eje vertical, desde graves en <strong>0 kHz</strong> hasta agudos en <strong>12 kHz</strong>).</p>
+          <ul>
+            <li><strong>Colores por nicho ecológico:</strong> gris para sonidos de base y geofonía (&lt;1,2 kHz: viento, agua, tránsito), celeste para anfibios y aves graves (1,2–2,5 kHz), verde para la mayoría de aves paseriformes (2,5–7,5 kHz) y violeta para insectos y armónicos agudos (&gt;7,5 kHz).</li>
+            <li><strong>Línea vertical amarilla sólida:</strong> indica que la gráfica fue calculada directamente sobre la grabación que está escuchando en ese segundo exacto.</li>
+            <li><strong>Línea vertical celeste discontinua:</strong> acompaña el avance del audio sobre un espectrograma referencial de la misma especie cuando esa toma específica no tiene cálculo individual; puede usar el botón <strong>⌖ Audio exacto</strong> para ir al registro medido directamente.</li>
+          </ul>
+          <p style="margin-bottom:0; color:#475569;">También puede tocar o arrastrar sobre la gráfica para consultar la frecuencia en cualquier punto o adelantar el audio.</p>
+        `,
+      },
+      capas: {
+        title: 'Qué significan las capas del mapa y los formatos',
+        html: `
+          <p>El mapa cruza grabaciones ciudadanas y colecciones científicas con los polígonos oficiales de conservación de Chile:</p>
+          <ul>
+            <li><strong>SINAP con registro (91) vs. en silencio de datos (155):</strong> distingue las áreas protegidas del Estado que ya cuentan con al menos una grabación verificada frente a aquellas donde todavía no hay audio abierto documentado.</li>
+            <li><strong>WAV sin pérdida vs. M4A / MP3:</strong> los archivos <code>WAV</code> conservan intacta toda la información acústica para análisis cuantitativo; los formatos comprimidos sirven como evidencia de presencia o referencia auditiva.</li>
+            <li><strong>Puntos múltiples:</strong> cuando varias grabaciones coinciden en el mismo lugar, toque el marcador para abrir la lista desplegable y elegir cuál escuchar.</li>
+          </ul>
+        `,
+      },
+      codigos: {
+        title: 'Trazabilidad taxonómica y códigos de registro',
+        html: `
+          <p>Cada grabación está enlazada con tres referentes para evitar confusiones por cambios de nombre común o sinonimia científica:</p>
+          <ul>
+            <li><strong>SBAP IDEspecie:</strong> identificador oficial de especies en el Sistema de Información de la Biodiversidad del Servicio de Biodiversidad y Áreas Protegidas de Chile.</li>
+            <li><strong>COL (Catalogue of Life):</strong> código del catálogo taxonómico global unificado.</li>
+            <li><strong>GBIF:</strong> clave de ocurrencia biológica en la Infraestructura Mundial de Información sobre Biodiversidad.</li>
+          </ul>
+        `,
+      },
+    };
+
+    function openInfoPopup(topicKey) {
+      const modal = document.getElementById('helpInfoModal');
+      const titleEl = document.getElementById('helpInfoTitle');
+      const bodyEl = document.getElementById('helpInfoBody');
+      const info = HELP_INFO_TOPICS[topicKey];
+      if (!modal || !titleEl || !bodyEl || !info) return;
+      titleEl.textContent = info.title;
+      bodyEl.innerHTML = info.html;
+      modal.classList.add('open');
+    }
+
+    function closeInfoPopup() {
+      const modal = document.getElementById('helpInfoModal');
+      if (modal) modal.classList.remove('open');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const player = document.getElementById('audioPlayer');
       const status = document.getElementById('audioStatus');
@@ -5048,11 +5190,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
       player.addEventListener('canplay', () => {
         if (player.paused) {
           const d = fmtDur(player.duration);
-          status.textContent = d ? `Audio en búfer (${d}) · Listo para reproducir.` : 'Audio en búfer · Listo para reproducir.';
+          status.textContent = d ? `Audio preparado (${d}) · Listo para reproducir.` : 'Audio preparado · Listo para reproducir.';
         }
       });
       player.addEventListener('waiting', () => {
-        status.textContent = 'Almacenando búfer de audio...';
+        status.textContent = 'Cargando flujo de audio...';
       });
       player.addEventListener('stalled', () => {
         if (player.dataset.isXeno === '1') {
@@ -5248,6 +5390,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       document.addEventListener('keydown', (ev) => {
         if (ev.key === 'Escape') {
           closePlateModal();
+          closeInfoPopup();
           if (isMapFullscreen) toggleMapFullscreen();
           if (isSpecFullscreen) toggleSpecFullscreen();
         }
