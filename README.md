@@ -1,6 +1,6 @@
 # Observatorio Bioacústico Territorial de Chile (1987–2026)
 
-Monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro en un **documento HTML único autocontenido** ([`index.html`](index.html)), desarrollado por **John Treimun Ríos** — Geógrafo e Investigador Territorial Aplicado ([john.treimun.r@uai.cl](mailto:john.treimun.r@uai.cl) · [OntologiaTerritorial](https://github.com/OntologiaTerritorial)).
+Monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro en un **documento HTML único autocontenido** ([`index.html`](index.html)), desarrollado por **John Treimun Ríos**, Geógrafo e Investigador Territorial Aplicado ([john.treimun.r@uai.cl](mailto:john.treimun.r@uai.cl) · [OntologiaTerritorial](https://github.com/OntologiaTerritorial)).
 
 > **Visor web en línea:** **[https://ontologiaterritorial.github.io/biofonia.chile/](https://ontologiaterritorial.github.io/biofonia.chile/)**  
 > **Marco teórico vinculado:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) (`doi:10.5281/zenodo.17444604`)
@@ -13,14 +13,14 @@ Monografía científica interactiva, diagnóstico ecoacústico nacional y visor 
 
 ## ¿Qué es este Observatorio y por qué escuchar el territorio?
 
-Una fotografía aérea, un mapa de vegetación o una imagen satelital muestran la cobertura física del paisaje, pero dejan invisible gran parte de la actividad biológica que ocurre bajo el dosel arbóreo, entre totorales húmedos o en horario crepuscular y nocturno. Sin embargo, los ecosistemas vivos emiten una huella acústica continua: aves que demarcan territorio al alba, anfibios que vocalizan junto a esteros tras la lluvia, insectos que vibran por encima de `7,5 kHz`, viento atravesando el follaje y también el rumor persistente del tránsito o las faenas urbanas.
+La cartografía tradicional y la teledetección óptica muestran la forma y la cobertura física de un paisaje, pero omiten gran parte de la vida que ocurre bajo el dosel arbóreo, entre totorales húmedos o en horario crepuscular y nocturno. Aves, anfibios, insectos que vibran por encima de `7,5 kHz`, viento atravesando el follaje y tránsito urbano generan señales continuas cuya lectura sistemática complementa las capas territoriales convencionales.
 
 Este proyecto transforma **grabaciones de campo georreferenciadas** en **evidencia geográfica, taxonómica y espectral auditable**, combinando:
 - **Biofonía:** sonidos emitidos por organismos vivos (aves, anfibios, insectos y mamíferos).
 - **Geofonía:** sonidos físicos del medio no biológico (lluvia, viento en follaje, oleaje costero, ríos y quebradas).
 - **Antropofonía:** energía acústica de origen humano (tránsito vehicular, maquinaria, entorno urbano), generalmente concentrada bajo `1,2–2,0 kHz`.
 
-Desde la perspectiva de la **Ontología Territorial y Geotensores**, cada evento sonoro se interpreta como una manifestación situada de tensión e intensidad sobre el espacio geográfico: no solo interesa *qué especie* canta, sino **en qué banda de frecuencia logra hacerse oír, a qué hora, bajo qué cobertura vegetacional y dentro o fuera de áreas protegidas oficiales**.
+Desde la perspectiva de la **Ontología Territorial y Geotensores**, cada evento sonoro se interpreta como una manifestación situada de tensión e intensidad sobre el espacio geográfico. En este observatorio analizamos en conjunto **qué especie vocaliza, en qué banda de frecuencia logra hacerse oír, en qué franja horaria ocurre, bajo qué cobertura vegetacional se emplaza y si cuenta con protección dentro de áreas protegidas oficiales**.
 
 ---
 
