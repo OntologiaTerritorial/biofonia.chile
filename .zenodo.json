@@ -1,0 +1,47 @@
+{
+  "title": "Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral",
+  "upload_type": "software",
+  "description": "<p>El Observatorio Bioacústico Territorial de Chile (1987–2026) es una monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro autocontenido en un documento HTML único (junto a su paquete completo de reproducibilidad en Python). Traduce al dominio acústico el marco de la <em>Ontología Territorial y Geotensores</em> (Tomo I, doi:10.5281/zenodo.17444604), vinculando vocalizaciones biológicas, geofonía y ruido antropogénico con cobertura vegetacional y áreas protegidas en las 16 regiones y 345 comunas del país.</p><p><strong>Alcance empírico y resultados verificados (corte 12 de diciembre de 2026)</strong></p><ul><li><strong>Archivo nacional deduplicado (9.478 registros, 1987–2026):</strong> consolida 6.486 grabaciones de GBIF y 2.992 registros exclusivos de iNaturalist (2.122 duplicados eliminados por identificador numérico), distribuidos en 4.177 archivos MP3, 2.956 M4A y 2.345 WAV sin compresión perceptual (distinguidos explícitamente de mediciones calibradas en dB SPL).</li><li><strong>Homologación taxonómica doble y sesgos declarados:</strong> 544 taxones enlazados a Catalogue of Life (97,42 % de cobertura) y 349 especies asociadas al identificador oficial IDEspecie del catálogo de referencia SIB-SBAP (85,16 %), documentando el sesgo de ciencia ciudadana hacia aves (62,7 % nacional) y sectores urbanos (37,9 % en Santiago).</li><li><strong>Brechas en áreas protegidas (SINAP) y geofonía:</strong> 1.358 registros dentro del sistema oficial, con audio documentado en 91 de 246 unidades (37,0 %) frente a 155 unidades sin registros bioacústicos, además de 180 grabaciones de geofonía y paisajes sonoros (157 internas y 23 curadas en iNaturalist Chile; 48 en la Región Metropolitana).</li><li><strong>Piloto Región Metropolitana (2.641 eventos, 1999–2026):</strong> 1.283 MP3, 830 WAV y 528 M4A con auditoría de sesgo circadiano (27,8 % capturados en la tarde frente a 12,6 % en noche y madrugada) y protocolo de monitoreo pasivo estratificado (WAV + metadatos GUANO).</li><li><strong>Procesamiento espectral y ciencia abierta reproducible:</strong> 577 espectrogramas STFT precalculados (0–12 kHz, 24 kHz, ventana Hann 1.024, solapamiento 50 %) para 549 especies nacionales, módulo FFT en vivo para audio local, galería de 51 estaciones por macrozona, 13 cuadros exportables a Excel, 11 scripts Python, conjuntos CSV/JSON auditados por SHA-256 y 33 referencias APA 7.</li></ul><p><strong>Sitio web interactivo:</strong> https://ontologiaterritorial.github.io/biofonia.chile/</p><p><strong>Autoría, licencias y transparencia:</strong> Obra de autoría personal de John Treimun Ríos (ORCID: 0009-0000-5982-8863). El software, el texto monográfico, el pipeline Python y las matrices espectrales derivadas se distribuyen bajo licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0); las grabaciones de audio y fotografías individuales enlazadas desde GBIF, iNaturalist y Xeno-canto conservan sus licencias de origen (CC0, CC BY y CC BY-NC). Se empleó apoyo técnico auxiliar de inteligencia artificial en depuración, organización web y verificación técnica; la responsabilidad científica, ética y editorial íntegra recae en el autor.</p>",
+  "creators": [
+    {
+      "name": "Treimun Ríos, John",
+      "affiliation": "Investigación Territorial Aplicada",
+      "orcid": "0009-0000-5982-8863"
+    }
+  ],
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "language": "spa",
+  "version": "3.0.0",
+  "publication_date": "2026-12-29",
+  "keywords": [
+    "bioacústica",
+    "bioacoustics",
+    "paisaje sonoro",
+    "soundscape ecology",
+    "ecología acústica",
+    "Chile",
+    "SINAP",
+    "SBAP",
+    "Catalogue of Life",
+    "GBIF",
+    "iNaturalist",
+    "STFT",
+    "ontología territorial",
+    "ciencia abierta"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://ontologiaterritorial.github.io/biofonia.chile/",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.17444604",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    }
+  ]
+}

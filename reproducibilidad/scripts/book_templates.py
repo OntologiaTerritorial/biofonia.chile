@@ -411,6 +411,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   justify-content: space-between;
   gap: 0.7rem 1.2rem;
 }
+.editorial-hero-inner {
+  padding: 0.85rem 1.5rem;
+  gap: 0.52rem 1.2rem;
+}
 .visor-hero h2 {
   margin: 0.25rem 0 0 0;
   font-size: clamp(1.18rem, 2vw, 1.58rem);
@@ -439,15 +443,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-shrink: 0;
 }
 .hero-scene-pill:hover { background: rgba(30, 41, 59, 0.9); border-color: #93c5fd; color: #ffffff; }
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.3rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 0.24rem; }
 .breadcrumb strong { color: #ffffff; }
-.editorial-hero h1 { margin: 0; font-size: clamp(1.35rem, 2.25vw, 1.92rem); font-weight: 700; color: #ffffff; line-height: 1.2; max-width: 1120px; }
-.editorial-hero p { margin: 0.35rem 0 0 0; font-size: 0.92rem; color: #e2e8f0; max-width: 1080px; }
+.editorial-hero h1 { margin: 0; font-size: clamp(1.18rem, 1.75vw, 1.54rem); font-weight: 700; color: #ffffff; line-height: 1.16; max-width: 1240px; }
+.editorial-hero p { margin: 0.26rem 0 0 0; font-size: 0.88rem; color: #e2e8f0; max-width: 1220px; line-height: 1.45; }
 .author-line {
-  margin-top: 0.45rem;
-  font-size: 0.81rem;
+  margin-top: 0.32rem;
+  font-size: 0.79rem;
   color: #cbd5e1;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 .author-line strong { color: #ffffff; }
 .author-line a { color: #bae6fd; text-decoration: none; border-bottom: 1px solid rgba(147, 197, 253, 0.45); font-weight: 500; }
@@ -1544,7 +1548,16 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="John Treimun Ríos" />
   <meta name="description" content="Monografía metodológica y observatorio bioacústico territorial georreferenciado de Chile (1987–2026), por John Treimun Ríos." />
-  <title>Observatorio Bioacústico Territorial de Chile</title>
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral" />
+  <meta property="og:description" content="Plataforma científica abierta y monografía digital sobre 9.478 registros bioacústicos georreferenciados en Chile (1987–2026), homologación Catalogue of Life y SIB-SBAP, brechas SINAP y 577 espectrogramas STFT, por John Treimun Ríos." />
+  <meta name="citation_title" content="Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral" />
+  <meta name="citation_author" content="Treimun Ríos, John" />
+  <meta name="citation_author_orcid" content="0009-0000-5982-8863" />
+  <meta name="citation_publication_date" content="2026" />
+  <meta name="citation_language" content="es" />
+  <title>Observatorio Bioacústico Territorial de Chile (1987–2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -2015,12 +2028,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
             <span>Investigación Territorial Aplicada</span><span>/</span>
             <strong>Observatorio Bioacústico de Chile (1987–2026)</strong>
           </nav>
-          <h1>Observatorio bioacústico territorial, diagnóstico nacional y libro digital</h1>
+          <h1>Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral</h1>
           <p>
             Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago (2.641 eventos).
           </p>
           <div class="author-line">
-            <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://github.com/OntologiaTerritorial" target="_blank" rel="noopener noreferrer">GitHub</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+            <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID 0009-0000-5982-8863</a> · <a href="https://github.com/OntologiaTerritorial/biofonia.chile" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
           </div>
         </div>
         <div class="hero-actions no-print">
@@ -2095,6 +2108,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <div class="callout">
             <strong>Contexto con <em>Ontología Territorial y Geotensores (Tomo I)</em>:</strong> En continuidad con <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer"><em>El Territorio como devenir, tensión y posibilidad</em></a> (<a class="cite-link" href="#ref-treimun2025" onclick="irARef('ref-treimun2025')">Treimun Ríos, 2025</a>), este libro traduce esa tríada conceptual al plano bioacústico: la <strong>biofonía</strong> capta el devenir biológico en curso, la <strong>antropofonía</strong> expresa la tensión físico-urbana sobre los hábitats y el cruce entre métricas espectrales y cobertura ecológica delimita el campo de posibilidad territorial para la conservación.
+          </div>
+
+          <div class="callout">
+            <strong>Licencia abierta y citación (Versión 3.0.0):</strong> El código web del observatorio, el texto de esta monografía, el flujo de reproducibilidad en Python y las matrices espectrales derivadas se distribuyen bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>, mientras las grabaciones y fotografías enlazadas desde GBIF, iNaturalist y Xeno-canto conservan sus licencias de origen. Cita sugerida (APA 7): <em>Treimun Ríos, J. (2026). Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral (Versión 3.0.0) [Software y conjunto de datos]. Investigación Territorial Aplicada. https://ontologiaterritorial.github.io/biofonia.chile/</em>
           </div>
 
           <h3>1.1. Qué es la biofonía y por qué importa medirla territorialmente</h3>
@@ -3085,7 +3102,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <strong>Observatorio Bioacústico Territorial de Chile (1987–2026)</strong>
       </div>
       <div>
-        Fuentes: GBIF · iNaturalist · Catalogue of Life · SIB-SBAP · Obra vinculada: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+        Fuentes: GBIF · iNaturalist · Catalogue of Life · SIB-SBAP · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Obra vinculada: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
       </div>
     </div>
   </footer>
@@ -3688,7 +3705,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function copiarApa() {
-      const txt = 'Treimun Ríos, J. (2026). Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026). Ontología Territorial y Geotensores. https://ontologiaterritorial.github.io/biofonia.chile/';
+      const txt = 'Treimun Ríos, J. (2026). Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral (Versión 3.0.0) [Software y conjunto de datos]. Investigación Territorial Aplicada. https://ontologiaterritorial.github.io/biofonia.chile/';
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(txt)
           .then(() => showToast('Cita APA 7 copiada al portapapeles'))

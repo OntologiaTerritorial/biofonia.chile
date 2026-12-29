@@ -1,8 +1,9 @@
-# Observatorio Bioacústico Territorial de Chile (1987–2026)
+# Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral
 
-Monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro en un **documento HTML único autocontenido** ([`index.html`](index.html)), desarrollado por **John Treimun Ríos**, Geógrafo e Investigador Territorial Aplicado ([john.treimun.r@uai.cl](mailto:john.treimun.r@uai.cl) · [OntologiaTerritorial](https://github.com/OntologiaTerritorial)).
+Monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro en un **documento HTML único autocontenido** ([`index.html`](index.html)), desarrollado por **John Treimun Ríos**, Geógrafo e Investigador Territorial Aplicado ([john.treimun.r@uai.cl](mailto:john.treimun.r@uai.cl) · [ORCID 0009-0000-5982-8863](https://orcid.org/0009-0000-5982-8863) · [OntologiaTerritorial](https://github.com/OntologiaTerritorial)).
 
 > **Visor web en línea:** **[https://ontologiaterritorial.github.io/biofonia.chile/](https://ontologiaterritorial.github.io/biofonia.chile/)**  
+> **Licencia de obra propia:** **[Creative Commons Atribución 4.0 Internacional (`CC-BY-4.0`)](LICENSE)** · **Metadatos Zenodo:** [`.zenodo.json`](.zenodo.json) · **Cita máquina:** [`CITATION.cff`](CITATION.cff)  
 > **Marco teórico vinculado:** [Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad (Tomo I)](https://zenodo.org/records/17444604) (`doi:10.5281/zenodo.17444604`)
 
 <p align="center">
@@ -170,8 +171,12 @@ Todos los **13 cuadros diagnósticos** incorporan descarga directa a **Excel (`.
 El sitio opera íntegramente desde archivos estáticos (`index.html` autocontenido + `.nojekyll`, sin claves API ni backend):
 - En **GitHub → Settings → Pages**, configura `Deploy from a branch` (`main` / `(root)`).
 
-### Cómo citar esta obra
-> Treimun Ríos, J. (2026). *Observatorio bioacústico territorial, diagnóstico nacional y mapa sonoro interactivo de Chile (1987–2026)*. Ontología Territorial y Geotensores. https://ontologiaterritorial.github.io/biofonia.chile/
+### Licencia y citación de esta obra
+
+- **Licencia (`CC-BY-4.0`):** El software (`index.html`), el texto monográfico, el pipeline Python y los conjuntos e índices espectrales derivados en [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) se distribuyen bajo **[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE)**. Las grabaciones de audio y fotografías individuales enlazadas desde GBIF, iNaturalist y Xeno-canto conservan íntegramente sus licencias originales (`CC0`, `CC BY` y `CC BY-NC`).
+- **Metadatos estructurados:** [`CITATION.cff`](CITATION.cff) (botón *Cite this repository* en GitHub) y [`.zenodo.json`](.zenodo.json) listos para emisión y enlace del Concept DOI en Zenodo.
+
+> Treimun Ríos, J. (2026). *Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral* (Versión 3.0.0) [Software y conjunto de datos]. Investigación Territorial Aplicada. https://ontologiaterritorial.github.io/biofonia.chile/
 
 Obra teórica de referencia vinculada:
 > Treimun Ríos, J. P. (2025). *Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad. Tomo I*. Zenodo. https://doi.org/10.5281/zenodo.17444604
@@ -191,12 +196,14 @@ Este observatorio constituye una obra de investigación aplicada independiente. 
 
 <!-- LLMS-TXT-GUIDANCE-START -->
 ```yaml
-project: "Observatorio Bioacústico Territorial de Chile (1987–2026)"
+project: "Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral"
+version: "3.0.0"
+license: "CC-BY-4.0 (software, monograph, reproducibility pipeline & derived STFT profiles; upstream citizen media retain original CC0/CC BY/CC BY-NC rights)"
 type: "Single-file Interactive Scientific Monograph & Geospatial Audio Observatory"
-author: "John Treimun Ríos (Geógrafo e Investigador Territorial Aplicado)"
+author: "John Treimun Ríos (ORCID: 0009-0000-5982-8863 · Geógrafo e Investigador Territorial Aplicado)"
 contact: "john.treimun.r@uai.cl"
 theoretical_framework: "Ontología Territorial y Geotensores (Tomo I) · https://doi.org/10.5281/zenodo.17444604"
-repository_owner: "https://github.com/OntologiaTerritorial"
+repository_url: "https://github.com/OntologiaTerritorial/biofonia.chile"
 live_url: "https://ontologiaterritorial.github.io/biofonia.chile/"
 entry_point: "index.html"
 data_snapshot: "2026-12-12"
@@ -235,6 +242,8 @@ verified_metrics:
 
 reproducibility_package:
   manifest: "reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md"
+  license_file: "LICENSE"
+  zenodo_metadata: ".zenodo.json"
   citation_metadata: "CITATION.cff"
   pipeline_scripts_dir: "reproducibilidad/scripts/"
   master_datasets_dir: "reproducibilidad/data/"
