@@ -28,10 +28,10 @@ Los `577` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 
 | Archivo del paquete reproducible | Tamaño | SHA-256 |
 | :--- | ---: | :--- |
-| `CITATION.cff` | `1.2 KB` | `ccc3b264d448197d0691fac7810b0e16a91c056e7f4f9424700a442a565a4213` |
-| `index.html` | `15,583.5 KB` | `8f93e61159cf77839b76ef000e0259aef8a0267b7df11f63c91f3f427cb87eeb` |
+| `CITATION.cff` | `1.5 KB` | `df2736ef1c8ef419f36c6f2f9d9900c9bb89c6ce289760d90a9428be8b2050ea` |
+| `index.html` | `15,584.2 KB` | `7b1f481c749b62e894e97bce00130c9a7a1c5f33505aef2e68772f58e2235220` |
 | `LICENSE` | `16.6 KB` | `d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744` |
-| `README.md` | `26.8 KB` | `349ef5e291674fce5e921374f8e8e123ee5c742907477fc6056a6ab324fdd5ac` |
+| `README.md` | `27.2 KB` | `a49b917f8695e2ce617686dae0acb29e0ecc29120f720de2387951e95a9a74b8` |
 | `reproducibilidad/data/biofonia_sbap_chile_eventos.csv` | `8,299.8 KB` | `24f806b2ff90c1a9e4a26d7e3a2cac8c21a7e49683efc5688f3307107bd3c16b` |
 | `reproducibilidad/data/biofonia_sbap_rms_eventos.csv` | `2,280.6 KB` | `db43601ad5c2c4ac011634c3d3d3eea35ae3d08167ef06a3660163e74b160e39` |
 | `reproducibilidad/data/especies_col_gbif.csv` | `53.7 KB` | `0bbd20d08e3092091215ee1867cb9f477ed369fa5df550426c16497838531f71` |
@@ -53,4 +53,4 @@ Los `577` espectrogramas embebidos en el visor se precalculan en Python (`reprod
 | `reproducibilidad/scripts/08_audit_orthogonal_browser.py` | `16.3 KB` | `0559a65cf4f5a771ca3515765e359fa92a98616fee029e940dc5881a8b44531c` |
 | `reproducibilidad/scripts/09_enrich_taxa_geophony.py` | `23.5 KB` | `d3a287b734f2104519382c30df5fa936110157c326b542b53e19c22e14aab5b8` |
 | `reproducibilidad/scripts/10_compute_spectral_profiles.py` | `37.3 KB` | `2799313b201d07c3a3b80fb01d8df885dae818ed263d9487a9fc3272e857ae78` |
-| `reproducibilidad/scripts/book_templates.py` | `332.4 KB` | `0166be4128b541fa2567995d16ab3cd30b95658a71d1b35d1d125d8cfb30fd26` |
+| `reproducibilidad/scripts/book_templates.py` | `333.1 KB` | `cd81489b739a86ab5b6bdb143404f48a64fcd10f53d4ccfce154f4446e268ac0` |

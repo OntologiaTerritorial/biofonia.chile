@@ -11,8 +11,16 @@ authors:
     affiliation: "Investigación Territorial Aplicada"
 repository-code: "https://github.com/OntologiaTerritorial/biofonia.chile"
 url: "https://ontologiaterritorial.github.io/biofonia.chile/"
+doi: "10.5281/zenodo.25773456"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25773456"
+    description: "Concept DOI (todas las versiones en Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25773457"
+    description: "Version DOI (v3.0.0 en Zenodo)"
 date-released: "2026-12-29"
-version: "3.0.0"
+version: "3.0.1"
 keywords:
   - bioacoustics
   - soundscape-ecology
