@@ -1611,7 +1611,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
         <aside class="home-sound-dock no-print" aria-label="Estación sonora destacada de portada">
           <div class="home-dock-head">
-            <span>Paisaje sonoro por macrozona</span>
+            <span id="homeDockLabel">Paisaje sonoro · 20 estaciones (5 macrozonas)</span>
             <span id="homeSceneCoords" class="mono">—</span>
           </div>
           <div class="home-dock-title" id="homeSceneTitle">Cargando estación sonora...</div>
@@ -1622,6 +1622,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div id="homeAudioStatus" style="font-size:0.71rem; color:#93c5fd; margin-top:0.55rem; min-height:1.1em;">🔊 Paisaje sonoro activado por defecto · Conectando audio...</div>
           <div class="home-dock-actions">
             <button class="btn btn-navy" id="homePlayBtn" type="button" onclick="toggleHomeAudio()">⏸ Pausar paisaje</button>
+            <button class="btn" id="homeNextBtn" type="button" onclick="stepHomeScene(true)" title="Pasar al siguiente paisaje sonoro (20 disponibles en 5 macrozonas)">⏭ Otro sonido</button>
             <button class="btn" type="button" onclick="openHomeSceneInVisor()">⌖ Ver en el Visor</button>
           </div>
         </aside>
@@ -3173,54 +3174,212 @@ INDEX_HTML = r"""<!DOCTYPE html>
     let homeCarouselTimer = null;
     let galleryBgTimer = null;
 
+    const HOME_MACROZONAS = ['Norte Grande', 'Norte Chico', 'Zona Central', 'Zona Sur', 'Zona Austral'];
+    let homeMacroCursor = { 'Norte Grande': 0, 'Norte Chico': 0, 'Zona Central': 0, 'Zona Sur': 0, 'Zona Austral': 0 };
+
     const HOME_SCENE_SPECS = [
+      // Norte Grande (4)
       {
         id: 'gbif:3994180391:0',
         mz: 'Norte Grande',
-        title: 'Gaviota garuma · Norte Grande',
-        sub: 'Iquique, Tarapacá · Litoral y desierto costero · M4A directo',
+        title: 'Gaviota garuma (Leucophaeus modestus) · Norte Grande',
+        sub: 'Iquique, Tarapacá · M4A (2021)',
         bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/4901146/large.jpg',
         audio: 'https://static.inaturalist.org/sounds/315208.m4a?1633949455',
         scope: 'mz:Norte Grande',
         isGeo: false,
       },
       {
+        id: 'gbif:2350441188:0',
+        mz: 'Norte Grande',
+        title: 'Queltehue de la Puna (Vanellus resplendens) · Norte Grande',
+        sub: 'General Lagos, Arica y Parinacota · WAV (2019)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/177277152/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/45434.wav?1565850105',
+        scope: 'mz:Norte Grande',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:3456776271:0',
+        mz: 'Norte Grande',
+        title: 'Pilpilén negro (Haematopus ater) · Norte Grande',
+        sub: 'Taltal, Antofagasta · M4A (2021)',
+        bg: 'https://static.inaturalist.org/photos/213757641/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/336988.m4a?1639320881',
+        scope: 'mz:Norte Grande',
+        isGeo: false,
+      },
+      {
+        id: 'inat:110131353:0',
+        mz: 'Norte Grande',
+        title: 'Grillo doméstico tropical (Gryllodes sigillatus) · Norte Grande',
+        sub: 'Taltal, Antofagasta · WAV (2022)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/319071752/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/383053.wav?1648854414',
+        scope: 'mz:Norte Grande',
+        isGeo: false,
+      },
+      // Norte Chico (4)
+      {
         id: 'inat:344048991:0',
         mz: 'Norte Chico',
-        title: 'Tapaculo · Norte Chico',
-        sub: 'Ovalle, Coquimbo · Matorral semiárido endémico · WAV directo',
+        title: 'Tapaculo (Scelorchilus albicollis) · Norte Chico',
+        sub: 'Ovalle, Coquimbo · WAV (2025)',
         bg: 'https://static.inaturalist.org/photos/462939818/large.jpeg',
         audio: 'https://static.inaturalist.org/sounds/1814827.wav?1774039162',
         scope: 'mz:Norte Chico',
         isGeo: false,
       },
       {
+        id: 'inat:344040160:0',
+        mz: 'Norte Chico',
+        title: 'Aguilucho (Geranoaetus polyosoma) · Norte Chico',
+        sub: 'Ovalle, Coquimbo · WAV (2025)',
+        bg: 'https://static.inaturalist.org/photos/56255136/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1814563.wav?1774027533',
+        scope: 'mz:Norte Chico',
+        isGeo: false,
+      },
+      {
+        id: 'inat:343037291:0',
+        mz: 'Norte Chico',
+        title: 'Diucón (Pyrope pyrope) · Norte Chico',
+        sub: 'Ovalle, Coquimbo · WAV (2025)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/14490022/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1806437.wav?1773541641',
+        scope: 'mz:Norte Chico',
+        isGeo: false,
+      },
+      {
+        id: 'inat:410260856:0',
+        mz: 'Norte Chico',
+        title: 'Murciélagos de Limarí (Chiroptera) · Norte Chico',
+        sub: 'Ovalle, Coquimbo · WAV (2026)',
+        bg: 'https://static.inaturalist.org/photos/6371753/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/2206280.wav?1792751716',
+        scope: 'mz:Norte Chico',
+        isGeo: false,
+      },
+      // Zona Central (4)
+      {
         id: 'gbif:3302396144:0',
         mz: 'Zona Central',
-        title: 'Pidén en humedal · Zona Central',
-        sub: 'Pudahuel, Región Metropolitana · MP3 directo nítido',
+        title: 'Pidén en humedal (Pardirallus sanguinolentus) · Zona Central',
+        sub: 'Pudahuel, Región Metropolitana · MP3 (2021)',
         bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/134985815/large.jpeg',
         audio: 'https://static.inaturalist.org/sounds/248875.mp3?1623213471',
         scope: 'mz:Zona Central',
         isGeo: false,
       },
       {
+        id: 'INAT-GEO-419866451',
+        mz: 'Zona Central',
+        title: 'Viento en palma chilena (Jubaea chilensis) · Zona Central',
+        sub: 'PN La Campana, Valparaíso · M4A (2026)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/773940377/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/2259226.m4a?1797110884',
+        scope: 'mz:Zona Central',
+        isGeo: true,
+      },
+      {
+        id: 'gbif:3499638306:0',
+        mz: 'Zona Central',
+        title: 'Cigarra chilena (Chilecicada partemporaria) · Zona Central',
+        sub: 'Peñalolén, Región Metropolitana · WAV (2018)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/13262678/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/269680.wav?1625610630',
+        scope: 'mz:Zona Central',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:6163101595:0',
+        mz: 'Zona Central',
+        title: 'Rana chilena en estero (Calyptocephalella gayi) · Zona Central',
+        sub: 'Cerro El Roble, Tiltil · M4A (2025)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/69691825/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1667069.m4a?1760398929',
+        scope: 'mz:Zona Central',
+        isGeo: false,
+      },
+      // Zona Sur (4)
+      {
         id: 'inat:333552080:0',
         mz: 'Zona Sur',
-        title: 'Zorro chilote · Zona Sur',
-        sub: 'Chonchi, Chiloé · Bosque templado lluvioso · MP3 directo',
+        title: 'Zorro chilote (Lycalopex fulvipes) · Zona Sur',
+        sub: 'Chonchi, Chiloé, Los Lagos · MP3 (2025)',
         bg: 'https://static.inaturalist.org/photos/10121921/large.jpg',
         audio: 'https://static.inaturalist.org/sounds/1733131.mp3?1767596893',
         scope: 'mz:Zona Sur',
         isGeo: false,
       },
       {
+        id: 'inat:413780334:0',
+        mz: 'Zona Sur',
+        title: 'Chucao (Scelorchilus rubecula) · Zona Sur',
+        sub: 'Coronel, Biobío · WAV (2026)',
+        bg: 'https://static.inaturalist.org/photos/285165353/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/2224131.wav?1794228040',
+        scope: 'mz:Zona Sur',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:4528059902:0',
+        mz: 'Zona Sur',
+        title: 'Ranita moteada (Batrachyla leptopus) · Zona Sur',
+        sub: 'PN Alerce Andino, Los Lagos · WAV (2024)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/35631524/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/907971.wav?1708899703',
+        scope: 'mz:Zona Sur',
+        isGeo: false,
+      },
+      {
+        id: 'inat:351118059:0',
+        mz: 'Zona Sur',
+        title: 'Lobo marino de un pelo (Otaria flavescens) · Zona Sur',
+        sub: 'Queilén, Chiloé, Los Lagos · M4A (2026)',
+        bg: 'https://static.inaturalist.org/photos/165726258/large.jpeg',
+        audio: 'https://static.inaturalist.org/sounds/1869229.m4a?1776603091',
+        scope: 'mz:Zona Sur',
+        isGeo: false,
+      },
+      // Zona Austral (4)
+      {
         id: 'inat:202169416:0',
         mz: 'Zona Austral',
-        title: 'Gaviotín sudamericano · Zona Austral',
-        sub: 'Punta Arenas, Magallanes · Litoral subantártico · MP3 directo',
+        title: 'Gaviotín sudamericano (Sterna hirundinacea) · Zona Austral',
+        sub: 'Punta Arenas, Magallanes · MP3 (2024)',
         bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/473986084/large.jpeg',
         audio: 'https://static.inaturalist.org/sounds/926238.mp3?1710258783',
+        scope: 'mz:Zona Austral',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:6178305440:0',
+        mz: 'Zona Austral',
+        title: 'Carpintero negro (Campephilus magellanicus) · Zona Austral',
+        sub: 'Chile Chico, Aysén · WAV (2026)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/48405/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1798531.wav?1773069080',
+        scope: 'mz:Zona Austral',
+        isGeo: false,
+      },
+      {
+        id: 'gbif:2576421182:0',
+        mz: 'Zona Austral',
+        title: 'Pingüino de Magallanes (Spheniscus magellanicus) · Zona Austral',
+        sub: 'Litoral austral, Magallanes · WAV (2020)',
+        bg: 'https://inaturalist-open-data.s3.amazonaws.com/photos/345378562/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/58992.wav?1582736181',
+        scope: 'ALL_CHILE',
+        isGeo: false,
+      },
+      {
+        id: 'inat:336177573:0',
+        mz: 'Zona Austral',
+        title: 'Zorro culpeo patagónico (Lycalopex culpaeus) · Zona Austral',
+        sub: 'Punta Arenas, Magallanes · M4A (2026)',
+        bg: 'https://static.inaturalist.org/photos/734565496/large.jpg',
+        audio: 'https://static.inaturalist.org/sounds/1750514.m4a?1769391344',
         scope: 'mz:Zona Austral',
         isGeo: false,
       },
@@ -3434,6 +3593,31 @@ INDEX_HTML = r"""<!DOCTYPE html>
       applyGalleryBackdrop(galleryBgIdx + 1);
     }
 
+    function selectMacrozoneHome(mzName) {
+      const mzIdxs = [];
+      homeScenes.forEach((s, i) => { if (s.mz === mzName) mzIdxs.push(i); });
+      if (!mzIdxs.length) return;
+      const cur = homeScenes[homeSceneIdx];
+      if (cur && cur.mz === mzName) {
+        homeMacroCursor[mzName] = ((homeMacroCursor[mzName] || 0) + 1) % mzIdxs.length;
+      }
+      const pick = mzIdxs[(homeMacroCursor[mzName] || 0) % mzIdxs.length];
+      selectHomeScene(pick, true, true);
+    }
+
+    function stepHomeScene(explicitTap = true) {
+      if (!homeScenes.length) return;
+      const nextIdx = (homeSceneIdx + 1) % homeScenes.length;
+      const nextSc = homeScenes[nextIdx];
+      if (nextSc) {
+        const mzIdxs = [];
+        homeScenes.forEach((s, i) => { if (s.mz === nextSc.mz) mzIdxs.push(i); });
+        const pos = mzIdxs.indexOf(nextIdx);
+        if (pos >= 0) homeMacroCursor[nextSc.mz] = pos;
+      }
+      selectHomeScene(nextIdx, explicitTap || homeSoundEnabled, explicitTap);
+    }
+
     function initHomeShowcase() {
       const stack = document.getElementById('homeBgStack');
       const pills = document.getElementById('homeScenePills');
@@ -3442,48 +3626,72 @@ INDEX_HTML = r"""<!DOCTYPE html>
       homeScenes = HOME_SCENE_SPECS.map(s => {
         const ev = resolveEventById(s.id);
         const { spec } = resolveSpecForEvent(ev);
-        const rawName = ev
-          ? ((ev.sp_es && ev.cls !== 'Geofonía') ? `${ev.sp_es} (${ev.sp})` : ev.sp)
-          : s.title;
-        const displayName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : rawName;
         return {
           ...s,
           ev,
           spec,
-          title: ev ? `${displayName} · ${s.mz}` : s.title,
-          sub: ev ? `${ev.eco || ev.loc || 'Chile'} · ${(ev.ext || 'WAV').toUpperCase()} (${ev.yr || 2025})` : s.sub,
           coords: ev ? `${Number(ev.lat).toFixed(2)}, ${Number(ev.lon).toFixed(2)}` : 'Chile',
           audio: (ev && ev.url) ? ev.url : s.audio,
         };
       });
 
-      renderBgStackInto('homeBgStack', homeScenes, 0);
-      renderBgStackInto('visorBgStack', homeScenes, galleryBgIdx % homeScenes.length);
-      renderBgStackInto('galeriaBgStack', homeScenes, (galleryBgIdx + 2) % homeScenes.length);
-      renderBgStackInto('libroBgStack', homeScenes, (galleryBgIdx + 1) % homeScenes.length);
-      applyGalleryBackdrop(galleryBgIdx);
+      let startIdx = 0;
+      try {
+        const prev = parseInt(sessionStorage.getItem('biofonia_home_idx') || '-1', 10);
+        const pool = homeScenes.map((_, i) => i).filter(i => i !== prev);
+        startIdx = pool[Math.floor(Math.random() * pool.length)] || 0;
+        sessionStorage.setItem('biofonia_home_idx', String(startIdx));
+      } catch (_e) {
+        startIdx = Math.floor(Math.random() * homeScenes.length);
+      }
 
-      pills.innerHTML = homeScenes.map((s, idx) =>
-        `<button class="home-mz-pill ${idx === 0 ? 'active' : ''}" type="button" onclick="selectHomeScene(${idx}, true, true)">${s.mz}</button>`
+      const startSc = homeScenes[startIdx];
+      if (startSc) {
+        const mzIdxs = [];
+        homeScenes.forEach((s, i) => { if (s.mz === startSc.mz) mzIdxs.push(i); });
+        const pos = mzIdxs.indexOf(startIdx);
+        if (pos >= 0) homeMacroCursor[startSc.mz] = pos;
+      }
+
+      renderBgStackInto('homeBgStack', homeScenes, startIdx);
+      renderBgStackInto('visorBgStack', homeScenes, (startIdx + 9) % homeScenes.length);
+      renderBgStackInto('galeriaBgStack', homeScenes, (startIdx + 13) % homeScenes.length);
+      renderBgStackInto('libroBgStack', homeScenes, (startIdx + 5) % homeScenes.length);
+      applyGalleryBackdrop((startIdx + 9) % homeScenes.length);
+
+      pills.innerHTML = HOME_MACROZONAS.map(mz =>
+        `<button class="home-mz-pill ${startSc && mz === startSc.mz ? 'active' : ''}" data-mz="${mz}" type="button" onclick="selectMacrozoneHome('${mz}')">${mz}</button>`
       ).join('');
 
-      selectHomeScene(0, false, false);
+      selectHomeScene(startIdx, false, false);
 
-      // Precarga en segundo plano de las fotos y flujos de las 5 macrozonas para transiciones instantáneas
+      const hpInit = document.getElementById('homeAudioPlayer');
+      if (hpInit) {
+        hpInit.addEventListener('ended', () => {
+          if (activeVista === 'inicio' && homeSoundEnabled) {
+            stepHomeScene(true);
+          }
+        });
+      }
+
+      // Precarga ligera: solo fotografias del fondo y la pista inmediatamente siguiente
       setTimeout(() => {
         homeScenes.forEach((sc, i) => {
-          if (i === 0) return;
+          if (i === startIdx) return;
           const img = new Image();
           img.src = sc.bg;
-          if (sc.audio) fetch(sc.audio, { mode: 'no-cors' }).catch(() => {});
         });
+        const nextSc = homeScenes[(startIdx + 1) % homeScenes.length];
+        if (nextSc && nextSc.audio) {
+          fetch(nextSc.audio, { mode: 'no-cors' }).catch(() => {});
+        }
       }, 900);
 
       // Desbloqueo en primer gesto sin interferir con botones de macrozona ni acciones directas
       const unlockOnFirstGesture = (ev) => {
         if (activeVista !== 'inicio' || !homeSoundEnabled) return;
         const hp = document.getElementById('homeAudioPlayer');
-        if (ev.target && ev.target.closest && ev.target.closest('.home-mz-pill, #homePlayBtn, .app-tabs, #btnHomeOpenVisor, #btnHomeOpenGaleria, #btnHomeOpenBook, .home-mz-links, .hero-scene-pill, button, a')) return;
+        if (ev.target && ev.target.closest && ev.target.closest('.home-mz-pill, #homePlayBtn, #homeNextBtn, .app-tabs, #btnHomeOpenVisor, #btnHomeOpenGaleria, #btnHomeOpenBook, .home-mz-links, .hero-scene-pill, button, a')) return;
         if (hp && hp.paused) attemptHomeAudioPlay();
       };
       document.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
@@ -3493,7 +3701,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       homeCarouselTimer = setInterval(() => {
         const p = document.getElementById('homeAudioPlayer');
         if (activeVista === 'inicio' && (!p || p.paused) && !homeSoundEnabled) {
-          selectHomeScene((homeSceneIdx + 1) % homeScenes.length, false, false);
+          stepHomeScene(false);
         }
       }, 9000);
 
@@ -3514,14 +3722,20 @@ INDEX_HTML = r"""<!DOCTYPE html>
       homeSceneIdx = ((idx % homeScenes.length) + homeScenes.length) % homeScenes.length;
       const sc = homeScenes[homeSceneIdx];
       document.querySelectorAll('#homeBgStack .home-bg-slide').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
-      document.querySelectorAll('.home-mz-pill').forEach((el, i) => el.classList.toggle('active', i === homeSceneIdx));
+      document.querySelectorAll('.home-mz-pill').forEach(el => {
+        el.classList.toggle('active', el.dataset.mz === sc.mz);
+      });
 
+      const mzGroup = homeScenes.filter(x => x.mz === sc.mz);
+      const posInMz = Math.max(1, mzGroup.findIndex(x => x.id === sc.id) + 1);
+      const dockLblEl = document.getElementById('homeDockLabel');
       const coordsEl = document.getElementById('homeSceneCoords');
       const titleEl = document.getElementById('homeSceneTitle');
       const subEl = document.getElementById('homeSceneSub');
       const bandsEl = document.getElementById('homeSceneBands');
       const player = document.getElementById('homeAudioPlayer');
 
+      if (dockLblEl) dockLblEl.textContent = `Paisaje sonoro · ${posInMz}/${mzGroup.length} (${homeSceneIdx + 1}/${homeScenes.length})`;
       if (coordsEl) coordsEl.textContent = sc.coords;
       if (titleEl) titleEl.textContent = sc.title;
       if (subEl) subEl.textContent = sc.sub;

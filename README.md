@@ -84,7 +84,7 @@ flowchart TD
 
 El portal organiza la experiencia sin redundancia ni sobrecarga visual en dispositivos móviles mediante una barra superior fija (`sticky`) con cuatro vistas especializadas:
 
-1. **Inicio (`#inicio`):** Portada visual y bioacústica con fotografías verificadas de las 5 macrozonas de Chile, estación sonora interactiva de portada (`▶ Escuchar paisaje` + 5 botones de macrozona + 4 bandas espectrales), 4 indicadores nacionales y accesos directos por macrozona bioclimática.
+1. **Inicio (`#inicio`):** Portada visual y bioacústica con **20 paisajes sonoros rotativos (`4` por macrozona)** activados por defecto (`⏭ Otro sonido`, re-clic en macrozona y selección variada al abrir, con fotografía HD y `4` bandas espectrales), `4` indicadores nacionales y accesos directos por macrozona bioclimática.
 2. **Visor y Espectro (`#visor`):** Estación analítica dedicada directamente al **Mapa Nacional (`16` regiones, `345` comunas, `246` áreas `SINAP`)** y al **Analizador de Espectro (`0–12 kHz`, ampliable a pantalla completa con `⛶`)**, seguida en filas cromáticamente diferenciadas por el **reproductor activo**, la **Lectura espectro–territorio**, la **lista filtrada** y la banda de **fotografía, referencia territorial y vista satelital**, más popups informativos (`ⓘ`). El análisis **FFT en tiempo real** dentro del navegador opera en la **Sección 6.2** del libro digital sobre archivos locales del usuario.
 3. **Galería Sonora (`#galeria`):** Pestaña dedicada al recorrido geográfico por ecosistemas, con botones táctiles para las **5 macrozonas** y conmutador `Biofonía / Geofonía`, reproductor integrado instantáneo en la misma vista y grilla responsiva de **51 estaciones curadas con fotografía, firma espectral (`f_s = 24 kHz`, ventana Hann de `1.024` muestras, `hop = 512`, primeros `20 s`) y enlace directo opcional al mapa**.
 
@@ -234,6 +234,7 @@ verified_metrics:
   geophony_records: 180
   geophony_rms_records: 48
   geophony_composition: "157 internal Soundscape/Animalia + 23 external iNaturalist climate/hydrology records"
+  home_showcase_stations: 20
   curated_carousel_stations: 51
   national_stft_species_covered: 549
   embedded_stft_spectrograms_0_12khz: 577
