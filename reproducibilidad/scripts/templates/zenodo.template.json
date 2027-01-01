@@ -1,0 +1,47 @@
+{
+  "title": "Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral",
+  "upload_type": "software",
+  "description": "<p>El Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}) es una monografía científica interactiva, diagnóstico ecoacústico nacional y visor cartográfico sonoro autocontenido en un documento HTML único (junto a su paquete completo de reproducibilidad en Python). Traduce al dominio acústico el marco de la <em>Ontología Territorial y Geotensores</em> (Tomo I, doi:{{DOI_THEORETICAL}}), vinculando vocalizaciones biológicas, geofonía y ruido antropogénico con cobertura vegetacional y áreas protegidas en las {{N_REGIONES}} regiones y {{N_COMUNAS}} comunas del país.</p><p><strong>Alcance empírico y resultados verificados (corte {{CUTOFF_ES}})</strong></p><ul><li><strong>Archivo nacional deduplicado ({{TOTAL_CHILE}} registros, {{YEAR_SPAN_CL}}):</strong> consolida {{GBIF_CL}} grabaciones de GBIF y {{INAT_CL}} registros exclusivos de iNaturalist ({{DUP_REMOVED}} duplicados eliminados por identificador numérico), distribuidos en {{MP3_CL}} archivos MP3, {{M4A_CL}} M4A y {{WAV_CL}} WAV sin compresión perceptual (distinguidos explícitamente de mediciones calibradas en dB SPL).</li><li><strong>Homologación taxonómica doble y sesgos declarados:</strong> {{UNIQUE_COL}} taxones enlazados a Catalogue of Life ({{PCT_COL_NUM}} % de cobertura) y {{UNIQUE_SBAP}} especies asociadas al identificador oficial IDEspecie del catálogo de referencia SIB-SBAP ({{PCT_SBAP_NUM}} %), documentando el sesgo de ciencia ciudadana hacia aves ({{PCT_AVES_CL_NUM}} % nacional) y sectores urbanos ({{PCT_URB_RMS_NUM}} % en Santiago).</li><li><strong>Brechas en áreas protegidas (SINAP) y geofonía:</strong> {{EN_SINAP_CL}} registros dentro del sistema oficial, con audio documentado en {{SINAP_CON_AUDIO}} de {{SINAP_TOTAL}} unidades ({{PCT_SINAP_COV}}) frente a {{SINAP_SILENT}} unidades sin registros bioacústicos, además de {{GEO_TOTAL_CL}} grabaciones de geofonía y paisajes sonoros ({{GEO_SC_CL}} internas y {{GEO_DESC_CL}} curadas en iNaturalist Chile; {{GEO_RMS}} en la Región Metropolitana).</li><li><strong>Piloto Región Metropolitana ({{TOTAL_RMS}} eventos, {{YEAR_SPAN_RMS}}):</strong> {{MP3_RMS}} MP3, {{WAV_RMS}} WAV y {{M4A_RMS}} M4A con auditoría de sesgo circadiano ({{PCT_HR_TARDE}} capturados en la tarde frente a {{PCT_HR_NOCHE}} en noche y madrugada) y protocolo de monitoreo pasivo estratificado (WAV + metadatos GUANO).</li><li><strong>Procesamiento espectral y ciencia abierta reproducible:</strong> {{N_SPEC}} espectrogramas STFT precalculados (0–12 kHz, 24 kHz, ventana Hann 1.024, solapamiento 50 %) para {{N_SPEC_SP}} especies nacionales, módulo FFT en vivo para audio local, galería de {{N_CAROUSEL}} estaciones por macrozona, {{N_EXPORT_TABLES}} cuadros exportables a Excel, {{N_REPRO_SCRIPTS}} scripts Python, conjuntos CSV/JSON auditados por SHA-256 y {{N_BIB_REFS}} referencias APA 7.</li></ul><p><strong>Sitio web interactivo:</strong> {{LIVE_URL}}</p><p><strong>Autoría, licencias y transparencia:</strong> Obra de autoría personal de {{AUTHOR_NAME}} (ORCID: {{ORCID}}). El software, el texto monográfico, el pipeline Python y las matrices espectrales derivadas se distribuyen bajo licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0); las grabaciones de audio y fotografías individuales enlazadas desde GBIF, iNaturalist y Xeno-canto conservan sus licencias de origen (CC0, CC BY y CC BY-NC). Se empleó apoyo técnico auxiliar de inteligencia artificial en depuración, organización web y verificación técnica; la responsabilidad científica, ética y editorial íntegra recae en el autor.</p>",
+  "creators": [
+    {
+      "name": "Treimun Ríos, John",
+      "affiliation": "Investigación Territorial Aplicada",
+      "orcid": "{{ORCID}}"
+    }
+  ],
+  "access_right": "open",
+  "license": "{{LICENSE_ID}}",
+  "language": "spa",
+  "version": "{{VERSION}}",
+  "publication_date": "{{RELEASE_DATE_ISO}}",
+  "keywords": [
+    "bioacústica",
+    "bioacoustics",
+    "paisaje sonoro",
+    "soundscape ecology",
+    "ecología acústica",
+    "Chile",
+    "SINAP",
+    "SBAP",
+    "Catalogue of Life",
+    "GBIF",
+    "iNaturalist",
+    "STFT",
+    "ontología territorial",
+    "ciencia abierta"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "{{LIVE_URL}}",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "{{DOI_THEORETICAL}}",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    }
+  ]
+}

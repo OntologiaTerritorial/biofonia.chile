@@ -18,7 +18,7 @@ identifiers:
     description: "Concept DOI (todas las versiones en Zenodo)"
   - type: doi
     value: "10.5281/zenodo.25773457"
-    description: "Version DOI (v3.0.0 en Zenodo)"
+    description: "Version DOI (Zenodo)"
 date-released: "2026-12-29"
 version: "3.0.1"
 keywords:

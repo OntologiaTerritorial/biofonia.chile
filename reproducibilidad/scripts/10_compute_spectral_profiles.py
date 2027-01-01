@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Precomputa espectrogramas STFT reales (0-12 kHz) y métricas espectrales por banda
 para:
-  1) Las 21 estaciones emblemáticas del carrusel (biofonía + geofonía de Chile/RMS), y
-  2) TODAS las especies únicas presentes en la RMS y todos los subtipos geofónicos,
+  1) Las estaciones emblemáticas de Galería Sonora (biofonía + geofonía de Chile/RMS), y
+  2) TODAS las especies únicas presentes en el catálogo nacional y todos los subtipos geofónicos,
      de modo que cualquier punto seleccionado en el mapa despliegue un espectro real.
 
 Salida limpia: data/spectral_profiles.json
@@ -13,6 +13,8 @@ from __future__ import annotations
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import os
+import shutil
 import ssl
 import subprocess
 import urllib.request
@@ -27,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 CACHE_DIR = BASE_DIR / "scratch" / "audio_cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
-FFMPEG_EXE = r"C:\ffmpeg\bin\ffmpeg.EXE"
+FFMPEG_EXE = os.environ.get("FFMPEG_EXE") or shutil.which("ffmpeg") or r"C:\ffmpeg\bin\ffmpeg.EXE"
 CTX = ssl.create_default_context()
 HEADERS = {"User-Agent": "ObservatorioBioacusticoChile/1.0"}
 

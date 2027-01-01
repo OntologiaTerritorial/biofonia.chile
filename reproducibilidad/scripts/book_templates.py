@@ -1547,18 +1547,18 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="John Treimun Ríos" />
-  <meta name="description" content="Monografía metodológica y observatorio bioacústico territorial georreferenciado de Chile (1987–2026), por John Treimun Ríos." />
+  <meta name="description" content="Monografía metodológica y observatorio bioacústico territorial georreferenciado de Chile ({{YEAR_SPAN_CL}}), por {{AUTHOR_NAME}}." />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="es_CL" />
-  <meta property="og:title" content="Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral" />
-  <meta property="og:description" content="Plataforma científica abierta y monografía digital sobre 9.478 registros bioacústicos georreferenciados en Chile (1987–2026), homologación Catalogue of Life y SIB-SBAP, brechas SINAP y 577 espectrogramas STFT, por John Treimun Ríos." />
-  <meta name="citation_title" content="Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral" />
+  <meta property="og:title" content="Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral" />
+  <meta property="og:description" content="Plataforma científica abierta y monografía digital sobre {{TOTAL_CHILE}} registros bioacústicos georreferenciados en Chile ({{YEAR_SPAN_CL}}), homologación Catalogue of Life y SIB-SBAP, brechas SINAP y {{N_SPEC}} espectrogramas STFT, por {{AUTHOR_NAME}}." />
+  <meta name="citation_title" content="Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral" />
   <meta name="citation_author" content="Treimun Ríos, John" />
-  <meta name="citation_author_orcid" content="0009-0000-5982-8863" />
-  <meta name="citation_publication_date" content="2026" />
+  <meta name="citation_author_orcid" content="{{ORCID}}" />
+  <meta name="citation_publication_date" content="{{RELEASE_YEAR}}" />
   <meta name="citation_language" content="es" />
-  <meta name="citation_doi" content="10.5281/zenodo.25773456" />
-  <title>Observatorio Bioacústico Territorial de Chile (1987–2026)</title>
+  <meta name="citation_doi" content="{{DOI_CONCEPT}}" />
+  <title>Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}})</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1597,21 +1597,21 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <div class="home-scrim" aria-hidden="true"></div>
       <div class="home-hero-inner">
         <div>
-          <span class="home-kicker">Cartografía Sonora y Ecología Acústica · 1987–2026</span>
+          <span class="home-kicker">Cartografía Sonora y Ecología Acústica · {{YEAR_SPAN_CL}}</span>
           <h1>Escuchar el territorio de Chile desde sus ecosistemas y áreas protegidas</h1>
           <p class="home-lead">
-            Plataforma científica abierta que integra <strong>9.478 grabaciones georreferenciadas</strong> a lo largo de las <strong>16 regiones</strong> y <strong>345 comunas</strong> del país, homologadas con catálogos taxonómicos oficiales y nacionales, junto a <strong>577 espectrogramas acústicos reales</strong> y la evaluación de las <strong>246 unidades del SINAP</strong>.
+            Plataforma científica abierta que integra <strong>{{TOTAL_CHILE}} grabaciones georreferenciadas</strong> a lo largo de las <strong>{{N_REGIONES}} regiones</strong> y <strong>{{N_COMUNAS}} comunas</strong> del país, homologadas con catálogos taxonómicos oficiales y nacionales, junto a <strong>{{N_SPEC}} espectrogramas acústicos reales</strong> y la evaluación de las <strong>{{SINAP_TOTAL}} unidades del SINAP</strong>.
           </p>
           <div class="home-cta-row no-print">
             <button class="home-cta-primary" id="btnHomeOpenVisor" type="button" onclick="irAVista('visor')">Explorar Visor y Espectro →</button>
             <button class="home-cta-secondary" id="btnHomeOpenBook" type="button" onclick="irAVista('libro')">Leer Libro Digital (8 secciones)</button>
-            <a class="home-cta-secondary" id="homeDoiLink" href="https://doi.org/10.5281/zenodo.25773456" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">DOI · 10.5281/zenodo.25773456 ↗</a>
+            <a class="home-cta-secondary" id="homeDoiLink" href="https://doi.org/{{DOI_CONCEPT}}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">DOI · {{DOI_CONCEPT}} ↗</a>
           </div>
         </div>
 
         <aside class="home-sound-dock no-print" aria-label="Estación sonora destacada de portada">
           <div class="home-dock-head">
-            <span id="homeDockLabel">Paisaje sonoro · 20 estaciones (5 macrozonas)</span>
+            <span id="homeDockLabel">Paisaje sonoro · {{N_HOME_SCENES}} estaciones (5 macrozonas)</span>
             <span id="homeSceneCoords" class="mono">—</span>
           </div>
           <div class="home-dock-title" id="homeSceneTitle">Cargando estación sonora...</div>
@@ -1622,7 +1622,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div id="homeAudioStatus" style="font-size:0.71rem; color:#93c5fd; margin-top:0.55rem; min-height:1.1em;">🔊 Paisaje sonoro activado por defecto · Conectando audio...</div>
           <div class="home-dock-actions">
             <button class="btn btn-navy" id="homePlayBtn" type="button" onclick="toggleHomeAudio()">⏸ Pausar paisaje</button>
-            <button class="btn" id="homeNextBtn" type="button" onclick="stepHomeScene(true)" title="Pasar al siguiente paisaje sonoro (20 disponibles en 5 macrozonas)">⏭ Otro sonido</button>
+            <button class="btn" id="homeNextBtn" type="button" onclick="stepHomeScene(true)" title="Pasar al siguiente paisaje sonoro ({{N_HOME_SCENES}} disponibles en 5 macrozonas)">⏭ Otro sonido</button>
             <button class="btn" type="button" onclick="openHomeSceneInVisor()">⌖ Ver en el Visor</button>
           </div>
         </aside>
@@ -1637,7 +1637,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div>
             <h3>1. Mapa Territorial y Analizador Espectral</h3>
             <p>
-              Explore en paralelo el mapa interactivo nacional (16 regiones, 345 comunas y 246 áreas protegidas con brechas de información) junto al analizador de frecuencias (0–12 kHz), su lectura ecológica por vegetación y la ampliación independiente de ambos paneles.
+              Explore en paralelo el mapa interactivo nacional ({{N_REGIONES}} regiones, {{N_COMUNAS}} comunas y {{SINAP_TOTAL}} áreas protegidas con brechas de información) junto al analizador de frecuencias (0–12 kHz), su lectura ecológica por vegetación y la ampliación independiente de ambos paneles.
             </p>
           </div>
           <div>
@@ -1647,9 +1647,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
         <article class="home-entry-card">
           <div>
-            <h3>2. Galería Sonora por Ecosistemas (51 estaciones)</h3>
+            <h3>2. Galería Sonora por Ecosistemas ({{N_CAROUSEL}} estaciones)</h3>
             <p>
-              Recorra de forma ágil 51 grabaciones curadas con fotografía de terreno, bandas espectrales por nicho ecológico y reproducción instantánea ordenada por macrozona sin depender del mapa.
+              Recorra de forma ágil {{N_CAROUSEL}} grabaciones curadas con fotografía de terreno, bandas espectrales por nicho ecológico y reproducción instantánea ordenada por macrozona sin depender del mapa.
             </p>
           </div>
           <div>
@@ -1664,12 +1664,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
               Salte directamente al visor filtrado sobre cualquiera de las cinco macrozonas del país para comparar firmas acústicas desde el Altiplano hasta la Patagonia.
             </p>
           </div>
-          <div class="home-mz-links no-print">
-            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Norte Grande')">Norte Grande (426)</button>
-            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Norte Chico')">Norte Chico (729)</button>
-            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Central')">Zona Central (4.413)</button>
-            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Sur')">Zona Sur (3.054)</button>
-            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Austral')">Zona Austral (592)</button>
+          <div class="home-mz-links no-print" id="homeMacroLinks">
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Norte Grande')">Norte Grande ({{MZ_NG}})</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Norte Chico')">Norte Chico ({{MZ_NC}})</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Central')">Zona Central ({{MZ_ZC}})</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Sur')">Zona Sur ({{MZ_ZS}})</button>
+            <button class="btn" type="button" onclick="jumpToVisorMacro('mz:Zona Austral')">Zona Austral ({{MZ_ZA}})</button>
           </div>
         </article>
 
@@ -1677,7 +1677,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div>
             <h3>4. Libro Digital y Metodología Aplicada</h3>
             <p>
-              Consulte la monografía completa en 8 capítulos (modo por secciones o libro completo): diagnóstico nacional, auditoría de calidad, formulación matemática, protocolo de monitoreo acústico pasivo y 13 cuadros descargables a Excel.
+              Consulte la monografía completa en 8 capítulos (modo por secciones o libro completo): diagnóstico nacional, auditoría de calidad, formulación matemática, protocolo de monitoreo acústico pasivo y {{N_EXPORT_TABLES}} cuadros descargables a Excel.
             </p>
           </div>
           <div>
@@ -1698,7 +1698,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="home-kicker" style="margin-bottom:0.2rem;">Cartografía Sonora Nacional · Mapa y Analizador de Frecuencias</span>
           <h2>Visor territorial interactivo y análisis espectral sincronizado</h2>
           <p>
-            Explore las <strong>16 regiones</strong>, <strong>345 comunas</strong> y <strong>246 unidades del SINAP</strong> junto al analizador de frecuencias sonoras (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
+            Explore las <strong>{{N_REGIONES}} regiones</strong>, <strong>{{N_COMUNAS}} comunas</strong> y <strong>{{SINAP_TOTAL}} unidades del SINAP</strong> junto al analizador de frecuencias sonoras (<code>0–12 kHz</code>), lectura ecológica por piso vegetacional y comparación de paisajes sonoros en Chile.
           </p>
         </div>
         <button class="hero-scene-pill no-print" id="visorBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
@@ -1716,15 +1716,15 @@ INDEX_HTML = r"""<!DOCTYPE html>
             <div class="filter-bar">
               <label class="region-scope-lbl">Ámbito / Región
                 <select id="fltRegion" onchange="onRegionScopeChange()">
-                  <option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto (2.641)</option>
-                  <option value="ALL_CHILE">Todo Chile · Nacional (9.478)</option>
+                  <option value="Metropolitana de Santiago">Metropolitana de Santiago · Piloto ({{TOTAL_RMS}})</option>
+                  <option value="ALL_CHILE">Todo Chile · Nacional ({{TOTAL_CHILE}})</option>
                 </select>
               </label>
               <label>Capa / Componente
                 <select id="fltComponent" onchange="applyMapFilters()">
                   <option value="ALL_RMS">Todos los registros del ámbito</option>
                   <option value="BIO_RMS">Solo biofonía faunística</option>
-                  <option value="GEOPHONY_CL">Geofonía y paisajes sonoros (180)</option>
+                  <option value="GEOPHONY_CL">Geofonía y paisajes sonoros ({{GEO_TOTAL_CL}})</option>
                   <option value="ENDEMIC_RMS">Especies endémicas de Chile</option>
                   <option value="INTRODUCED_RMS">Especies introducidas / invasoras</option>
                 </select>
@@ -1758,11 +1758,11 @@ INDEX_HTML = r"""<!DOCTYPE html>
               </label>
               <label>Año mínimo
                 <select id="fltYearMin" onchange="applyMapFilters()">
-                  <option value="1987" selected>Desde 1987 (Histórico)</option>
-                  <option value="1999">Desde 1999</option>
+                  <option value="{{YEAR_MIN_CL}}" selected>Desde {{YEAR_MIN_CL}} (Histórico)</option>
+                  <option value="{{YEAR_MIN_RMS}}">Desde {{YEAR_MIN_RMS}}</option>
                   <option value="2018">Desde 2018</option>
                   <option value="2022">Desde 2022</option>
-                  <option value="2025">2025–2026</option>
+                  <option value="{{YEAR_RECENT_MIN}}">{{RECENT_SPAN}}</option>
                 </select>
               </label>
               <label>Disponibilidad de audio
@@ -1787,9 +1787,9 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   </select>
                 </label>
                 <label class="layer-chip"><input type="checkbox" id="chkLyrEvents" checked onchange="toggleMapOverlay('events', this.checked)" /> Eventos</label>
-                <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP (246)</label>
-                <label class="layer-chip"><input type="checkbox" id="chkLyrRegiones" onchange="toggleMapOverlay('regiones', this.checked)" /> Regiones (16)</label>
-                <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas (345)</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrSinap" checked onchange="toggleMapOverlay('sinap', this.checked)" /> SINAP ({{SINAP_TOTAL}})</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrRegiones" onchange="toggleMapOverlay('regiones', this.checked)" /> Regiones ({{N_REGIONES}})</label>
+                <label class="layer-chip"><input type="checkbox" id="chkLyrComunas" checked onchange="toggleMapOverlay('comunas', this.checked)" /> Comunas ({{N_COMUNAS}})</label>
                 <label class="layer-chip"><input type="checkbox" id="chkLyrCerros" checked onchange="toggleMapOverlay('cerros', this.checked)" /> Cerros Isla</label>
               </div>
               <div class="map-quick-group">
@@ -1821,8 +1821,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   <span><span class="dot" style="background:#003865;"></span>M4A</span>
                   <span><span class="dot" style="background:#d97706;"></span>MP3</span>
                   <span><span class="dot" style="background:#1d4ed8;"></span>Geofonía / Lluvia / Viento</span>
-                  <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>SINAP con audio (91)</span>
-                  <span><span class="dot" style="background:#ef4444; border:1px dashed #b91c1c; border-radius:2px;"></span>SINAP en silencio (155)</span>
+                  <span><span class="dot" style="background:#14b8a6; border-radius:2px;"></span>SINAP con audio ({{SINAP_CON_AUDIO}})</span>
+                  <span><span class="dot" style="background:#ef4444; border:1px dashed #b91c1c; border-radius:2px;"></span>SINAP en silencio ({{SINAP_SILENT}})</span>
                   <span><span class="dot" style="background:#ea580c;"></span>Cerros Isla (RMS)</span>
                   <span><span class="dot" style="background:#e0f2fe; border:2px solid #0284c7;"></span>Punto múltiple (toca para ver lista)</span>
                   <button class="info-help-btn no-print" id="btnInfoCapas" type="button" onclick="openInfoPopup('capas')" aria-label="Ayuda sobre capas y formatos del mapa" title="Explicación de formatos de audio y capas del mapa">ⓘ Ayuda</button>
@@ -1969,7 +1969,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <span class="home-kicker" style="margin-bottom:0.2rem;">Recorrido Geográfico · Colección Curada</span>
           <h2>Biofonía y geofonía por ecosistemas de Chile</h2>
           <p>
-            Explore <strong>51 estaciones curadas</strong> a lo largo de las <strong>5 macrozonas bioclimáticas</strong> con fotografía de campo, perfil espectral por nicho ecológico y reproducción directa en la misma vista.
+            Explore <strong>{{N_CAROUSEL}} estaciones curadas</strong> a lo largo de las <strong>5 macrozonas bioclimáticas</strong> con fotografía de campo, perfil espectral por nicho ecológico y reproducción directa en la misma vista.
           </p>
         </div>
         <button class="hero-scene-pill no-print" id="galeriaBgCaption" type="button" onclick="stepGalleryBackdrop()" title="Cambiar vista fotográfica de paisaje chileno">Paisaje · Cargando...</button>
@@ -1987,7 +1987,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
               <button class="gal-pill" data-galkind="geofonia" onclick="setGalleryKind('geofonia')" type="button">Solo Geofonía</button>
             </div>
           </div>
-          <div id="carouselCountNote" style="font-size:0.75rem; color:#cbd5e1;">51 estaciones curadas (5 macrozonas de Chile) con fotografía y reproducción directa.</div>
+          <div id="carouselCountNote" style="font-size:0.75rem; color:#cbd5e1;">{{N_CAROUSEL}} estaciones curadas (5 macrozonas de Chile) con fotografía y reproducción directa.</div>
 
           <div class="gal-player-bar" id="galleryPlayerBar">
             <img class="gal-player-thumb" id="galBarThumb" src="" alt="Miniatura de estación sonora activa" style="visibility:hidden;" />
@@ -2029,14 +2029,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <div>
           <nav class="breadcrumb" aria-label="Ruta de navegación">
             <span>Investigación Territorial Aplicada</span><span>/</span>
-            <strong>Observatorio Bioacústico de Chile (1987–2026)</strong>
+            <strong>Observatorio Bioacústico de Chile ({{YEAR_SPAN_CL}})</strong>
           </nav>
-          <h1>Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral</h1>
+          <h1>Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral</h1>
           <p>
-            Monografía metodológica y plataforma acústica sobre <strong>9.478 registros sonoros georreferenciados</strong> de Chile (1987–2026), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago (2.641 eventos).
+            Monografía metodológica y plataforma acústica sobre <strong>{{TOTAL_CHILE}} registros sonoros georreferenciados</strong> de Chile ({{YEAR_SPAN_CL}}), integrados desde GBIF e iNaturalist y homologados con Catalogue of Life y el catálogo de referencia SIB-SBAP (IDEspecie), con foco piloto en la Región Metropolitana de Santiago ({{TOTAL_RMS}} eventos).
           </p>
           <div class="author-line">
-            <strong>John Treimun Ríos</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:john.treimun.r@uai.cl">john.treimun.r@uai.cl</a>) · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID 0009-0000-5982-8863</a> · <a href="https://doi.org/10.5281/zenodo.25773456" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25773456</a> · <a href="https://github.com/OntologiaTerritorial/biofonia.chile" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+            <strong>{{AUTHOR_NAME}}</strong>, Geógrafo e Investigador Territorial Aplicado (<a href="mailto:{{AUTHOR_EMAIL}}">{{AUTHOR_EMAIL}}</a>) · <a href="https://orcid.org/{{ORCID}}" target="_blank" rel="noopener noreferrer">ORCID {{ORCID}}</a> · <a href="https://doi.org/{{DOI_CONCEPT}}" target="_blank" rel="noopener noreferrer">DOI {{DOI_CONCEPT}}</a> · <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Obra complementaria: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
           </div>
         </div>
         <div class="hero-actions no-print">
@@ -2067,7 +2067,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
             <button class="mode-btn active" data-mode="chapters" onclick="setViewMode('chapters')" type="button">Por capítulos</button>
             <button class="mode-btn" data-mode="full" onclick="setViewMode('full')" type="button">Libro completo</button>
           </div>
-          <div>Corte empírico: 12 de diciembre de 2026</div>
+          <div>Corte empírico: {{CUTOFF_ES}}</div>
         </div>
       </aside>
 
@@ -2094,19 +2094,19 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <section class="chapter active" id="sec1">
         <article class="card prose">
           <div class="sec-kicker">Sección 1</div>
-          <h2>Marco conceptual y diagnóstico nacional de biofonía (1987–2026)</h2>
+          <h2>Marco conceptual y diagnóstico nacional de biofonía ({{YEAR_SPAN_CL}})</h2>
           <p>
             La cartografía tradicional y la teledetección óptica describen la forma y la fenología de la cobertura vegetal, pero omiten la actividad biológica que ocurre bajo el dosel arbóreo, entre juncos o en horario nocturno. Aves, anfibios, insectos, viento y cursos de agua generan señales continuas que coexisten con el ruido de rutas y áreas urbanas. En esta investigación planteamos que sistematizar estas grabaciones convierte el sonido ambiental en un observable geográfico medible, útil para contrastar el estado y las perturbaciones de un hábitat más allá de lo que muestra una imagen satelital.
           </p>
           <p>
-            Para quienes se aproximan por primera vez a esta disciplina, la presente monografía reúne de manera accesible la primera línea base nacional de <strong>biofonía georreferenciada</strong> de Chile. El inventario consolida <strong>9.478 grabaciones de campo</strong> capturadas entre 1987 y 2026 en repositorios científicos y de ciencia ciudadana (GBIF e iNaturalist), depuradas para eliminar duplicados y enlazadas especie por especie con el estándar taxonómico internacional Catalogue of Life y el identificador oficial IDEspecie del Servicio de Biodiversidad y Áreas Protegidas (SBAP). De ese total, <strong>2.641 grabaciones</strong> se ubican en la Región Metropolitana de Santiago, ámbito escogido como piloto inicial porque reúne, en distancias acotadas, matriz urbana densa, humedales periurbanos, matorral esclerófilo, cordillera y áreas protegidas.
+            Para quienes se aproximan por primera vez a esta disciplina, la presente monografía reúne de manera accesible la primera línea base nacional de <strong>biofonía georreferenciada</strong> de Chile. El inventario consolida <strong>{{TOTAL_CHILE}} grabaciones de campo</strong> capturadas entre {{YEAR_MIN_CL}} y {{YEAR_MAX_CL}} en repositorios científicos y de ciencia ciudadana (GBIF e iNaturalist), depuradas para eliminar duplicados y enlazadas especie por especie con el estándar taxonómico internacional Catalogue of Life y el identificador oficial IDEspecie del Servicio de Biodiversidad y Áreas Protegidas (SBAP). De ese total, <strong>{{TOTAL_RMS}} grabaciones</strong> se ubican en la Región Metropolitana de Santiago, ámbito escogido como piloto inicial porque reúne, en distancias acotadas, matriz urbana densa, humedales periurbanos, matorral esclerófilo, cordillera y áreas protegidas.
           </p>
           <p>
-            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos base y las cifras del país; la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> explica el diseño técnico del <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (donde se exploran las 16 regiones, paisajes geofónicos, espectrogramas reales, fotografías y vista satelital) y de la <a href="#galeria" onclick="event.preventDefault(); irAVista('galeria')"><strong>Galería Sonora</strong></a> (recorrido curado de 51 estaciones por macrozonas); la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
+            No se requieren conocimientos previos de acústica ni de biología para recorrer esta obra. En esta sección inicial se introducen los conceptos base y las cifras del país; la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a> explica el diseño técnico del <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (donde se exploran las {{N_REGIONES}} regiones, paisajes geofónicos, espectrogramas reales, fotografías y vista satelital) y de la <a href="#galeria" onclick="event.preventDefault(); irAVista('galeria')"><strong>Galería Sonora</strong></a> (recorrido curado de {{N_CAROUSEL}} estaciones por macrozonas); la Sección 3 audita la calidad de los datos e incluye un buscador completo de especies; las Secciones 4 a 6 traducen los indicadores matemáticos a criterios operativos y proponen un protocolo de terreno; y las Secciones 7 y 8 reúnen las iniciativas vigentes en Chile y las referencias bibliográficas.
           </p>
           <p class="no-print" style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
             <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor y Espectro →</button>
-            <button class="btn" type="button" onclick="irAVista('galeria')">Abrir Galería Sonora (51 estaciones) →</button>
+            <button class="btn" type="button" onclick="irAVista('galeria')">Abrir Galería Sonora ({{N_CAROUSEL}} estaciones) →</button>
           </p>
 
           <div class="callout">
@@ -2114,7 +2114,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <div class="callout">
-            <strong>Licencia abierta y citación (Versión 3.0.1 · <a href="https://doi.org/10.5281/zenodo.25773456" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25773456</a>):</strong> El código web del observatorio, el texto de esta monografía, el flujo de reproducibilidad en Python y las matrices espectrales derivadas se distribuyen bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>, mientras las grabaciones y fotografías enlazadas desde GBIF, iNaturalist y Xeno-canto conservan sus licencias de origen. Cita oficial (APA 7): <em>Treimun Ríos, J. (2026). Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral (Versión 3.0.1) [Software y conjunto de datos]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25773456" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.25773456</a></em>
+            <strong>Licencia abierta y citación (Versión {{VERSION}} · <a href="https://doi.org/{{DOI_CONCEPT}}" target="_blank" rel="noopener noreferrer">DOI {{DOI_CONCEPT}}</a>):</strong> El código web del observatorio, el texto de esta monografía, el flujo de reproducibilidad en Python y las matrices espectrales derivadas se distribuyen bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>, mientras las grabaciones y fotografías enlazadas desde GBIF, iNaturalist y Xeno-canto conservan sus licencias de origen. Cita oficial (APA 7): <em>{{AUTHOR_CITE}} ({{RELEASE_YEAR}}). Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral (Versión {{VERSION}}) [Software y conjunto de datos]. Zenodo. <a href="https://doi.org/{{DOI_CONCEPT}}" target="_blank" rel="noopener noreferrer">https://doi.org/{{DOI_CONCEPT}}</a></em>
           </div>
 
           <h3>1.1. Qué es la biofonía y por qué importa medirla territorialmente</h3>
@@ -2247,7 +2247,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
             Incluso más allá del monitoreo pasivo, experimentos marinos demostraron que devolver la voz a un ecosistema degradado acelera su recuperación: al reproducir sonidos de arrecifes sanos mediante altavoces sobre coral muerto, se logró duplicar la llegada de peces juveniles y aumentar en 50% la riqueza de especies (<a class="cite-link" href="#ref-gordon2019" onclick="irARef('ref-gordon2019')">Gordon et al., 2019</a>). En Chile ya existen referentes notables de investigación bioacústica en humedales de Valdivia (<a class="cite-link" href="#ref-otondo2021" onclick="irARef('ref-otondo2021')">Otondo et al., 2021</a>), parques nacionales (<a class="cite-link" href="#ref-conaf2024" onclick="irARef('ref-conaf2024')">CONAF &amp; UCM, 2024</a>), bosques andinos (<a class="cite-link" href="#ref-fma2024" onclick="irARef('ref-fma2024')">Fundación Mar Adentro, 2024</a>), estudios de ruido urbano (<a class="cite-link" href="#ref-chucaolab2024" onclick="irARef('ref-chucaolab2024')">ChucaoLab, 2024</a>) y archivos sonoros abiertos (<a class="cite-link" href="#ref-museo2024" onclick="irARef('ref-museo2024')">Museo Bioacústico, 2024</a>; <a class="cite-link" href="#ref-audiomapa2024" onclick="irARef('ref-audiomapa2024')">Audiomapa, 2024</a>).
           </p>
           <p>
-            La creación del <strong>SBAP</strong> mediante la <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600 (2023)</a> abre la oportunidad de incorporar métricas acústicas dentro del monitoreo oficial de biodiversidad. Este observatorio reúne toda la data pública georreferenciada de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF (2026)</a> e <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist (2026)</a>, homologada con <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> y el <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a>.
+            La creación del <strong>SBAP</strong> mediante la <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600 (2023)</a> abre la oportunidad de incorporar métricas acústicas dentro del monitoreo oficial de biodiversidad. Este observatorio reúne toda la data pública georreferenciada de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF ({{CUTOFF_YEAR}})</a> e <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist ({{CUTOFF_YEAR}})</a>, homologada con <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life ({{CUTOFF_YEAR}})</a> y el <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP ({{CUTOFF_YEAR}})</a>.
           </p>
 
           <h3>1.2. Cifras maestras del inventario nacional</h3>
@@ -2258,7 +2258,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="kpi-grid" id="kpiGridSec1"></div>
 
           <div class="callout">
-            <strong>Diagnóstico nacional sintético:</strong> El crecimiento exponencial de registros desde 2018 responde a la masificación de grabaciones móviles en plataformas ciudadanas y a la exportación hacia GBIF (<a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto, 2026</a>; <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist, 2026</a>). Del total nacional, <strong>2.345 registros (24,7%)</strong> conservan formato WAV sin pérdida apto para análisis espectral, y la Región Metropolitana concentra el <strong>27,9%</strong> del país (2.641 audios). No obstante, el cruce territorial evidencia que solo <strong>91 (37,0%)</strong> de las <strong>246 unidades</strong> del Sistema Nacional de Áreas Protegidas (SINAP) poseen al menos un registro bioacústico, mientras <strong>155 áreas protegidas</strong> permanecen en silencio de datos y la cobertura está fuertemente sesgada hacia la clase Aves (62,7% del total).
+            <strong>Diagnóstico nacional sintético:</strong> El crecimiento exponencial de registros desde 2018 responde a la masificación de grabaciones móviles en plataformas ciudadanas y a la exportación hacia GBIF (<a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto, {{CUTOFF_YEAR}}</a>; <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist, {{CUTOFF_YEAR}}</a>). Del total nacional, <strong>{{WAV_CL}} registros ({{PCT_WAV_CL}})</strong> conservan formato WAV sin pérdida apto para análisis espectral, y la Región Metropolitana concentra el <strong>{{PCT_RMS_CL}}</strong> del país ({{TOTAL_RMS}} audios). No obstante, el cruce territorial evidencia que solo <strong>{{SINAP_CON_AUDIO}} ({{PCT_SINAP_COV}})</strong> de las <strong>{{SINAP_TOTAL}} unidades</strong> del Sistema Nacional de Áreas Protegidas (SINAP) poseen al menos un registro bioacústico, mientras <strong>{{SINAP_SILENT}} áreas protegidas</strong> permanecen en silencio de datos y la cobertura está fuertemente sesgada hacia la clase Aves ({{PCT_AVES_CL}} del total).
           </div>
 
           <h3>1.3. Evolución temporal y distribución regional</h3>
@@ -2268,7 +2268,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <div class="chart-grid">
             <div>
-              <div class="fig-caption"><strong>Figura 1.1.</strong> Serie temporal de registros sonoros en Chile por formato (1987–2026).</div>
+              <div class="fig-caption"><strong>Figura 1.1.</strong> Serie temporal de registros sonoros en Chile por formato ({{YEAR_SPAN_CL}}).</div>
               <div class="chart-box" id="chartTemporalCl"></div>
             </div>
             <div>
@@ -2279,7 +2279,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>1.4. Caracterización taxonómica y separación de paisajes sonoros (Tabla 1.1)</h3>
           <p>
-            Al revisar los grupos biológicos presentes, se comprueba un sesgo marcado hacia las aves: <strong>5.943 grabaciones</strong> pertenecen explícitamente a la clase <code>Aves</code> (y buena parte de las 3.081 observaciones aún sin clase asignada en iNaturalist corresponden también a aves pendientes de validación). En cambio, grupos sensibles a cambios hídricos y microclimáticos como <strong>anfibios</strong> (339 registros), <strong>mamíferos</strong> (60) e <strong>insectos</strong> (52) están fuertemente subrepresentados. Adicionalmente, la auditoría ornitológica identificó <strong>157 registros ambientales</strong> ya contenidos en el catálogo nacional bajo la categoría genérica <code>Animalia</code> o <em>Xeno-canto Soundscapes</em> (<strong>45 en la RMS</strong>: 27 de <em>Xeno-canto Soundscapes</em> y 18 registros sin taxón inferior, frente a 63 de <em>Xeno-canto Soundscapes</em> a nivel nacional), los cuales se integran analíticamente con 23 grabaciones externas curadas de lluvia, viento, esteros y oleaje desde iNaturalist Chile (3 en RMS) para conformar el módulo específico de <strong>180 eventos de geofonía y paisajes sonoros</strong> (48 en la RMS).
+            Al revisar los grupos biológicos presentes, se comprueba un sesgo marcado hacia las aves: <strong>{{AVES_CL}} grabaciones</strong> pertenecen explícitamente a la clase <code>Aves</code> (y buena parte de las {{SIN_CLASE_CL}} observaciones aún sin clase asignada en iNaturalist corresponden también a aves pendientes de validación). En cambio, grupos sensibles a cambios hídricos y microclimáticos como <strong>anfibios</strong> ({{AMPH_CL}} registros), <strong>mamíferos</strong> ({{MAM_CL}}) e <strong>insectos</strong> ({{INS_CL}}) están fuertemente subrepresentados. Adicionalmente, la auditoría ornitológica identificó <strong>{{GEO_SC_CL}} registros ambientales</strong> ya contenidos en el catálogo nacional bajo la categoría genérica <code>Animalia</code> o <em>Xeno-canto Soundscapes</em> (<strong>{{GEO_SC_RMS}} en la RMS</strong>: {{GEO_XC_SC_RMS}} de <em>Xeno-canto Soundscapes</em> y {{GEO_INAT_SC_RMS}} registros sin taxón inferior, frente a {{XC_SC_N}} de <em>Xeno-canto Soundscapes</em> a nivel nacional), los cuales se integran analíticamente con {{GEO_DESC_CL}} grabaciones externas curadas de lluvia, viento, esteros y oleaje desde iNaturalist Chile ({{GEO_DESC_RMS}} en RMS) para conformar el módulo específico de <strong>{{GEO_TOTAL_CL}} eventos de geofonía y paisajes sonoros</strong> ({{GEO_RMS}} en la RMS).
           </p>
           <div class="table-wrap">
             <table>
@@ -2302,7 +2302,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>1.5. Desglose territorial por región y brecha SINAP (Tabla 1.2)</h3>
           <p>
-            La Tabla 1.2 sintetiza la distribución regional del inventario nacional. Tres regiones (Metropolitana, Los Lagos y Valparaíso) concentran el <strong>50,7%</strong> de los registros acústicos chilenos. Sin embargo, el volumen agregado regional oculta disparidades críticas de representatividad espacial: en diversas regiones la captura proviene predominantemente de entornos urbanos o vialidad exterior al <code>SINAP</code>. Destacan los casos de <strong>Ñuble</strong> (145 registros, <strong>0 dentro de SINAP</strong>) y <strong>O'Higgins</strong> (185 registros, solo 4 en SINAP), un déficit que lleva a priorizar campañas de monitoreo acústico pasivo al interior de las áreas protegidas del Estado.
+            La Tabla 1.2 sintetiza la distribución regional del inventario nacional. Tres regiones ({{TOP3_REG_NAMES}}) concentran el <strong>{{PCT_TOP3_REG}}</strong> de los registros acústicos chilenos. Sin embargo, el volumen agregado regional oculta disparidades críticas de representatividad espacial: en diversas regiones la captura proviene predominantemente de entornos urbanos o vialidad exterior al <code>SINAP</code>. Destacan los casos de {{REG_GAP_CLAUSE_HTML}}, un déficit que lleva a priorizar campañas de monitoreo acústico pasivo al interior de las áreas protegidas del Estado.
           </p>
           <div class="table-wrap">
             <table>
@@ -2323,12 +2323,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
             </table>
           </div>
           <p style="font-size:0.86rem; color:#475569;">
-            <strong>Despliegue nacional por regiones:</strong> El selector territorial de la pestaña <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (cuyo diseño se detalla en la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a>) permite conmutar directamente entre el piloto metropolitano, cualquiera de las 16 regiones, los 264 registros de borde costero o la vista nacional completa (<strong>9.478 audios</strong>) sobre las <strong>246 unidades SINAP</strong>, diferenciando las 91 áreas con registros de las 155 áreas aún en silencio de datos. La auditoría espacial de los 264 puntos sin polígono comunal identificó 252 registros litorales o insulares y <strong>12 registros históricos con anomalía de coordenada en fuente</strong> (11 entradas en Putre con longitud desplazada 4° hacia el este y 1 en Farellones desplazada 2° al norte), preservados con bandera explícita de control de calidad.
+            <strong>Despliegue nacional por regiones:</strong> El selector territorial de la pestaña <a href="#visor" onclick="event.preventDefault(); irAVista('visor')"><strong>Visor y Espectro</strong></a> (cuyo diseño se detalla en la <a class="cite-link" href="#sec2" onclick="irACapitulo('sec2')">Sección 2</a>) permite conmutar directamente entre el piloto metropolitano, cualquiera de las {{N_REGIONES}} regiones, los {{BORDER_TOTAL}} registros de borde costero o la vista nacional completa (<strong>{{TOTAL_CHILE}} audios</strong>) sobre las <strong>{{SINAP_TOTAL}} unidades SINAP</strong>, diferenciando las {{SINAP_CON_AUDIO}} áreas con registros de las {{SINAP_SILENT}} áreas aún en silencio de datos. La auditoría espacial de los {{BORDER_TOTAL}} puntos sin polígono comunal identificó {{BORDER_QA_DETAIL_HTML}}, preservados con bandera explícita de control de calidad.
           </p>
 
           <h3>1.6. Síntesis por macrozonas bioclimáticas y brechas nacionales del SINAP (Tablas 1.3 y 1.4)</h3>
           <p>
-            Agrupar el gradiente latitudinal de Chile en <strong>cinco macrozonas bioclimáticas</strong> (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral, más la franja de borde costero e islas) muestra patrones ecológicos que no aparecen al analizar solo regiones administrativas. La <strong>Zona Central</strong> reúne el 46,6% de todo el país (4.413 registros), mientras el <strong>Norte Chico</strong> presenta la mayor proporción de audio sin pérdida (<strong>37,2% WAV</strong>), aunque con solo 38 registros (5,2%) dentro de unidades del SINAP. Por su parte, la <strong>Zona Sur</strong> concentra el <strong>70,2% de todos los registros de anfibios</strong> de Chile (238 de 339 eventos, propios del sotobosque templado lluvioso y humedales de Valdivia, Araucanía y Chiloé), frente a 0 registros de anfibios capturados hasta ahora en el <strong>Norte Grande</strong>.
+            Agrupar el gradiente latitudinal de Chile en <strong>cinco macrozonas bioclimáticas</strong> (Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral, más la franja de borde costero e islas) muestra patrones ecológicos que no aparecen al analizar solo regiones administrativas. La <strong>{{MZ_TOP_NAME}}</strong> reúne el {{MZ_TOP_PCT}} de todo el país ({{MZ_TOP_TOTAL}} registros), mientras el <strong>{{MZ_WAV_TOP_NAME}}</strong> presenta la mayor proporción de audio sin pérdida (<strong>{{MZ_WAV_TOP_PCT}} WAV</strong>), aunque con solo {{MZ_WAV_TOP_SINAP}} registros ({{MZ_WAV_TOP_SINAP_PCT}}) dentro de unidades del SINAP. Por su parte, la <strong>Zona Sur</strong> concentra el <strong>{{PCT_AMPH_SUR}} de todos los registros de anfibios</strong> de Chile ({{AMPH_SUR}} de {{AMPH_CL}} eventos, propios del sotobosque templado lluvioso y humedales de Valdivia, Araucanía y Chiloé), frente a {{AMPH_NG}} registros de anfibios capturados hasta ahora en el <strong>Norte Grande</strong>.
           </p>
           <div class="table-wrap">
             <table>
@@ -2352,14 +2352,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <p style="margin-top:0.9rem;">
-            La <strong>Tabla 1.4</strong> abre por primera vez el diagnóstico completo de las <strong>246 unidades oficiales del SINAP</strong> a escala país (asignadas a su región administrativa de origen en SIB-SBAP; tres unidades bi-regionales que comparten límite con la RMS se contabilizan además en el desglose geométrico metropolitano de la Tabla 5.2). Solo cuatro unidades superan los 70 registros (<em>Santuario Yerba Loca</em> con 146, <em>P.N. La Campana</em> con 113, <em>P.N. Lauca</em> con 85 y <em>S.N. Humedal Río Maipo</em> con 75), destacándose el <em>Santuario Humedal de Tunquén</em> por su alta fidelidad (43 de 46 audios en <code>WAV</code>). Al mismo tiempo, <strong>155 áreas protegidas</strong> presentan cero grabaciones en repositorios abiertos, brecha que orienta las prioridades de muestreo nacional.
+            La <strong>Tabla 1.4</strong> abre por primera vez el diagnóstico completo de las <strong>{{SINAP_TOTAL}} unidades oficiales del SINAP</strong> a escala país (asignadas a su región administrativa de origen en SIB-SBAP; tres unidades bi-regionales que comparten límite con la RMS se contabilizan además en el desglose geométrico metropolitano de la Tabla 5.2). {{SINAP_GT70_CLAUSE_HTML}}. Al mismo tiempo, <strong>{{SINAP_SILENT}} áreas protegidas</strong> presentan cero grabaciones en repositorios abiertos, brecha que orienta las prioridades de muestreo nacional.
           </p>
           <div style="margin:0.75rem 0; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
             <input id="sinapNacSearch" type="text" placeholder="Buscar unidad SINAP, región o categoría..." oninput="renderSinapNacionalTable()" style="padding:0.45rem 0.7rem; border:1px solid #cbd5e1; border-radius:0.45rem; width:100%; max-width:340px; min-width:0; font-size:0.84rem;" />
             <select id="sinapNacEstado" onchange="renderSinapNacionalTable()" style="padding:0.45rem 0.65rem; border:1px solid #cbd5e1; border-radius:0.45rem; font-size:0.82rem; background:#ffffff;">
-              <option value="ALL">Todas las unidades SINAP (246)</option>
-              <option value="WITH_DATA">Con registros bioacústicos (91)</option>
-              <option value="SILENT">En silencio de datos (155)</option>
+              <option value="ALL">Todas las unidades SINAP ({{SINAP_TOTAL}})</option>
+              <option value="WITH_DATA">Con registros bioacústicos ({{SINAP_CON_AUDIO}})</option>
+              <option value="SILENT">En silencio de datos ({{SINAP_SILENT}})</option>
             </select>
             <select id="sinapNacMacro" onchange="renderSinapNacionalTable()" style="padding:0.45rem 0.65rem; border:1px solid #cbd5e1; border-radius:0.45rem; font-size:0.82rem; background:#ffffff;">
               <option value="ALL">Todas las macrozonas</option>
@@ -2402,7 +2402,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="sec-kicker">Sección 2</div>
           <h2>Arquitectura cartográfica, galería y analizador del Visor Nacional</h2>
           <p>
-            Para facilitar una exploración simultánea sin comprimir el mapa ni interrumpir la lectura editorial, el mapa interactivo completo y su analizador espectral operan en la pestaña superior <strong>Visor y Espectro</strong>, mientras el recorrido visual de 51 estaciones curadas por ecosistema dispone de su propia vista dedicada en <strong>Galería Sonora</strong>. Desde el visor es posible conmutar entre el piloto metropolitano (<strong>2.641 registros</strong> y 26 <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>16 regiones</strong>, las <strong>345 comunas</strong> o el inventario completo de Chile (<strong>9.478 grabaciones</strong>) sobre las <strong>246 áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>).
+            Para facilitar una exploración simultánea sin comprimir el mapa ni interrumpir la lectura editorial, el mapa interactivo completo y su analizador espectral operan en la pestaña superior <strong>Visor y Espectro</strong>, mientras el recorrido visual de {{N_CAROUSEL}} estaciones curadas por ecosistema dispone de su propia vista dedicada en <strong>Galería Sonora</strong>. Desde el visor es posible conmutar entre el piloto metropolitano (<strong>{{TOTAL_RMS}} registros</strong> y {{N_CERROS_RMS}} <strong>Cerros Isla</strong>), las <strong>5 macrozonas bioclimáticas</strong>, cualquiera de las <strong>{{N_REGIONES}} regiones</strong>, las <strong>{{N_COMUNAS}} comunas</strong> o el inventario completo de Chile (<strong>{{TOTAL_CHILE}} grabaciones</strong>) sobre las <strong>{{SINAP_TOTAL}} áreas del SINAP</strong> (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, {{CUTOFF_YEAR}}</a>).
           </p>
           <p class="no-print" style="margin:0.85rem 0 1.1rem 0; display:flex; flex-wrap:wrap; gap:0.55rem;">
             <button class="btn btn-dark" type="button" onclick="irAVista('visor')">Abrir Visor y Espectro →</button>
@@ -2411,12 +2411,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>2.1. Capas geoespaciales, continuidad de límites y diferenciación SINAP</h3>
           <p>
-            Toda la cartografía nacional y metropolitana está compilada bajo sistema geodésico WGS 84 (<code>EPSG:4326</code>) y procesada métricamente en UTM Huso 19 Sur (<code>EPSG:32719</code>). Las geometrías oficiales de las <strong>16 regiones</strong> y <strong>345 comunas</strong> fueron depuradas manteniendo la continuidad topológica de sus deslindes compartidos a escala web, evitando brechas o superposiciones entre límites administrativos. Las <strong>246 unidades del SINAP</strong> se diferencian en verde (<strong>91 áreas</strong> con evidencia bioacústica) y rojo punteado (<strong>155 áreas</strong> en silencio de datos).
+            Toda la cartografía nacional y metropolitana está compilada bajo sistema geodésico WGS 84 (<code>EPSG:4326</code>) y procesada métricamente en UTM Huso 19 Sur (<code>EPSG:32719</code>). Las geometrías oficiales de las <strong>{{N_REGIONES}} regiones</strong> y <strong>{{N_COMUNAS}} comunas</strong> fueron depuradas manteniendo la continuidad topológica de sus deslindes compartidos a escala web, evitando brechas o superposiciones entre límites administrativos. Las <strong>{{SINAP_TOTAL}} unidades del SINAP</strong> se diferencian en verde (<strong>{{SINAP_CON_AUDIO}} áreas</strong> con evidencia bioacústica) y rojo punteado (<strong>{{SINAP_SILENT}} áreas</strong> en silencio de datos).
           </p>
 
           <h3>2.2. Analizador espectral, lectura ecológica y reproducción de audio</h3>
           <p>
-            La colección curada integra <strong>51 estaciones</strong> distribuidas en las 5 macrozonas (explorables de forma directa en <strong>Galería Sonora</strong> y enlazadas al mapa) junto a <strong>577 espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) procesados previamente de forma reproducible para asegurar una visualización fluida en cualquier navegador sin depender de descargas masivas en tiempo real. Al seleccionar cualquier registro en el <strong>Visor y Espectro</strong>, el panel espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> (1.574 en RMS y 51/51 de la galería) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> o repositorios externos heredados disponen de enlace directo a su ficha oficial.
+            La colección curada integra <strong>{{N_CAROUSEL}} estaciones</strong> distribuidas en las 5 macrozonas (explorables de forma directa en <strong>Galería Sonora</strong> y enlazadas al mapa) junto a <strong>{{N_SPEC}} espectrogramas STFT reales</strong> (0–12 kHz, remuestreo a 24 kHz, ventana Hann de 1.024 muestras con 50% de solapamiento, ventana ≤ 20 s) procesados previamente de forma reproducible para asegurar una visualización fluida en cualquier navegador sin depender de descargas masivas en tiempo real. Al seleccionar cualquier registro en el <strong>Visor y Espectro</strong>, el panel espectral se actualiza en paralelo con una lectura contextual que cruza su banda dominante con el piso vegetacional de <a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff (2017)</a>, estatus SINAP y alcance físico del formato (<code>WAV</code>, <code>M4A</code>, <code>MP3</code>); los registros en <code>static.inaturalist.org</code> ({{RMS_INAT_STREAMS}} en RMS y {{N_CAROUSEL}}/{{N_CAROUSEL}} de la galería) se reproducen directamente, mientras los alojados en <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto ({{CUTOFF_YEAR}})</a> o repositorios externos heredados disponen de enlace directo a su ficha oficial.
           </p>
         </article>
         <div class="chap-footer">
@@ -2431,12 +2431,12 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="sec-kicker">Sección 3</div>
           <h2>Auditoría de calidad de datos, licencias y catálogo SBAP</h2>
           <p>
-            Al integrar repositorios heterogéneos de biodiversidad, un mismo registro puede figurar duplicado entre plataformas cuando una observación ciudadana se exporta hacia agregadores globales. De no depurarse esa redundancia, los indicadores de riqueza y densidad territorial quedan sobreestimados. El procedimiento determinista de consolidación parsea el identificador numérico de <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist (2026)</a> desde los campos <code>occurrenceID</code> y <code>references</code> en las ocurrencias de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF (2026)</a> antes de consultar la API directa de iNaturalist Chile, removiendo exactamente <strong>2.122 registros duplicados</strong> y conservando <strong>6.486</strong> registros vía GBIF más <strong>2.992</strong> exclusivos de iNaturalist (<strong>9.478 registros nacionales</strong>). El protocolo completo, sus reglas de cruce y los resúmenes de auditoría se publican en el repositorio para verificación independiente.
+            Al integrar repositorios heterogéneos de biodiversidad, un mismo registro puede figurar duplicado entre plataformas cuando una observación ciudadana se exporta hacia agregadores globales. De no depurarse esa redundancia, los indicadores de riqueza y densidad territorial quedan sobreestimados. El procedimiento determinista de consolidación parsea el identificador numérico de <a class="cite-link" href="#ref-inat2026" onclick="irARef('ref-inat2026')">iNaturalist ({{CUTOFF_YEAR}})</a> desde los campos <code>occurrenceID</code> y <code>references</code> en las ocurrencias de <a class="cite-link" href="#ref-gbif2026" onclick="irARef('ref-gbif2026')">GBIF ({{CUTOFF_YEAR}})</a> antes de consultar la API directa de iNaturalist Chile, removiendo exactamente <strong>{{DUP_REMOVED}} registros duplicados</strong> y conservando <strong>{{GBIF_CL}}</strong> registros vía GBIF más <strong>{{INAT_CL}}</strong> exclusivos de iNaturalist (<strong>{{TOTAL_CHILE}} registros nacionales</strong>). El protocolo completo, sus reglas de cruce y los resúmenes de auditoría se publican en el repositorio para verificación independiente.
           </p>
 
           <h3>3.1. Composición por conjunto de datos origen (Tabla 3.1)</h3>
           <p>
-            La Tabla 3.1 desagrega la contribución de cada fuente. <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto (2026)</a> concentra 4.098 registros en total: 4.021 audios en su colección ornitológica histórica (con 75,5% en formato MP3), 63 paisajes sonoros ambientales completos y 14 registros de anuros, ortópteros y quirópteros (75,2% en MP3 al considerar todas las colecciones). En contraste, iNaturalist aporta capturas contemporáneas con mayor proporción de archivos WAV sin pérdida (1.329 registros WAV al sumar las ocurrencias indexadas en GBIF y las recuperadas directamente desde su interfaz de consulta).
+            La Tabla 3.1 desagrega la contribución de cada fuente. <a class="cite-link" href="#ref-xenocanto2026" onclick="irARef('ref-xenocanto2026')">Xeno-canto ({{CUTOFF_YEAR}})</a> concentra {{XC_TOTAL}} registros en total: {{XC_BIRD_N}} audios en su colección ornitológica histórica (con {{XC_BIRD_MP3_PCT}} en formato MP3), {{XC_SC_N}} paisajes sonoros ambientales completos y {{XC_OTHER_N}} registros de anuros, ortópteros y quirópteros ({{XC_ALL_MP3_PCT}} en MP3 al considerar todas las colecciones). En contraste, iNaturalist aporta capturas contemporáneas con mayor proporción de archivos WAV sin pérdida ({{INAT_ALL_WAV}} registros WAV al sumar las ocurrencias indexadas en GBIF y las recuperadas directamente desde su interfaz de consulta).
           </p>
           <div class="table-wrap">
             <table>
@@ -2457,10 +2457,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>3.2. Precisión temporal, incertidumbre espacial y licencias (Tabla 3.2)</h3>
           <p>
-            La calibración rigurosa de modelos ecoacústicos requiere caracterizar la precisión temporal y posicional de cada observación. A escala nacional, el <strong>53,0%</strong> de los registros (y el <strong>56,6%</strong> en la RMS) declara hora exacta de grabación; el porcentaje restante consigna únicamente fecha calendario, por lo que queda excluido de análisis de actividad circadiana. En la componente espacial, la mediana de incertidumbre declarada alcanza <strong>20,0 m</strong> para Chile y <strong>67,0 m</strong> para la RMS. Asimismo, la auditoría geométrica detectó 11 registros históricos declarados en «Putre, CH» cuya longitud en origen (-65,58°) cae fuera del polígono administrativo nacional (excluidos correctamente de la asignación regional) y 23 grabaciones compartidas entre pares de observaciones multi-especie.
+            La calibración rigurosa de modelos ecoacústicos requiere caracterizar la precisión temporal y posicional de cada observación. A escala nacional, el <strong>{{HORA_CL_PCT}}</strong> de los registros (y el <strong>{{HORA_RMS_PCT}}</strong> en la RMS) declara hora exacta de grabación; el porcentaje restante consigna únicamente fecha calendario, por lo que queda excluido de análisis de actividad circadiana. En la componente espacial, la mediana de incertidumbre declarada alcanza <strong>{{UNCERT_CL_M}} m</strong> para Chile y <strong>{{UNCERT_RMS_M}} m</strong> para la RMS. Asimismo, la auditoría geométrica detectó {{BORDER_QA}} registros históricos con anomalía de coordenada en origen fuera del polígono administrativo nacional (excluidos correctamente de la asignación regional) y {{SHARED_AUDIO_EXTRA}} grabaciones compartidas entre pares de observaciones multi-especie.
           </p>
           <p>
-            Respecto de las condiciones de licenciamiento, la Tabla 3.2 indica que más del 82% de los archivos se distribuye bajo licencias Creative Commons no comerciales (<code>CC BY-NC</code>, <code>CC BY-NC-SA</code>, <code>CC BY-NC-ND</code>). Este marco habilita la investigación científica, la docencia y el entrenamiento de modelos académicos, restringiendo la redistribución o explotación comercial directa de grabaciones de terceros sin autorización de sus autores.
+            Respecto de las condiciones de licenciamiento, la Tabla 3.2 indica que el {{PCT_NC_LICENSES}} de los archivos se distribuye bajo licencias Creative Commons no comerciales (<code>CC BY-NC</code>, <code>CC BY-NC-SA</code>, <code>CC BY-NC-ND</code>). Este marco habilita la investigación científica, la docencia y el entrenamiento de modelos académicos, restringiendo la redistribución o explotación comercial directa de grabaciones de terceros sin autorización de sus autores.
           </p>
           <div class="table-wrap">
             <table>
@@ -2478,7 +2478,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <div class="callout">
-            <strong>Estándar de homologación taxonómica y alcance técnico de formatos WAV:</strong> Cada taxón fue enlazado por doble vía al código identificador de <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life (2026)</a> (97,42% de cobertura) y a la columna oficial <code>IDEspecie</code> del registro oficial de especies del <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP (2026)</a> (85,16% de cobertura). La verificación técnica sobre la RMS confirmó <strong>0 URLs nulas</strong> (1.574 alojadas en iNaturalist y 1.067 en Xeno-canto), comprobando encabezados LPCM <code>RIFF/WAVE</code> (44,1 kHz / 16-bit en iNaturalist; 48–96 kHz / 24-bit en Xeno-canto), <code>MP3</code> y <code>M4A</code>, además de <strong>392 eventos sonoros con fotografía de campo</strong> asociada (correspondientes a 375 observaciones únicas). No obstante, conservar formato <code>WAV</code> sin compresión garantiza fidelidad frente al recorte psicoacústico de <code>MP3/M4A</code>, <strong>pero no implica calibración acústica de micrófono</strong> ni nivel absoluto de presión sonora (dB SPL), dado que los dispositivos ciudadanos pueden aplicar ganancia automática (AGC) sin curva de respuesta conocida; las mediciones intersitio calibradas corresponden al protocolo autónomo de la Sección 6. Para los registros sin fotografía in situ (especialmente los 1.067 de Xeno-canto), el enriquecimiento vía iNaturalist Taxa aporta fotografía referencial de la especie en el <strong>98,3%</strong> de la RMS, nombre común en español en el <strong>95,4%</strong> y estatus biogeográfico (181 endémicos, 1.684 nativos y 208 introducidos). Asimismo, se documenta la sinonimia de transición taxonómica entre <em>Troglodytes aedon</em> (49 registros), <em>Troglodytes musculus</em> (47) y la subespecie <em>Troglodytes aedon musculus</em> (48) (144 registros en conjunto para el chercán común en la RMS), evitando conteos artificialmente inflados al interpretar riqueza de especies.
+            <strong>Estándar de homologación taxonómica y alcance técnico de formatos WAV:</strong> Cada taxón fue enlazado por doble vía al código identificador de <a class="cite-link" href="#ref-col2026" onclick="irARef('ref-col2026')">Catalogue of Life ({{CUTOFF_YEAR}})</a> ({{PCT_COL}} de cobertura) y a la columna oficial <code>IDEspecie</code> del registro oficial de especies del <a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">Geoportal SIB-SBAP ({{CUTOFF_YEAR}})</a> ({{PCT_SBAP}} de cobertura). La verificación técnica sobre la RMS confirmó <strong>0 URLs nulas</strong> ({{RMS_INAT_STREAMS}} alojadas en iNaturalist y {{RMS_XC_EXT}} en Xeno-canto), comprobando encabezados LPCM <code>RIFF/WAVE</code> (44,1 kHz / 16-bit en iNaturalist; 48–96 kHz / 24-bit en Xeno-canto), <code>MP3</code> y <code>M4A</code>, además de <strong>{{RMS_OBS_PHOTOS}} eventos sonoros con fotografía de campo</strong> asociada (correspondientes a {{RMS_UNIQUE_PHOTO_OBS}} observaciones únicas). No obstante, conservar formato <code>WAV</code> sin compresión garantiza fidelidad frente al recorte psicoacústico de <code>MP3/M4A</code>, <strong>pero no implica calibración acústica de micrófono</strong> ni nivel absoluto de presión sonora (dB SPL), dado que los dispositivos ciudadanos pueden aplicar ganancia automática (AGC) sin curva de respuesta conocida; las mediciones intersitio calibradas corresponden al protocolo autónomo de la Sección 6. Para los registros sin fotografía in situ (especialmente los {{RMS_XC_EXT}} de Xeno-canto), el enriquecimiento vía iNaturalist Taxa aporta fotografía referencial de la especie en el <strong>{{PCT_REF_IMG_RMS}}</strong> de la RMS, nombre común en español en el <strong>{{PCT_NAME_ES_RMS}}</strong> y estatus biogeográfico ({{RMS_ENDEMIC}} endémicos, {{RMS_NATIVE}} nativos y {{RMS_INTRODUCED}} introducidos). Asimismo, se documenta la sinonimia de transición taxonómica entre <em>Troglodytes aedon</em> ({{TROG_AEDON}} registros), <em>Troglodytes musculus</em> ({{TROG_MUSCULUS}}) y la subespecie <em>Troglodytes aedon musculus</em> ({{TROG_SUBSP}}) ({{TROG_SUM}} registros en conjunto para el chercán común en la RMS), evitando conteos artificialmente inflados al interpretar riqueza de especies.
           </div>
 
           <h3>3.3. Catálogo maestro homologado SBAP (IDEspecie) × Catalogue of Life × GBIF (Tabla 3.3)</h3>
@@ -2660,7 +2660,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="sec-kicker">Sección 5</div>
           <h2>Diagnóstico territorial del Piloto Región Metropolitana (RMS)</h2>
           <p>
-            La Región Metropolitana concentra <strong>2.641 eventos sonoros</strong> (1999–2026), con <strong>830 archivos <code>WAV</code></strong> sin pérdida y <strong>248 registros</strong> dentro del <code>SINAP</code> oficial (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>). Optamos por iniciar el pilotaje en esta región porque concentra, en distancias cortas, gradientes marcados desde la trama urbana de Santiago hacia humedales periurbanos, bosque esclerófilo y alta montaña, condición apropiada para calibrar modelos antes de extenderlos al resto del país.
+            La Región Metropolitana concentra <strong>{{TOTAL_RMS}} eventos sonoros</strong> ({{YEAR_SPAN_RMS}}), con <strong>{{WAV_RMS}} archivos <code>WAV</code></strong> sin pérdida y <strong>{{EN_SINAP_RMS}} registros</strong> dentro del <code>SINAP</code> oficial (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, {{CUTOFF_YEAR}}</a>). Optamos por iniciar el pilotaje en esta región porque concentra, en distancias cortas, gradientes marcados desde la trama urbana de Santiago hacia humedales periurbanos, bosque esclerófilo y alta montaña, condición apropiada para calibrar modelos antes de extenderlos al resto del país.
           </p>
 
           <h3>5.1. Estacionalidad anual y sesgo horario de la captura ciudadana</h3>
@@ -2674,18 +2674,18 @@ INDEX_HTML = r"""<!DOCTYPE html>
               <div class="chart-box" id="chartMonthlyRms"></div>
             </div>
             <div>
-              <div class="fig-caption"><strong>Figura 5.2.</strong> Distribución por franja horaria en RMS (n = 1.495 con hora exacta).</div>
+              <div class="fig-caption"><strong>Figura 5.2.</strong> Distribución por franja horaria en RMS (n = {{HR_RMS_N}} con hora exacta).</div>
               <div class="chart-box" id="chartHorariosRms"></div>
             </div>
           </div>
 
           <div class="callout">
-            <strong>Sesgo circadiano detectado:</strong> De los 1.495 registros con hora exacta en la RMS, el <strong>27,8% (416)</strong> fue grabado en la tarde (13–17 h) y solo el <strong>26,2% (392)</strong> en el amanecer (06–09 h), mientras que noche y madrugada combinadas suman apenas <strong>188 registros (12,6%)</strong>. Esto subestima sistemáticamente el coro matinal de paseriformes, la actividad crepuscular de aves rapaces nocturnas y los coros de anfibios y quirópteros, justificando la instalación de sensores autónomos programados en terreno (<a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).
+            <strong>Sesgo circadiano detectado:</strong> De los {{HR_RMS_N}} registros con hora exacta en la RMS, el <strong>{{PCT_HR_TARDE}} ({{HR_TARDE_N}})</strong> fue grabado en la tarde (13–17 h) y solo el <strong>{{PCT_HR_AMANE}} ({{HR_AMANE_N}})</strong> en el amanecer (06–09 h), mientras que noche y madrugada combinadas suman apenas <strong>{{HR_NOCHE_N}} registros ({{PCT_HR_NOCHE}})</strong>. Esto subestima sistemáticamente el coro matinal de paseriformes, la actividad crepuscular de aves rapaces nocturnas y los coros de anfibios y quirópteros, justificando la instalación de sensores autónomos programados en terreno (<a class="cite-link" href="#ref-hill2018" onclick="irARef('ref-hill2018')">Hill et al., 2018</a>).
           </div>
 
           <h3>5.2. Cobertura por piso vegetacional de Luebert &amp; Pliscoff (Tabla 5.1)</h3>
           <p>
-            Al cruzar los puntos de la RMS con la cartografía oficial de ecosistemas terrestres (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>), se observa que <strong>1.000 eventos (37,9%)</strong> ocurren dentro de la matriz urbana o agrícola sin piso vegetacional remanente. Entre los ecosistemas nativos destaca el <em>Bosque espinoso mediterráneo interior</em> (<code>P32</code>, 807 audios y 422 <code>WAV</code>), impulsado por la alta visitación al Humedal de Batuco en Lampa; en el extremo opuesto, el emblemático <em>Bosque caducifolio mediterráneo costero de Nothofagus macrocarpa</em> (<code>P46</code>, roble de Santiago) suma apenas 14 audios (3 <code>WAV</code>).
+            Al cruzar los puntos de la RMS con la cartografía oficial de ecosistemas terrestres (<a class="cite-link" href="#ref-luebert2017" onclick="irARef('ref-luebert2017')">Luebert &amp; Pliscoff, 2017</a>), se observa que <strong>{{URB_RMS_N}} eventos ({{PCT_URB_RMS}})</strong> ocurren dentro de la matriz urbana o agrícola sin piso vegetacional remanente. Entre los ecosistemas nativos destaca el <em>Bosque espinoso mediterráneo interior</em> (<code>P32</code>, {{P32_AUDIOS}} audios y {{P32_WAV}} <code>WAV</code>), impulsado por la alta visitación al Humedal de Batuco en Lampa; en el extremo opuesto, el emblemático <em>Bosque caducifolio mediterráneo costero de Nothofagus macrocarpa</em> (<code>P46</code>, roble de Santiago) suma apenas {{P46_AUDIOS}} audios ({{P46_WAV}} <code>WAV</code>).
           </p>
           <div class="table-wrap">
             <table>
@@ -2706,7 +2706,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
           <h3>5.3. Brechas en áreas protegidas SINAP de la RMS (Tabla 5.2)</h3>
           <p>
-            La Tabla 5.2 constituye un insumo operativo directo para planificar el levantamiento en terreno. Identifica tres unidades con línea base para calibración de modelos (<em>Santuario Yerba Loca</em> con 146 audios, <em>Santuario Laguna de Batuco</em> con 64 audios y 33 <code>WAV</code>, y <em>Parque Nacional Río Clarillo</em> con 17 audios y 14 <code>WAV</code>), frente a <strong>siete áreas protegidas oficiales con cero audios</strong> (<em>Cruz de Piedra</em>, <em>Los Nogales</em>, <em>Roblería del Cobre de Loncha</em>, <em>El Morado</em>, <em>El Ajial</em>, <em>Horcón de Piedra</em> y <em>Las Torcazas de Pirque</em>).
+            La Tabla 5.2 constituye un insumo operativo directo para planificar el levantamiento en terreno. {{SINAP_RMS_BASE_CLAUSE_HTML}}, {{SINAP_RMS_SILENT_CLAUSE_HTML}}.
           </p>
           <div class="table-wrap">
             <table>
@@ -2835,7 +2835,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <div class="callout">
-            <strong>Integración en Sistemas de Información Geográfica (SIG):</strong> La base espacial y temporal de Chile (16 regiones, 246 áreas SINAP, 126 pisos vegetacionales y sitios Ramsar/Biósfera) junto al detalle metropolitano se encuentra compilada en un modelo cartográfico interoperable bajo proyección geográfica WGS 84 (<code>EPSG:4326</code>) y métrica UTM Huso 19 Sur (<code>EPSG:32719</code>) con atributo temporal estandarizado para análisis en series de tiempo.
+            <strong>Integración en Sistemas de Información Geográfica (SIG):</strong> La base espacial y temporal de Chile ({{N_REGIONES}} regiones, {{SINAP_TOTAL}} áreas SINAP, {{N_PISOS_CL}} pisos vegetacionales y sitios Ramsar/Biósfera) junto al detalle metropolitano se encuentra compilada en un modelo cartográfico interoperable bajo proyección geográfica WGS 84 (<code>EPSG:4326</code>) y métrica UTM Huso 19 Sur (<code>EPSG:32719</code>) con atributo temporal estandarizado para análisis en series de tiempo.
           </div>
 
           <details class="pilot-submit-box no-print" id="pilotCitizenDetails" ontoggle="if(this.open) setTimeout(initCitizenPilotOnce, 80)">
@@ -2908,7 +2908,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="sec-kicker">Sección 7</div>
           <h2>Ecosistema nacional de plataformas, mapas sonoros e iniciativas bioacústicas</h2>
           <p>
-            El desarrollo de la bioacústica y de la cartografía sonora en Chile reúne iniciativas artísticas, laboratorios universitarios, redes de ciencia ciudadana, plataformas de evaluación ambiental y pilotos en áreas protegidas. Sin embargo, estas iniciativas operan por separado: las colecciones patrimoniales suelen carecer de codificación taxonómica estándar y los repositorios académicos permanecen acotados a sitios experimentales específicos. La Tabla 7.1 sistematiza los 14 referentes nacionales activos verificados y provee acceso directo a cada sitio.
+            El desarrollo de la bioacústica y de la cartografía sonora en Chile reúne iniciativas artísticas, laboratorios universitarios, redes de ciencia ciudadana, plataformas de evaluación ambiental y pilotos en áreas protegidas. Sin embargo, estas iniciativas operan por separado: las colecciones patrimoniales suelen carecer de codificación taxonómica estándar y los repositorios académicos permanecen acotados a sitios experimentales específicos. La Tabla 7.1 sistematiza los {{N_INICIATIVAS}} referentes nacionales activos verificados y provee acceso directo a cada sitio.
           </p>
 
           <div class="table-wrap">
@@ -2994,14 +2994,14 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   <td><a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
                 </tr>
                 <tr>
-                  <td><strong>Club de Bioacústica ROC</strong> (<a class="cite-link" href="#ref-roc2026" onclick="irARef('ref-roc2026')">2026</a>)</td>
+                  <td><strong>Club de Bioacústica ROC</strong> (<a class="cite-link" href="#ref-roc2026" onclick="irARef('ref-roc2026')">{{CUTOFF_YEAR}}</a>)</td>
                   <td>Red de Observadores de Aves</td>
                   <td>Ciencia ciudadana y formación</td>
                   <td>Alcance nacional; grabación y análisis de vocalizaciones de aves.</td>
                   <td><a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
                 </tr>
                 <tr>
-                  <td><strong>eBird Chile / Macaulay</strong> (<a class="cite-link" href="#ref-ebird2026" onclick="irARef('ref-ebird2026')">2026</a>)</td>
+                  <td><strong>eBird Chile / Macaulay</strong> (<a class="cite-link" href="#ref-ebird2026" onclick="irARef('ref-ebird2026')">{{CUTOFF_YEAR}}</a>)</td>
                   <td>Cornell Lab / ROC Chile</td>
                   <td>Repositorio ornitológico abierto</td>
                   <td>Cobertura nacional de listas y grabaciones de aves chilenas.</td>
@@ -3015,7 +3015,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
                   <td><a href="https://tetrapoda.cl/" target="_blank" rel="noopener noreferrer">Visitar ↗</a></td>
                 </tr>
                 <tr>
-                  <td><strong>Mapas de Ruido Ambiental</strong> (<a class="cite-link" href="#ref-mma2026" onclick="irARef('ref-mma2026')">2026</a>)</td>
+                  <td><strong>Mapas de Ruido Ambiental</strong> (<a class="cite-link" href="#ref-mma2026" onclick="irARef('ref-mma2026')">{{CUTOFF_YEAR}}</a>)</td>
                   <td>Ministerio del Medio Ambiente</td>
                   <td>Cartografía oficial de ruido</td>
                   <td>Áreas metropolitanas y ciudades principales; foco en antropofonía.</td>
@@ -3026,7 +3026,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           </div>
 
           <div class="callout">
-            <strong>Síntesis comparativa y aporte específico:</strong> A diferencia de los mapas sonoros temáticos o archivos de sitio único, este observatorio articula por primera vez a escala nacional un corpus deduplicado de 9.478 audios con trazabilidad taxonómica triple (IDEspecie SBAP × Catalogue of Life × GBIF) y evaluación explícita de vacíos dentro de las 246 unidades del Sistema Nacional de Áreas Protegidas (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, 2026</a>; <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600, 2023</a>).
+            <strong>Síntesis comparativa y aporte específico:</strong> A diferencia de los mapas sonoros temáticos o archivos de sitio único, este observatorio articula por primera vez a escala nacional un corpus deduplicado de {{TOTAL_CHILE}} audios con trazabilidad taxonómica triple (IDEspecie SBAP × Catalogue of Life × GBIF) y evaluación explícita de vacíos dentro de las {{SINAP_TOTAL}} unidades del Sistema Nacional de Áreas Protegidas (<a class="cite-link" href="#ref-sbap2026" onclick="irARef('ref-sbap2026')">SIB-SBAP, {{CUTOFF_YEAR}}</a>; <a class="cite-link" href="#ref-ley21600" onclick="irARef('ref-ley21600')">Ley N° 21.600, 2023</a>).
           </div>
 
           <h3>Transparencia en el uso de inteligencia artificial y responsabilidad investigativa</h3>
@@ -3046,7 +3046,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <div class="sec-kicker">Sección 8</div>
           <h2>Referencias bibliográficas, normativa y fuentes institucionales (APA 7)</h2>
           <p class="prose">
-            Este capítulo reúne las <strong>33 referencias</strong> verificadas y citadas bidireccionalmente a lo largo del manuscrito (14 publicaciones y obras científicas o teóricas con identificador directo, y 19 fuentes normativas, estándares técnicos, plataformas nacionales e infraestructuras de datos abiertos).
+            Este capítulo reúne las <strong>{{N_BIB_REFS}} referencias</strong> verificadas y citadas bidireccionalmente a lo largo del manuscrito ({{N_BIB_SCI}} publicaciones y obras científicas o teóricas con identificador directo, y {{N_BIB_INST}} fuentes normativas, estándares técnicos, plataformas nacionales e infraestructuras de datos abiertos).
           </p>
 
           <h3>8.1. Literatura científica en ecoacústica, ecología del paisaje y teoría territorial</h3>
@@ -3070,24 +3070,24 @@ INDEX_HTML = r"""<!DOCTYPE html>
           <h3>8.2. Normativa, iniciativas chilenas, estándares e infraestructuras de datos</h3>
           <ul class="bib-list">
             <li class="bib-item" id="ref-audiomapa2024">Audiomapa. (2024). Plataforma de cartografía sonora colaborativa de Latinoamérica y Chile. <a href="https://audiomapa.org/" target="_blank" rel="noopener noreferrer">https://audiomapa.org/</a></li>
-            <li class="bib-item" id="ref-col2026">Catalogue of Life. (2026). <em>Catalogue of Life Extended Release (ChecklistBank)</em> [Base taxonómica y servicio de correspondencia]. <a href="https://www.catalogueoflife.org/" target="_blank" rel="noopener noreferrer">https://www.catalogueoflife.org/</a></li>
+            <li class="bib-item" id="ref-col2026">Catalogue of Life. ({{CUTOFF_YEAR}}). <em>Catalogue of Life Extended Release (ChecklistBank)</em> [Base taxonómica y servicio de correspondencia]. <a href="https://www.catalogueoflife.org/" target="_blank" rel="noopener noreferrer">https://www.catalogueoflife.org/</a></li>
             <li class="bib-item" id="ref-chucaolab2024">ChucaoLab. (2024). Laboratorio de investigación en paisajes sonoros, biodiversidad y antropofonía en Chile. Universidad de Chile. <a href="https://www.chucaolab.cl/" target="_blank" rel="noopener noreferrer">https://www.chucaolab.cl/</a></li>
             <li class="bib-item" id="ref-conaf2024">Corporación Nacional Forestal &amp; Universidad Católica del Maule. (2024). Piloto de monitoreo acústico pasivo en el Parque Nacional Radal Siete Tazas. CONAF. <a href="https://www.conaf.cl/" target="_blank" rel="noopener noreferrer">https://www.conaf.cl/</a></li>
-            <li class="bib-item" id="ref-ebird2026">eBird Chile &amp; Macaulay Library. (2026). <em>Archivo ciudadano de observaciones y grabaciones aviares de Chile</em>. Cornell Lab of Ornithology &amp; Red de Observadores de Aves. <a href="https://ebird.org/region/CL" target="_blank" rel="noopener noreferrer">https://ebird.org/region/CL</a></li>
+            <li class="bib-item" id="ref-ebird2026">eBird Chile &amp; Macaulay Library. ({{CUTOFF_YEAR}}). <em>Archivo ciudadano de observaciones y grabaciones aviares de Chile</em>. Cornell Lab of Ornithology &amp; Red de Observadores de Aves. <a href="https://ebird.org/region/CL" target="_blank" rel="noopener noreferrer">https://ebird.org/region/CL</a></li>
             <li class="bib-item" id="ref-fma2024">Fundación Mar Adentro. (2024). Monitoreo bioacústico en bosques templados andinos de Reserva Bosque Pehuén. <a href="https://fundacionmaradentro.cl/" target="_blank" rel="noopener noreferrer">https://fundacionmaradentro.cl/</a></li>
-            <li class="bib-item" id="ref-gbif2026">Global Biodiversity Information Facility. (2026). <em>GBIF Occurrence Search: Registros sonoros georreferenciados en Chile</em> [Conjunto de datos]. <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">https://www.gbif.org/</a></li>
-            <li class="bib-item" id="ref-inat2026">iNaturalist. (2026). <em>Observaciones georreferenciadas con registro de audio en Chile</em> [Conjunto de datos]. <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">https://www.inaturalist.org/</a></li>
+            <li class="bib-item" id="ref-gbif2026">Global Biodiversity Information Facility. ({{CUTOFF_YEAR}}). <em>GBIF Occurrence Search: Registros sonoros georreferenciados en Chile</em> [Conjunto de datos]. <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">https://www.gbif.org/</a></li>
+            <li class="bib-item" id="ref-inat2026">iNaturalist. ({{CUTOFF_YEAR}}). <em>Observaciones georreferenciadas con registro de audio en Chile</em> [Conjunto de datos]. <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">https://www.inaturalist.org/</a></li>
             <li class="bib-item" id="ref-labacam2024">Laboratorio de Acústica Ambiental. (2024). <em>Investigación en mapas de ruido urbano y análisis acústico automatizado</em>. Instituto de Acústica, Universidad Austral de Chile. <a href="https://acusticauach.cl/" target="_blank" rel="noopener noreferrer">https://acusticauach.cl/</a></li>
             <li class="bib-item" id="ref-ley21600">Ley N° 21.600. (2023). Crea el Servicio de Biodiversidad y Áreas Protegidas y el Sistema Nacional de Áreas Protegidas. Biblioteca del Congreso Nacional de Chile. <a href="https://sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://sbap.gob.cl/</a></li>
-            <li class="bib-item" id="ref-mma2026">Ministerio del Medio Ambiente. (2026). <em>Mapas de ruido ambiental en centros urbanos de Chile</em>. Gobierno de Chile. <a href="https://ruido.mma.gob.cl/" target="_blank" rel="noopener noreferrer">https://ruido.mma.gob.cl/</a></li>
+            <li class="bib-item" id="ref-mma2026">Ministerio del Medio Ambiente. ({{CUTOFF_YEAR}}). <em>Mapas de ruido ambiental en centros urbanos de Chile</em>. Gobierno de Chile. <a href="https://ruido.mma.gob.cl/" target="_blank" rel="noopener noreferrer">https://ruido.mma.gob.cl/</a></li>
             <li class="bib-item" id="ref-museo2024">Museo Bioacústico. (2024). Mapa biofónico y archivo del patrimonio acústico natural de Chile. Concepción, Región del Biobío. <a href="https://museobioacustico.org/" target="_blank" rel="noopener noreferrer">https://museobioacustico.org/</a></li>
             <li class="bib-item" id="ref-parqueoncol2024">Parque Oncol. (2024). <em>Iniciativa de conservación privada y monitoreo acústico en bosque templado lluvioso</em>. Región de Los Ríos. <a href="https://www.parqueoncol.cl/" target="_blank" rel="noopener noreferrer">https://www.parqueoncol.cl/</a></li>
             <li class="bib-item" id="ref-sonec2024">Proyecto SÓNEC. (2024). <em>Sonoteca de música experimental y mapa sonoro de Valparaíso</em>. <a href="https://proyectosonec.org/" target="_blank" rel="noopener noreferrer">https://proyectosonec.org/</a></li>
-            <li class="bib-item" id="ref-roc2026">Red de Observadores de Aves y Vida Silvestre de Chile. (2026). <em>Club de bioacústica y programas de monitoreo ciudadano</em>. <a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">https://www.redobservadores.cl/</a></li>
+            <li class="bib-item" id="ref-roc2026">Red de Observadores de Aves y Vida Silvestre de Chile. ({{CUTOFF_YEAR}}). <em>Club de bioacústica y programas de monitoreo ciudadano</em>. <a href="https://www.redobservadores.cl/" target="_blank" rel="noopener noreferrer">https://www.redobservadores.cl/</a></li>
             <li class="bib-item" id="ref-guano2017">Riggs, D. A. (2017). <em>GUANO: Grand Unified Acoustic Notation Ontology — Metadata specification for bioacoustics WAV files</em>. <a href="https://github.com/riggsd/guano-spec" target="_blank" rel="noopener noreferrer">https://github.com/riggsd/guano-spec</a></li>
-            <li class="bib-item" id="ref-sbap2026">Servicio de Biodiversidad y Áreas Protegidas. (2026). <em>Sistema de Información de la Biodiversidad (Geoportal SIB-SBAP): Capas SINAP, Especímenes (IDEspecie) y Ecosistemas Terrestres</em> [Servicios cartográficos REST]. <a href="https://geoportal.sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://geoportal.sbap.gob.cl/</a></li>
+            <li class="bib-item" id="ref-sbap2026">Servicio de Biodiversidad y Áreas Protegidas. ({{CUTOFF_YEAR}}). <em>Sistema de Información de la Biodiversidad (Geoportal SIB-SBAP): Capas SINAP, Especímenes (IDEspecie) y Ecosistemas Terrestres</em> [Servicios cartográficos REST]. <a href="https://geoportal.sbap.gob.cl/" target="_blank" rel="noopener noreferrer">https://geoportal.sbap.gob.cl/</a></li>
             <li class="bib-item" id="ref-tetrapoda2024">Tetrapoda SpA. (2024). <em>Tecnologías de monitoreo acústico pasivo y detección bioacústica en Chile</em>. <a href="https://tetrapoda.cl/" target="_blank" rel="noopener noreferrer">https://tetrapoda.cl/</a></li>
-            <li class="bib-item" id="ref-xenocanto2026">Xeno-canto Foundation. (2026). <em>Sharing wildlife sounds from around the world (Chile recordings and soundscapes)</em>. <a href="https://xeno-canto.org/" target="_blank" rel="noopener noreferrer">https://xeno-canto.org/</a></li>
+            <li class="bib-item" id="ref-xenocanto2026">Xeno-canto Foundation. ({{CUTOFF_YEAR}}). <em>Sharing wildlife sounds from around the world (Chile recordings and soundscapes)</em>. <a href="https://xeno-canto.org/" target="_blank" rel="noopener noreferrer">https://xeno-canto.org/</a></li>
           </ul>
         </article>
         <div class="chap-footer">
@@ -3102,10 +3102,10 @@ INDEX_HTML = r"""<!DOCTYPE html>
   <footer class="ide-footer">
     <div class="ide-footer-inner">
       <div>
-        <strong>Observatorio Bioacústico Territorial de Chile (1987–2026)</strong>
+        <strong>Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}})</strong>
       </div>
       <div>
-        Fuentes: GBIF · iNaturalist · Catalogue of Life · SIB-SBAP · <a href="https://doi.org/10.5281/zenodo.25773456" target="_blank" rel="noopener noreferrer">DOI 10.5281/zenodo.25773456</a> · <a href="https://orcid.org/0009-0000-5982-8863" target="_blank" rel="noopener noreferrer">ORCID</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Obra vinculada: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
+        Fuentes: GBIF · iNaturalist · Catalogue of Life · SIB-SBAP · <a href="https://doi.org/{{DOI_CONCEPT}}" target="_blank" rel="noopener noreferrer">DOI {{DOI_CONCEPT}}</a> · <a href="https://orcid.org/{{ORCID}}" target="_blank" rel="noopener noreferrer">ORCID</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Obra vinculada: <a href="https://zenodo.org/records/17444604" target="_blank" rel="noopener noreferrer">Ontología Territorial y Geotensores (Tomo I)</a>
       </div>
     </div>
   </footer>
@@ -3921,7 +3921,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
     }
 
     function copiarApa() {
-      const txt = 'Treimun Ríos, J. (2026). Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral (Versión 3.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25773456';
+      const txt = '{{AUTHOR_CITE}} ({{RELEASE_YEAR}}). Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral (Versión {{VERSION}}) [Software y conjunto de datos]. Zenodo. https://doi.org/{{DOI_CONCEPT}}';
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(txt)
           .then(() => showToast('Cita APA 7 copiada al portapapeles'))
@@ -4059,7 +4059,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       ];
       const homeCards = [
         { label: 'Registros sonoros Chile', val: k.total_chile.toLocaleString('es-CL'), sub: `16 regiones · 345 comunas · ${k.year_min_chile}–${k.year_max_chile}` },
-        { label: 'Espectrogramas reales', val: nSpec.toLocaleString('es-CL'), sub: `0–12 kHz · ${(D.geophony ? D.geophony.total_cl : 180)} eventos de geofonía` },
+        { label: 'Espectrogramas reales', val: nSpec.toLocaleString('es-CL'), sub: `0–12 kHz · ${(D.geophony ? D.geophony.total_cl : 0)} eventos de geofonía` },
         { label: 'Áreas SINAP con registro', val: `${k.sinap_con_audio} / ${k.sinap_total}`, sub: `${k.en_sinap_chile.toLocaleString('es-CL')} grabaciones dentro de áreas protegidas` },
         { label: 'WAV sin pérdida (CL)', val: (k.by_format_chile.wav || 0).toLocaleString('es-CL'), sub: `Cobertura taxonómica COL ${k.col_pct}% · SBAP ${k.sbap_pct}%` },
       ];
@@ -4067,6 +4067,13 @@ INDEX_HTML = r"""<!DOCTYPE html>
       const homeEl = document.getElementById('homeKpiGrid');
       if (sec1El) sec1El.innerHTML = renderKpiCardsHtml(cards);
       if (homeEl) homeEl.innerHTML = renderKpiCardsHtml(homeCards);
+      const mzLinksEl = document.getElementById('homeMacroLinks');
+      if (mzLinksEl && D.tables && Array.isArray(D.tables.macrozonas_cl)) {
+        mzLinksEl.innerHTML = D.tables.macrozonas_cl
+          .filter(m => m.macrozona !== 'Borde costero / Fuera de polígono')
+          .map(m => `<button class="btn" type="button" onclick="jumpToVisorMacro('mz:${escapeHtml(m.macrozona)}')">${escapeHtml(m.macrozona)} (${Number(m.total || 0).toLocaleString('es-CL')})</button>`)
+          .join('');
+      }
     }
 
     function fmtDatasetLabel(name) {
@@ -4549,7 +4556,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
       document.getElementById('fltSinap').value = 'ALL';
       document.getElementById('fltComuna').value = 'ALL';
       document.getElementById('fltPhoto').value = 'ALL';
-      document.getElementById('fltYearMin').value = '1987';
+      document.getElementById('fltYearMin').value = String((D.kpis && D.kpis.year_min_chile) || '{{YEAR_MIN_CL}}');
       const fltHost = document.getElementById('fltAudioHost');
       if (fltHost) fltHost.value = 'ALL';
       document.getElementById('fltQuery').value = '';
@@ -4775,7 +4782,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 
       L.control.layers(
         { 'Esri Gris claro (Libre)': esriGray, 'Esri Calles': esriStreet, 'Esri Topográfico': esriTopo, 'Esri Satélite': esriSat },
-        { 'Eventos Sonoros': clusterGroup, 'SINAP Chile (246)': sinapLayer, 'Regiones de Chile (16)': regionesLayer, 'Comunas de Chile (345)': comunasLayer, 'Cerros Isla (RMS)': cerrosLayer },
+        { 'Eventos Sonoros': clusterGroup, 'SINAP Chile ({{SINAP_TOTAL}})': sinapLayer, 'Regiones de Chile ({{N_REGIONES}})': regionesLayer, 'Comunas de Chile ({{N_COMUNAS}})': comunasLayer, 'Cerros Isla (RMS)': cerrosLayer },
         { collapsed: true }
       ).addTo(map);
 
@@ -4833,7 +4840,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         setOverlayState('events', true);
       }
       document.getElementById('fltComponent').value = 'ALL_RMS';
-      document.getElementById('fltYearMin').value = '1987';
+      document.getElementById('fltYearMin').value = String((D.kpis && D.kpis.year_min_chile) || '{{YEAR_MIN_CL}}');
       document.getElementById('fltComuna').value = 'ALL';
       document.getElementById('fltFormat').value = 'ALL';
       document.getElementById('fltSinap').value = 'ALL';
@@ -5776,7 +5783,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
         html: `
           <p>El mapa cruza grabaciones ciudadanas y colecciones científicas con los polígonos oficiales de conservación de Chile:</p>
           <ul>
-            <li><strong>SINAP con registro (91) vs. en silencio de datos (155):</strong> distingue las áreas protegidas del Estado que ya cuentan con al menos una grabación verificada frente a aquellas donde todavía no hay audio abierto documentado.</li>
+            <li><strong>SINAP con registro ({{SINAP_CON_AUDIO}}) vs. en silencio de datos ({{SINAP_SILENT}}):</strong> distingue las áreas protegidas del Estado que ya cuentan con al menos una grabación verificada frente a aquellas donde todavía no hay audio abierto documentado.</li>
             <li><strong>WAV sin pérdida vs. M4A / MP3:</strong> los archivos <code>WAV</code> conservan intacta toda la información acústica para análisis cuantitativo; los formatos comprimidos sirven como evidencia de presencia o referencia auditiva.</li>
             <li><strong>Puntos múltiples:</strong> cuando varias grabaciones coinciden en el mismo lugar, toque el marcador para abrir la lista desplegable y elegir cuál escuchar.</li>
           </ul>

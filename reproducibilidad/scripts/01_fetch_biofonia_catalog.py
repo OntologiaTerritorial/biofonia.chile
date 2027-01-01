@@ -13,7 +13,9 @@ No descarga archivos de audio masivos; almacena URLs y formatos disponibles.
 
 from __future__ import annotations
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -225,7 +227,7 @@ def fetch_gbif_chile_sounds(session: requests.Session) -> list[dict[str, Any]]:
     return rows
 
 
-def fetch_inat_chile_sounds(session: requests.Session, known_inat_ids: set[str]) -> list[dict[str, Any]]:
+def fetch_inat_chile_sounds(session: requests.Session, known_inat_ids: set[str]) -> tuple[list[dict[str, Any]], int]:
     """Descarga observaciones con sonido de iNaturalist Chile no presentes en GBIF."""
     url = "https://api.inaturalist.org/v1/observations"
     per_page = 200
@@ -333,7 +335,7 @@ def fetch_inat_chile_sounds(session: requests.Session, known_inat_ids: set[str])
         time.sleep(0.15)
 
     print(f"[iNaturalist] Procesadas={total_fetched} | Duplicadas con GBIF omitidas={skipped_dup} | Audios nuevos={len(rows)}")
-    return rows
+    return rows, skipped_dup
 
 
 def match_single_col_taxon(key_tuple: tuple[int | None, str | None]) -> dict[str, Any]:
@@ -476,20 +478,44 @@ def fetch_arcgis_layer_gdf(session: requests.Session, cfg: dict[str, Any], name:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="ETL Biofonia Chile & RMS (GBIF + iNaturalist + COL)")
+    parser.add_argument("--refresh", action="store_true", help="Ignora cache_chile_sounds_col.csv y descarga un corte fresco desde GBIF e iNaturalist")
+    parser.add_argument("--cutoff-date", default=None, help="Fecha de corte YYYY-MM-DD (por defecto hoy en --refresh, o fecha previa en cache)")
+    args = parser.parse_args()
+
     session = requests.Session()
     cache_path = DATA_DIR / "cache_chile_sounds_col.csv"
+    cache_meta_path = DATA_DIR / "cache_chile_sounds_meta.json"
+    prev_etl_path = DATA_DIR / "resumen_etl.json"
+    prev_etl = json.loads(prev_etl_path.read_text(encoding="utf-8")) if prev_etl_path.exists() else {}
+    cache_meta = json.loads(cache_meta_path.read_text(encoding="utf-8")) if cache_meta_path.exists() else {}
 
-    if cache_path.exists():
+    if cache_path.exists() and not args.refresh:
         print(f"[CACHE] Cargando {cache_path}")
         df_all = pd.read_csv(cache_path, low_memory=False)
+        cutoff_date = args.cutoff_date or cache_meta.get("fecha_corte") or prev_etl.get("fecha_corte") or "2026-12-12"
+        skipped_dup = cache_meta.get("duplicates_removed_inat_gbif", prev_etl.get("duplicates_removed_inat_gbif"))
     else:
+        cutoff_date = args.cutoff_date or datetime.now().strftime("%Y-%m-%d")
         gbif_rows = fetch_gbif_chile_sounds(session)
         known_inat = {r["inat_obs_id"] for r in gbif_rows if r.get("inat_obs_id")}
-        inat_rows = fetch_inat_chile_sounds(session, known_inat)
+        inat_rows, skipped_dup = fetch_inat_chile_sounds(session, known_inat)
         df_all = pd.DataFrame(gbif_rows + inat_rows)
         print(f"[UNIFICADO] Total audios en catalogo Chile (deduplicados): {len(df_all)}")
         df_all = enrich_catalogue_of_life(df_all)
         df_all.to_csv(cache_path, index=False, encoding="utf-8-sig")
+        cache_meta_path.write_text(
+            json.dumps(
+                {
+                    "fecha_corte": cutoff_date,
+                    "generated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+                    "duplicates_removed_inat_gbif": int(skipped_dup),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
 
     gdf_pts = gpd.GeoDataFrame(
         df_all,
@@ -606,6 +632,9 @@ def main() -> None:
     df_species.to_csv(DATA_DIR / "especies_col_gbif.csv", index=False, encoding="utf-8-sig")
 
     summary = {
+        "fecha_corte": cutoff_date,
+        "generated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "duplicates_removed_inat_gbif": int(skipped_dup) if skipped_dup is not None else None,
         "total_chile": int(len(gdf_pts)),
         "by_source_chile": gdf_pts["source"].value_counts().to_dict(),
         "by_format_chile": gdf_pts["audio_ext"].value_counts().to_dict(),

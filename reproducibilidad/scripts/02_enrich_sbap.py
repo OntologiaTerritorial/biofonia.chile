@@ -12,6 +12,7 @@ oficiales de la organizacion SBAP (8NxRqxz24n3Tl3kM):
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 import json
 from pathlib import Path
 import sys
@@ -363,8 +364,17 @@ def main() -> None:
 
     sinap_rms_names = set(sinap_rms["Nombre"].dropna())
     brechas_rms = df_sinap_brechas[df_sinap_brechas["Nombre"].isin(sinap_rms_names)]
+    etl_meta = {}
+    etl_path = DATA_DIR / "resumen_etl.json"
+    if etl_path.exists():
+        etl_meta = json.loads(etl_path.read_text(encoding="utf-8"))
 
     summary = {
+        "fecha_corte": etl_meta.get("fecha_corte") or datetime.now().strftime("%Y-%m-%d"),
+        "generated_at": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+        "year_min_chile": int(gdf_pts["year"].dropna().min()) if gdf_pts["year"].notna().any() else None,
+        "year_max_chile": int(gdf_pts["year"].dropna().max()) if gdf_pts["year"].notna().any() else None,
+        "col_id_coverage_pct": round(100.0 * float(gdf_pts["col_id"].notna().mean()), 2),
         "total_chile": int(len(gdf_pts)),
         "sbap_id_especie_coverage_pct": round(100.0 * float(gdf_pts["sbap_id_especie"].notna().mean()), 2),
         "unique_sbap_id_especie_chile": int(gdf_pts["sbap_id_especie"].nunique(dropna=True)),

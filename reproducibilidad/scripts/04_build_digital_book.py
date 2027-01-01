@@ -10,6 +10,7 @@ Version auditada bidireccionalmente (v2.0):
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,11 @@ import shapely
 from shapely.geometry import MultiPolygon, Polygon
 
 from book_templates import INDEX_HTML, STYLES_CSS
+from observatorio_metrics import (
+    apply_template_context,
+    compute_observatory_context,
+    load_release_config,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -294,30 +300,33 @@ def normalize_license_group(lic: str | None) -> str:
     return str(lic)
 
 
-def build_book_data() -> dict[str, Any]:
+def build_book_data(data_dir: Path | None = None, release_cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     """Construye el objeto JSON maestro auditado desde los datos reales."""
-    gpkg = DATA_DIR / "biofonia_sbap_chile.gpkg"
-    df_cl = pd.read_csv(DATA_DIR / "biofonia_sbap_chile_eventos.csv", low_memory=False)
-    df_rms = pd.read_csv(DATA_DIR / "biofonia_sbap_rms_eventos.csv", low_memory=False)
-    df_sp = pd.read_csv(DATA_DIR / "especies_sbap_col_gbif.csv", low_memory=False)
-    df_brechas = pd.read_csv(DATA_DIR / "sinap_brechas_bioacusticas.csv", low_memory=False)
-    with open(DATA_DIR / "resumen_sbap.json", "r", encoding="utf-8") as fh:
+    data_dir = data_dir or DATA_DIR
+    base_dir = data_dir.parent
+    release_cfg = release_cfg or load_release_config(base_dir)
+    gpkg = data_dir / "biofonia_sbap_chile.gpkg"
+    df_cl = pd.read_csv(data_dir / "biofonia_sbap_chile_eventos.csv", low_memory=False)
+    df_rms = pd.read_csv(data_dir / "biofonia_sbap_rms_eventos.csv", low_memory=False)
+    df_sp = pd.read_csv(data_dir / "especies_sbap_col_gbif.csv", low_memory=False)
+    df_brechas = pd.read_csv(data_dir / "sinap_brechas_bioacusticas.csv", low_memory=False)
+    with open(data_dir / "resumen_sbap.json", "r", encoding="utf-8") as fh:
         resumen_sbap = json.load(fh)
-    with open(DATA_DIR / "resumen_etl.json", "r", encoding="utf-8") as fh:
+    with open(data_dir / "resumen_etl.json", "r", encoding="utf-8") as fh:
         resumen_etl = json.load(fh)
-    media_path = DATA_DIR / "rms_media_enrichment.json"
+    media_path = data_dir / "rms_media_enrichment.json"
     media_enrich = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else {"inat_media": {}, "wiki_places": {}}
     inat_media = media_enrich.get("inat_media", {})
     wiki_places = media_enrich.get("wiki_places", {})
 
-    taxa_path = DATA_DIR / "taxa_es_enrichment.json"
+    taxa_path = data_dir / "taxa_es_enrichment.json"
     taxa_by_name = json.loads(taxa_path.read_text(encoding="utf-8")).get("taxa_by_name", {}) if taxa_path.exists() else {}
 
-    geo_path = DATA_DIR / "inat_geofonia_chile.json"
+    geo_path = data_dir / "inat_geofonia_chile.json"
     geo_data = json.loads(geo_path.read_text(encoding="utf-8")) if geo_path.exists() else {"records": [], "by_subtype": {}, "total_geophony_cl": 0, "total_geophony_rms": 0}
     geo_by_uid = {str(g["id"]): g for g in geo_data.get("records", [])}
 
-    spec_path = DATA_DIR / "spectral_profiles.json"
+    spec_path = data_dir / "spectral_profiles.json"
     spec_data = json.loads(spec_path.read_text(encoding="utf-8")) if spec_path.exists() else {"profiles_by_id": {}, "profiles_by_species": {}, "profiles_by_geophony_subtype": {}, "carousel": []}
     profiles_by_id = spec_data.get("profiles_by_id", {})
     profiles_by_species = spec_data.get("profiles_by_species", {})
@@ -863,11 +872,24 @@ def build_book_data() -> dict[str, Any]:
             }
         )
 
+    fecha_corte = str(
+        resumen_etl.get("fecha_corte")
+        or resumen_sbap.get("fecha_corte")
+        or release_cfg.get("fecha_corte_default", "2026-12-12")
+    )
+    yr_min_cl = int(resumen_etl["year_min_chile"])
+    yr_max_cl = int(resumen_etl["year_max_chile"])
+    dup_removed = resumen_etl.get("duplicates_removed_inat_gbif")
+    if dup_removed is None:
+        dup_removed = release_cfg.get("legacy_duplicates_removed", 2122)
+
     return {
         "meta": {
-            "titulo": "Observatorio Bioacústico Territorial de Chile y Piloto Región Metropolitana",
-            "version": "2.0-auditada",
-            "fecha_corte": "2026-12-12",
+            "titulo": f"Observatorio Bioacústico Territorial de Chile ({yr_min_cl}–{yr_max_cl}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral",
+            "version": str(release_cfg["version"]),
+            "release_date": str(release_cfg["release_date"]),
+            "fecha_corte": fecha_corte,
+            "doi": str(release_cfg["concept_doi"]),
             "fuentes": [
                 "GBIF Occurrence API",
                 "iNaturalist API",
@@ -878,9 +900,11 @@ def build_book_data() -> dict[str, Any]:
         },
         "kpis": {
             "total_chile": resumen_sbap["total_chile"],
+            "by_source_chile": resumen_etl["by_source_chile"],
+            "duplicates_removed_inat_gbif": int(dup_removed),
             "by_format_chile": resumen_etl["by_format_chile"],
-            "year_min_chile": resumen_etl["year_min_chile"],
-            "year_max_chile": resumen_etl["year_max_chile"],
+            "year_min_chile": yr_min_cl,
+            "year_max_chile": yr_max_cl,
             "col_pct": resumen_etl["col_id_coverage_pct"],
             "unique_col": resumen_etl["unique_col_ids_chile"],
             "sbap_pct": resumen_sbap["sbap_id_especie_coverage_pct"],
@@ -892,7 +916,10 @@ def build_book_data() -> dict[str, Any]:
             "en_reserva_biosfera_chile": resumen_sbap["en_reserva_biosfera_chile"],
             "en_bnp_chile": resumen_sbap["en_bnp_chile"],
             "total_rms": resumen_sbap["total_rms"],
+            "by_source_rms": resumen_etl["by_source_rms"],
             "by_format_rms": resumen_etl["by_format_rms"],
+            "year_min_rms": resumen_etl.get("year_min_rms"),
+            "year_max_rms": resumen_etl.get("year_max_rms"),
             "unique_col_rms": resumen_etl["unique_col_ids_rms"],
             "en_sinap_rms": resumen_sbap["en_sinap_rms"],
         },
@@ -945,29 +972,64 @@ def build_book_data() -> dict[str, Any]:
 
 
 
-def main() -> None:
-    data = build_book_data()
+def build_digital_book(
+    data_dir: Path | None = None,
+    book_dir: Path | None = None,
+    release_cfg_path: Path | None = None,
+) -> Path:
+    data_dir = data_dir or DATA_DIR
+    book_dir = book_dir or BOOK_DIR
+    book_dir.mkdir(parents=True, exist_ok=True)
+    release_cfg = (
+        json.loads(release_cfg_path.read_text(encoding="utf-8"))
+        if release_cfg_path
+        else load_release_config(BASE_DIR)
+    )
+
+    data = build_book_data(data_dir=data_dir, release_cfg=release_cfg)
+    ctx = compute_observatory_context(
+        data_dir=data_dir,
+        book_data=data,
+        release_cfg=release_cfg,
+        html_template=INDEX_HTML,
+    )
+    rendered_template = apply_template_context(INDEX_HTML, ctx, strict=True)
+
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     inline_data_js = f"window.BIOFONIA_BOOK_DATA = {data_json};"
 
-    html = INDEX_HTML.replace("/* __BIOFONIA_INLINE_CSS__ */", STYLES_CSS, 1)
-    assert html != INDEX_HTML, "No se encontro marcador CSS inline"
+    html = rendered_template.replace("/* __BIOFONIA_INLINE_CSS__ */", STYLES_CSS, 1)
+    assert html != rendered_template, "No se encontro marcador CSS inline"
     html_with_data = html.replace("/* __BIOFONIA_INLINE_DATA__ */", inline_data_js, 1)
     assert html_with_data != html, "No se encontro marcador de datos inline"
 
     # Eliminar archivos auxiliares previos para garantizar HTML unico autocontenido
     for aux_name in ("styles.css", "book_data.js", "biofonia_observatorio_datos.json"):
-        aux_path = BOOK_DIR / aux_name
+        aux_path = book_dir / aux_name
         if aux_path.exists():
             aux_path.unlink()
 
-    out_html = BOOK_DIR / "index.html"
+    out_html = book_dir / "index.html"
     with open(out_html, "w", encoding="utf-8") as fh:
         fh.write(html_with_data)
 
     print(f"[BOOK v4 SINGLE-FILE] Generado en: {out_html}")
-    print(f"  - index.html: {out_html.stat().st_size} bytes")
-    print(f"  - archivos en carpeta libro/: {[p.name for p in sorted(BOOK_DIR.iterdir())]}")
+    print(f"  - index.html: {out_html.stat().st_size} bytes | corte={data['meta']['fecha_corte']} | version={data['meta']['version']}")
+    print(f"  - archivos en carpeta libro/: {[p.name for p in sorted(book_dir.iterdir())]}")
+    return out_html
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Construye el Observatorio HTML unico autocontenido")
+    parser.add_argument("--data-dir", type=Path, default=None, help="Directorio data/ alternativo")
+    parser.add_argument("--book-dir", type=Path, default=None, help="Directorio libro/ de salida alternativo")
+    parser.add_argument("--release-config", type=Path, default=None, help="Archivo release_config.json alternativo")
+    args = parser.parse_args()
+    build_digital_book(
+        data_dir=args.data_dir,
+        book_dir=args.book_dir,
+        release_cfg_path=args.release_config,
+    )
 
 
 if __name__ == "__main__":

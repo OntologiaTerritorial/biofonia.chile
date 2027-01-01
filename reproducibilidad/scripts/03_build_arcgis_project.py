@@ -28,9 +28,7 @@ PROJ_DIR = Path(os.environ.get("BIOFONIA_ARCGIS_DIR", str(Path.cwd() / "Biofonia
 APRX_PATH = PROJ_DIR / "Biofonia_SBAP_RMS.aprx"
 GDB_NAME = "Biofonia_SBAP_RMS.gdb"
 GDB_PATH = PROJ_DIR / GDB_NAME
-BLANK_APRX = Path(
-    r"C:\Users\john.treimun.r\AppData\Local\Programs\ArcGIS\Pro\Resources\ArcToolBox\Services\routingservices\data\Blank.aprx"
-)
+BLANK_APRX = Path(os.environ.get("ARCGIS_PRO_BLANK_APRX", "Blank.aprx"))
 
 UTM19S = arcpy.SpatialReference(32719)  # WGS 1984 UTM Zone 19S (ideal RMS)
 

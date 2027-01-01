@@ -1,0 +1,20 @@
+{
+  "version": "3.0.1",
+  "release_date": "2026-12-29",
+  "fecha_corte_default": "2026-12-12",
+  "concept_doi": "10.5281/zenodo.25773456",
+  "version_doi": "10.5281/zenodo.25773457",
+  "theoretical_doi": "10.5281/zenodo.17444604",
+  "author_name": "John Treimun Ríos",
+  "author_family": "Treimun Ríos",
+  "author_given": "John",
+  "author_cite": "Treimun Ríos, J.",
+  "author_email": "john.treimun.r@uai.cl",
+  "author_orcid": "0009-0000-5982-8863",
+  "author_affiliation": "Investigación Territorial Aplicada",
+  "license_id": "CC-BY-4.0",
+  "repo_url": "https://github.com/OntologiaTerritorial/biofonia.chile",
+  "live_url": "https://ontologiaterritorial.github.io/biofonia.chile/",
+  "legacy_duplicates_removed": 2122,
+  "dossier_pdf_pattern": "Observatorio_Bioacustico_Chile_{year_min_cl}_{year_max_cl}_Dossier_ResearchGate.pdf"
+}

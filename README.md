@@ -73,7 +73,7 @@ flowchart TD
     M --> T["Homologación taxonómica<br/>Catalogue of Life (544) + SIB-SBAP (349) + 607 fichas ES"]
     M --> G["Cruce territorial SIG<br/>16 Regiones · 345 Comunas · 246 áreas SINAP · Pisos L&amp;P · Ramsar"]
     M --> A["Análisis acústico STFT (0–12 kHz)<br/>577 espectrogramas reales (549 especies) · 4 bandas · NDSI / ACI / BIO / ADI"]
-    T --> V["Documento único autocontenido (index.html · 15,9 MB)"]
+    T --> V["Documento único autocontenido (index.html · 15,2 MB)"]
     G --> V
     A --> V
 ```
@@ -129,8 +129,8 @@ En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e 
 
 ## 5. Ejemplos prácticos de uso según perfil
 
-- **Para ecólogos y biólogos de campo:** filtra en el mapa por `Aves y fauna endémica de Chile (RMS)` o busca por nombre común (*Turca*, *Tapaculo*, *Rana chilena*, *Tricahue*), compara los porcentajes en las 4 bandas espectrales y toca directamente sobre el espectrograma para posicionar el audio en una frecuencia exacta.
-- **Para geógrafos, planificadores y gestión ambiental (`SBAP`):** activa la capa `SINAP Chile (246)` o revisa en la **Sección 1.6** las tablas nacionales por **macrozona** y el buscador completo de **246 áreas SINAP** (`91` con registros vs. `155` en silencio), además de los códigos `IDEspecie` / `COL` / `GBIF` en la Tabla 3.3; cada cuadro se descarga con un clic a **Excel (`.xlsx`)**.
+- **Para ecólogos y biólogos de campo:** filtra en el mapa por `Especies endémicas de Chile` o busca por nombre común (*Turca*, *Tapaculo*, *Rana chilena*, *Tricahue*), compara los porcentajes en las 4 bandas espectrales y toca directamente sobre el espectrograma para posicionar el audio en una frecuencia exacta.
+- **Para geógrafos, planificadores y gestión ambiental (`SBAP`):** activa la capa `SINAP Chile (246)` o revisa en la **Sección 1.6** las tablas nacionales por **macrozona** y el buscador completo de **246 áreas SINAP** (`91` con registros vs. `155` en silencio), además de los códigos `IDEspecie` / `COL` / `GBIF` en la Tabla 3.3 (546 taxones); cada cuadro se descarga con un clic a **Excel (`.xlsx`)**.
 - **Para docencia y ciudadanía:** abre el botón **`Explorar Visor y Espectro`** desde la portada o las tarjetas por **macrozona**, selecciona `Reproducción directa rápida (iNaturalist)` para escuchar sin interrupciones desde computador o celular, o explora el **Módulo 6** para conocer el protocolo estándar de grabación pasiva (`WAV`, metadatos `GUANO`).
 
 ---
@@ -139,8 +139,8 @@ En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e 
 
 | Dimensión | Indicador verificado | Cobertura / Desglose |
 | :--- | :--- | :--- |
-| **Archivo nacional (Chile)** | **9.478 registros** (`1987–2026`) | `6.486` GBIF + `2.992` iNaturalist exclusivos (`2.122` duplicados eliminados por ID numérico) · `4.177` MP3 · `2.956` M4A · `2.345` WAV (`24,7 %`, PCM sin compresión $\neq$ calibración $\text{dB SPL}$) |
-| **Homologación taxonómica** | **544 taxones** en Catalogue of Life (`97,42 %`) | **349 especies** vinculadas al catálogo SIB-SBAP (`85,16 %`) |
+| **Archivo nacional (Chile)** | **9.478 registros** (`1987–2026`) | `6.486` GBIF + `2.992` iNaturalist exclusivos (`2.122` duplicados eliminados por ID numérico) · `4.177` MP3 · `2.956` M4A · `2.345` WAV (`24,7%`, PCM sin compresión $\neq$ calibración $\text{dB SPL}$) |
+| **Homologación taxonómica** | **544 taxones** en Catalogue of Life (`97,42%`) | **349 especies** vinculadas al catálogo SIB-SBAP (`85,16%`) |
 | **Representación protegida (Chile)** | **1.358 registros** dentro de `SINAP` | `91` de `246` áreas con audio · `1.444` en Reservas de Biosfera · `28` Ramsar · `40` BNP |
 | **Piloto Región Metropolitana (RMS)** | **2.641 eventos** (`1999–2026`) | `1.283` MP3 · `830` WAV · `528` M4A · `248` en `SINAP` · `392` con fotografía de terreno |
 | **Estatus y cobertura espectral nacional** | **607 taxones enriquecidos** | `549` especies nacionales con espectro STFT precalculado (`577` matrices en total) · `181` endémicos y `208` introducidos en RMS |
@@ -150,7 +150,7 @@ En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e 
 ### Nota técnica de transparencia sobre audio en línea (`HTTPS`), calibración y reproducibilidad
 1. **Reproducción `HTTP/ORB`:** Al ejecutarse mediante `HTTPS`, los navegadores bloquean con `ERR_BLOCKED_BY_ORB` los flujos de `xeno-canto.org` cuando dicho servidor antepone un desafío web anti-bot HTML al `<audio>`, y restringen `38` grabaciones históricas alojadas en servidores HTTP heredados (Borror Lab / `osuc.osu.edu`). Por ello, los **`1.574` registros RMS de `static.inaturalist.org`** (incluido el **100 % de las 51 tarjetas de Galería Sonora**) se reproducen directamente dentro de la aplicación (`~200–750 ms`), mientras los registros externos muestran aviso transparente y apertura directa con **`Audio original ↗`** o **`Abrir en Xeno-canto ↗`**.
 2. **Alcance físico del formato `WAV`, control QA y modelos propuestos:** En grabaciones ciudadanas, `WAV` garantiza preservación de onda sin recorte psicoacústico (`MP3/M4A`), **pero no garantiza micrófono calibrado, respuesta plana, desactivación de ganancia automática (AGC) ni nivel absoluto ($\text{dB SPL}$)**. Asimismo, se preservan con bandera explícita **`Control QA`** `12` registros históricos de GBIF con anomalía de coordenada en fuente (Putre y Farellones), y el modelo jerárquico de ocupación ($\psi_i$, $p_{ij}$) de la Sección 4 constituye la **especificación propuesta para monitoreo autónomo (Sección 6)**, no un resultado estimado sobre datos oportunistas.
-3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo, los scripts de auditoría bidireccional y ortogonal, los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `607` taxones enriquecidos (`taxa_es_enrichment.json`), la geofonía clasificada (`inat_geofonia_chile.json`), los `577` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256.
+3. **Reproducibilidad pública abierta:** La carpeta [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) publica el pipeline Python completo (13 scripts), los resúmenes JSON (`resumen_etl.json`, `resumen_sbap.json`), las brechas SINAP (`sinap_brechas_bioacusticas.csv`), el maestro homologado (`especies_sbap_col_gbif.csv`), los `607` taxones enriquecidos (`taxa_es_enrichment.json`), la geofonía clasificada (`inat_geofonia_chile.json`), los `577` espectrogramas STFT (`spectral_profiles.json`) y las tablas maestras CSV de Chile (`9.478` filas) y RMS (`2.641` filas) con sus sumas de verificación SHA-256. Para una actualización periódica completa ejecute `python reproducibilidad/scripts/11_update_observatorio.py --refresh-data`.
 
 ---
 
@@ -162,7 +162,7 @@ En la pestaña **Libro Digital** (también con cabecera fotográfica rotativa e 
 | **2. Arquitectura del Visor** | Síntesis metodológica del visor territorial, analizador de frecuencias (`0–12 kHz`), capas nacionales y su vínculo con la pestaña **Galería Sonora** (`51` estaciones curadas) y **Visor y Espectro**. |
 | **3. Calidad y catálogo** | Auditoría de formatos, tabla taxonómica cruzada `SBAP`–`COL`–`GBIF`, licencias de uso y buscador de especies. |
 | **4. Formulación matemática** | Ecuaciones KaTeX de muestreo, `NDSI`, `ACI`, `BIO`, `ADI`, modelos de ocupación y análisis DSP (pasabanda y filtro de Wiener). |
-| **5. Piloto Región Metropolitana** | Patrones estacionales y horarios (`27,8 %` tarde · `26,2 %` amanecer · `12,6 %` noche), sesgo urbano (`37,9 %`), pisos vegetacionales y cobertura `SINAP`. |
+| **5. Piloto Región Metropolitana** | Patrones estacionales y horarios (`27,8%` tarde · `26,2%` amanecer · `12,6%` noche), sesgo urbano (`37,9%`), pisos vegetacionales y cobertura `SINAP`. |
 | **6. Protocolo y SIG** | Estándar `WAV + GUANO`, diseño estratificado RMS y nacional por macrozonas, flujo `GeoPackage`/ArcGIS y estación piloto ciudadana para **Todo Chile e Islas**. |
 | **7. Iniciativas en Chile** | Catastro verificado de laboratorios, sonotecas y proyectos bioacústicos nacionales con enlace directo. |
 | **8. Bibliografía (APA 7)** | **33 referencias** científicas, normativas e institucionales trazadas bidireccionalmente y exportables. |
@@ -179,7 +179,7 @@ El sitio opera íntegramente desde archivos estáticos (`index.html` autoconteni
 ### Licencia y citación de esta obra
 
 - **Licencia (`CC-BY-4.0`):** El software (`index.html`), el texto monográfico, el pipeline Python y los conjuntos e índices espectrales derivados en [`reproducibilidad/`](reproducibilidad/MANIFIESTO_REPRODUCIBILIDAD.md) se distribuyen bajo **[Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE)**. Las grabaciones de audio y fotografías individuales enlazadas desde GBIF, iNaturalist y Xeno-canto conservan íntegramente sus licencias originales (`CC0`, `CC BY` y `CC BY-NC`).
-- **Metadatos estructurados y DOI:** [`CITATION.cff`](CITATION.cff) y [`.zenodo.json`](.zenodo.json) vinculados al Concept DOI **`10.5281/zenodo.25773456`** (`v3.0.0`: `10.5281/zenodo.25773457`).
+- **Metadatos estructurados y DOI:** [`CITATION.cff`](CITATION.cff) y [`.zenodo.json`](.zenodo.json) vinculados al Concept DOI **`10.5281/zenodo.25773456`** (`v3.0.1`: `10.5281/zenodo.25773457`).
 
 > Treimun Ríos, J. (2026). *Observatorio Bioacústico Territorial de Chile (1987–2026): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral* (Versión 3.0.1) [Software y conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.25773456
 
@@ -221,13 +221,13 @@ institutional_disclaimer: >
 verified_metrics:
   chile_total_records: 9478
   chile_deduplication_rule: "6486 GBIF + 2992 exclusive iNaturalist (2122 numeric iNat IDs skipped)"
-  chile_temporal_span: "1987-2026"
+  chile_temporal_span: "1987–2026"
   chile_formats: { mp3: 4177, m4a: 2956, wav: 2345 }
   catalogue_of_life_taxa: 544
   sbap_idespecie_matched_taxa: 349
   sinap_chile_records: 1358
   rms_pilot_records: 2641
-  rms_temporal_span: "1999-2026"
+  rms_temporal_span: "1999–2026"
   rms_direct_inaturalist_streams: 1574
   rms_external_xenocanto_links: 1067
   rms_sinap_records: 248

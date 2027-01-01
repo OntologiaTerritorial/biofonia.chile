@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "Observatorio Bioacústico Territorial de Chile ({{YEAR_SPAN_CL}}): diagnóstico nacional, homologación taxonómica y mapa sonoro espectral"
+message: "Si utiliza esta monografía digital, su código fuente de análisis o el catálogo bioacústico homologado, cite esta obra según las referencias siguientes."
+type: software
+license: {{LICENSE_ID}}
+authors:
+  - family-names: "Treimun Ríos"
+    given-names: "John"
+    orcid: "https://orcid.org/{{ORCID}}"
+    email: "{{AUTHOR_EMAIL}}"
+    affiliation: "Investigación Territorial Aplicada"
+repository-code: "{{REPO_URL}}"
+url: "{{LIVE_URL}}"
+doi: "{{DOI_CONCEPT}}"
+identifiers:
+  - type: doi
+    value: "{{DOI_CONCEPT}}"
+    description: "Concept DOI (todas las versiones en Zenodo)"
+  - type: doi
+    value: "{{DOI_VERSION}}"
+    description: "Version DOI (Zenodo)"
+date-released: "{{RELEASE_DATE_ISO}}"
+version: "{{VERSION}}"
+keywords:
+  - bioacoustics
+  - soundscape-ecology
+  - territorial-ontology
+  - chile
+  - sbap
+  - sinap
+  - gbif
+  - inaturalist
+  - stft
+references:
+  - type: book
+    title: "Ontología Territorial y Geotensores: El Territorio como devenir, tensión y posibilidad. Tomo I"
+    authors:
+      - family-names: "Treimun Ríos"
+        given-names: "John Paul"
+        orcid: "https://orcid.org/{{ORCID}}"
+    year: 2025
+    doi: "{{DOI_THEORETICAL}}"
+    url: "https://zenodo.org/records/17444604"

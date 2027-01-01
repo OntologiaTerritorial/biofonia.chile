@@ -99,7 +99,8 @@ def extract_taxon_entry(tx: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Enriquecimiento taxonómico nacional y geofonía Chile")
-    parser.add_argument("--refresh-geo", action="store_true", help="Reconsultar iNaturalist para ampliar eventos de geofonía posteriores al corte")
+    parser.add_argument("--refresh-geo", action="store_true", help="Reconsultar iNaturalist para ampliar eventos de geofonía e incorporar descripciones nuevas")
+    parser.add_argument("--full-rebuild", action="store_true", help="Ignora descripciones en cache y reconsulta todos los IDs de iNaturalist")
     args = parser.parse_args()
 
     df_cl = pd.read_csv(DATA_DIR / "biofonia_sbap_chile_eventos.csv", low_memory=False)
@@ -114,15 +115,15 @@ def main() -> None:
     geo_path = DATA_DIR / "inat_geofonia_chile.json"
     existing_geo = json.loads(geo_path.read_text(encoding="utf-8")) if geo_path.exists() else {}
 
-    # 1. Batch lookup all unique inat_obs_id in df_cl if obs_descriptions not cached or --refresh-geo
+    # 1. Batch lookup incremental de inat_obs_id faltantes en df_cl (o completo con --full-rebuild)
     inat_ids = sorted({str(int(float(x))) for x in df_cl["inat_obs_id"].dropna()})
-    obs_descriptions: dict[str, dict[str, Any]] = dict(existing_geo.get("obs_descriptions") or {})
-    if args.refresh_geo or not obs_descriptions:
-        print(f"[1/4] Consultando {len(inat_ids)} observaciones iNaturalist en lotes de 200...", flush=True)
-        obs_descriptions = {}
+    obs_descriptions: dict[str, dict[str, Any]] = {} if args.full_rebuild else dict(existing_geo.get("obs_descriptions") or {})
+    missing_desc_ids = inat_ids if (args.full_rebuild or not obs_descriptions) else [oid for oid in inat_ids if oid not in obs_descriptions]
+    if missing_desc_ids and (args.refresh_geo or args.full_rebuild or not existing_geo.get("obs_descriptions")):
+        print(f"[1/4] Consultando {len(missing_desc_ids)} observaciones iNaturalist nuevas (de {len(inat_ids)} totales) en lotes de 200...", flush=True)
         batch_size = 200
-        for i in range(0, len(inat_ids), batch_size):
-            chunk = inat_ids[i : i + batch_size]
+        for i in range(0, len(missing_desc_ids), batch_size):
+            chunk = missing_desc_ids[i : i + batch_size]
             u = f"https://api.inaturalist.org/v1/observations?id={','.join(chunk)}&per_page={batch_size}&locale=es&preferred_place_id=7182"
             res = fetch_json(u)
             for obs in res.get("results", []):
@@ -146,10 +147,10 @@ def main() -> None:
                         "place_guess": place_g,
                         "tags": tags,
                     }
-            print(f"  Lote {i // batch_size + 1}/{(len(inat_ids) + batch_size - 1) // batch_size} · taxones={len(taxa_by_name)}", flush=True)
+            print(f"  Lote {i // batch_size + 1}/{(len(missing_desc_ids) + batch_size - 1) // batch_size} · taxones={len(taxa_by_name)}", flush=True)
             time.sleep(0.35)
     else:
-        print(f"[1/4] Reutilizando {len(obs_descriptions)} descripciones cacheadas (corte 2026-12-12).", flush=True)
+        print(f"[1/4] Reutilizando {len(obs_descriptions)} descripciones en cache local.", flush=True)
 
     # 2. Enrich ALL canonical species nationwide (553 sp_canon + RMS + SBAP/COL) via /v1/taxa
     rms_names = {
@@ -385,17 +386,20 @@ def main() -> None:
     print(f"[4/4] Nuevas observaciones iNaturalist Chile de geofonía encontradas fuera del catálogo base: {len(new_raw_obs)}")
     if new_raw_obs:
         gpkg = DATA_DIR / "biofonia_sbap_chile.gpkg"
-        comunas_rms = gpd.read_file(gpkg, layer="comunas_rms").to_crs(4326)
-        sinap_rms = gpd.read_file(gpkg, layer="sinap_rms").to_crs(4326)
+        comunas_cl = gpd.read_file(gpkg, layer="comunas_chile")[["REGION", "COMUNA", "geometry"]].to_crs(4326)
+        sinap_cl = gpd.read_file(gpkg, layer="sinap_chile")[["Nombre", "geometry"]].to_crs(4326)
+        eco_cl = gpd.read_file(gpkg, layer="ecosistemas_terrestres_chile")[["piso", "geometry"]].to_crs(4326)
         rows_new = []
         for oid, obs in new_raw_obs.items():
             lon, lat = obs["geojson"]["coordinates"]
             rows_new.append({"oid": oid, "lat": float(lat), "lon": float(lon), "obs": obs})
         gdf_new = gpd.GeoDataFrame(rows_new, geometry=gpd.points_from_xy([x["lon"] for x in rows_new], [x["lat"] for x in rows_new]), crs="EPSG:4326")
-        j_com = gpd.sjoin(gdf_new, comunas_rms[["COMUNA", "geometry"]], how="left", predicate="within")
+        j_com = gpd.sjoin(gdf_new, comunas_cl, how="left", predicate="within")
         j_com = j_com[~j_com.index.duplicated(keep="first")]
-        j_sin = gpd.sjoin(gdf_new, sinap_rms[["Nombre", "geometry"]], how="left", predicate="within")
+        j_sin = gpd.sjoin(gdf_new, sinap_cl, how="left", predicate="within")
         j_sin = j_sin[~j_sin.index.duplicated(keep="first")]
+        j_eco = gpd.sjoin(gdf_new, eco_cl, how="left", predicate="within")
+        j_eco = j_eco[~j_eco.index.duplicated(keep="first")]
 
         for idx, row in gdf_new.iterrows():
             obs = row["obs"]
@@ -405,9 +409,11 @@ def main() -> None:
             if not file_url:
                 continue
             ext = "wav" if ".wav" in file_url.lower() else ("m4a" if ".m4a" in file_url.lower() else "mp3")
+            reg_val = j_com.loc[idx, "REGION"] if idx in j_com.index and pd.notna(j_com.loc[idx, "REGION"]) else None
             com_val = j_com.loc[idx, "COMUNA"] if idx in j_com.index and pd.notna(j_com.loc[idx, "COMUNA"]) else None
             sin_val = j_sin.loc[idx, "Nombre"] if idx in j_sin.index and pd.notna(j_sin.loc[idx, "Nombre"]) else None
-            es_rms = bool(com_val is not None)
+            eco_val = j_eco.loc[idx, "piso"] if idx in j_eco.index and pd.notna(j_eco.loc[idx, "piso"]) else None
+            es_rms = bool(reg_val and "Metropolitana" in str(reg_val))
             tx = obs.get("taxon") or {}
             photos = obs.get("photos") or []
             photo_url = photos[0]["url"].replace("square.", "medium.") if photos and photos[0].get("url") else None
@@ -424,10 +430,10 @@ def main() -> None:
                 "subtype": classify_geophony_subtype(desc) or "Paisaje sonoro ambiental (mixto)",
                 "lat": round(row["lat"], 5),
                 "lon": round(row["lon"], 5),
-                "region": "Metropolitana de Santiago" if es_rms else None,
+                "region": str(reg_val) if reg_val else None,
                 "comuna": str(com_val) if com_val else None,
                 "sinap": str(sin_val) if sin_val else None,
-                "eco_piso": None,
+                "eco_piso": str(eco_val) if eco_val else None,
                 "es_rms": es_rms,
                 "year": yr,
                 "dt": dt or None,

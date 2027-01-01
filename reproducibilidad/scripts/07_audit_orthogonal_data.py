@@ -9,6 +9,7 @@ streams de audio e imagenes.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import random
@@ -53,13 +54,21 @@ def check_url_sample(url: str, expected_kind: str) -> tuple[bool, str]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Auditoria ortogonal A (dinamica)")
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--book-dir", type=Path, default=BOOK_DIR)
+    parser.add_argument("--fast-offline", action="store_true", help="Omite muestreo de red en streams/imagenes")
+    args = parser.parse_args()
+    data_dir = args.data_dir
+    book_dir = args.book_dir
+
     failures: list[str] = []
     warnings: list[str] = []
 
-    df_cl = pd.read_csv(DATA_DIR / "biofonia_sbap_chile_eventos.csv", low_memory=False)
-    df_rms = pd.read_csv(DATA_DIR / "biofonia_sbap_rms_eventos.csv", low_memory=False)
-    df_brechas = pd.read_csv(DATA_DIR / "sinap_brechas_bioacusticas.csv", low_memory=False)
-    html = (BOOK_DIR / "index.html").read_text(encoding="utf-8")
+    df_cl = pd.read_csv(data_dir / "biofonia_sbap_chile_eventos.csv", low_memory=False)
+    df_rms = pd.read_csv(data_dir / "biofonia_sbap_rms_eventos.csv", low_memory=False)
+    df_brechas = pd.read_csv(data_dir / "sinap_brechas_bioacusticas.csv", low_memory=False)
+    html = (book_dir / "index.html").read_text(encoding="utf-8")
     marker = "window.BIOFONIA_BOOK_DATA = "
     start = html.find(marker)
     assert start != -1, "No se encontro window.BIOFONIA_BOOK_DATA embebido en index.html"
@@ -141,34 +150,37 @@ def main() -> None:
         warnings.append(f"URLs http:// encontradas: audio={len(http_audio)}, img={len(http_img)}")
 
     # 4. Muestreo ciego aleatorio (seed fija reproducible) de audio e imagenes
-    print("\n=== 4. MUESTREO CIEGO ALEATORIO DE STREAMS E IMAGENES ===")
-    rng = random.Random(20261212)
-    sample_events = []
-    for ext in ("wav", "m4a", "mp3"):
-        cand = [e for e in book["rms_events"] if e["ext"] == ext and e.get("url")]
-        sample_events.extend(rng.sample(cand, min(4, len(cand))))
-    for e in sample_events:
-        ok, msg = check_url_sample(e["url"], "audio")
-        print(f"  [AUDIO {e['ext'].upper()} | {e['src']}] {'OK' if ok else 'FAIL'} | {msg} | {e['sp']}")
-        if not ok:
-            failures.append(f"Audio ciego fallo: {e['id']} ({e['url']}) -> {msg}")
-
-    img_cands = [e for e in book["rms_events"] if e.get("img")]
-    for e in rng.sample(img_cands, min(8, len(img_cands))):
-        ok, msg = check_url_sample(e["img"], "image")
-        print(f"  [OBS IMG] {'OK' if ok else 'FAIL'} | {msg} | {e['sp']}")
-        if not ok:
-            failures.append(f"Imagen obs fallo: {e['id']} ({e['img']}) -> {msg}")
-
-    for pname, pinfo in book.get("places", {}).items():
-        if pinfo.get("thumb"):
-            ok, msg = check_url_sample(pinfo["thumb"], "image")
-            print(f"  [WIKI THUMB] {'OK' if ok else 'FAIL'} | {msg} | {pname}")
+    if args.fast_offline:
+        print("\n=== 4. MUESTREO DE RED OMITIDO (--fast-offline) ===")
+    else:
+        print("\n=== 4. MUESTREO CIEGO ALEATORIO DE STREAMS E IMAGENES ===")
+        rng = random.Random(20261212)
+        sample_events = []
+        for ext in ("wav", "m4a", "mp3"):
+            cand = [e for e in book["rms_events"] if e["ext"] == ext and e.get("url")]
+            sample_events.extend(rng.sample(cand, min(4, len(cand))))
+        for e in sample_events:
+            ok, msg = check_url_sample(e["url"], "audio")
+            print(f"  [AUDIO {e['ext'].upper()} | {e['src']}] {'OK' if ok else 'FAIL'} | {msg} | {e['sp']}")
             if not ok:
-                failures.append(f"Thumb lugar fallo: {pname} -> {msg}")
+                failures.append(f"Audio ciego fallo: {e['id']} ({e['url']}) -> {msg}")
+
+        img_cands = [e for e in book["rms_events"] if e.get("img")]
+        for e in rng.sample(img_cands, min(8, len(img_cands))):
+            ok, msg = check_url_sample(e["img"], "image")
+            print(f"  [OBS IMG] {'OK' if ok else 'FAIL'} | {msg} | {e['sp']}")
+            if not ok:
+                failures.append(f"Imagen obs fallo: {e['id']} ({e['img']}) -> {msg}")
+
+        for pname, pinfo in book.get("places", {}).items():
+            if pinfo.get("thumb"):
+                ok, msg = check_url_sample(pinfo["thumb"], "image")
+                print(f"  [WIKI THUMB] {'OK' if ok else 'FAIL'} | {msg} | {pname}")
+                if not ok:
+                    failures.append(f"Thumb lugar fallo: {pname} -> {msg}")
 
     # 5. Verificar GPKG vs CSV
-    gdf_rms = gpd.read_file(DATA_DIR / "biofonia_sbap_chile.gpkg", layer="eventos_sonoros_rms")
+    gdf_rms = gpd.read_file(data_dir / "biofonia_sbap_chile.gpkg", layer="eventos_sonoros_rms")
     assert len(gdf_rms) == n_rms, "Mismatch GPKG vs CSV RMS"
     assert int(gdf_rms.geometry.is_empty.sum()) == 0, "Geometrias vacias en GPKG RMS"
     print(f"\n[GPKG] Verificado eventos_sonoros_rms={len(gdf_rms)}, 0 geometrias vacias.")

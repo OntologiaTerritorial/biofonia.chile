@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Enriquece los 2.641 eventos de RMS con fotografias de observaciones y lugares.
+"""Enriquece los eventos de la RMS con fotografias de observaciones y lugares.
 
-1. Consulta por lotes (100 IDs/request) la API publica de iNaturalist para obtener
-   fotos reales asociadas a cada observacion sonora (photo_url), place_guess y notas.
-2. Consulta la API REST de Wikipedia/Wikimedia Commons para obtener fotografias
+1. Consulta incrementalmente (100 IDs/request) la API publica de iNaturalist para
+   fotos asociadas a cada observacion sonora (photo_url), place_guess y notas.
+2. Consulta/mantiene desde la API REST de Wikipedia/Wikimedia Commons fotografias
    verificadas y resumenes de areas protegidas SINAP y hitos de la RMS.
 3. Audita el subformato WAV (PCM 16/24-bit) en muestras de Xeno-canto e iNaturalist.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import struct
@@ -129,16 +130,31 @@ def fetch_wiki_places() -> dict[str, dict[str, Any]]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Enriquecimiento incremental de fotos RMS e hitos Wikipedia")
+    parser.add_argument("--refresh-all", action="store_true", help="Reconsulta todas las observaciones y lugares ignorando el cache")
+    args = parser.parse_args()
+
+    out_path = DATA_DIR / "rms_media_enrichment.json"
+    existing = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
+    inat_media: dict[str, dict[str, Any]] = {} if args.refresh_all else dict(existing.get("inat_media") or {})
+    wiki_places: dict[str, dict[str, Any]] = {} if args.refresh_all else dict(existing.get("wiki_places") or {})
+
     df_rms = pd.read_csv(DATA_DIR / "biofonia_sbap_rms_eventos.csv", low_memory=False)
     inat_ids = sorted({str(int(x)) if isinstance(x, float) else str(x) for x in df_rms["inat_obs_id"].dropna().unique()})
-    print(f"[MEDIA] IDs iNaturalist unicos en RMS: {len(inat_ids)}")
+    pending_ids = [oid for oid in inat_ids if oid not in inat_media]
+    print(f"[MEDIA] IDs iNaturalist unicos en RMS: {len(inat_ids)} | en cache: {len(inat_media)} | nuevos por consultar: {len(pending_ids)}")
 
-    inat_media = fetch_inat_photos(inat_ids)
-    with_photo = sum(1 for v in inat_media.values() if v.get("photo_url"))
-    print(f"[MEDIA] Observaciones iNat con fotografia real: {with_photo}/{len(inat_media)}")
+    if pending_ids:
+        inat_media.update(fetch_inat_photos(pending_ids))
+    with_photo = sum(1 for oid in inat_ids if (inat_media.get(oid) or {}).get("photo_url"))
+    print(f"[MEDIA] Observaciones iNat en RMS con fotografia real: {with_photo}/{len(inat_ids)}")
 
-    print("\n[MEDIA] Consultando Wikipedia/Wikimedia para areas SINAP y hitos RMS...")
-    wiki_places = fetch_wiki_places()
+    missing_places = [lbl for lbl in WIKI_PLACES if lbl not in wiki_places]
+    if args.refresh_all or missing_places:
+        print("\n[MEDIA] Consultando Wikipedia/Wikimedia para areas SINAP y hitos RMS...")
+        wiki_places.update(fetch_wiki_places())
+    else:
+        print(f"\n[MEDIA] Reutilizando {len(wiki_places)} fichas Wikipedia/Wikimedia en cache.")
 
     print("\n[AUDIT WAV] Inspeccionando cabeceras PCM de WAVs en RMS...")
     wav_xc = df_rms[(df_rms["audio_ext"] == "wav") & (df_rms["audio_url"].str.contains("xeno-canto", na=False))].head(4)
@@ -151,12 +167,11 @@ def main() -> None:
         "inat_media": inat_media,
         "wiki_places": wiki_places,
         "stats": {
-            "inat_unique_rms": len(inat_media),
+            "inat_unique_rms": len(inat_ids),
             "inat_with_photo_rms": with_photo,
             "wiki_places_with_thumb": sum(1 for v in wiki_places.values() if v.get("thumb")),
         },
     }
-    out_path = DATA_DIR / "rms_media_enrichment.json"
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
     print(f"\n[MEDIA] Guardado en {out_path}")

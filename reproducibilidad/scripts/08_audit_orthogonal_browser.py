@@ -274,6 +274,7 @@ def main() -> None:
         page.keyboard.press("Escape")
         page.wait_for_timeout(150)
 
+        expected_total_cl = page.evaluate("() => window.BIOFONIA_BOOK_DATA.kpis.total_chile")
         # 5. Probar descarga JSON autocontenida via Blob
         with page.expect_download(timeout=10000) as dl_info:
             page.locator("#btnDownloadJson").click()
@@ -284,9 +285,9 @@ def main() -> None:
         dl.save_as(str(dl_tmp))
         try:
             dl_obj = json.loads(dl_tmp.read_text(encoding="utf-8"))
-            print(f"[BLOB JSON DOWNLOAD] filename={dl.suggested_filename} | total_chile={dl_obj['kpis']['total_chile']}")
-            if dl_obj["kpis"]["total_chile"] != 9478:
-                failures.append("El JSON descargado via Blob no coincide en total_chile")
+            print(f"[BLOB JSON DOWNLOAD] filename={dl.suggested_filename} | total_chile={dl_obj['kpis']['total_chile']} (expected {expected_total_cl})")
+            if dl_obj["kpis"]["total_chile"] != expected_total_cl:
+                failures.append(f"El JSON descargado via Blob no coincide en total_chile: {dl_obj['kpis']['total_chile']} != {expected_total_cl}")
         finally:
             if dl_tmp.exists():
                 dl_tmp.unlink()
